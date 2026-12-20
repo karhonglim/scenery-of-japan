@@ -1,0 +1,59 @@
+const { chromium, devices } = require('playwright');
+const fs = require('fs');
+const S = (process.env.OUT || '/tmp/') + '';
+const U = process.argv[2] || 'http://localhost:8811/';
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ ...devices['iPhone 13'] });
+  await ctx.route(/gc\.zgo\.at|cdn\.jsdelivr\.net/, r => r.abort());
+  await ctx.route(/ig\.me|instagram\.com/, r => r.fulfill({ status: 200, contentType: 'text/html', body: 'ig' }));
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(U).origin });
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  // stand-in for the phone's share sheet: keep what was shared
+  await p.addInitScript(() => {
+    window.__shared = []; window.__ev = [];
+    navigator.canShare = d => !!(d && d.files);
+    navigator.share = async d => { for (const f of d.files || []) { const buf = new Uint8Array(await f.arrayBuffer()); let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000)); window.__shared.push({ name: f.name, type: f.type, b64: btoa(s) }); } };
+    localStorage.setItem('seen-hint', '1');
+  });
+  const saveShared = async tag => {
+    const sh = await p.evaluate(() => window.__shared.splice(0));
+    for (const f of sh) { fs.writeFileSync(S + 'story-' + tag + '.jpg', Buffer.from(f.b64, 'base64')); console.log('  shared', f.name, f.type, Math.round(f.b64.length * 0.75 / 1024) + ' KB'); }
+    return sh.length;
+  };
+  await p.goto(U + '#s-winter-4-torii-snowfall', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+  await p.evaluate(() => { window.track = x => window.__ev.push(x); });
+  await p.screenshot({ path: S + 'st-hero.png' });
+  console.log('hero buttons:', await p.evaluate(() => ['.story', '.share', '.play'].map(s => { const r = document.querySelector('#hero ' + s).getBoundingClientRect(); return s + '@' + Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width); }).join(' | ')));
+  await p.click('#hero .story'); await p.waitForTimeout(2500);
+  console.log('slideshow story:', await saveShared('slide'));
+  // end card countdown
+  console.log('end card:', await p.evaluate(() => document.getElementById('end-kicker').textContent));
+  // full-screen photo: a landscape one and a portrait one
+  await p.evaluate(() => document.getElementById('grid').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(600);
+  const ids = await p.evaluate(() => { const ph = window.atlasData.photos; return [ph.find(x => x.ar > 1.4 && x.time && x.lat != null).id, ph.find(x => x.ar < 0.9 && x.time && x.lat != null).id]; });
+  for (const [k, id] of ids.entries()) {
+    await p.evaluate(id => window.atlasData.openLb(id, window.atlasData.photos.map(x => x.id)), id); await p.waitForTimeout(1500);
+    if (k === 0) await p.screenshot({ path: S + 'st-lb.png' });
+    await p.click('#lbstory'); await p.waitForTimeout(2500);
+    console.log('photo story', id, await saveShared('photo' + k));
+  }
+  const [pop] = await Promise.all([ctx.waitForEvent('page', { timeout: 4000 }).catch(() => null), p.click('#lbwall')]);
+  await p.waitForTimeout(400);
+  console.log('wallpaper ask:', pop && pop.url(), '|', await p.evaluate(() => navigator.clipboard.readText()));
+  console.log('toast inside open photo:', await p.evaluate(() => { const t = document.getElementById('toast'); return t.parentElement.id + ' ' + t.classList.contains('show') + ' "' + t.textContent + '"'; }));
+  await p.screenshot({ path: S + 'st-lb-toast.png' });
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  console.log('toast back on page:', await p.evaluate(() => document.getElementById('toast').parentElement.tagName));
+  console.log('events:', await p.evaluate(() => window.__ev));
+  // laptop: no share sheet, so it downloads
+  const c2 = await b.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true }); await c2.route(/gc\.zgo\.at|cdn\.jsdelivr\.net/, r => r.abort());
+  const q = await c2.newPage(); q.on('pageerror', e => errs.push(e.message));
+  await q.goto(U, { waitUntil: 'networkidle' }); await q.waitForTimeout(1200);
+  await q.screenshot({ path: S + 'st-hero-dt.png' });
+  const [dl] = await Promise.all([q.waitForEvent('download', { timeout: 8000 }).catch(() => null), q.click('#hero .story')]);
+  console.log('laptop download:', dl && dl.suggestedFilename());
+  if (dl) await dl.saveAs(S + 'story-dt.jpg');
+  console.log('errors', errs);
+  await b.close();
+})();

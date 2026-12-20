@@ -1,0 +1,15 @@
+# Browser checks
+
+Playwright scripts used to check the site (Chromium). Each takes the site address,
+for example the live site or a local copy of `out/` served at `/scenery-of-japan/`:
+
+    SITE=http://localhost:8822/scenery-of-japan/ node tests/full.js     # 55 checks: slideshow, bar, map, share, 404 …
+    node tests/peek.js  <url>     # press and hold to enlarge
+    node tests/shift.js <url>     # sections don't jump while photos load
+    node tests/story.js <url>     # Story images, ask for wallpaper, countdown
+    node tests/wreq.js  <url>     # the wallpaper request box
+    node tests/avif.js  <url>     # AVIF photos and bytes per visit
+    node tests/audit.js <url>     # screenshots, tap sizes, text sizes, speed
+
+Screenshots go to `$OUT` (default `/tmp/`). Run locally, four checks in full.js fail only because
+they need the real GitHub address (clipboard permission, the 404 page, the old address forwarding).

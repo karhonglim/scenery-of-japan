@@ -1,0 +1,104 @@
+const {chromium,devices}=require('playwright');
+const U=''+(process.env.SITE||'https://karhonglim.github.io/scenery-of-japan/')+'?v='+Date.now();
+const res=[];const ok=(name,cond,info='')=>{res.push((cond?'PASS ':'FAIL ')+name+(info?'  ['+info+']':''))};
+(async()=>{const b=await chromium.launch();
+const open=async(opts,init=true)=>{const ctx=await b.newContext(opts);await ctx.route(/gc\.zgo\.at|cdn\.jsdelivr\.net/,r=>r.abort());const p=await ctx.newPage();p.errs=[];p.bad=[];
+ p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/jsdelivr|ERR_TUNNEL|net::ERR/.test(m.text()))p.errs.push(m.text())});
+ p.on('response',r=>{if(r.status()>=400&&!/jsdelivr/.test(r.url()))p.bad.push(r.status()+' '+r.url())});
+ if(init)await p.addInitScript(()=>{localStorage.setItem('seen-hint','1');navigator.vibrate=()=>true});
+ await p.goto(U,{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500);return p};
+const idx=p=>p.evaluate(()=>{const y=document.getElementById('year');return Math.round(y.scrollLeft/y.clientWidth)});
+const cap=p=>p.evaluate(()=>{const y=document.getElementById('year');return y.children[Math.round(y.scrollLeft/y.clientWidth)].querySelector('.cap')?.textContent||'END'});
+
+// ---------- iPhone ----------
+let p=await open({...devices['iPhone 13']});
+ok('phone: hero fills screen',await p.evaluate(()=>document.getElementById('hero').offsetHeight===innerHeight),await p.evaluate(()=>document.getElementById('hero').offsetHeight+' vs '+innerHeight));
+ok('phone: opens on current season (winter)',await p.evaluate(()=>document.querySelector('.seasons a[aria-current]')?.dataset.season)==='winter');
+const c0=await cap(p);await p.waitForTimeout(2600);const c1=await cap(p);ok('phone: auto-advances within ~2s',c0!==c1,c0+' -> '+c1);
+await p.tap('.play');await p.waitForTimeout(700);const pc=await cap(p);await p.waitForTimeout(3000);ok('phone: pause holds',pc===await cap(p),pc);
+let i=await idx(p);await p.tap('#year',{position:{x:330,y:400}});await p.waitForTimeout(900);ok('phone: tap right = next',await idx(p)===i+1);
+i=await idx(p);await p.tap('#year',{position:{x:40,y:400}});await p.waitForTimeout(900);ok('phone: tap left = previous',await idx(p)===i-1);
+i=await idx(p);await p.tap('#year',{position:{x:200,y:350}});await p.waitForTimeout(110);await p.tap('#year',{position:{x:200,y:350}});await p.waitForTimeout(200);
+ok('phone: double-tap shows heart',await p.evaluate(()=>document.querySelectorAll('#hero .heart').length)===1);
+ok('phone: first like shows toast',await p.evaluate(()=>document.getElementById('toast').classList.contains('show')));
+await p.waitForTimeout(900);ok('phone: double-tap does not move photo',await idx(p)===i);
+ok('phone: heart removed after',await p.evaluate(()=>document.querySelectorAll('#hero .heart').length)===0);
+await p.tap('.seasons a[data-season="summer"]');await p.waitForTimeout(1000);ok('phone: season tab jumps',await cap(p)==='Doctor Yellow in the rain, Tokyo',await cap(p));
+// share fallback (no navigator.share in headless): copies link
+await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:'https://karhonglim.github.io'});
+await p.tap('#hero .share');await p.waitForTimeout(400);ok('phone: share fallback copies link',await p.evaluate(()=>document.getElementById('toast').textContent)==='Link copied',await p.evaluate(()=>document.getElementById('toast').textContent));
+ok('phone: share tap did not move photo',await cap(p)==='Doctor Yellow in the rain, Tokyo');
+// end card
+await p.tap('.seasons a[data-season="winter"]');await p.waitForTimeout(800);for(let k=0;k<6;k++){await p.tap('#year',{position:{x:330,y:400}});await p.waitForTimeout(700)}
+ok('phone: end card reached',await cap(p)==='END');
+ok('phone: end card hides share/follow',await p.evaluate(()=>getComputedStyle(document.querySelector('#hero .share')).opacity==='0'&&getComputedStyle(document.querySelector('#hero .follow')).opacity==='0'));
+await p.tap('.again');await p.waitForTimeout(1000);ok('phone: start from spring',await cap(p)==='Skytree in early sakura');
+// overlap check top controls
+const ov=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();const rg=document.createRange();rg.selectNodeContents(document.querySelector('#hero .name'));const a=rg.getBoundingClientRect(),s=r('#hero .share'),pl=r('#hero .play');return a.right<s.left&&s.right<=pl.left});ok('phone: name/share/play do not overlap',ov);
+// broken slideshow images
+ok('phone: tab bar hidden on cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='hidden');
+await p.evaluate(()=>scrollTo(0,document.getElementById('atlas').offsetTop+50));await p.waitForTimeout(900);
+ok('phone: tab bar shows below cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='visible');
+ok('phone: Map tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Map');
+ok('phone: slideshow paused while away',await (async()=>{const a=await cap(p);await p.waitForTimeout(2500);return a===await cap(p)})());
+ok('phone: map has pins',await p.evaluate(()=>document.querySelectorAll('#map circle, #map .pin, #map g g').length)>0);
+ok('phone: photo shown has a place',!/Unplaced/.test(await p.evaluate(()=>document.getElementById('viewer')?.innerText||'')),await p.evaluate(()=>(document.getElementById('viewer')?.innerText||'').split('\n')[0]));
+await p.tap('.bar-links a[href="#chapters"]');await p.waitForTimeout(1500);ok('phone: Trip tab scrolls to chapters',Math.abs(await p.evaluate(()=>document.getElementById('chapters').getBoundingClientRect().top))<5);
+ok('phone: chapter names',(await p.evaluate(()=>[...document.querySelectorAll('#chlist h3')].map(h=>h.textContent).join('|')))==='Tokyo Station after dark|Fuji under the stars|Tokyo Tower in light trails|Red-capped Jizo, Nikko');
+await p.tap('#chmore');await p.waitForTimeout(600);ok('phone: show more chapters',await p.evaluate(()=>document.querySelectorAll('#chlist .ch').length)===8);
+// lightbox
+await p.tap('#chlist .chlead');await p.waitForTimeout(1200);ok('phone: photo opens full screen',await p.evaluate(()=>document.getElementById('lb').open));
+ok('phone: full-screen image loaded',await p.evaluate(()=>document.getElementById('lbimg').naturalWidth>0));
+await p.evaluate(()=>{const t=document.getElementById('lbs'),r=t.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/3,o={pointerId:1,pointerType:'touch',bubbles:true,clientX:x,clientY:y};t.dispatchEvent(new PointerEvent('pointerdown',o));t.dispatchEvent(new PointerEvent('pointerup',{...o,clientY:y+150}));t.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
+await p.waitForTimeout(400);ok('phone: swipe down closes',!(await p.evaluate(()=>document.getElementById('lb').open)));
+await p.tap('.bar-links a[href="#mood"]');await p.waitForTimeout(1500);ok('phone: Colour tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Colour');
+const n0=await p.evaluate(()=>document.querySelectorAll('#grid > *, .grid > *').length);
+await p.evaluate(()=>[...document.querySelectorAll('button')].find(b=>/^Sakura pink/.test(b.textContent))?.click());await p.waitForTimeout(800);
+const n1=await p.evaluate(()=>document.querySelectorAll('#grid > *, .grid > *').length);ok('phone: mood filter narrows grid',n1>0&&n1<n0,n0+' -> '+n1);
+await p.evaluate(()=>scrollTo(0,1e7));await p.waitForTimeout(800);
+const fb=await p.evaluate(()=>{const f=document.querySelector('.ffollow').getBoundingClientRect(),b=document.getElementById('bar').getBoundingClientRect();return f.bottom<=b.top});ok('phone: footer Follow not hidden behind tab bar',fb);
+// images
+await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,60))}});await p.waitForTimeout(1500);
+const broken=await p.evaluate(()=>[...document.images].filter(im=>im.complete&&im.currentSrc&&im.naturalWidth===0).map(im=>im.currentSrc));ok('phone: no broken images',broken.length===0,broken.slice(0,3).join(' '));
+ok('phone: no JS errors',p.errs.length===0,p.errs.slice(0,3).join(' | '));ok('phone: no failed requests',p.bad.length===0,p.bad.slice(0,3).join(' | '));
+await p.context().close();
+
+// ---------- Android-sized, dark mode ----------
+p=await open({...devices['Pixel 7'],colorScheme:'dark'});
+await p.evaluate(()=>scrollTo(0,document.getElementById('atlas').offsetTop));await p.waitForTimeout(800);
+ok('android dark: page dark',await p.evaluate(()=>getComputedStyle(document.body).backgroundColor)!=='rgb(237, 239, 234)',await p.evaluate(()=>getComputedStyle(document.body).backgroundColor));
+await p.screenshot({path:'v-dark.png'});ok('android dark: no JS errors',p.errs.length===0,p.errs.join('|'));await p.context().close();
+
+// ---------- phone landscape ----------
+p=await open({...devices['iPhone 13 landscape']});await p.screenshot({path:'v-land.png'});
+const lo=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();const c=r('#hero .cap'),se=r('#hero .seasons'),f=r('#hero .follow');const hit=(a,b)=>!(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top);return {capSeasons:hit(c,se),capFollow:hit(c,f),seasonsFollow:hit(se,f)}});
+ok('landscape: no overlapping hero text',!lo.capSeasons&&!lo.capFollow&&!lo.seasonsFollow,JSON.stringify(lo));await p.context().close();
+
+// ---------- reduced motion ----------
+p=await open({viewport:{width:390,height:844},reducedMotion:'reduce'});const r0=await cap(p);await p.waitForTimeout(3000);ok('reduced motion: starts paused',r0===await cap(p));await p.context().close();
+
+// ---------- first visit hint ----------
+p=await open({...devices['iPhone 13']},false);await p.waitForTimeout(800);ok('first visit: hint shows',await p.evaluate(()=>document.querySelector('#hero .hint').classList.contains('show')),await p.evaluate(()=>document.querySelector('#hero .hint').textContent));await p.context().close();
+
+// ---------- laptop ----------
+p=await open({viewport:{width:1440,height:900}});
+ok('laptop: bar hidden on cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='hidden');
+await p.tap?.call; i=await idx(p);await p.keyboard.press('ArrowRight');await p.waitForTimeout(800);ok('laptop: arrow key next',await idx(p)===i+1);
+i=await idx(p);await p.mouse.click(1100,450);await p.waitForTimeout(800);ok('laptop: click next (no delay)',await idx(p)===i+1);
+await p.mouse.move(700,450);await p.mouse.wheel(0,600);await p.waitForTimeout(900);ok('laptop: wheel scrolls page',await p.evaluate(()=>scrollY)>100,await p.evaluate(()=>scrollY));
+await p.evaluate(()=>scrollTo(0,innerHeight*1.5));await p.waitForTimeout(800);ok('laptop: bar visible after cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='visible');
+ok('laptop: bar shows name + links',await p.evaluate(()=>document.querySelector('.bar-name').offsetWidth>0&&document.querySelector('.bar-links').offsetWidth>0));
+await p.evaluate(()=>{const b=document.querySelector('#hero .play');if(!b.classList.contains('paused'))b.click()});i=await idx(p);await p.keyboard.press('ArrowRight');await p.waitForTimeout(600);await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(800);ok('laptop: arrow keys ignored below cover',await idx(p)===i);
+await p.click('.bar-links a[href="#chapters"]').catch(()=>{});
+await p.evaluate(()=>scrollTo(0,document.getElementById('chapters').offsetTop+200));await p.waitForTimeout(800);
+await p.click('.bar-links a[href="#mood"]');await p.waitForTimeout(1500);ok('laptop: Colour link lands under bar',Math.abs(await p.evaluate(()=>document.getElementById('mood').getBoundingClientRect().top)-56)<3,await p.evaluate(()=>document.getElementById('mood').getBoundingClientRect().top));
+ok('laptop: no JS errors',p.errs.length===0,p.errs.join('|'));ok('laptop: no failed requests',p.bad.length===0,p.bad.join('|'));await p.context().close();
+
+// ---------- deep link, 404, old address ----------
+p=await open({viewport:{width:1440,height:900}});await p.goto(''+(process.env.SITE||'https://karhonglim.github.io/scenery-of-japan/')+'#photo-pmxuhjhfrsyrg7',{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(2000);
+ok('photo link opens that photo',await p.evaluate(()=>document.getElementById('lb').open&&/Lake Kawaguchi|Kawaguchi/.test(document.getElementById('lbt').textContent)),await p.evaluate(()=>document.getElementById('lbt').textContent));
+const r404=await p.goto(''+(process.env.SITE||'https://karhonglim.github.io/scenery-of-japan/')+'nothing-here');await p.waitForTimeout(800);ok('404 page is the custom one',r404.status()===404&&/lost in the snow/.test(await p.content()));
+ok('404 background photo loads',await p.evaluate(async()=>{const u=getComputedStyle(document.body).backgroundImage.slice(5,-2);const r=await fetch(u);return r.ok}));
+await p.goto('https://karhonglim.github.io/ichigo-ichie/',{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500);ok('old address forwards',p.url().startsWith(''+(process.env.SITE||'https://karhonglim.github.io/scenery-of-japan/')+''),p.url());
+const og=await (await fetch(''+(process.env.SITE||'https://karhonglim.github.io/scenery-of-japan/')+'og.jpg')).status;ok('share preview image online',og===200);
+await b.close();console.log(res.join('\n'));})();
