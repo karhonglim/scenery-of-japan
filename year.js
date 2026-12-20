@@ -89,10 +89,18 @@ year.addEventListener('scroll', () => { if (index() !== start) tagline.style.opa
 
 // First visit only: once the first photo is showing, a gentle nudge and hint
 // so people know there is more to see.
+let hintTimers = [];
+function cancelHint() {
+  hintTimers.forEach(clearTimeout); hintTimers = [];
+  year.style.scrollSnapType = '';
+  document.querySelector('.hint').classList.remove('show');
+  try { localStorage.setItem('seen-hint', '1'); } catch (e) {}   // they've found their way around
+}
+['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, cancelHint, { passive: true, capture: true }));
 function hintOnce() {
   try {
     if (localStorage.getItem('seen-hint') || reduce) return;
-    setTimeout(() => {
+    hintTimers.push(setTimeout(() => {
       if (index() !== start) return;
       const hint = document.querySelector('.hint');
       hint.classList.add('show');
@@ -100,11 +108,11 @@ function hintOnce() {
       const x = year.scrollLeft;
       year.style.scrollSnapType = 'none';
       year.scrollTo({ left: x + 70, behavior: 'smooth' });
-      setTimeout(() => year.scrollTo({ left: x, behavior: 'smooth' }), 650);
-      setTimeout(() => { year.style.scrollSnapType = ''; }, 1300);
-      setTimeout(() => hint.classList.remove('show'), 2200);
+      hintTimers.push(setTimeout(() => year.scrollTo({ left: x, behavior: 'smooth' }), 650));
+      hintTimers.push(setTimeout(() => { year.style.scrollSnapType = ''; }, 1300));
+      hintTimers.push(setTimeout(() => hint.classList.remove('show'), 2200));
       localStorage.setItem('seen-hint', '1');
-    }, 1200);
+    }, 1200));
   } catch (e) {}
 }
 const firstImg = slides[start].querySelector('img');
