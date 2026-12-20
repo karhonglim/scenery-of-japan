@@ -117,3 +117,8 @@ Selling prints, presets, licensing, travel guides.
 ## Search by place (21 Dec 2026)
 - A search box and place chips above the map. They filter the map, grid, colour wheel and months together. Results appear as a strip that supports press-and-hold.
 - `places.json` names 92 of the 130 photos that have no GPS, found from the landmarks in them; 19 are marked to confirm. Counted as `place-…` and `search`.
+
+## Landmark pins (21 Dec 2026)
+- 73 photos without GPS now have an approximate map pin at the landmark they show (`_pins` in `places.json`), so the map holds 84 photos instead of 11. The 19 guesses wait for confirmation.
+- The trip line breaks between trips (more than 2 days apart) rather than joining two years of photos into one line. Trip replay now covers 46 days.
+- Trip chapters stay on GPS photos only.
