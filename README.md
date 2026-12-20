@@ -29,7 +29,9 @@ To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `year.js`.
    - `--c:#…`, the colour shown while the photo loads (any colour from the photo)
    - the description in `alt="…"` (what's in the photo, for screen readers)
    - the caption in `<p>…</p>`
-3. Seasons with no photos are hidden automatically.
+3. Run `python3 tools/avif.py` to make the smaller AVIF copies (needs Pillow and NumPy). If you skip it,
+   the slideshow falls back to the JPEG for that photo, so nothing breaks; it just loads a little slower.
+4. Seasons with no photos are hidden automatically.
 
 After the last photo there is an end card asking visitors to follow; it names the next season automatically.
 Keep it as the last `<section>` inside `<main>`.
@@ -38,7 +40,7 @@ Portrait (3:4 or taller) looks best on phones. Export at about 2000–2400 px on
 
 ## Updating the atlas photos
 In the photo atlas on claude.ai, star favourites, click **Publish favourites**, then **Export zip**.
-Unzip it here so the new `gallery/` folder replaces the old one (keep `index.html` as it is), then commit and push.
+Unzip it here so the new `gallery/` folder replaces the old one (keep `index.html` as it is), run `python3 tools/avif.py`, then commit and push. Until that script has run, the atlas simply uses the JPEGs.
 The atlas's own cover photo isn't shown on this page; the slideshow takes its place.
 
 ## Chapter names
@@ -69,3 +71,7 @@ Each section below the slideshow sits on a soft, blurred version of one photo: a
 ## Press and hold
 
 Pressing and holding a photo in the trip, month strip or colour grid, or a wallpaper, shows it big with its name or date; letting go closes it. A normal tap still opens the full-screen view. The code is in `extras.js` (search for `PEEK`).
+
+## Faster photos (AVIF)
+
+Every slideshow photo and every atlas photo (except the small thumbnails) has an `.avif` copy next to its `.jpg`, about a fifth smaller at the same look. Browsers that can show AVIF (nearly all) load those; the rest load the JPEGs. `tools/avif.py` makes the copies: each photo gets the lowest quality that still measures close to the JPEG, so star fields and other fine detail keep their sharpness. It then sets `"avif": true` in `gallery/photos.json`; without that mark, the atlas uses the JPEGs. Share previews, wallpapers and thumbnails stay JPEG.

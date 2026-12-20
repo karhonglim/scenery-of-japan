@@ -98,3 +98,7 @@ Selling prints, presets, licensing, travel guides.
 - Photos are smaller: trip photos at most half the screen height (38% on phones), smaller thumbnails, the map photo at 48% of the screen height, a 3-column colour grid on phones.
 - Press and hold any photo (trip, months, colour grid, wallpapers) to see it big; let go to close. A light buzz on Android. Counted as `peek`.
 - The colour grid shows 24 photos on phones (48 on laptops) with a "Show more" button, so the sections after it stay close.
+
+## Faster photos (Dec 2026)
+- AVIF copies of the slideshow photos and the atlas's mid and full sizes: about 20% fewer bytes on a typical visit (phone 4.8 MB to 4.1 MB, laptop 7.5 MB to 6.1 MB, measured on the same visit). JPEG is used where AVIF isn't supported or a copy is missing.
+- Thumbnails stay JPEG: AVIF saved only 8% there and was larger for 30 of them.

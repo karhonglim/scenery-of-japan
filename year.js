@@ -22,13 +22,22 @@ function load(slide) {
   if (!slide || slide.dataset.loaded) return;
   slide.dataset.loaded = '1';
   if (slide.dataset.bg) { slide.style.backgroundImage = `url("${slide.dataset.bg}")`; return; }
-  const src = slide.querySelector('source'), img = slide.querySelector('img');
-  if (src) src.srcset = src.dataset.srcset;
+  const img = slide.querySelector('img');
+  slide.querySelectorAll('source').forEach(s => { s.srcset = s.dataset.srcset; });
   img.addEventListener('load', () => {
     img.classList.add('in');
     slide.style.setProperty('--photo', `url("${img.currentSrc}")`);
   }, { once: true });
-  img.addEventListener('error', () => slide.remove(), { once: true });
+  img.addEventListener('error', function fail() {
+    // no AVIF copy yet (tools/avif.py not run): drop the AVIF sources and use the JPEG
+    if (/\.avif$/.test(img.currentSrc) && slide.querySelector('source[type="image/avif"]')) {
+      slide.querySelectorAll('source[type="image/avif"]').forEach(s => s.remove());
+      img.src = img.dataset.src + '#jpg';
+      return;
+    }
+    img.removeEventListener('error', fail);
+    slide.remove();
+  });
   img.src = img.dataset.src;
 }
 
