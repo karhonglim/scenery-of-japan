@@ -35,5 +35,6 @@ if (ref) { if (document.readyState === 'complete') tidy(); else addEventListener
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href*="instagram.com/lim.karhong"]');
   if (a) window.track('follow-' + (a.dataset.where || 'link'));
+  if (e.target.closest('a[data-ig]')) window.track('ig-post');   // a post in "Latest on Instagram"
 }, true);
 }

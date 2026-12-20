@@ -1,15 +1,21 @@
 # lim.karhong — site
 
-One page in two parts:
+A home page in two parts:
 1. **Slideshow** (top, full screen): a few favourite photos per season, playing on their own.
 2. **Photo atlas** (scroll down): every photo pinned on a map of Japan, with trip replay,
    the trip in chapters, and colour and mood. Its photos live in `gallery/`.
+
+Plus pages built from the same photos: one per place (`/places/tokyo/` …), one per season
+(`/seasons/spring/` …), a list of places (`/places/`) and a trip planner (`/plan/`). See
+"Place, season and planner pages" below.
 
 The site is built with Next.js as plain static files (how it got there: `NEXTJS.md`).
 - `app/components/`: the page's markup, one file per part, put together in order in `app/page.tsx`.
   The `<head>` (title, previews, fonts, the cover photo's early start) is `app/layout.tsx`.
 - `app/behaviour/`: what the page does: `atlas.js` (map, search, colour, full screen), `year.js` (slideshow),
-  `extras.js`, `trip.js` and `seasons.js`. `app/components/Behaviour.tsx` starts them once React has taken over the page.
+  `extras.js`, `trip.js`, `seasons.js`, `count.js` (visitor counting, every page) and `viewer.js` (full-screen
+  photos on the place and season pages). `app/components/Behaviour.tsx` starts them once React has taken over the
+  home page; `app/components/sub/SubBehaviour.tsx` does the same on the other pages.
 - `app/site.css` and `app/atlas.css`: the styles. `app/slides.json`: the slideshow's photos.
 - `public/`: everything served as it is (photos, `gallery/`, wallpapers, `places.json`, `chapters.json`, …).
   File paths below without `app/` or `tools/` in front are inside `public/`.
@@ -132,3 +138,64 @@ Photo loading, in order of what the visitor sees:
 - **Grid:** tiles load as they come within 250 px of the screen (`gridIO`), and phones take the 400 px thumbnails.
 - **Full screen:** the 800 px copy shows at once under the full photo; the next and previous photos load only after the one on screen has arrived (`lbAhead`).
 - **Month strip and wallpapers:** their photos wait until the visitor is near (the month strip's observer, and `img[data-near]` in `app/behaviour/extras.js`), because the browser's own lazy loading reaches up to 2,500 px ahead on slow connections.
+
+## Place, season and planner pages
+
+Built when the site is built, from `gallery/photos.json`, `places.json` and `chapters.json`, so a new photo
+shows up on its place's page, its season's page and in the planner by itself.
+
+- **Places** (`app/places/[slug]/page.tsx`): the list of places is `app/data/areas.ts`. Each has a `slug`
+  (its address), a `name`, `q` (the place words that count as this place, matched like the map's search:
+  "Fuji" matches "Mount Fuji" and "Fujiyoshida"), a one-line `lead`, and optionally `hero`, the id of the cover photo
+  (otherwise the most colourful wide photo is picked). A place needs at least 3 photos to get a page.
+  Each page has: when to go (photos per month), what's in season there, a small map, the photos by season
+  (tap for full screen), the spot tips from `chapters.json`, a Follow band and other places.
+- **Seasons** (`app/seasons/[season]/page.tsx`): the season's slideshow photo, its moments, where I went and
+  the photos month by month.
+- **Moments** (`app/data/moments.ts`): sakura, wisteria, red leaves, snow and so on, each with typical dates
+  (`from`/`to` as month-day; they are typical years, not forecasts) and the photos that show it. Used by the
+  season pages, the place pages and the planner.
+- **Planner** (`/plan/`, `app/components/sub/Planner.tsx`): a visitor picks dates (or taps "Plan a trip for
+  sakura" on a season page, `?m=sakura`) and sees what is in season, the places photographed within 10 days of
+  those dates in any year, a route starting from Tokyo, and buttons to open it as a trip list on the map, to get
+  Google Maps directions (first 10 stops) and to share the plan. The home page's Explore section has the date form.
+- **Share images**: each page has its own preview picture in `public/og/`. After changing `areas.ts` or a
+  cover photo, run `python3 tools/og_pages.py` (needs Pillow) and commit `public/og/`.
+- **Morphs**: a tapped photo grows into full screen and shrinks back to its place when closed, on the home page
+  and on these pages; a place or season card grows into the next page's cover. Browsers without View
+  Transitions (and visitors who ask for less motion) get the plain open and close.
+- **Links**: `…/#place-Tokyo` on the home page runs the map search for Tokyo; the search result links to the
+  place page when there is one.
+- GoatCounter counts `page-photo`, `plan`, `plan-moment`, `plan-trip`, `plan-route`, `plan-share` and
+  `follow-<where>` for the Follow buttons on these pages (`follow-place-tokyo`, `follow-plan`, …).
+
+**Search engines:** the build writes `sitemap.xml` (`app/sitemap.ts`) with every page. A site at
+`karhonglim.github.io/scenery-of-japan/` can't have its own `robots.txt` pointing to it, so add it by hand
+once: [Google Search Console](https://search.google.com/search-console), add the property
+`https://karhonglim.github.io/scenery-of-japan/`, verify it (the HTML file method: put the file Google gives you in
+`public/` and push), then Sitemaps > `sitemap.xml`.
+
+## Latest on Instagram
+
+Under "I'm Kar Hong." the home page shows the 8 newest Instagram posts, each linking to the post.
+`tools/instagram.py` fetches them during the GitHub Actions build (every push to `main` and every night at
+03:23 in Japan) into `public/ig/` (not committed). Without the token below, the strip is simply left out.
+GoatCounter counts taps on a post as `ig-post` and the "See all" link as `follow-ig-strip`.
+
+To turn it on (once, about 10 minutes):
+1. The Instagram account must be a professional account (Creator or Business): in the Instagram app,
+   Settings > Account type and tools > Switch to professional account.
+2. On [developers.facebook.com](https://developers.facebook.com/apps/), create an app and choose the
+   Instagram use case ("Manage messaging and content on Instagram"). It can stay in development mode, since
+   it only reads your own posts.
+3. In the app: Instagram > API setup with Instagram login > Generate access tokens > Add account, sign in as
+   @lim.karhong and copy the token it shows (a long one, starting `IG`).
+4. On GitHub: the repository's Settings > Secrets and variables > Actions > New repository secret.
+   Name `IG_TOKEN`, value: the token. Never put the token in a file in the repository.
+5. Actions tab > Deploy to GitHub Pages > Run workflow. When it finishes, the strip is on the site.
+
+The token lasts 60 days, and each run asks Instagram to renew it. If the strip disappears, the run's summary
+shows a warning ("is IG_TOKEN still valid?"): make a new token (step 3) and replace the secret. GitHub also pauses
+nightly runs in a repository with no pushes for 60 days; Actions > Deploy to GitHub Pages > Enable workflow starts
+them again. To try it locally: `IG_TOKEN=... python3 tools/instagram.py`, then `npm run build`.
+`python3 tests/instagram_mock.py` checks the script against a pretend Instagram, no token needed.

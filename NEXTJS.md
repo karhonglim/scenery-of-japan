@@ -1,7 +1,7 @@
 # Moving the site to Next.js
 
-This branch (`nextjs`) holds the site rebuilt with Next.js. The live site is still built from `main`,
-so nothing here reaches visitors until the switch at the end.
+The site was rebuilt with Next.js on the `nextjs` branch and has been live from `main` since 20 Dec 2026.
+New work: place, season and planner pages, photo morphs and the Instagram strip (README).
 
 ## Where it stands
 

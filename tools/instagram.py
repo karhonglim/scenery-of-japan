@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Fetches the latest Instagram posts for the "Latest on Instagram" strip on the home page.
+
+    IG_TOKEN=... python3 tools/instagram.py
+
+Writes public/ig/latest.json and one small JPEG per post (public/ig/<id>.jpg). The site build
+reads latest.json; without it the strip is simply left out. public/ig/ is not committed: the
+GitHub Actions build runs this every night and on every push, before `npm run build`.
+
+IG_TOKEN is a long-lived Instagram access token (Instagram API with Instagram Login, for a
+professional account). It lives in the repository's GitHub Secrets only, never in a file.
+See README.md, "Latest on Instagram", for how to make one.
+
+Without IG_TOKEN, or if Instagram can't be reached, this prints a note and exits 0, so the
+site still builds (without the strip). Needs Pillow.
+"""
+import io
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'public' / 'ig'
+API = os.environ.get('IG_API', 'https://graph.instagram.com').rstrip('/')  # IG_API: tests only
+COUNT = 8                 # posts shown
+W, H = 480, 600           # 4:5, the shape of an Instagram post in the feed
+FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp'
+
+
+def note(msg, warn=False):
+    # On GitHub Actions a ::warning:: line shows on the run's summary page.
+    print(('::warning::' if warn and os.environ.get('GITHUB_ACTIONS') else '') + 'instagram: ' + msg)
+
+
+def get(url, timeout=30):
+    req = urllib.request.Request(url, headers={'User-Agent': 'site-build'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def api(path, **params):
+    return json.loads(get(f'{API}/{path}?{urllib.parse.urlencode(params)}'))
+
+
+def alt_text(caption):
+    """First line of the caption, without hashtags or mentions, at most about 120 characters."""
+    line = next((l for l in (caption or '').splitlines() if l.strip()), '')
+    line = re.sub(r'[#@][\w.]+', '', line)
+    line = re.sub(r'\s+', ' ', line).strip(' -–—|·,.')
+    if len(line) > 120:
+        line = line[:117].rsplit(' ', 1)[0] + '…'
+    return line
+
+
+def main():
+    token = os.environ.get('IG_TOKEN', '').strip()
+    if not token:
+        note('no IG_TOKEN, so the strip is left out')
+        return
+    # A long-lived token lasts 60 days; refreshing it (allowed once it's a day old) restarts
+    # the 60 days. Nightly builds keep it alive. A failed refresh is not a problem by itself.
+    try:
+        api('refresh_access_token', grant_type='ig_refresh_token', access_token=token)
+    except Exception as e:  # noqa: BLE001
+        note(f'token refresh skipped ({type(e).__name__})')
+    try:
+        data = api('me/media', fields=FIELDS, limit=COUNT * 2, access_token=token).get('data', [])
+    except Exception as e:  # noqa: BLE001 (never print the URL: it holds the token)
+        note(f'could not read the posts ({type(e).__name__}); is IG_TOKEN still valid? The strip is left out.', warn=True)
+        return
+
+    posts = []
+    for m in data:
+        if len(posts) >= COUNT:
+            break
+        pid = str(m.get('id', ''))
+        link = m.get('permalink', '')
+        src = m.get('thumbnail_url') if m.get('media_type') == 'VIDEO' else m.get('media_url')
+        if not re.fullmatch(r'\d{1,30}', pid) or not src or not link.startswith('https://www.instagram.com/'):
+            continue
+        try:
+            im = Image.open(io.BytesIO(get(src)))
+            im = ImageOps.exif_transpose(im).convert('RGB')
+            im = ImageOps.fit(im, (W, H), Image.LANCZOS)
+        except Exception as e:  # noqa: BLE001
+            note(f'skipped post {pid} ({type(e).__name__})')
+            continue
+        posts.append((pid, im, {
+            'id': pid,
+            'url': link,
+            'img': f'ig/{pid}.jpg',
+            'alt': alt_text(m.get('caption')),
+            'time': m.get('timestamp', ''),
+            'video': m.get('media_type') == 'VIDEO',
+        }))
+
+    if not posts:
+        note('no posts with a picture came back, so the strip is left out', warn=True)
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    for old in list(OUT.glob('*.jpg')) + [OUT / 'latest.json']:
+        old.unlink(missing_ok=True)
+    for pid, im, _ in posts:
+        im.save(OUT / f'{pid}.jpg', 'JPEG', quality=80, optimize=True, progressive=True)
+    (OUT / 'latest.json').write_text(json.dumps({
+        'updated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        'posts': [p for _, _, p in posts],
+    }, ensure_ascii=False, indent=1))
+    note(f'{len(posts)} posts written to public/ig/')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as e:  # noqa: BLE001 (the site must still build)
+        note(f'failed ({type(e).__name__}); the strip is left out', warn=True)
+    sys.exit(0)

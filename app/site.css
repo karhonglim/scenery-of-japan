@@ -284,6 +284,20 @@ body.clean #hero .story,body.at-end #hero .story{opacity:0;pointer-events:none}
 .about .ffollow{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:12px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 .about .ffollow:hover{opacity:.88}
 @media (max-width:640px){.about-in{flex-direction:column;align-items:flex-start}}
+/* Latest on Instagram (only there when the build fetched the posts) */
+.ig{margin-top:clamp(32px,5vw,56px)}
+.ig-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ig-head h3{margin:0;font-size:clamp(18px,2.2vw,22px)}
+.ig-all{font-weight:700;color:inherit}
+.ig-rail{list-style:none;margin:0;padding:0 0 6px;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(132px,18vw,200px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin}
+.ig-rail li{scroll-snap-align:start}
+.ig-rail a{position:relative;display:block;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,transparent);color:#fff;text-decoration:none}
+.ig-rail img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .4s ease}
+.ig-rail a:hover img{transform:scale(1.04)}
+.ig-rail a::after{content:'';position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+.ig-rail time{position:absolute;z-index:1;left:8px;bottom:6px;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.ig-play{position:absolute;right:8px;top:6px;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+@media (prefers-reduced-motion:reduce){.ig-rail img{transition:none}}
 footer.endfoot{padding-block:24px 32px}
 footer.endfoot .fmap{margin-top:0}
 @media (max-width:640px){footer.endfoot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}

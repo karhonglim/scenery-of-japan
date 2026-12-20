@@ -164,3 +164,12 @@ Ideas borrowed from big personal sites and redone in this site's own style:
 - **"Next in Japan" card**: a small card pinned bottom left counting down to the next big moment (now "Sakura season in about 95 days"). Tapping it opens Japan by month on that month. It shows only over the collage and at the end of the page, never over the map or the photo grids, and its × hides it for a week.
 - **Contour lines**: a faint survey-map texture behind the page, seen in the collage, where sections meet and in the footer.
 - None of it slows the cover photo: the collage photos wait until the collage starts to show and the texture waits until the page has loaded. Still for visitors who ask for less motion.
+
+## Place pages, season pages, a trip planner and photo morphs (21 Dec 2026)
+
+Things the move to Next.js made possible:
+- **A page for every place** (Tokyo, Mount Fuji, Kamakura and the Shonan coast, Nikko, Kanazawa and 8 more) and **every season**, built from the photos: when to go, what's in season, a small map, the photos, the spot tips and a Follow band. Each has its own preview picture when the link is shared, and they are listed for Google in `sitemap.xml`. These pages are what people find when they search "when to see wisteria in Japan", and every one ends in a Follow button.
+- **Trip planner** (`/plan/`): "When are you going?" Pick dates and see what is in season, which of my places fit those dates, a route, Google Maps directions, a share link, and a one-tap way to turn it into a trip list on the map. Season pages have "Plan a trip for sakura" links.
+- **Explore** on the home page, under Japan by month: place and season cards and the date form.
+- **Morphs**: a tapped photo grows into full screen and shrinks back into its spot; a place card grows into its page's cover.
+- **Latest on Instagram**: the 8 newest posts under "I'm Kar Hong.", refreshed every night. Off until the Instagram token is added (README, "Latest on Instagram").
