@@ -18,6 +18,7 @@ One at a time:
     node tests/prints.js <url>    # photo pins on the map when zoomed in
     node tests/search.js <url>    # place search ("kyoto", the Fuji chip) and landmark pins
     node tests/seasons.js <url>   # seasons collage, next-season card, page colour
+    node tests/pages.js <url>     # place, season and planner pages, morphs, Explore section
     node tests/audit.js <url>     # screenshots, tap sizes, text sizes, speed
 
 Screenshots go to `$OUT` (default `/tmp/`). Run locally, four checks in full.js fail only because
