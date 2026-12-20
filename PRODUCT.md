@@ -65,5 +65,5 @@ Selling prints, presets, licensing, travel guides.
 - One type family (M PLUS 2) from the slideshow down; the serif is gone.
 - The map opens on a placed Fujifilm photo, not one without GPS.
 - The photo count and date range sit under the map heading.
-- Chapters show 4 at a time and repeat visits are titled by place only (the date stamp tells them apart).
+- Chapters show 4 at a time, each with its own name from chapters.json (the named photo leads the chapter; the place sits under the name).
 - The page ends on "Photos by Lim Kar Hong" and a Follow button.

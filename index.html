@@ -1023,14 +1023,14 @@ let notes={};try{notes=JSON.parse(st?.getItem('jpa-notes')||'{}')||{}}catch(e){n
 /* a chapter keeps its note even when its first photo changes, as long as the place and dates still match */
 function noteKey(c){if(notes[c.key]!=null)return c.key;if(!c.d0)return c.key;
   return Object.keys(notes).find(k=>{const [city,d]=k.split('|');return city===c.city&&d>=c.d0&&d<=c.d1})||c.key}
-const leadOf=c=>c.ps.find(p=>p.id===coverId)||c.ps.find(p=>p.cap&&(p.ar||1.5)>=1.2)||c.ps.filter(p=>(p.ar||1.5)>=1.2).sort((a,b)=>b.c-a.c)[0]||c.ps[0];
-let chs=[],chShown=0;let CHPAGE=8;
+const leadOf=c=>c.ps.find(p=>p.id===c.leadId)||c.ps.find(p=>p.id===coverId)||c.ps.find(p=>p.cap&&(p.ar||1.5)>=1.2)||c.ps.filter(p=>(p.ar||1.5)>=1.2).sort((a,b)=>b.c-a.c)[0]||c.ps[0];
+let chs=[],chShown=0,chNames={};let CHPAGE=8;
 const chSrc=()=>pub?photos:photos.some(p=>p.fav&&!p.sample)?photos.filter(p=>p.fav&&!p.sample):photos.every(p=>p.sample)?photos:[];
 function imgTag(p,big){const s=p.sample?p.url:big&&p.full?p.full:p.turl;
   const ss=p.murl?(big&&p.full?` srcset="${esc(p.murl)} 800w, ${esc(p.full)} 1600w" sizes="(min-width:861px) 62vw, 100vw"`:` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 33vw, 200px"`):'';
   return`<img src="${esc(big&&!pub&&!p.sample?p.turl:s)}"${ss} alt="${esc(label(p))}" loading="lazy" decoding="async"${big&&!pub&&!p.sample?` data-full="${esc(p.id)}"`:''}>`}
 function chHtml(c,i){const lead=leadOf(c),rest=c.ps.filter(p=>p!==lead).slice(0,6),k=noteKey(c),note=notes[k]||'',ar=Math.min(Math.max(lead.ar||1.5,.8),2.2);
-  const n=c.ps.length,meta=`${nf(n)} photo${n===1?'':'s'}`+(c.days>1?` over ${nf(c.days)} days`:'');
+  const n=c.ps.length,meta=c.place?c.place+(n>1?`, ${nf(n)} photos`:''):`${nf(n)} photo${n===1?'':'s'}`+(c.days>1?` over ${nf(c.days)} days`:'');
   return`<article class="ch" data-c="${i}"><div class="cht">${chStamp(c)?`<span class="chs" aria-hidden="true">${esc(chStamp(c))}</span>`:''}<h3>${esc(c.title)}</h3><p class="chm">${meta}</p>`+
    (pub?(note?`<p class="chn">${esc(note)}</p>`:''):`<textarea class="chn" id="chn-${i}" data-k="${esc(k)}" rows="3" maxlength="600" aria-label="A few words about ${esc(c.title)}" placeholder="A few words about ${esc(c.title)} (optional)">${esc(note)}</textarea>`)+
    `</div><div><figure><button type="button" class="chlead" data-id="${esc(lead.id)}" style="aspect-ratio:${ar.toFixed(3)};background-color:${esc(lead.sw)}" aria-label="Open ${esc(label(lead))}">${imgTag(lead,1)}</button>`+
@@ -1041,7 +1041,7 @@ let leadUrls=[];
 const ioLead=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;ioLead.unobserve(e.target);const im=e.target,p=photos.find(q=>q.id===im.dataset.full);
   if(p)getFull(p.id).then(r=>{if(r?.blob&&im.isConnected){const u=URL.createObjectURL(r.blob);leadUrls.push(u);im.src=u}})}},{rootMargin:'400px'});
 function drawChapters(){
-  const src=chSrc();chs=chapters(src);const sec=$('chapters');sec.hidden=!chs.length&&(!!pub||photos.every(p=>p.sample));
+  const src=chSrc();chs=chapters(src);for(const c of chs){const id=c.ps.map(p=>p.id).find(id=>typeof chNames[id]==='string');if(id){c.place=c.title;c.title=chNames[id];c.leadId=id}}const sec=$('chapters');sec.hidden=!chs.length&&(!!pub||photos.every(p=>p.sample));
   for(const u of leadUrls)URL.revokeObjectURL(u);leadUrls=[];
   const sample=photos.length&&photos.every(p=>p.sample);
   $('chl').textContent=pub?`${nf(chs.length)} chapter${chs.length===1?'':'s'}, in the order I travelled. Open any photo to see it full screen.`
@@ -1139,6 +1139,7 @@ async function upgrade(p){
     {const placed=photos.filter(p=>p.lat!=null).sort((a,b)=>(a.time??9e15)-(b.time??9e15)),fuji=placed.filter(p=>/fujifilm/i.test(p.cam||''));const c=fuji.find(p=>p.id===coverId)||fuji[0]||placed.find(p=>p.id===coverId)||placed[0];if(c)sel=c.id}
     notes=pub.notes&&typeof pub.notes==='object'?pub.notes:{};
     $('atlas').after($('chapters'));CHPAGE=4;
+    try{const r=await fetch('chapters.json',{cache:'no-cache'});if(r.ok)chNames=await r.json()}catch(e){}
     $('atlas').querySelector('.mapsec').after($('status'));
     const places=new Set(photos.filter(p=>p.lat!=null).map(pname)).size,ts=photos.map(p=>p.time).filter(Number.isFinite);
     const range=ts.length?[Math.min(...ts),Math.max(...ts)].map(t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'})):[];

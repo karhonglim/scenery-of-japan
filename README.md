@@ -40,3 +40,7 @@ Portrait (3:4 or taller) looks best on phones. Export at about 2000–2400 px on
 In the photo atlas on claude.ai, star favourites, click **Publish favourites**, then **Export zip**.
 Unzip it here so the new `gallery/` folder replaces the old one (keep `index.html` as it is), then commit and push.
 The atlas's own cover photo isn't shown on this page; the slideshow takes its place.
+
+## Chapter names
+
+The trip chapters take their names from `chapters.json`, keyed by the id of any photo in the chapter (ids are in `gallery/photos.json`). It sits outside `gallery/`, so exporting the atlas again doesn't replace it. A chapter with no entry falls back to its place name. Under each name, the place and photo count are shown.

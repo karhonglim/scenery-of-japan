@@ -1,0 +1,14 @@
+{
+  "_about": "Chapter names for the trip section. Each key is the id of a photo in that chapter (from gallery/photos.json). Lives outside gallery/ so a new atlas export doesn't replace it.",
+  "pmxuhigmtwvr91": "Tokyo Station after dark",
+  "pmxuhjhfrsyrg7": "Fuji under the stars",
+  "pmxuhlvqk8enxv": "Tokyo Tower in light trails",
+  "pmxuhi38y1ofxe": "Red-capped Jizo, Nikko",
+  "pmxuhiw85h0kdy": "Tokyo Tower through the glass",
+  "pmxuhkamp6ynug": "Dusk on a Tokyo corner",
+  "pmxuhlsrl6t0hk": "Skytree at sunset",
+  "pmxuhirsg600hg": "Sakura in the rain, Akihabara",
+  "pmxuhlf0lbxeyy": "Skytree through the red frame",
+  "pmxuhljgvr4jyl": "Cherry blossom in Kawagoe",
+  "pmxuhhwpa2vxiy": "Hill of the Buddha, Sapporo"
+}
