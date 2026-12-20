@@ -43,7 +43,7 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - The slideshow is the landing screen; scrolling down (or the "Map ↓" link) goes to the photo atlas from the ichigo-ichie project:
   the map with trip replay first, then the trip chapters, then colour and mood.
 - The atlas's cover is replaced by the slideshow. The slideshow pauses and stops loading photos while scrolled away.
-- Atlas photos: 146, but only 13 have a location, so the map shows few pins. Placing more photos in the atlas tool fills the map.
+- Atlas photos: 141 (5 removed on 21 Dec 2026), but only 11 have a location, so the map shows few pins. Placing more photos in the atlas tool fills the map.
 - The ichigo-ichie site still exists separately at its own address.
 
 ## Open decisions
@@ -113,3 +113,54 @@ Selling prints, presets, licensing, travel guides.
 - Story image (1080 x 1920) from the slideshow and from any full-screen photo: photo, name, date, @lim.karhong. Share sheet on phones, download on laptops. Counted as story-slideshow / story-photo.
 - "Ask for wallpaper" on every full-screen photo: Instagram chat with the photo's link copied. Counted as wallpaper-request-photo.
 - End card countdown, e.g. "Sakura season in about 94 days".
+
+## Search by place (21 Dec 2026)
+- A search box and place chips above the map. They filter the map, grid, colour wheel and months together. Results appear as a strip that supports press-and-hold.
+- `places.json` names 92 of the 130 photos that have no GPS, found from the landmarks in them; 19 were marked to confirm (all since confirmed). Counted as `place-…` and `search`.
+
+## Landmark pins (21 Dec 2026)
+- 92 photos without GPS now have an approximate map pin at the landmark they show (`_pins` in `places.json`), so the map holds 103 photos instead of 11. The 19 guesses were confirmed on 21 Dec 2026, with sharper names for three (Arakurayama Sengen Park, Lake Tanuki, Kanazawa Castle Park).
+- The trip line breaks between trips (more than 2 days apart) rather than joining two years of photos into one line. Trip replay now covers 46 days.
+- Trip chapters stay on GPS photos only.
+- 21 Dec 2026, later: 24 of the remaining 38 photos named. 13 confident ones are pinned (Ofuna Kannon, Kiyosu Castle, Sendai Daikannon, Hananomiyako Park, Meigetsu-in and others); The 11 guesses were confirmed and pinned the same day. 14 photos still have no place, so the map holds 127 of 141.
+
+## Polish (21 Dec 2026, evening)
+- The 11 GPS photos have landmark names too (Tokyo Station, Kanmangafuchi Jizo, Hill of the Buddha…); their pins stay where the GPS says.
+- Japan by month lists landmarks only, most photographed first ("Lake Kawaguchi, Rainbow Bridge, Chureito Pagoda and Shirakawa-go").
+- Laptop: a portrait chapter photo keeps the rest of its chapter beside it; the wallpaper request box sits beside the phones on wide screens.
+- Tried and rejected: building the trip chapters from landmark pins too. It made 44 thin chapters with town-list titles, so chapters stay on GPS photos.
+
+## Faster loading (21 Dec 2026)
+- Fonts served from the site (45 KB) instead of a 553 KB, page-blocking Google Fonts stylesheet.
+- Slideshow: the photo on screen first, then its neighbours (was five photos at once).
+- Map viewer and chapter photos: phones get the 800 px copy; the viewer waits until it is near the screen.
+- The add-photos tool's EXIF reader no longer loads for visitors (it was a blocking script from a third-party CDN).
+- Checked and kept: thumbnails as JPEG (AVIF or re-saving saves 6 to 12%).
+
+## Photo pins (21 Dec 2026)
+
+- Zoom the map in far enough (about three taps of + on a phone, two on a laptop) and the pins turn into small prints of the photos, each in its own shape. Nearby photos share one print with a count badge; tap the badge to zoom in, tap a print to open that photo. The open photo is a larger print with a dark border and its place name.
+- Prints use the 400 px thumbnails, which load only when a print first appears, and are kept while the map moves so they never flicker.
+- The map hint now says that zooming in shows the photos.
+
+## Photos load sooner (21 Dec 2026)
+
+Measured on a slow phone connection, photos now arrive in this order: what is on screen first, the rest after. The cover photo starts with the page instead of after the scripts; the grid loads only the tiles near the screen and uses thumbnails on phones (it was loading 34 large copies at once); full-screen photos show the 800 px copy at once and no longer share the connection with their neighbours; the month strip and wallpapers wait until the visitor gets near them.
+
+## Lighter photos and a moving cover (21 Dec 2026)
+
+- Every website copy of every photo was re-saved at the "Smaller" quality Kar Hong picked in a side-by-side test: all photo copies together went from 77 MB to 45 MB. Phone cover photos average 133 KB (was 180), the 800 px copies 53 KB (was 82), the full-size copies 222 KB (was 410). Originals, wallpapers and thumbnails are unchanged.
+- The cover slideshow photo slowly zooms and pans while it is on screen, four different movements in turn. Still for visitors who ask for less motion; pauses while the photo is held.
+
+## Trip list (21 Dec 2026)
+
+Visitors save the places they want to visit ("+ Save to trip" on the map viewer and on full-screen photos). A Trip list button opens them in route order with Google Maps links, a one-tap route through the first 10, and a share link that a friend can open and save. Kept on the visitor's phone, no sign-in. The list ends with a Follow prompt, since anyone planning a trip is the most likely new follower.
+
+## Seasons collage, page colour, next-season card and contour lines (21 Dec 2026)
+
+Ideas borrowed from big personal sites and redone in this site's own style:
+- **Seasons collage**, the first thing under the cover: one big line ("Chasing sakura in spring, hydrangeas in summer, red leaves in autumn and snow in winter") with each season's word in its own colour in the pixel font, and eight photos, two per season, scattered around it. They drift at different speeds as the page scrolls, carry a small "PLACE · MONTH YEAR" caption, and open full screen when tapped. A Follow link sits under the line.
+- **The page colour follows the section on screen.** Each section's blurred photo now fades out at its top and bottom, and the page underneath slowly changes to the colour of whichever section is in the middle of the screen, so sections melt into each other instead of meeting at a hard edge. Works in light and dark.
+- **"Next in Japan" card**: a small card pinned bottom left counting down to the next big moment (now "Sakura season in about 95 days"). Tapping it opens Japan by month on that month. It shows only over the collage and at the end of the page, never over the map or the photo grids, and its × hides it for a week.
+- **Contour lines**: a faint survey-map texture behind the page, seen in the collage, where sections meet and in the footer.
+- None of it slows the cover photo: the collage photos wait until the collage starts to show and the texture waits until the page has loaded. Still for visitors who ask for less motion.

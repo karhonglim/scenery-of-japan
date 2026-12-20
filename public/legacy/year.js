@@ -49,10 +49,22 @@ function go(i, smooth = !reduce) {
   year.scrollTo({ left: i * year.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
 }
 
+let liveSlide = null;
 function update() {
   const i = index(), s = slides[i];
   if (!s) return;
-  [i, i + 1, i - 1, i + 2, i + 3].forEach(n => load(slides[n]));
+  // the photo on screen slowly zooms and pans (style.css); its neighbours keep where they got to,
+  // so nothing jumps mid-swipe, and photos further away reset to move again next time
+  if (s !== liveSlide) {
+    liveSlide = s;
+    slides.forEach((x, n) => { if (Math.abs(n - i) > 1) x.classList.remove('live'); });
+    s.classList.add('live');
+  }
+  // the photo on screen first, with the whole connection to itself; its neighbours once it has arrived
+  load(s);
+  const more = () => [i + 1, i - 1, i + 2].forEach(n => load(slides[n]));
+  const im = s.querySelector('img');
+  if (!im || (im.complete && im.naturalWidth)) more(); else im.addEventListener('load', more, { once: true });
   const atEnd = s === endCard;
   document.body.classList.toggle('at-end', atEnd);
   if (atEnd) {
@@ -182,8 +194,9 @@ document.getElementById('next-season').textContent = next[0].toUpperCase() + nex
   let best = null;
   for (const [name, m, d] of MOMENTS) for (let y = today.getFullYear() - 1; y <= today.getFullYear() + 1; y++) {
     const days = Math.round((new Date(y, m, d) - today) / 864e5);
-    if (days >= 0 && (!best || days < best.days)) best = { name, days };
+    if (days >= 0 && (!best || days < best.days)) best = { name, days, m };
   }
+  window.nextMoment = best;   // also shown on the "Next in Japan" card (seasons.js)
   const k = document.getElementById('end-kicker');
   if (!best || !k) return;
   k.innerHTML = best.days === 0 ? best.name + ' starts about now' : best.days === 1 ? best.name + ' starts tomorrow'

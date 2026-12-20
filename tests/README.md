@@ -1,7 +1,12 @@
 # Browser checks
 
 Playwright scripts used to check the site (Chromium). Each takes the site address,
-for example the live site or a local copy of `out/` served at `/scenery-of-japan/`:
+for example the live site or a local copy of `out/` served at `/scenery-of-japan/`.
+To run them all at once:
+
+    tests/run.sh http://localhost:8822/scenery-of-japan/
+
+One at a time:
 
     SITE=http://localhost:8822/scenery-of-japan/ node tests/full.js     # 55 checks: slideshow, bar, map, share, 404 …
     node tests/peek.js  <url>     # press and hold to enlarge
@@ -9,6 +14,10 @@ for example the live site or a local copy of `out/` served at `/scenery-of-japan
     node tests/story.js <url>     # Story images, ask for wallpaper, countdown
     node tests/wreq.js  <url>     # the wallpaper request box
     node tests/avif.js  <url>     # AVIF photos and bytes per visit
+    node tests/trip.js  <url>     # trip list: save, list, route, share, shared link
+    node tests/prints.js <url>    # photo pins on the map when zoomed in
+    node tests/search.js <url>    # place search ("kyoto", the Fuji chip) and landmark pins
+    node tests/seasons.js <url>   # seasons collage, next-season card, page colour
     node tests/audit.js <url>     # screenshots, tap sizes, text sizes, speed
 
 Screenshots go to `$OUT` (default `/tmp/`). Run locally, four checks in full.js fail only because

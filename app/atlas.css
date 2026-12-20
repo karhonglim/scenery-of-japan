@@ -74,6 +74,21 @@ textarea.chn:focus,.capin:focus{border-style:solid;border-color:var(--ink);outli
 .vcap{margin:0;font-size:17px;line-height:1.6;white-space:pre-line}
 .mapsec{display:none}
 body.pub .mapsec{display:block;margin:0 0 20px}
+.psearch{margin:-6px 0 26px;max-width:760px}
+#pq{width:100%;min-height:50px;padding:0 18px 0 46px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none;
+  background:var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") 17px center/19px no-repeat}
+#pq:focus{outline:2px solid var(--ink);outline-offset:1px}
+#pq::-webkit-search-cancel-button{cursor:pointer}
+.pchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px calc(-1 * max(5vw,16px)) 0;padding:2px max(5vw,16px)}
+.pchips::-webkit-scrollbar{display:none}
+@media(min-width:861px){.pchips{flex-wrap:wrap;margin-inline:0;padding-inline:0}}
+.pchips button{flex:0 0 auto;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pchips button b{font-weight:500;color:var(--mute);margin-left:2px}
+.pchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pchips button[aria-pressed=true] b{color:inherit;opacity:.7}
+.pres{margin:16px 0 10px;color:var(--mute);font-size:15px}
+.pres b{color:var(--ink)}
+.pres button{border:0;background:none;padding:10px 4px;margin:-10px 0;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #lbcap{margin:8px 0 0;max-width:62ch;font-size:16px;line-height:1.55;color:#e9ece8;white-space:pre-line}
 #lb .capin{color:#e9ece8;border-color:rgba(255,255,255,.25);margin-top:8px;min-width:min(60ch,80vw)}
 #lb .capin:focus{border-color:#e9ece8}
@@ -107,6 +122,8 @@ header .btn input{position:absolute;opacity:0;width:1px;height:1px}
 #map .route{fill:none;stroke:var(--stamp);stroke-linecap:round;stroke-linejoin:round}
 #map .pin{cursor:pointer;stroke:var(--sheet)}
 #map .pin.sel{stroke:var(--ink)}
+#map .print rect{fill:var(--sheet);stroke:rgba(20,26,30,.35)}
+#map .print.sel rect{fill:var(--ink);stroke:none}
 #map text{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--land)}
 #map text.n{fill:#fff;stroke:rgba(0,0,0,.4)}
 .zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}

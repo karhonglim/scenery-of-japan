@@ -54,7 +54,7 @@ The trip chapters take their names from `chapters.json`, keyed by the id of any 
 - **Before and after** appears once `edits.json` lists a pair; see `edits/README.md`.
 - **About**: the text is in `index.html` (search for `id="about"`). To add a portrait, save it as `me.jpg` and follow the comment there.
 - **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. After adding slideshow photos or a new atlas export, run `python3 tools/share_pages.py`.
-- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `<meta name="goatcounter" content="xxx">` in `index.html`. Events counted: `follow-slideshow`, `follow-end-card`, `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `wallpaper-request-photo`, `story-slideshow`, `story-photo`, `peek`, `before-after`.
+- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `<meta name="goatcounter" content="xxx">` in `index.html`. Events counted: `follow-slideshow`, `follow-end-card`, `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `wallpaper-request-photo`, `story-slideshow`, `story-photo`, `peek`, `before-after`, `place-…` (a place chip, e.g. `place-fuji`), `search` (typed a place).
 
 ## Spot tips
 
@@ -74,10 +74,50 @@ Pressing and holding a photo in the trip, month strip or colour grid, or a wallp
 
 ## Faster photos (AVIF)
 
-Every slideshow photo and every atlas photo (except the small thumbnails) has an `.avif` copy next to its `.jpg`, about a fifth smaller at the same look. Browsers that can show AVIF (nearly all) load those; the rest load the JPEGs. `tools/avif.py` makes the copies: each photo gets the lowest quality that still measures close to the JPEG, so star fields and other fine detail keep their sharpness. It then sets `"avif": true` in `gallery/photos.json`; without that mark, the atlas uses the JPEGs. Share previews, wallpapers and thumbnails stay JPEG.
+Every slideshow photo and every atlas photo (except the small thumbnails) has an `.avif` copy next to its `.jpg`, a little under half the size. Browsers that can show AVIF (nearly all) load those; the rest load the JPEGs. `tools/avif.py` makes the copies, all at AVIF quality 55 (chosen in a side-by-side test in Dec 2026: no visible difference on a phone, and about a quarter lighter than the earlier near-lossless copies). Change `QUALITY` in the script and run it with `--all` to redo them. It then sets `"avif": true` in `gallery/photos.json`; without that mark, the atlas uses the JPEGs. Share previews, wallpapers and thumbnails stay JPEG.
 
 ## Story images, wallpaper requests and the countdown
 
 - **Story**: the slideshow (the icon left of share) and every full-screen photo have a Story button. It makes a 1080 × 1920 image: the photo on a blurred copy of itself, its name and date, and @lim.karhong. On phones the share sheet opens (Instagram Stories is one of the choices); on laptops the image downloads. The code is in `extras.js` (search for `storyCard`).
 - **Ask for wallpaper**: every full-screen photo has this button. It copies a message with the photo's link and opens an Instagram chat with you, like the box under the wallpapers.
 - **Countdown**: the end card of the slideshow counts down to the next big moment of Japan's year: sakura (25 March), summer fireworks (26 July), autumn leaves (15 November) and snow (10 December). These are rough Tokyo dates; change them in `MOMENTS` in `year.js`.
+
+## Search by place and `places.json`
+
+A search box above the map ("Search a place: Kyoto, Fuji, Nikko…") with chips for the places with the most photos. A search filters the map, the grid, the colour wheel and Japan by month together, and shows the matches in a strip under the box. Typed words must start a word of the place name, so "kyoto" finds Kyoto but not "Tokyo Tower".
+
+Most atlas photos have no GPS, so `places.json` names their place by hand, keyed by photo id (`"id": "Kifune Shrine, Kyoto"`). The ids listed in `_check` are guesses worth confirming. A named photo is searchable and shows its place name. `_pins` in the same file gives each place name an approximate position (latitude, longitude), so the photo also gets a map pin at that landmark. It is marked "pinned at the landmark" in the viewer, and its Google Maps link searches the landmark by name. Guesses in `_check` get no pin until you confirm them (take the id out of `_check`). To change a name, edit `places.json`; if the new name is not in `_pins`, add its position there too. A photo's real GPS always wins.
+
+Trip chapters use only GPS photos, so their hand-written names and tips stay with the right photos. The trip line on the map breaks wherever more than 2 days pass between photos, so each trip has its own route.
+
+## Photo pins on the map
+
+When the map is zoomed in past `THS` (map units per screen pixel, in `index.html`), `drawPins()` draws each group of photos as a small print (`print()`), using the photo's thumbnail. Prints are cached in `PR` so moving the map never reloads them. Lower `THS` to make prints appear later (more zoom needed), raise it to make them appear sooner.
+
+## Trip list (`trip.js`)
+
+Visitors tap "+ Save to trip" in the map viewer or on a full-screen photo (shown only for photos with a place). A "Trip list" button then appears at the bottom right: it opens their saved places in route order (nearest next stop from the first one saved), each with its thumbnail, the month it was photographed, a Google Maps link and Remove, plus "Route in Google Maps" (the first 10 places), "Share list" and "Clear list". The list is kept in the visitor's own browser (`localStorage` key `trip-list`, photo ids). A shared link ends in `#trip-ID.ID.ID`; it opens that list for the friend with "Save these to my list". GoatCounter counts `trip-save`, `trip-remove`, `trip-open`, `trip-route`, `trip-maps`, `trip-share`, `trip-shared-open`, `trip-shared-save`, `trip-clear` and `follow-trip`.
+
+## Slideshow motion
+
+The photo on screen slowly zooms and pans (`@keyframes drift` in `style.css`; `year.js` marks it `.live`). Four movements take turns by slide position. It pauses while the photo is held and is off for visitors who ask for less motion.
+
+## Seasons collage, page colour, next-season card, contour lines (`seasons.js`)
+
+- **Collage** (`#collage`, right under the cover): the photos are plain `<figure class="cl-ph">` in `index.html`. Each has `data-id` (a photo id from `gallery/photos.json`, so a tap opens it full screen), `data-speed` (how fast it drifts while scrolling: negative moves ahead of the page, positive lags behind), and its place in `style`: `--x`/`--y`/`--w` for wide screens, `--px`/`--py`/`--pw` for phones (positions are % of the stage; `--w` is vw, `--pw` is %). Phones show the 400 px thumbnail, wider screens the 800 px copy. To swap a photo, change its id in `data-id` and the three file names, and the caption.
+- **Page colour**: `seasons.js` sets `body[data-tone]` to the section in the middle of the screen; the colours are in `style.css` (each section photo's average, light and dark). Each section's photo is drawn on its `::before` and fades out at the top and bottom (`--fade`).
+- **Next in Japan card** (`#nextcard`): uses the countdown worked out in `year.js` (`window.nextMoment`); the thumbnails per moment are in `PHOTO` in `seasons.js`.
+- **Contour lines**: `bg/contours.svg`, made by `python3 tools/contours.py` (`--seed N` for a different landscape). It is a mask on `body::before`, so its colour follows the text colour in light and dark.
+- GoatCounter counts `collage-open`, `nextcard-open`, `nextcard-hide` and `follow-collage`.
+
+## Fonts and loading speed
+
+The two fonts (M PLUS 2 and DotGothic16) are served from `fonts/`: Latin letters only, since the page has no Japanese text, and one M PLUS 2 file covers every weight. Their licences are in `fonts/OFL-*.txt`. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
+
+Other loading choices: the slideshow loads the photo on screen first and its neighbours once it arrives; the map viewer and chapter photos give phones the 800 px copy instead of the 1600 px one; the photo-details reader (`exifr`) loads only in the atlas tool when photos are added.
+
+Photo loading, in order of what the visitor sees:
+- **Cover:** a small script at the top of `<head>` starts the opening cover photo before anything else. It opens on the season it is in Japan, so its list must name the first photo of each season in the slideshow (`spring/1-skytree-sakura`, `summer/1-doctor-yellow-rain`, `autumn/1-moon-tokyo-tower`, `winter/1-enoden-dusk`). If you change the first photo of a season, change it there too.
+- **Grid:** tiles load as they come within 250 px of the screen (`gridIO`), and phones take the 400 px thumbnails.
+- **Full screen:** the 800 px copy shows at once under the full photo; the next and previous photos load only after the one on screen has arrived (`lbAhead`).
+- **Month strip and wallpapers:** their photos wait until the visitor is near (the month strip's observer, and `img[data-near]` in `extras.js`), because the browser's own lazy loading reaches up to 2,500 px ahead on slow connections.

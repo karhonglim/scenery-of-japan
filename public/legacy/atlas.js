@@ -16,8 +16,8 @@ const MOOD=Object.fromEntries(MOODS.map(m=>[m.k,m]));
 const PLACES=[["Sapporo",43.06,141.35],["Hakodate",41.77,140.73],["Asahikawa",43.77,142.36],["Otaru",43.19,141.0],["Furano",43.34,142.38],["Kushiro",42.98,144.38],["Aomori",40.82,140.74],["Morioka",39.70,141.15],["Sendai",38.27,140.87],["Akita",39.72,140.10],["Yamagata",38.24,140.36],["Fukushima",37.75,140.47],["Mito",36.37,140.47],["Utsunomiya",36.56,139.88],["Nikko",36.75,139.60],["Maebashi",36.39,139.06],["Saitama",35.86,139.65],["Chiba",35.61,140.12],["Narita",35.78,140.32],["Tokyo",35.68,139.76],["Yokohama",35.44,139.64],["Kamakura",35.32,139.55],["Hakone",35.23,139.11],["Niigata",37.92,139.04],["Toyama",36.70,137.21],["Kanazawa",36.56,136.66],["Fukui",36.06,136.22],["Kofu",35.66,138.57],["Fuji Five Lakes",35.50,138.76],["Nagano",36.65,138.19],["Matsumoto",36.24,137.97],["Takayama",36.15,137.25],["Gifu",35.42,136.76],["Shizuoka",34.98,138.38],["Hamamatsu",34.71,137.73],["Nagoya",35.18,136.91],["Tsu",34.73,136.51],["Ise",34.46,136.72],["Otsu",35.00,135.87],["Kyoto",35.01,135.77],["Osaka",34.69,135.50],["Kobe",34.69,135.20],["Nara",34.68,135.84],["Wakayama",34.23,135.17],["Himeji",34.84,134.69],["Tottori",35.50,134.24],["Matsue",35.47,133.05],["Okayama",34.66,133.93],["Hiroshima",34.39,132.46],["Miyajima",34.30,132.32],["Yamaguchi",34.18,131.47],["Shimonoseki",33.96,130.94],["Tokushima",34.07,134.55],["Takamatsu",34.34,134.05],["Matsuyama",33.84,132.77],["Kochi",33.56,133.53],["Fukuoka",33.59,130.40],["Kitakyushu",33.88,130.88],["Saga",33.25,130.30],["Nagasaki",32.75,129.88],["Kumamoto",32.80,130.71],["Oita",33.24,131.61],["Beppu",33.28,131.49],["Miyazaki",31.91,131.42],["Kagoshima",31.60,130.56],["Naha",26.21,127.68],["Ishigaki",24.34,124.16],["Shibuya Crossing",35.6595,139.7005,1],["Shinjuku",35.6909,139.7003,1],["Asakusa Senso-ji",35.7148,139.7967,1],["Akihabara",35.6984,139.7731,1],["Harajuku",35.6702,139.7027,1],["Meiji Shrine",35.6764,139.6993,1],["Ginza",35.6717,139.7650,1],["Tokyo Tower",35.6586,139.7454,1],["Tokyo Skytree",35.7101,139.8107,1],["Odaiba",35.6267,139.7757,1],["Shinjuku Gyoen",35.6852,139.7101,1],["Ueno Park",35.7156,139.7745,1],["Imperial Palace",35.6852,139.7528,1],["Yanaka",35.7266,139.7671,1],["Shimokitazawa",35.6614,139.6680,1],["Kawagoe",35.9251,139.4858,1],["Yokohama Chinatown",35.4437,139.6460,1],["Minato Mirai",35.4570,139.6320,1],["Kamakura Great Buddha",35.3168,139.5358,1],["Enoshima",35.2994,139.4802,1],["Hakone Lake Ashi",35.2048,139.0251,1],["Lake Kawaguchi",35.5167,138.7517,1],["Chureito Pagoda",35.5011,138.8016,1],["Mount Fuji",35.3606,138.7274,1],["Nikko Toshogu",36.7580,139.5988,1],["Kegon Falls",36.7383,139.5025,1],["Kusatsu Onsen",36.6206,138.5961,1],["Karuizawa",36.3484,138.5970,1],["Jigokudani Snow Monkeys",36.7327,138.4622,1],["Matsumoto Castle",36.2386,137.9689,1],["Kamikochi",36.2490,137.6380,1],["Magome",35.5255,137.5652,1],["Tsumago",35.5770,137.5965,1],["Takayama Old Town",36.1408,137.2593,1],["Shirakawa-go",36.2578,136.9063,1],["Gokayama",36.4258,136.9343,1],["Kenroku-en",36.5621,136.6627,1],["Higashi Chaya",36.5725,136.6666,1],["Tateyama Kurobe",36.5770,137.6180,1],["Tojinbo",36.2380,136.1257,1],["Fushimi Inari",34.9671,135.7727,1],["Kiyomizu-dera",34.9949,135.7850,1],["Kinkaku-ji",35.0394,135.7292,1],["Ginkaku-ji",35.0270,135.7982,1],["Arashiyama Bamboo Grove",35.0170,135.6713,1],["Gion",35.0037,135.7788,1],["Philosopher's Path",35.0213,135.7944,1],["Nishiki Market",35.0050,135.7649,1],["Kyoto Station",34.9858,135.7588,1],["Uji Byodo-in",34.8892,135.8077,1],["Nara Park",34.6851,135.8430,1],["Todai-ji",34.6890,135.8398,1],["Kasuga Taisha",34.6812,135.8484,1],["Dotonbori",34.6687,135.5013,1],["Osaka Castle",34.6873,135.5262,1],["Universal Studios Japan",34.6654,135.4323,1],["Shinsekai",34.6525,135.5063,1],["Umeda Sky Building",34.7053,135.4906,1],["Kobe Harborland",34.6795,135.1860,1],["Arima Onsen",34.7966,135.2475,1],["Himeji Castle",34.8394,134.6939,1],["Koyasan",34.2130,135.5856,1],["Kumano Hongu Taisha",33.8405,135.7734,1],["Nachi Falls",33.6705,135.8906,1],["Shirahama",33.6780,135.3480,1],["Ise Grand Shrine",34.4550,136.7250,1],["Amanohashidate",35.5690,135.1910,1],["Kinosaki Onsen",35.6262,134.8122,1],["Tottori Sand Dunes",35.5408,134.2285,1],["Izumo Taisha",35.4020,132.6855,1],["Kurashiki",34.5955,133.7716,1],["Korakuen",34.6672,133.9354,1],["Naoshima",34.4600,133.9950,1],["Onomichi",34.4090,133.2050,1],["Itsukushima Shrine",34.2960,132.3198,1],["Hiroshima Peace Memorial",34.3955,132.4536,1],["Hagi",34.4081,131.3990,1],["Ritsurin Garden",34.3297,134.0441,1],["Naruto Whirlpools",34.2380,134.6510,1],["Iya Valley",33.8750,133.8350,1],["Dogo Onsen",33.8519,132.7863,1],["Kochi Castle",33.5607,133.5313,1],["Dazaifu",33.5215,130.5349,1],["Nagasaki Glover Garden",32.7340,129.8690,1],["Kumamoto Castle",32.8063,130.7058,1],["Mount Aso",32.8842,131.1040,1],["Takachiho Gorge",32.7030,131.3080,1],["Beppu Hells",33.3160,131.4720,1],["Yufuin",33.2650,131.3560,1],["Sakurajima",31.5850,130.6570,1],["Yakushima",30.3580,130.5280,1],["Shurijo Castle",26.2170,127.7195,1],["Churaumi Aquarium",26.6944,127.8779,1],["Kabira Bay",24.4485,124.1440,1],["Iriomote",24.3400,123.8100,1],["Miyakojima",24.8050,125.2810,1],["Kerama Islands",26.2000,127.3000,1],["Sapporo Odori Park",43.0605,141.3485,1],["Otaru Canal",43.1977,140.9940,1],["Furano Lavender Farm",43.4180,142.4280,1],["Biei Blue Pond",43.4930,142.6140,1],["Asahiyama Zoo",43.7685,142.4800,1],["Hakodate Mount",41.7593,140.7043,1],["Noboribetsu Jigokudani",42.4960,141.1480,1],["Lake Toya",42.6060,140.8540,1],["Niseko",42.8048,140.6874,1],["Shiretoko Five Lakes",44.1220,145.0800,1],["Kushiro Wetland",43.1000,144.3800,1],["Matsushima Bay",38.3680,141.0630,1],["Yamadera",38.3127,140.4372,1],["Ginzan Onsen",38.5700,140.5300,1],["Zao Snow Monsters",38.1500,140.4400,1],["Kakunodate",39.5940,140.5620,1],["Hirosaki Castle",40.6075,140.4637,1],["Oirase Gorge",40.5600,140.4500,1],["Lake Towada",40.4700,140.8800,1],["Ouchi-juku",37.2160,139.8580,1],["Aizu Tsuruga Castle",37.4878,139.9297,1],["Sado Island",38.0500,138.3700,1],["Atami",35.0959,139.0717,1],["Shimoda",34.6795,138.9453,1],["Inuyama Castle",35.3884,136.9393,1],["Nagoya Castle",35.1856,136.8991,1],["Hikone Castle",35.2764,136.2519,1]];
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371};
 function placeName(p){
-  if(p.lat==null)return'Unplaced photo';
   if(p.where)return p.where;
+  if(p.lat==null)return'Unplaced photo';
   let best=null,bd=1e9,sb=null,sd=1e9;for(const q of PLACES){const d=km(p.lat,p.lon,q[1],q[2]);if(q[3]){if(d<sd){sd=d;sb=q}}else if(d<bd){bd=d;best=q}}
   if(sb&&sd<2)return sb[0];
   return bd<35?best[0]:bd<130?'Near '+best[0]:p.lat.toFixed(3)+'°N, '+p.lon.toFixed(3)+'°E';
@@ -106,7 +106,13 @@ const SAMPLES=[
 /* ---------- state ---------- */
 let pub=null,photos=[],sel=null,mood='all',order='hue',dayIdx=0,days=[],placing=false,playT=null,busy=false;
 const st=(()=>{try{return localStorage}catch(e){return null}})();
-const inF=p=>mood==='all'||(mood==='fav'?!!p.fav:p.mood===mood);
+/* search by place: the typed words must start a word of the photo's place name, so "kyoto" finds Kyoto and not "Tokyo Tower" */
+let pq='',pqRaw='';
+const words=t=>' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const hay=p=>p._hay??(p._hay=label(p)==='Unplaced photo'?'':words(label(p)));
+const has=(p,q)=>hay(p).includes(q);
+const hit=p=>!pq||has(p,pq);
+const inF=p=>(mood==='all'||(mood==='fav'?!!p.fav:p.mood===mood))&&hit(p);
 try{order=st?.getItem('jpa-order')||'hue'}catch(e){}
 
 /* IndexedDB, device-only: "photos" holds details + a small thumbnail, "full" holds the 1600 px image */
@@ -149,6 +155,8 @@ async function addFiles(list){
   if(!files.length)return;
   busy=true;try{navigator.storage?.persist?.()}catch(e){}
   if(photos.some(p=>p.sample)){photos=[];sel=null;refresh(false)}
+  /* the photo-details reader loads only here, when someone adds photos; visitors never download it */
+  if(!window.exifr)await new Promise(ok=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js';s.onload=s.onerror=ok;document.head.appendChild(s)});
   const keys=new Set(photos.map(p=>p.fk).filter(Boolean));
   const fresh=[];let ok=0,dup=0,bad=[],nogps=0,next=0,done=0,lastDraw=0;const t0=performance.now();
   const work=async()=>{while(next<files.length){const f=files[next++];
@@ -227,21 +235,57 @@ function scale(){const r=svg.getBoundingClientRect();return Math.max(vb.w/(r.wid
 function drawPins(){
   const s=scale(),endT=dayEnd(),loc=byTime().filter(p=>p.lat!=null);
   $('vp').querySelector('.land').style.strokeWidth=1*s;
-  const rt=$('route');rt.setAttribute('points',loc.filter(p=>p.time!=null&&p.time<=endT).map(p=>X(p.lon).toFixed(1)+','+Y(p.lat).toFixed(1)).join(' '));
+  /* one route per trip: the line breaks where more than 2 days pass between photos */
+  {let d='',last=null;for(const p of loc){if(p.time==null||p.time>endT)continue;
+    d+=(last==null||p.time-last>2*864e5?'M':'L')+X(p.lon).toFixed(1)+','+Y(p.lat).toFixed(1);last=p.time}
+   $('route').setAttribute('d',d)}
+  const rt=$('route');
   rt.style.strokeWidth=2.5*s;rt.style.strokeDasharray=`${6*s} ${5*s}`;
-  const cell=30*s,x0=vb.x-cell,x1=vb.x+vb.w+cell,y0=vb.y-cell,y1=vb.y+vb.h+cell,B=new Map();let me=null;
+  /* zoomed in far enough, pins turn into little prints of the photos */
+  const th=s<=THS,cell=(th?54:30)*s,x0=vb.x-cell,x1=vb.x+vb.w+cell,y0=vb.y-cell,y1=vb.y+vb.h+cell,B=new Map();let me=null;
   for(const p of loc){if(!inF(p))continue;if(p.id===sel){me=p;continue}
     const x=X(p.lon),y=Y(p.lat);if(x<x0||x>x1||y<y0||y>y1)continue;
-    const k=Math.floor(x/cell)+','+Math.floor(y/cell);let b=B.get(k);if(!b)B.set(k,b={sx:0,sy:0,ps:[],early:0});
+    let b;if(th){const D=cell*cell;for(const c of B.values()){const n=c.ps.length,dx=c.sx/n-x,dy=c.sy/n-y;if(dx*dx+dy*dy<D){b=c;break}}}
+    else{const k=Math.floor(x/cell)+','+Math.floor(y/cell);b=B.get(k)}
+    if(!b)B.set(th?p.id:Math.floor(x/cell)+','+Math.floor(y/cell),b={sx:0,sy:0,ps:[],early:0});
     b.sx+=x;b.sy+=y;b.ps.push(p);if(!(p.time!=null&&p.time>endT))b.early++}
   clus=[...B.values()];
+  /* prints: merge groups that still sit on top of each other */
+  if(th)for(let i=0;i<clus.length;i++)for(let j=i+1;j<clus.length;j++){const a=clus[i],c=clus[j],na=a.ps.length,nc=c.ps.length,dx=a.sx/na-c.sx/nc,dy=a.sy/na-c.sy/nc;
+    if(dx*dx+dy*dy<cell*cell){a.sx+=c.sx;a.sy+=c.sy;a.ps=a.ps.concat(c.ps).sort((u,v)=>(u.time??0)-(v.time??0));a.early+=c.early;clus.splice(j,1);j=i}}
+  svg.classList.toggle('prints',th);
+  if(th){const box=$('pins'),badges=[];box.replaceChildren();
+    clus.forEach((b,i)=>{const n=b.ps.length,p=b.ps[n-1],g=print(p,b.sx/n,b.sy/n,44*s,s);
+      g.setAttribute('opacity',b.early?1:.28);
+      if(n>1){g.removeAttribute('data-id');g.dataset.k=i;g.lastChild.textContent=`${n} photos around ${pname(p)}, click to zoom in`;
+        const bx=+g.dataset.bx,by=+g.dataset.by;
+        badges.push(`<g class="pin" data-k="${i}" opacity="${b.early?1:.28}"><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${10*s}" fill="${esc(p.sw)}" stroke-width="${2*s}"></circle><text class="n" x="${bx.toFixed(1)}" y="${(by+4*s).toFixed(1)}" font-size="${11*s}" stroke-width="${2.5*s}" text-anchor="middle">${n}</text></g>`)}
+      else{g.removeAttribute('data-k');g.dataset.id=p.id;g.lastChild.textContent=label(p)+(p.approx?' (approximate)':'')}
+      box.appendChild(g)});
+    let html=badges.join('');
+    if(me){const g=print(me,X(me.lon),Y(me.lat),64*s,s);g.classList.add('sel');g.removeAttribute('data-k');g.dataset.id=me.id;g.removeAttribute('opacity');g.lastChild.textContent=label(me);box.appendChild(g);
+      html+=`<text x="${(+g.dataset.rx+8*s).toFixed(1)}" y="${(Y(me.lat)+5*s).toFixed(1)}" font-size="${14*s}" stroke-width="${3*s}">${esc(me.where?me.where.split(',')[0]:pname(me))}</text>`}
+    box.insertAdjacentHTML('beforeend',html);return}
+  for(const g of PR.values())g.classList.remove('sel');
   let html=clus.map((b,i)=>{const n=b.ps.length,p=b.ps[n-1],op=b.early?1:.28;
-    if(n===1)return`<circle class="pin" data-id="${esc(p.id)}" cx="${X(p.lon).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="${7*s}" fill="${esc(p.sw)}" stroke-width="${2*s}" opacity="${op}"><title>${esc(label(p))}</title></circle>`;
+    if(n===1)return`<circle class="pin" data-id="${esc(p.id)}" cx="${X(p.lon).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="${7*s}" fill="${esc(p.sw)}" stroke-width="${2*s}" opacity="${op}"><title>${esc(label(p))}${p.approx?' (approximate)':''}</title></circle>`;
     const cx=b.sx/n,cy=b.sy/n,r=(10+Math.min(9,Math.log2(n)*2))*s;
     return`<g class="pin" data-k="${i}" opacity="${op}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${esc(p.sw)}" stroke-width="${2*s}"><title>${n} photos around ${esc(pname(p))}, click to zoom in</title></circle><text class="n" x="${cx.toFixed(1)}" y="${(cy+4*s).toFixed(1)}" font-size="${11*s}" stroke-width="${2.5*s}" text-anchor="middle">${n>999?Math.round(n/100)/10+'k':n}</text></g>`}).join('');
-  if(me)html+=`<circle class="pin sel" data-id="${esc(me.id)}" cx="${X(me.lon).toFixed(1)}" cy="${Y(me.lat).toFixed(1)}" r="${11*s}" fill="${esc(me.sw)}" stroke-width="${3.5*s}"><title>${esc(label(me))}</title></circle><text x="${(X(me.lon)+14*s).toFixed(1)}" y="${(Y(me.lat)+5*s).toFixed(1)}" font-size="${14*s}" stroke-width="${3*s}">${esc(pname(me))}</text>`;
+  if(me)html+=`<circle class="pin sel" data-id="${esc(me.id)}" cx="${X(me.lon).toFixed(1)}" cy="${Y(me.lat).toFixed(1)}" r="${11*s}" fill="${esc(me.sw)}" stroke-width="${3.5*s}"><title>${esc(label(me))}</title></circle><text x="${(X(me.lon)+14*s).toFixed(1)}" y="${(Y(me.lat)+5*s).toFixed(1)}" font-size="${14*s}" stroke-width="${3*s}">${esc(me.where?me.where.split(',')[0]:pname(me))}</text>`;
   $('pins').innerHTML=html;
 }
+/* one print per photo, kept between redraws so its picture never reloads while the map moves */
+const THS=.45,PR=new Map(),SVGNS='http://www.w3.org/2000/svg';
+function print(p,cx,cy,L,s){let g=PR.get(p.id);
+  if(!g){g=document.createElementNS(SVGNS,'g');g.setAttribute('class','pin print');
+    const r=document.createElementNS(SVGNS,'rect'),im=document.createElementNS(SVGNS,'image'),t=document.createElementNS(SVGNS,'title');
+    im.setAttribute('preserveAspectRatio','xMidYMid slice');im.setAttribute('href',p.turl);g.append(r,im,t);PR.set(p.id,g)}
+  g.classList.remove('sel');
+  const ar=Math.min(Math.max(p.ar||1.5,.62),1.6),w=ar>=1?L:L*ar,h=ar>=1?L/ar:L,m=3*s,x=cx-w/2,y=cy-h/2,[r,im]=g.children;
+  r.setAttribute('x',(x-m).toFixed(2));r.setAttribute('y',(y-m).toFixed(2));r.setAttribute('width',(w+2*m).toFixed(2));r.setAttribute('height',(h+2*m).toFixed(2));
+  r.setAttribute('stroke-width',(1*s).toFixed(3));
+  im.setAttribute('x',x.toFixed(2));im.setAttribute('y',y.toFixed(2));im.setAttribute('width',w.toFixed(2));im.setAttribute('height',h.toFixed(2));
+  g.dataset.bx=x+w+m;g.dataset.by=y-m;g.dataset.rx=x+w+m;return g}
 function zoomAt(f,cxp,cyp){
   const nw=Math.min(Math.max(vb.w*f,4),W*2.2),k=nw/vb.w;
   vb={x:cxp-(cxp-vb.x)*k,y:cyp-(cyp-vb.y)*k,w:nw,h:vb.h*k};setVB();
@@ -249,7 +293,7 @@ function zoomAt(f,cxp,cyp){
 function toSvg(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
 /* the page keeps scrolling over the map: zoom with Ctrl + scroll (or a trackpad pinch), and two fingers on a phone */
 const coarse=matchMedia('(pointer:coarse)').matches,mac=/Mac|iP/.test(navigator.platform||'');
-const TIP=coarse?'Pinch with two fingers to zoom, tap a pin':'Drag to move, '+(mac?'⌘':'Ctrl')+' + scroll to zoom, click a pin';
+const TIP=coarse?'Pinch with two fingers to zoom in on the photos':'Drag to move, '+(mac?'⌘':'Ctrl')+' + scroll to zoom in on the photos';
 $('tip').textContent=TIP;
 let hintT=0;function hint(t){const h=$('mhint');h.textContent=t;h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),1300)}
 svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey){hint((mac?'⌘':'Ctrl')+' + scroll to zoom the map');return}
@@ -316,23 +360,26 @@ function markSel(){
 function showViewer(){
   const p=cur(),list=byTime();
   if(!p){$('vimg').removeAttribute('src');$('vplace').textContent='No photos yet';$('vmeta').innerHTML='';$('vpal').innerHTML='';$('vpos').textContent='';return}
-  shape(p.ar||1.5);$('vimg').src=p.turl||p.url;$('vimg').alt=label(p);$('vtag').hidden=!p.sample;{const sp=$('vstamp');if(p.time!=null&&!p.timeGuess){const d=new Date(p.time);sp.textContent="'"+String(d.getFullYear()).slice(2)+' '+(d.getMonth()+1)+' '+d.getDate();sp.hidden=false}else sp.hidden=true}
-  if(!p.sample)fullUrl(p).then(u=>{if(sel===p.id&&u)$('vimg').src=u});
+  shape(p.ar||1.5);
+  /* published: the browser picks the size that fits (a phone gets the 800 px copy, not the 1600 px one) */
+  {const v=$('vimg');if(pub&&p.murl){v.sizes='(min-width:861px) 520px, 60vw';v.srcset=`${p.turl} 400w, ${p.murl} 800w`+(p.full?`, ${p.full} 1600w`:'');v.src=p.murl}else{v.removeAttribute('srcset');v.src=p.turl||p.url}}$('vimg').alt=label(p);$('vtag').hidden=!p.sample;{const sp=$('vstamp');if(p.time!=null&&!p.timeGuess){const d=new Date(p.time);sp.textContent="'"+String(d.getFullYear()).slice(2)+' '+(d.getMonth()+1)+' '+d.getDate();sp.hidden=false}else sp.hidden=true}
+  if(!p.sample&&!(pub&&p.murl))fullUrl(p).then(u=>{if(sel===p.id&&u)$('vimg').src=u});
   $('vplace').textContent=label(p);
   const i=list.indexOf(p);$('vpos').textContent=`${nf(i+1)} of ${nf(list.length)}`;
   $('vpal').innerHTML=p.pal.map(c=>`<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join('');
   const m=MOOD[p.mood],set=[p.f&&'f/'+(+p.f).toFixed(1).replace(/\.0$/,''),p.exp&&fmtExp(p.exp),p.iso&&'ISO '+p.iso,p.fl&&Math.round(p.fl)+' mm'+(p.fl35&&Math.round(p.fl35)!==Math.round(p.fl)?` (${Math.round(p.fl35)} mm equiv.)`:'')].filter(Boolean).join(' · ');
   const rows=[
-    ['Place',p.lat!=null?pname(p):'No GPS in this photo'],
+    ['Place',p.approx?p.where+' (pinned at the landmark: the photo has no GPS)':p.lat!=null?pname(p):p.where?p.where+' (no map pin: the photo has no GPS)':'No GPS in this photo'],
     ['Taken',p.time!=null?fmtTime(p.time)+(p.timeGuess?' (file date)':''):'Unknown'],
     ['Mood',`<span class="mood"><span class="dot" style="background:${m.c}"></span>${esc(m.n)}</span>`,1],
     p.cam&&['Camera',p.cam],p.lens&&['Lens',p.lens],set&&['Settings',set],
-    p.lat!=null&&['Position',p.lat.toFixed(4)+'°N, '+p.lon.toFixed(4)+'°E'],
+    p.lat!=null&&!p.approx&&['Position',p.lat.toFixed(4)+'°N, '+p.lon.toFixed(4)+'°E'],
     !p.sample&&p.name&&['File',p.name]].filter(Boolean);
   $('vmeta').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[2]?r[1]:esc(r[1])}</dd>`).join('');
   $('prev').disabled=i<=0;$('next').disabled=i>=list.length-1;
   $('place').textContent=p.lat!=null?'Change place':'Set place';$('fav').hidden=!!p.sample;$('fav').setAttribute('aria-pressed',String(!!p.fav));$('fav').textContent=p.fav?'★ Favourite':'☆ Favourite';$('del').hidden=!!p.sample;coverUI();capUI(p,'vcapt','vcap');
   if(lb.open)drawLb();
+  dispatchEvent(new Event('atlas-select'));
 }
 const stepSel=d=>{const l=byTime(),i=l.findIndex(p=>p.id===sel);const n=l[i+d];if(n)select(n.id)};
 $('prev').onclick=()=>stepSel(-1);$('next').onclick=()=>stepSel(1);
@@ -447,14 +494,55 @@ const flOf=p=>{const v=+(p.fl35||p.fl);return v>0?Math.round(v):null};
 const ORD={hue:'by colour',time:'by time',fl:'by focal length'};
 /* the grid shows 150 tiles at a time and adds more as you scroll */
 let PAGE=150;let gl=[],shown=0;
-const tileHtml=p=>`<button type="button" data-id="${esc(p.id)}" class="${p.id===sel?'sel':''}" style="${tile(p.ar)}" aria-label="${esc(label(p))}"><img src="${esc(p.turl||p.url)}"${p.murl?` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 50vw, 300px"`:''} alt="" loading="lazy" decoding="async" style="background:${esc(p.sw)}"><i style="background:${esc(p.sw)}"></i>${order==='fl'&&flOf(p)?`<b class="fl">${flOf(p)} mm</b>`:''}${p.fav&&!pub?'<b class="star" aria-hidden="true">★</b>':''}</button>`;
+/* tiles load as they come near the screen (gridIO), so the ones in view never queue behind the rest.
+   Phone tiles are half the screen wide; sizes says 34vw so 3x phones take the 400 px thumbnail (still about 2x sharp) instead of the 800 px copy */
+const tileHtml=p=>`<button type="button" data-id="${esc(p.id)}" class="${p.id===sel?'sel':''}" style="${tile(p.ar)}" aria-label="${esc(label(p))}"><img data-src="${esc(p.turl||p.url)}"${p.murl?` data-srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 34vw, 300px"`:''} alt="" decoding="async" style="background:${esc(p.sw)}"><i style="background:${esc(p.sw)}"></i>${order==='fl'&&flOf(p)?`<b class="fl">${flOf(p)} mm</b>`:''}${p.fav&&!pub?'<b class="star" aria-hidden="true">★</b>':''}</button>`;
+/* ---------- search by place ---------- */
+const PSUG=['Tokyo','Fuji','Kyoto','Nikko','Kanazawa','Hokkaido','Toyama','Kumamoto','Hiroshima','Kamakura','Kawagoe','Nagano','Ibaraki','Kobe','Miyajima'];
+/* the chips are built once; later only their pressed state changes, so a tap never lands on a button that was just replaced */
+function drawPsearch(){
+  const c=PSUG.map(w=>[w,photos.filter(p=>has(p,words(w))).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  $('pchips').innerHTML=c.map(([w,n])=>`<button type="button" data-w="${esc(w)}" aria-pressed="false">${esc(w)} <b>${nf(n)}</b></button>`).join('');
+}
+const pressChips=()=>$('pchips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',pq===words(b.dataset.w)));
+function setPlace(v,how){
+  const raw=v.trim(),q=raw?words(raw):'';
+  if(q===pq&&raw.toLowerCase()===pqRaw.toLowerCase()){if(how&&pq)window.track?.(how==='chip'?'place-'+pq.trim().replace(/ /g,'-'):'search');return}
+  pqRaw=raw;pq=q;
+  if($('pq').value.trim()!==pqRaw)$('pq').value=pqRaw;
+  pressChips();drawGrid();drawWheel();markSel();drawPins();
+  const placed=byTime().filter(p=>p.lat!=null&&hit(p));
+  const list=byTime().filter(hit),res=$('pres'),strip=$('pstrip');
+  /* the viewer beside the map always shows a match: a pinned one when there is one, else the first match */
+  if(pq&&placed.length){fit(placed,60,true);if(!placed.some(p=>p.id===sel))select(placed[0].id)}
+  else if(pq&&list.length){fit(photos,60,true);if(!list.some(p=>p.id===sel))select(list[0].id)}
+  else if(!pq)fit(photos,60,true);
+  res.hidden=!pq;strip.hidden=!pq||!list.length;
+  if(pq){
+    res.innerHTML=(list.length?`${nf(list.length)} photo${list.length===1?'':'s'} from <b>${esc(pqRaw)}</b>`:`No photos from <b>${esc(pqRaw)}</b> yet.`)+' <button type="button" id="pclear">Clear</button>';
+    strip.innerHTML=list.map(p=>{const ar=Math.min(Math.max(p.ar||1.5,.6),1.8);
+      return`<button type="button" data-id="${esc(p.id)}" style="aspect-ratio:${ar.toFixed(3)};background:${esc(p.sw||'#ccc')}" aria-label="Open ${esc(label(p))}"><img src="${esc(p.murl||p.turl)}" alt="${esc(label(p))}" loading="lazy" decoding="async"></button>`}).join('');
+    strip.scrollLeft=0;
+  }else strip.innerHTML='';
+  dispatchEvent(new Event('atlas-filter'));
+  if(how&&pq)window.track?.(how==='chip'?'place-'+pq.trim().replace(/ /g,'-'):'search');
+}
+{let t=0;$('pq').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>setPlace(e.target.value),180)})}
+$('pq').addEventListener('change',e=>setPlace(e.target.value,'typed'));
+$('pq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}if(e.key==='Escape')setPlace('')});
+$('pchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;navigator.vibrate?.(8);
+  setPlace(pq===words(b.dataset.w)?'':b.dataset.w,'chip')});
+$('pres').addEventListener('click',e=>{if(e.target.id==='pclear'){setPlace('');$('pq').focus()}});
+$('pstrip').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)openLb(b.dataset.id,byTime().filter(hit))});
 function drawGrid(){
   gl=gridList();shown=Math.min(Math.max(shown,PAGE),gl.length);$('order').textContent='Order: '+(ORD[order]||ORD.hue);
   const top=order==='fl'?Object.entries(gl.reduce((m,p)=>{const v=flOf(p);if(v)m[v]=(m[v]||0)+1;return m},{})).sort((x,y)=>y[1]-x[1])[0]:null;
-  $('gcount').textContent=`${nf(gl.length)} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':' · '+(mood==='fav'?'Favourites':MOOD[mood].n));
-  $('grid').innerHTML=gl.length?gl.slice(0,shown).map(tileHtml).join(''):'<p class="empty">No photos in this mood.</p>';moreBtn();shownOk();
+  $('gcount').textContent=`${nf(gl.length)} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':' · '+(mood==='fav'?'Favourites':MOOD[mood].n))+(pq?' · '+pqRaw:'');
+  $('grid').innerHTML=gl.length?gl.slice(0,shown).map(tileHtml).join(''):`<p class="empty">No photos ${pq?'from '+esc(pqRaw)+(mood==='all'?'':' in this mood'):'in this mood'}.</p>`;moreBtn();shownOk();watchGrid();
 }
-function more(){if(shown>=gl.length)return;$('grid').insertAdjacentHTML('beforeend',gl.slice(shown,shown+PAGE).map(tileHtml).join(''));shown=Math.min(shown+PAGE,gl.length);moreBtn();shownOk()}
+function more(){if(shown>=gl.length)return;$('grid').insertAdjacentHTML('beforeend',gl.slice(shown,shown+PAGE).map(tileHtml).join(''));shown=Math.min(shown+PAGE,gl.length);moreBtn();shownOk();watchGrid()}
+const gridIO=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const im=e.target;gridIO.unobserve(im);if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src}},{rootMargin:'250px 0px'});
+function watchGrid(){for(const im of $('grid').querySelectorAll('img[data-src]:not([src])'))gridIO.observe(im)}
 function moreBtn(){const left=gl.length-shown;$('more').hidden=left<=0;$('more').textContent=`Show ${nf(Math.min(PAGE,left))} more · ${nf(left)} left`}
 $('more').onclick=more;
 /* the published page has more below the grid, so it grows only when asked (Show more) */
@@ -466,23 +554,29 @@ const shownOk=()=>requestAnimationFrame(()=>{for(const im of $('grid').querySele
 /* ---------- full-screen photo ---------- */
 const lb=$('lb');let lbL=[],lbX=null,lbSwiped=false;
 function openLb(id,list){lbL=(list&&list.some(p=>p.id===id)?list:byTime()).map(p=>p.id);if(sel!==id)select(id);if(!lb.open)lb.showModal();drawLb()}
+/* after the photo on screen: the 800 px copies of its neighbours first (quick), then their full photos */
+function lbAhead(id){const i=lbL.indexOf(id),ns=[1,-1].map(d=>photos.find(q=>q.id===lbL[i+d])).filter(n=>n&&!n.sample&&n.full);
+  const load=u=>new Promise(ok=>{const im=new Image();im.onload=im.onerror=ok;im.src=u});
+  (async()=>{for(const n of ns)if(n.murl)await load(n.murl);for(const n of ns){if(sel!==id)return;await load(n.full)}})()}
 function lbStep(d){const i=lbL.indexOf(sel),id=lbL[i+d];if(i>=0&&id)select(id)}
 function drawLb(){const p=cur();if(!p)return lb.close();const i=lbL.indexOf(p.id);
-  const f=$('lbf'),im=$('lbimg');f.style.setProperty('--ar',String(p.ar||1.5));f.style.backgroundImage=`url("${p.turl||p.url}")`;
+  const f=$('lbf'),im=$('lbimg');f.style.setProperty('--ar',String(p.ar||1.5));f.style.backgroundImage=(p.murl?`url("${p.murl}"),`:'')+`url("${p.turl||p.url}")`;
+  /* the thumbnail and then the 800 px copy show at once underneath; the full photo fades in over them,
+     and only once it has arrived do the next and previous photos start loading, so they never slow it down */
   if(im.dataset.id!==p.id){im.dataset.id=p.id;im.classList.remove('ok');im.removeAttribute('src');
-    (p.sample?Promise.resolve(p.url):fullUrl(p)).then(u=>{if(sel===p.id&&u&&lb.open)im.src=u})}
+    (p.sample?Promise.resolve(p.url):fullUrl(p)).then(u=>{if(sel!==p.id||!u||!lb.open)return;im.src=u;
+      const next=()=>{if(im.dataset.id===p.id)lbAhead(p.id)};if(im.complete&&im.naturalWidth)next();else{im.addEventListener('load',next,{once:true});im.addEventListener('error',next,{once:true})}})}
   im.alt=label(p);
   const sp=$('lbstamp');if(p.time!=null&&!p.timeGuess){const d=new Date(p.time);sp.textContent="'"+String(d.getFullYear()).slice(2)+' '+(d.getMonth()+1)+' '+d.getDate();sp.hidden=false}else sp.hidden=true;
   $('lbn').textContent=i>=0?`${nf(i+1)} / ${nf(lbL.length)}`:'';
-  $('lbt').textContent=p.lat!=null||p.sample?label(p):'Place unknown';
+  $('lbt').textContent=p.lat!=null||p.sample||p.where?label(p):'Place unknown';
   const m=MOOD[p.mood],set=[p.f&&'f/'+(+p.f).toFixed(1).replace(/\.0$/,''),p.exp&&fmtExp(p.exp),p.iso&&'ISO '+p.iso,flOf(p)&&flOf(p)+' mm'].filter(Boolean).join(', ');
   $('lbm').innerHTML=[p.time!=null&&!p.timeGuess&&esc(fmtTime(p.time)),p.cam&&esc(p.cam),set&&esc(set),m&&`<span><span class="dot" style="background:${m.c}"></span>${esc(m.n)}</span>`].filter(Boolean).map(x=>x.startsWith('<span')?x:`<span>${x}</span>`).join('');
-  const a=$('lbmap');a.hidden=p.lat==null;if(p.lat!=null)a.href=`https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;
+  const a=$('lbmap');a.hidden=p.lat==null;if(p.lat!=null)a.href=gmap(p);
   capUI(p,'lbcap','lbcapin');
   $('lbcopy').hidden=!pub||!(navigator.share||navigator.clipboard);if(navigator.share)$('lbcopy').textContent='Share';
   const fv=$('lbfav');fv.hidden=!!p.sample;fv.setAttribute('aria-pressed',String(!!p.fav));fv.textContent=p.fav?'★ Favourite':'☆ Favourite';
   $('lbp').disabled=i<=0;$('lbq').disabled=i<0||i>=lbL.length-1;
-  for(const d of[-1,1]){const n=photos.find(q=>q.id===lbL[i+d]);if(n&&!n.sample)fullUrl(n).then(u=>{if(u&&n.full)new Image().src=u})}
   try{history.replaceState(null,'','#photo-'+p.id)}catch(e){}
 }
 $('lbimg').addEventListener('load',e=>e.target.classList.add('ok'));
@@ -549,8 +643,9 @@ for(const id of['vcap','lbcapin'])$(id).addEventListener('input',e=>{if(!e.isTru
 const CITIES=PLACES.filter(q=>!q[3]);
 function cityOf(p){let b=null,bd=1e9;for(const q of CITIES){const d=km(p.lat,p.lon,q[1],q[2]);if(d<bd){bd=d;b=q}}return bd<150?b[0]:'Off the beaten map'}
 const DAY=864e5;
+const gmap=p=>'https://www.google.com/maps/search/?api=1&query='+(p.approx?encodeURIComponent(p.where):p.lat.toFixed(5)+','+p.lon.toFixed(5));
 function chapters(list){
-  const ps=list.filter(p=>p.lat!=null).sort((a,b)=>(a.time??9e15)-(b.time??9e15)),runs=[];
+  const ps=list.filter(p=>p.lat!=null&&!p.approx).sort((a,b)=>(a.time??9e15)-(b.time??9e15)),runs=[];
   for(const p of ps){const c=cityOf(p),r=runs[runs.length-1];
     if(r&&r.city===c&&(p.time==null||r.end==null||p.time-r.end<3*DAY)){r.ps.push(p);if(p.time!=null)r.end=p.time}
     else runs.push({city:c,ps:[p],start:p.time,end:p.time})}
@@ -575,7 +670,7 @@ const leadOf=c=>c.ps.find(p=>p.id===c.leadId)||c.ps.find(p=>p.id===coverId)||c.p
 let chs=[],chShown=0,chNames={};let CHPAGE=8;
 const chSrc=()=>pub?photos:photos.some(p=>p.fav&&!p.sample)?photos.filter(p=>p.fav&&!p.sample):photos.every(p=>p.sample)?photos:[];
 function imgTag(p,big){const s=p.sample?p.url:big&&p.full?p.full:p.turl;
-  const ss=p.murl?(big&&p.full?` srcset="${esc(p.murl)} 800w, ${esc(p.full)} 1600w" sizes="(min-width:861px) 62vw, 100vw"`:` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 33vw, 200px"`):'';
+  const ss=p.murl?(big&&p.full?` srcset="${esc(p.murl)} 800w, ${esc(p.full)} 1600w" sizes="(min-width:861px) 600px, 60vw"`:` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 33vw, 200px"`):'';
   return`<img src="${esc(big&&!pub&&!p.sample?p.turl:s)}"${ss} alt="${esc(label(p))}" loading="lazy" decoding="async"${big&&!pub&&!p.sample?` data-full="${esc(p.id)}"`:''}>`}
 /* spot card: when, settings, a tip and where it was taken, for anyone who wants the same shot */
 const JST=t=>new Date(t+9*3600e3);
@@ -588,10 +683,10 @@ function spotHtml(c,p){if(!p||(!c.tip&&!Number.isFinite(p.time)))return'';
   if(set)rows.push(['Settings',set]);
   return`<div class="spot">${rows.map(([k,v])=>`<p><span>${k}</span>${esc(v)}</p>`).join('')}`+
     (c.tip?`<p class="tip">${esc(c.tip)}</p>`:'')+
-    (p.lat!=null?`<a class="spotmap" href="https://www.google.com/maps/search/?api=1&amp;query=${p.lat.toFixed(5)},${p.lon.toFixed(5)}" target="_blank" rel="noopener">Where I stood, on Google Maps</a>`:'')+`</div>`}
+    (p.lat!=null?`<a class="spotmap" href="${esc(gmap(p))}" target="_blank" rel="noopener">${p.approx?'Find it on Google Maps':'Where I stood, on Google Maps'}</a>`:'')+`</div>`}
 function chHtml(c,i){const lead=leadOf(c),rest=c.ps.filter(p=>p!==lead).slice(0,6),k=noteKey(c),note=notes[k]||'',ar=Math.min(Math.max(lead.ar||1.5,.8),2.2);
   const n=c.ps.length,meta=c.place?c.place+(n>1?`, ${nf(n)} photos`:''):`${nf(n)} photo${n===1?'':'s'}`+(c.days>1?` over ${nf(c.days)} days`:'');
-  return`<article class="ch" data-c="${i}"><div class="cht">${chStamp(c)?`<span class="chs" aria-hidden="true">${esc(chStamp(c))}</span>`:''}<h3>${esc(c.title)}</h3><p class="chm">${meta}</p>`+
+  return`<article class="ch${ar<1.05?' port':''}" data-c="${i}"><div class="cht">${chStamp(c)?`<span class="chs" aria-hidden="true">${esc(chStamp(c))}</span>`:''}<h3>${esc(c.title)}</h3><p class="chm">${meta}</p>`+
    (pub?(note?`<p class="chn">${esc(note)}</p>`:'')+spotHtml(c,lead):`<textarea class="chn" id="chn-${i}" data-k="${esc(k)}" rows="3" maxlength="600" aria-label="A few words about ${esc(c.title)}" placeholder="A few words about ${esc(c.title)} (optional)">${esc(note)}</textarea>`)+
    `</div><div><figure><button type="button" class="chlead" data-id="${esc(lead.id)}" style="aspect-ratio:${ar.toFixed(3)};--ar:${ar.toFixed(3)};background-color:${esc(lead.sw)}" aria-label="Open ${esc(label(lead))}">${imgTag(lead,1)}</button>`+
    (lead.cap?`<figcaption>${esc(lead.cap)}</figcaption>`:'')+`</figure>`+
@@ -701,14 +796,18 @@ async function upgrade(p){
     notes=pub.notes&&typeof pub.notes==='object'?pub.notes:{};
     $('atlas').after($('chapters'));CHPAGE=4;PAGE=matchMedia('(max-width:860px)').matches?24:48;
     try{const r=await fetch('chapters.json',{cache:'no-cache'});if(r.ok)chNames=await r.json()}catch(e){}
-    $('atlas').querySelector('.mapsec').after($('status'));
-    const places=new Set(photos.filter(p=>p.lat!=null).map(pname)).size,ts=photos.map(p=>p.time).filter(Number.isFinite);
+    try{const r=await fetch('places.json',{cache:'no-cache'});if(r.ok){const pl=await r.json(),chk=new Set(pl._check||[]),pins=pl._pins||{};
+      for(const p of photos)if(!p.where&&typeof pl[p.id]==='string'){p.where=pl[p.id];p._pl=null;
+        /* no GPS: pin it at the landmark it shows, marked as approximate */
+        const c=pins[p.where];if(p.lat==null&&!chk.has(p.id)&&Array.isArray(c)&&c.length===2){p.lat=+c[0];p.lon=+c[1];p.approx=true}}}}catch(e){}
+    $('atlas').querySelector('.mapsec').after($('status'));$('psearch').hidden=false;drawPsearch();
+    const places=new Set(photos.map(label).filter(n=>n!=='Unplaced photo')).size,ts=photos.map(p=>p.time).filter(Number.isFinite);
     const range=ts.length?[Math.min(...ts),Math.max(...ts)].map(t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'})):[];
     setStatus(`${nf(photos.length)} photo${photos.length===1?'':'s'}`+(places?` from ${nf(places)} place${places===1?'':'s'}`:'')+(range.length?', '+(range[0]===range[1]?range[0]:range.join(' to ')):''));
     $('foot').closest('footer').classList.add('endfoot');
     $('foot').innerHTML='<span class="fmap">© '+new Date().getFullYear()+' Lim Kar Hong. Base map: Natural Earth.</span>';
     refresh(true);fromHash();
-    window.atlasData={photos,openLb,MOOD,esc,nf,label};dispatchEvent(new Event('atlas-ready'));return;
+    window.atlasData={photos,openLb,MOOD,esc,nf,label,hit,gmap,selId:()=>sel};dispatchEvent(new Event('atlas-ready'));return;
   }else pub=null;
   const saved=await tx(['photos'],'readonly',s=>s.getAll())||[];
   if(saved.length){

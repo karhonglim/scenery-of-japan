@@ -49,11 +49,12 @@ function toast(text) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
 }
+window.toast = toast;   // trip.js uses it too
 
 /* ---------- press and hold a photo to see it big ----------
    Works on the trip, months, colour grid and wallpapers. Let go and it shrinks back;
    a quick tap still does what it did before (opens full screen, or saves a wallpaper). */
-const PEEK = '#chlist button[data-id], #mstrip button[data-id], #grid button[data-id], .wall';
+const PEEK = '#chlist button[data-id], #mstrip button[data-id], #pstrip button[data-id], #grid button[data-id], .wall';
 const peekEl = document.createElement('div');
 peekEl.className = 'peek';
 peekEl.setAttribute('aria-hidden', 'true');
@@ -302,29 +303,44 @@ function setup() {
   order.forEach(id => { prev.after($(id)); prev = $(id); });
   ['months', 'wallpapers', 'about'].forEach(id => { $(id).hidden = false; });
 
-  const byMonth = MONTHS.map(() => []);
-  photos.filter(p => Number.isFinite(p.time) && !p.timeGuess).forEach(p => byMonth[jstMonth(p.time)].push(p));
-  byMonth.forEach(l => l.sort((a, b) => a.time - b.time));
+  // Months follow the place search above the map (A.hit), when there is one.
+  let byMonth = [];
   const pick = $('mpick');
-  pick.innerHTML = MONTHS.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false"${byMonth[i].length ? '' : ' disabled'} aria-label="${m}${byMonth[i].length ? ', ' + byMonth[i].length + ' photos' : ', no photos yet'}">${m.slice(0, 3)}</button>`).join('');
+  function build() {
+    byMonth = MONTHS.map(() => []);
+    photos.filter(p => Number.isFinite(p.time) && !p.timeGuess && (!A.hit || A.hit(p))).forEach(p => byMonth[jstMonth(p.time)].push(p));
+    byMonth.forEach(l => l.sort((a, b) => a.time - b.time));
+    pick.innerHTML = MONTHS.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false"${byMonth[i].length ? '' : ' disabled'} aria-label="${m}${byMonth[i].length ? ', ' + byMonth[i].length + ' photos' : ', no photos yet'}">${m.slice(0, 3)}</button>`).join('');
+  }
+  build();
 
+  let stripNear = false;
+  const fillStrip = () => $('mstrip').querySelectorAll('img[data-src]:not([src])').forEach(im => { im.src = im.dataset.src; });
   function show(m, user) {
     const list = byMonth[m];
     pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
     const on = pick.querySelector(`[data-m="${m}"]`);
     pick.scrollLeft = on.offsetLeft - pick.offsetLeft - (pick.clientWidth - on.offsetWidth) / 2;   // keep the chosen month in view
-    const places = [...new Set(list.filter(p => p.lat != null).map(label))].slice(0, 4);
+    // the landmark only ("Kiyosu Castle", not "Kiyosu Castle, Aichi"), most photographed first
+    const short = n => n.split(',')[0].replace(/ and (Mount Fuji|Tateyama)$/, '').trim();
+    const seen = new Map();
+    for (const n of list.map(label)) if (!/^unplaced/i.test(n)) seen.set(short(n), (seen.get(short(n)) || 0) + 1);
+    const places = [...seen].sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 4);
+    const said = places.length > 1 ? places.slice(0, -1).join(', ') + ' and ' + places[places.length - 1] : places[0];
     $('msum').textContent = `${nf(list.length)} photo${list.length === 1 ? '' : 's'} from ${MONTHS[m]}.` +
-      (places.length ? ` Places include ${places.join(', ')}.` : '');
+      (places.length ? ` Places include ${said}.` : '');
     const strip = $('mstrip');
     strip.innerHTML = list.map(p => {
       const ar = Math.min(Math.max(p.ar || 1.5, 0.6), 1.8);
-      return `<button type="button" data-id="${esc(p.id)}" style="aspect-ratio:${ar.toFixed(3)};background:${esc(p.sw || '#ccc')}" aria-label="Open ${esc(label(p))}"><img src="${esc(p.murl || p.turl)}" alt="${esc(label(p))}" loading="lazy" decoding="async"></button>`;
+      return `<button type="button" data-id="${esc(p.id)}" style="aspect-ratio:${ar.toFixed(3)};background:${esc(p.sw || '#ccc')}" aria-label="Open ${esc(label(p))}"><img data-src="${esc(p.murl || p.turl)}" alt="${esc(label(p))}" loading="lazy" decoding="async"></button>`;
     }).join('');
     strip.scrollLeft = 0;
+    if (stripNear) fillStrip();
     if (user) { navigator.vibrate?.(8); window.track('month-' + MONTHS[m].toLowerCase()); }
   }
   pick.addEventListener('click', e => { const b = e.target.closest('button:not(:disabled)'); if (b) show(+b.dataset.m, true); });
+  // the strip's photos wait until the visitor comes near this section, so they never slow down the grid above it
+  new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { stripNear = true; fillStrip(); } }, { rootMargin: '300px 0px' }).observe($('mstrip'));
   $('mstrip').addEventListener('click', e => {
     const b = e.target.closest('button[data-id]');
     if (!b) return;
@@ -336,6 +352,25 @@ function setup() {
   let m = now;
   for (let k = 0; k < 12 && !byMonth[m].length; k++) m = (now + k) % 12;
   show(m, false);
+  addEventListener('atlas-filter', () => {
+    const cur = +(pick.querySelector('[aria-pressed=true]')?.dataset.m ?? now);
+    build();
+    let k = byMonth[cur].length ? cur : byMonth.findIndex(l => l.length);
+    if (k < 0) { $('msum').textContent = 'No photos from this place yet.'; $('mstrip').innerHTML = ''; return; }
+    show(k, false);
+  });
 }
 if (window.atlasData) setup(); else addEventListener('atlas-ready', setup, { once: true });
 })();
+
+// ---- Images marked data-near load only when within about a screen of view ----
+// (the browser's own lazy loading reaches up to 2,500 px ahead on slow connections,
+// which made far-down photos compete with the ones on screen)
+{
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    // a sideways row (the wallpapers) loads together, so swiping never shows an empty frame
+    for (const im of (e.target.closest('.wgrid') || e.target.parentNode).querySelectorAll('img[data-near]:not([src])')) { io.unobserve(im); im.src = im.dataset.near; }
+  }), { rootMargin: '400px 0px' });
+  document.querySelectorAll('img[data-near]').forEach(im => io.observe(im));
+}

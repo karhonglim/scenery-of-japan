@@ -29,11 +29,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: head.ld }} />
-        {/* AVIF photos are about a fifth smaller; browsers that cannot show them get the JPEGs */}
+        {/* AVIF photos are a little under half the size of the JPEGs; browsers that cannot show them get the JPEGs */}
         <script dangerouslySetInnerHTML={{ __html: head.avif }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+2:wght@400;500;700;800&display=swap" rel="stylesheet" />
+        {/* start the opening cover photo now instead of waiting for the slideshow script */}
+        <script dangerouslySetInnerHTML={{ __html: head.cover }} />
+        <link rel="preload" href={`${BASE}/fonts/mplus2-latin.woff2`} as="font" type="font/woff2" crossOrigin="" />
+        {/* fonts served from this site (Latin only), SIL Open Font License: fonts/OFL-*.txt */}
+        <style dangerouslySetInnerHTML={{ __html: head.fonts }} />
       </head>
       <body>{children}</body>
     </html>

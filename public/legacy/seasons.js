@@ -1,0 +1,122 @@
+/* Seasons: the collage under the cover, the page colour that follows the section on screen,
+   and the "Next in Japan" card. */
+(() => {
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const track = name => window.track?.(name);
+
+/* ---------- Collage: photos drift at different speeds around the statement ---------- */
+const col = $('collage');
+if (col) {
+  const figs = [...col.querySelectorAll('.cl-ph')];
+  // photos load when the section is about a screen away, and only after the page (and so the
+  // cover photo) has loaded, so they never hold up the cover
+  const near = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    near.disconnect();
+    col.querySelectorAll('source[data-srcset]').forEach(s => { s.srcset = s.dataset.srcset; s.removeAttribute('data-srcset'); });
+    col.querySelectorAll('img[data-src]').forEach(im => {
+      im.addEventListener('load', () => im.classList.add('in'), { once: true });
+      im.src = im.dataset.src; im.removeAttribute('data-src');
+      if (im.complete && im.naturalWidth) im.classList.add('in');
+    });
+  }, { rootMargin: '-80px 0px -1px 0px' });   // once it starts to show; not when jumping past it to the map
+  if (document.readyState === 'complete') near.observe(col);
+  else addEventListener('load', () => near.observe(col), { once: true });
+
+  if (!reduce) {
+    let on = false, raf = 0;
+    const drift = () => {
+      raf = 0;
+      const r = col.getBoundingClientRect();
+      const d = innerHeight / 2 - (r.top + r.height / 2);   // 0 when the section is centred
+      const k = innerWidth <= 640 ? .3 : 1;   // phones: photos sit closer together, so they drift less
+      for (const f of figs) f.style.transform = `translate3d(0,${(d * f.dataset.speed * k).toFixed(1)}px,0)`;
+    };
+    const ask = () => { if (on && !raf) raf = requestAnimationFrame(drift); };
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; ask(); }).observe(col);
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    drift();
+  }
+
+  col.addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]');
+    const A = window.atlasData;
+    if (!b || !A) return;
+    const list = figs.map(f => A.photos.find(p => p.id === f.querySelector('button').dataset.id)).filter(Boolean);
+    if (!list.some(p => p.id === b.dataset.id)) return;
+    A.openLb(b.dataset.id, list);
+    track('collage-open');
+  });
+}
+
+// the contour-line texture (style.css, body.ready::before) waits for the page to load too
+if (document.readyState === 'complete') document.body.classList.add('ready');
+else addEventListener('load', () => document.body.classList.add('ready'), { once: true });
+
+/* ---------- Page colour: follows whichever section is in the middle of the screen ---------- */
+// The colours themselves are in style.css (body[data-tone=...]); each section's blurred photo
+// fades out at its top and bottom edges, so neighbouring sections meet in this colour.
+{
+  const ids = ['collage', 'atlas', 'chapters', 'months', 'mood', 'wallpapers', 'edits', 'about'];
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) document.body.dataset.tone = e.target.id || 'foot';
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  ids.map($).filter(Boolean).forEach(el => io.observe(el));
+  const foot = document.querySelector('body > footer');
+  if (foot) io.observe(foot);
+}
+
+/* ---------- "Next in Japan": a small pinned card counting down to the next season ---------- */
+{
+  const card = $('nextcard'), best = window.nextMoment;
+  const PHOTO = { 'Sakura season': 'pmxuhk08ikhg6x', 'Summer fireworks': 'pmxuhhx73jrkyr', 'Autumn leaves': 'pmxuhkz8x0vp3x', 'Snow season': 'pmxuhkow7z52qq' };
+  const KEY = 'nextcard-hidden';
+  const hiddenUntil = +localStorage.getItem(KEY) || 0;
+  if (card && best && Date.now() > hiddenUntil) {
+    $('ncname').textContent = best.name;
+    $('ncdays').innerHTML = best.days === 0 ? 'starts about now' : best.days === 1 ? 'starts tomorrow'
+      : `in about <span class="cd">${best.days}</span> days`;
+    card.setAttribute('aria-label', `Next in Japan: ${best.name}, ${$('ncdays').textContent}`);
+    const img = $('ncimg');
+    // shown past the cover while the collage or the end of the page fills the middle of the screen,
+    // so it never sits over the map, the photo grids or the month strip
+    let closed = false;
+    const months = $('months'), ZONES = ['collage', 'about', 'foot'];
+    const update = () => {
+      const want = document.body.classList.contains('past-hero') && ZONES.includes(document.body.dataset.tone) && !below.size && !closed;
+      if (want && card.hidden) {
+        if (!img.src) img.src = `gallery/thumb/${PHOTO[best.name] || PHOTO['Sakura season']}.jpg`;
+        card.hidden = false;
+        card.offsetWidth;   // let it start from its hidden pose so it slides in
+      }
+      card.classList.toggle('on', want);
+    };
+    new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class', 'data-tone'] });
+    // and steps aside as soon as another section comes up under it (the bottom quarter of the screen)
+    const below = new Set();
+    const bio = new IntersectionObserver(es => { for (const e of es) below[e.isIntersecting ? 'add' : 'delete'](e.target); update(); },
+      { rootMargin: '-75% 0px 0px 0px' });
+    ['atlas', 'chapters', 'months', 'mood', 'wallpapers', 'edits'].map($).filter(Boolean).forEach(el => bio.observe(el));
+    $('ncgo').addEventListener('click', () => {
+      track('nextcard-open');
+      if (!months || months.hidden) return;
+      months.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      // the month it starts in, or the next month that has photos
+      const pick = $('mpick');
+      for (let k = 0; k < 12; k++) {
+        const b = pick?.querySelector(`[data-m="${(best.m + k) % 12}"]:not(:disabled)`);
+        if (b) { b.click(); break; }
+      }
+    });
+    $('ncx').addEventListener('click', () => {
+      localStorage.setItem(KEY, String(Date.now() + 7 * 864e5));   // out of the way for a week
+      closed = true;
+      update();
+      track('nextcard-hide');
+    });
+    update();
+  }
+}
+})();

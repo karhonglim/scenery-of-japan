@@ -7,4 +7,4 @@ import path from 'node:path';
 const read = (f: string) => fs.readFileSync(path.join(process.cwd(), f), 'utf8');
 
 export const legacyBody = () => read('legacy/body.html');
-export const legacyHead = (): { ld: string; avif: string; search: string } => JSON.parse(read('legacy/head.json'));
+export const legacyHead = (): { ld: string; avif: string; cover: string; search: string; fonts: string } => JSON.parse(read('legacy/head.json'));

@@ -7,11 +7,12 @@ export default function Home() {
     <>
       <div id="site" style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: legacyBody() }} />
       {/* Same order as before: the atlas, then the slideshow, then the extras */}
-      <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js" defer />
       <script src="legacy/atlas.js" defer />
       <script src="legacy/hot.js" type="module" />
       <script src="legacy/year.js" defer />
       <script src="legacy/extras.js" defer />
+      <script src="legacy/trip.js" defer />
+      <script src="legacy/seasons.js" defer />
     </>
   );
 }

@@ -93,8 +93,18 @@ html{scroll-behavior:smooth}
   #hero .nav{bottom:110px}
 }
 
+/* slow zoom and pan while a photo is on screen (year.js marks it .live); four movements take turns */
+@keyframes drift{from{transform:scale(var(--s0)) translate(var(--x0),var(--y0))}to{transform:scale(var(--s1)) translate(var(--x1),var(--y1))}}
+#hero .slide{--s0:1.12;--x0:2%;--y0:0%;--s1:1;--x1:0%;--y1:0%}
+#hero .slide:nth-child(4n+2){--s0:1;--x0:0%;--s1:1.12;--x1:-2%}
+#hero .slide:nth-child(4n+3){--x0:0%;--y0:2%}
+#hero .slide:nth-child(4n){--s0:1;--x0:0%;--s1:1.12;--x1:2%;--y1:-1.5%}
+#hero .slide.live img.in{animation:drift 6s linear both}
+body.clean #hero .slide img{animation-play-state:paused}
+
 @media (prefers-reduced-motion:reduce){
   #hero .slide img{transition:none}
+  #hero .slide.live img.in{animation:none}
 }
 
 /* touch and hold (or hold the mouse down): hide everything but the photo */
@@ -235,6 +245,10 @@ body.clean #hero .story,body.at-end #hero .story{opacity:0;pointer-events:none}
 .wname{display:block;margin-top:14px;font-weight:700;text-align:center}
 .wall:active .wscreen{transform:scale(.98)}
 .wnote{margin:18px 0 0;color:var(--mute);font-size:13px}
+/* wide screens: the request box sits beside the four phones */
+@media (min-width:1180px){.walls .wrap{display:grid;grid-template-columns:minmax(0,900px) minmax(300px,1fr);column-gap:clamp(32px,4vw,64px)}
+  .walls .wrap>*{grid-column:1}
+  .walls .wrap>.wreq{grid-column:2;grid-row:3;align-self:center;margin-top:24px;max-width:420px}}
 /* request a different wallpaper: goes to an Instagram chat (no server needed) */
 .wreq{max-width:560px;margin-top:28px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--sheet) 88%,transparent)}
 .wreq label{display:block;font-weight:700;font-size:17px}
@@ -316,6 +330,11 @@ footer.endfoot .fmap{margin-top:0}
 /* ---------- smaller pictures (press and hold one to see it big) ---------- */
 #chapters .chlead{--mh:min(50vh,440px);max-height:var(--mh);max-width:calc(var(--mh) * var(--ar,1.5))}
 @media (max-width:860px){#chapters .chlead{--mh:min(38vh,320px)}}
+/* laptop: a portrait lead photo keeps the rest of its chapter beside it, not in an empty strip below */
+@media (min-width:861px){#chapters .ch.port>div:last-child{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+  #chapters .ch.port figure{flex:0 0 auto}
+  #chapters .ch.port .chr{flex:1 1 200px;margin-top:0;--rh:clamp(96px,11vw,150px)}
+  #chapters .ch.port .chall{flex-basis:100%}}
 #chapters .chr{--rh:clamp(72px,9vw,120px)}
 @media (max-width:600px){#chapters .chr{--rh:72px}}
 #atlas .shot{max-height:min(48vh,460px)}
@@ -335,3 +354,136 @@ footer.endfoot .fmap{margin-top:0}
 .peek p{margin:0;color:#fff;font:700 16px/1.3 var(--font);text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 body.peeking{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.peek,.peek img{transition:none}.peek img{transform:none}}
+
+/* ---------- trip list (trip.js) ---------- */
+.trippill{position:fixed;z-index:45;right:max(16px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));min-height:48px;padding:0 8px 0 16px;border-radius:999px;border:0;
+  background:var(--ink);color:var(--bg);box-shadow:0 10px 28px -10px rgba(0,0,0,.55);gap:8px;transition:opacity .25s,transform .25s}
+.trippill:hover:not(:disabled){border-color:transparent}
+.trippill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.trippill b{min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--stamp);color:#fff;display:grid;place-items:center;font-size:14px}
+body:not(.past-hero) .trippill{opacity:0;transform:translateY(12px);pointer-events:none}
+.trippill.pop b{animation:trippop .45s ease-out}
+@keyframes trippop{40%{transform:scale(1.35)}}
+@media (max-width:640px){.trippill{bottom:calc(78px + env(safe-area-inset-bottom))}}
+.tripsave[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#lb .tripsave[aria-pressed=true]{background:#e9ece8;color:#101416;border-color:#e9ece8}
+.trip{border:0;padding:20px max(20px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));width:min(560px,100%);max-height:min(86vh,760px);
+  border-radius:14px;background:var(--sheet);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:auto;overscroll-behavior:contain}
+.trip::backdrop{background:rgba(10,14,16,.55)}
+@media (max-width:640px){.trip{margin:auto 0 0;width:100%;max-width:100%;border-radius:16px 16px 0 0}}
+.triptop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.triptop h2{margin:0;font-size:24px;line-height:1.2}
+#tripx{width:44px;padding:0;justify-content:center;font-size:24px;border-color:transparent;background:transparent}
+.tripsum{margin:4px 0 12px;color:var(--mute)}
+.tripnote{margin:0 0 8px}
+.triplist{margin-top:14px!important}
+.triplist{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:stop}
+.triplist li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;padding-bottom:12px;border-bottom:1px solid var(--line);counter-increment:stop}
+.tthumb{width:72px;height:72px;padding:0;border:0;border-radius:4px;overflow:hidden;position:relative}
+.tthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tthumb::after{content:counter(stop);position:absolute;left:4px;top:4px;min-width:22px;height:22px;border-radius:999px;background:rgba(10,14,16,.72);color:#fff;font-size:12px;display:grid;place-items:center}
+.triplist b{display:block;font-size:16px;line-height:1.3}
+.triplist span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.triplist p{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.triplist a{color:var(--ink);font-weight:600;font-size:15px}
+.quiet{background:transparent;border-color:transparent;color:var(--mute);padding:0 4px;font-weight:600}
+.triplist .quiet{min-height:36px;font-size:14px}
+.tripact{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.tripact .btn{text-decoration:none}
+.tripact #triproute{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tripnote{color:var(--mute);font-size:14px}
+.tripnote:empty{display:none}
+.tripfollow{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.tripfollow a{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){.trippill{transition:none}.trippill.pop b{animation:none}}
+
+/* ---------- Seasons collage (seasons.js) ----------
+   A big statement with photos scattered around it. --x/--y/--w place each photo on wide screens,
+   --px/--py/--pw on phones (all % of the stage, except --w which is vw). */
+.collage{padding-block:0;overflow:clip}
+.cl-stage{position:relative;max-width:1600px;margin:0 auto;height:clamp(780px,132vh,1180px)}
+.cl-say{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,58vw,940px);text-align:center}
+.cl-k{margin:0 0 18px;font:14px/1.4 var(--dot);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cl-k span[lang]{font-family:var(--font);font-weight:700;letter-spacing:.3em;margin-right:.6em;color:var(--ink)}
+.cl-say h2{margin:0;font-size:clamp(30px,4.3vw,66px);line-height:1.12;font-weight:800;letter-spacing:-.03em;text-wrap:balance;color:var(--ink)}
+.cl-say em{font:normal 400 1.04em/1 var(--dot);letter-spacing:-.02em;text-transform:uppercase;padding-inline:.04em}
+.s-spring{--sc:light-dark(#d23f78,#ff8fbb)}
+.s-summer{--sc:light-dark(#2f5ecb,#8eaaff)}
+.s-autumn{--sc:light-dark(#c4361b,#ff8462)}
+.s-winter{--sc:light-dark(#2d7fa6,#9fd7f2)}
+.cl-say em{color:var(--sc)}
+.cl-by{margin:22px auto 0;max-width:46ch;color:var(--mute);font-size:16px}
+.cl-follow{display:inline-block;margin-left:4px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.cl-ph{position:absolute;margin:0;left:var(--x);top:var(--y);width:var(--w);will-change:transform}
+.cl-ph button{display:block;width:100%;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:zoom-in;aspect-ratio:var(--ar);
+  background:var(--sheet);box-shadow:0 10px 30px -12px rgba(20,26,30,.45),0 2px 6px rgba(20,26,30,.12);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cl-ph button:hover{transform:scale(1.035)}
+.cl-ph button:active{transform:scale(.98)}
+.cl-ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.cl-ph img.in{opacity:1}
+.cl-ph figcaption{margin-top:8px;font:12px/1.3 var(--dot);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.cl-ph figcaption time{color:var(--stamp);margin-left:6px}
+@media (max-width:640px){
+  .cl-stage{height:320vw;max-height:none}
+  .cl-say{width:calc(100% - 8px)}
+  .cl-say h2{font-size:clamp(28px,8.4vw,38px)}
+  .cl-by{font-size:15px}
+  .cl-ph{left:var(--px);top:var(--py);width:var(--pw)}
+  .cl-ph figcaption{font-size:10.5px;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){.cl-ph{will-change:auto}.cl-ph button{transition:none}}
+
+/* ---------- Page colour follows the section on screen (seasons.js sets body[data-tone]) ----------
+   Each section's blurred photo now sits on a layer behind it that fades out at the top and
+   bottom, so one section melts into the next through this colour instead of a hard edge.
+   Colours are each photo's average, from tools/section_backgrounds.py. */
+body{--tint:light-dark(#f2eee6,#1a1f21);background-color:var(--tint);transition:background-color .9s ease}
+body[data-tone=atlas]{--tint:light-dark(rgb(239 251 255),rgb(65 71 73))}
+body[data-tone=chapters]{--tint:light-dark(rgb(255 205 170),rgb(76 52 35))}
+body[data-tone=mood]{--tint:light-dark(rgb(255 213 198),rgb(75 53 46))}
+body[data-tone=months]{--tint:light-dark(rgb(255 220 227),rgb(76 59 62))}
+body[data-tone=wallpapers]{--tint:light-dark(rgb(253 239 243),rgb(73 67 68))}
+body[data-tone=edits]{--tint:light-dark(rgb(255 207 201),rgb(76 53 50))}
+body[data-tone=about]{--tint:light-dark(rgb(251 226 227),rgb(74 62 63))}
+body[data-tone=foot]{--tint:var(--bg)}
+#atlas,#chapters,#months,#mood,#wallpapers,#edits,#about{position:relative;background:none;--fade:clamp(56px,9vw,140px)}
+:is(#atlas,#chapters,#months,#mood,#wallpapers,#edits,#about)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--bg) var(--sbg) center/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
+          mask-image:linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+
+/* ---------- Contour lines: a faint survey-map texture behind the whole page ----------
+   bg/contours.svg is made by tools/contours.py. It shows wherever a section's photo fades out,
+   in the collage and in the footer. It is added once the page has loaded (seasons.js sets
+   body.ready), so it never competes with the cover photo, and then fades in. */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--ink);opacity:0;transition:opacity 1.2s}
+body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.svg) 0 0/960px 960px repeat;mask:url(/scenery-of-japan/bg/contours.svg) 0 0/960px 960px repeat}
+@media (max-width:640px){body.ready::before{-webkit-mask-size:640px 640px;mask-size:640px 640px}}
+
+/* ---------- "Next in Japan" card, pinned bottom left (seasons.js) ---------- */
+.nextcard{position:fixed;z-index:44;left:max(16px,env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;max-width:min(330px,calc(100vw - 32px));border-radius:16px;background:var(--sheet);color:var(--ink);
+  box-shadow:0 12px 34px -14px rgba(20,26,30,.5),0 1px 3px rgba(20,26,30,.12);
+  opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.nextcard.on{opacity:1;transform:none;visibility:visible;transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.nc-go{display:flex;align-items:center;gap:12px;min-height:0;padding:8px 4px 8px 8px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:16px}
+.nc-go img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--line);flex:0 0 auto}
+.nc-t{display:flex;flex-direction:column;line-height:1.25}
+.nc-k{font:11px/1.3 var(--dot);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.nc-t b{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.nc-d{font-size:13px;color:var(--mute)}
+.nc-d .cd{font:15px/1 var(--dot);color:var(--stamp)}
+.nc-x{flex:0 0 auto;width:36px;height:36px;min-height:0;margin-right:6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}
+.nc-x:hover{background:var(--line);color:var(--ink)}
+.nc-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-width:640px){
+  .nextcard{bottom:calc(78px + env(safe-area-inset-bottom));border-radius:999px;max-width:calc(100vw - 180px)}
+  .nc-go{gap:8px;padding:5px 2px 5px 5px;border-radius:999px}
+  .nc-go img{width:38px;height:38px;border-radius:50%}
+  .nc-k{display:none}
+  .nc-t b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nc-d{font-size:12px;white-space:nowrap}
+  .nc-x{width:32px;height:32px;margin-right:4px}
+}
+@media (prefers-reduced-motion:reduce){.nextcard,.nextcard.on{transition:none}}
