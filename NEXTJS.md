@@ -5,7 +5,7 @@ so nothing here reaches visitors until the switch at the end.
 
 ## Where it stands
 
-**Done, ready to switch.** Next.js builds the whole site as plain static files (`out/`), at the same
+**Done and live since 20 Dec 2026.** Next.js builds the whole site as plain static files (`out/`), at the same
 address (`basePath` `/scenery-of-japan`, `trailingSlash`). Every part of the page is a React component,
 the old scripts are modules started by React, and the fonts load through `next/font/local`.
 It is up to date with `main` as of the seasons collage (Dec 2026).
@@ -24,10 +24,9 @@ npm run build        # writes the whole site to out/
 To look at it, serve `out/` so that it appears at `/scenery-of-japan/`, as on GitHub Pages.
 `npm run dev` runs it with live reloading while working on it.
 
-## Switching the live site over
+## Switching the live site over (done 20 Dec 2026)
 
-`.github/workflows/pages.yml` builds the site and publishes `out/` on every push to `main`. It does
-nothing until then. To switch:
+`.github/workflows/pages.yml` builds the site and publishes `out/` on every push to `main`. The switch was:
 
 1. In the repository's **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**
    (it is "Deploy from a branch" now).
