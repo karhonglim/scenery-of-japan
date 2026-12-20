@@ -83,7 +83,7 @@ Selling prints, presets, licensing, travel guides.
 - Season tabs give a light buzz on Android.
 
 ## Extras (Dec 2026)
-- Visit and Follow-tap counting, ready for GoatCounter (off until a site code is added).
+- Visit and Follow-tap counting with GoatCounter, on since Dec 2026: https://karhong.goatcounter.com
 - Share pages under p/ (159): link previews show the photo itself; slideshow links open on that photo, paused.
 - Japan by month: month chips (opens on this month), a swipeable strip, places where known.
 - Four phone wallpapers (one per season, 1179 x 2556) with a live lock-screen clock on the previews.
