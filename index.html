@@ -25,7 +25,7 @@
   <p class="tagline">Japan, season by season</p>
 </header>
 
-<main class="year" id="year" tabindex="-1" aria-label="Photos. Tap the right side or swipe for the next photo. Touch and hold to hide the text.">
+<main class="year" id="year" tabindex="-1" aria-label="Photos, playing as a slideshow. Tap the right side or swipe for the next photo. Touch and hold to pause and hide the text.">
   <!-- One <section> per photo, grouped by season in the order of the year.
        To add a photo: copy a <section>, then change data-season, both file names
        (the phone copy ends in -1080.jpg), the alt text and the caption.
@@ -59,7 +59,8 @@
 
 <button class="nav prev" type="button" aria-label="Previous photo"></button>
 <button class="nav next" type="button" aria-label="Next photo"></button>
-<p class="hint" aria-hidden="true">Tap or swipe · hold to hide text</p>
+<p class="hint" aria-hidden="true">Tap to skip · hold to pause</p>
+<button class="play" type="button" aria-label="Pause slideshow"></button>
 <p class="sr-only" aria-live="polite" id="live"></p>
 
 <nav class="seasons" aria-label="Seasons">

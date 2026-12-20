@@ -33,6 +33,12 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - Touch and hold (or hold the mouse) hides all text to see a photo clean.
 - Slimmer Follow button; after the last photo, an end card: "<next season> is coming — See each season in Japan as it arrives" with a big Follow button and "Start from spring".
 
+## Slideshow (20 Dec 2026)
+- Photos advance on their own every 5 s, like Instagram Stories; the current season's bar fills as each photo plays.
+- The end card stays 7 s, then the show starts again from spring.
+- Pauses while held, while the browser tab is hidden, and with the pause button (top right). Tapping or swiping skips ahead and restarts the timer.
+- Visitors who ask their device for reduced motion start paused.
+
 ## Open decisions
 - Custom domain
 - Whether to add an about or contact section

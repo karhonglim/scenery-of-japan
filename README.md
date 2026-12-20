@@ -8,6 +8,10 @@ Visitors swipe or tap (right side: next, left third: back) through every photo; 
 they're in, with a thin bar showing how far through that season they are.
 The site opens on the season it currently is in Japan.
 
+## Slideshow
+Photos advance on their own (5 s each; the end card 7 s, then back to spring).
+To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `year.js`.
+
 ## Adding a photo
 1. Put the photo in the season's folder, e.g. `photos/summer/4-fireworks.jpg`, and make a
    1080 px wide copy for phones next to it named `4-fireworks-1080.jpg` (JPEG quality ~74).

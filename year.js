@@ -10,7 +10,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastIndex = -1;
 
 tabs.forEach(t => {
-  t.insertAdjacentHTML('beforeend', '<span class="count"><i></i></span>');
+  t.insertAdjacentHTML('beforeend', '<span class="count"><i><b></b></i></span>');
   t.classList.toggle('off', !photos.some(s => s.dataset.season === t.dataset.season));
 });
 
@@ -62,7 +62,7 @@ year.addEventListener('scroll', update, { passive: true });
 // Touch and hold (or hold the mouse button) hides the text so the photo is clear.
 let holdTimer = 0, held = false;
 function holdStart(e) {
-  if (e.target.closest('a, .seasons, .follow, .again') || document.body.classList.contains('at-end')) return;
+  if (e.target.closest('a, .seasons, .follow, .again, .play') || document.body.classList.contains('at-end')) return;
   clearTimeout(holdTimer);
   holdTimer = setTimeout(() => { held = true; document.body.classList.add('clean'); }, 380);
 }
@@ -119,32 +119,47 @@ update();
 const tagline = document.querySelector('.tagline');
 year.addEventListener('scroll', () => { if (index() !== start) tagline.style.opacity = 0; }, { passive: true, once: false });
 
-// First visit only: once the first photo is showing, a gentle nudge and hint
-// so people know there is more to see.
-let hintTimers = [];
-function cancelHint() {
-  hintTimers.forEach(clearTimeout); hintTimers = [];
-  year.style.scrollSnapType = '';
-  document.querySelector('.hint').classList.remove('show');
-  try { localStorage.setItem('seen-hint', '1'); } catch (e) {}   // they've found their way around
+// ---- Slideshow: each photo plays for a few seconds, like Instagram Stories ----
+// Pauses while held, while the tab is hidden, or when the pause button is used.
+// Tapping or swiping just moves on and restarts the clock for that photo.
+const PHOTO_MS = 5000, END_MS = 7000;
+const playBtn = document.querySelector('.play');
+let paused = reduce;                 // people who ask for less motion start paused
+let elapsed = 0, shownIndex = -1, lastTick = performance.now();
+
+function setPaused(p) {
+  paused = p;
+  playBtn.classList.toggle('paused', p);
+  playBtn.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
 }
-['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, cancelHint, { passive: true, capture: true }));
+setPaused(paused);
+playBtn.addEventListener('click', e => { e.stopPropagation(); setPaused(!paused); });
+
+function ready(s) {                  // don't count time until the photo is actually showing
+  return s === endCard || !!s.querySelector('img.in');
+}
+function tick(now) {
+  const dt = Math.min(now - lastTick, 100); lastTick = now;
+  const i = index(), s = slides[i];
+  if (i !== shownIndex) { shownIndex = i; elapsed = 0; }
+  const running = !paused && !document.hidden && !document.body.classList.contains('clean') && ready(s);
+  if (running) elapsed += dt;
+  const limit = s === endCard ? END_MS : PHOTO_MS;
+  const bar = document.querySelector('.seasons a[aria-current] .count b');
+  if (bar) bar.style.setProperty('--p', Math.min(100, elapsed / limit * 100) + '%');
+  if (elapsed >= limit) { elapsed = 0; i + 1 < slides.length ? go(i + 1) : go(0, false); }   // after the end card, jump back to spring
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// First visit only: a short hint once the first photo is showing.
 function hintOnce() {
   try {
-    if (localStorage.getItem('seen-hint') || reduce) return;
-    hintTimers.push(setTimeout(() => {
-      if (index() !== start) return;
-      const hint = document.querySelector('.hint');
-      hint.classList.add('show');
-      // peek at the next photo, then settle back
-      const x = year.scrollLeft;
-      year.style.scrollSnapType = 'none';
-      year.scrollTo({ left: x + 70, behavior: 'smooth' });
-      hintTimers.push(setTimeout(() => year.scrollTo({ left: x, behavior: 'smooth' }), 650));
-      hintTimers.push(setTimeout(() => { year.style.scrollSnapType = ''; }, 1300));
-      hintTimers.push(setTimeout(() => hint.classList.remove('show'), 2200));
-      localStorage.setItem('seen-hint', '1');
-    }, 1200));
+    if (localStorage.getItem('seen-hint')) return;
+    localStorage.setItem('seen-hint', '1');
+    const hint = document.querySelector('.hint');
+    setTimeout(() => hint.classList.add('show'), 600);
+    setTimeout(() => hint.classList.remove('show'), 3400);
   } catch (e) {}
 }
 const firstImg = slides[start].querySelector('img');

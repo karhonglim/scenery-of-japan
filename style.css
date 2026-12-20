@@ -31,7 +31,8 @@ body{font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-
   padding:10px 0;text-shadow:0 1px 4px rgba(0,0,0,.7),0 0 12px rgba(0,0,0,.35)}
 .seasons a[aria-current]{color:#fff}
 .seasons a .count{display:block;height:2px;margin-top:6px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.seasons a .count i{position:absolute;top:0;bottom:0;background:#fff;transition:left .25s,width .25s}
+.seasons a .count i{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.45);transition:left .25s,width .25s}
+.seasons a .count b{position:absolute;left:0;top:0;bottom:0;width:var(--p,100%);background:#fff}
 .seasons a:not([aria-current]) .count{visibility:hidden}
 .seasons a.off{display:none}
 
@@ -108,3 +109,14 @@ body.clean .slide::after{opacity:0}
   text-decoration:underline;text-underline-offset:4px;padding:10px;cursor:pointer}
 body.at-end .seasons,body.at-end .follow,body.at-end .nav.next{opacity:0;pointer-events:none}
 @media (min-width:800px){.slide.end .end-title{font-size:44px}}
+
+/* slideshow pause / play button, top right */
+.play{position:fixed;z-index:3;top:max(14px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border:0;border-radius:50%;
+  background:rgba(0,0,0,.28);cursor:pointer;transition:opacity .25s}
+.play::before,.play::after{content:"";position:absolute;top:15px;height:14px;background:#fff;border-radius:1px}
+.play::before{left:16px;width:4px}.play::after{left:24px;width:4px}
+.play.paused::before{left:17px;width:0;height:0;background:none;border-radius:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
+.play.paused::after{display:none}
+body.clean .play{opacity:0;pointer-events:none}
+@media (min-width:800px){.play{top:30px;right:40px}}
+@media (max-height:500px) and (orientation:landscape){.play{top:6px}}
