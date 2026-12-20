@@ -8,6 +8,11 @@
 <meta name="goatcounter" content="karhong">
 <script>/* AVIF photos are about a fifth smaller; browsers that cannot show them get the JPEGs */
 window.avifOk=new Promise(r=>{const i=new Image();i.onload=()=>r(i.width===2);i.onerror=()=>r(false);i.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALW1kYXQSAAoIGAA2iAhoNCAyFxlHh4Yhh5555oAAAJBAyRjbu51tkhGY'});</script>
+<script>/* start the opening cover photo now instead of waiting for year.js. It opens on the season it is in Japan,
+   so these must name the first photo of each season in the slideshow below (README: "Fonts and loading speed") */
+(()=>{if(/^#s-/.test(location.hash))return;const s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()],
+  f={spring:'spring/1-skytree-sakura',summer:'summer/1-doctor-yellow-rain',autumn:'autumn/1-moon-tokyo-tower',winter:'winter/1-enoden-dusk'}[s];
+  for(const[m,v]of[['(max-width: 799px)','-1080'],['(min-width: 800px)','']]){const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.media=m;l.href='photos/'+f+v+'.avif';l.fetchPriority='high';document.head.appendChild(l)}})();</script>
 <meta name="description" content="Japan, season by season: sakura, summer fireworks, autumn moons and winter snow. Photography by @lim.karhong.">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -479,7 +484,7 @@ html:has(#lb[open]){overflow:hidden}
   <div class="wrap">
     <h2 id="wph">Phone wallpapers</h2>
     <p class="lead">One for each season, free for your phone. Tap to save.</p>
-    <div class="wgrid"><a class="wall" href="wallpapers/spring-skytree-sakura.jpg" download="lim-karhong-spring-skytree-sakura.jpg" data-wall="spring-skytree-sakura"><span class="wscreen"><img src="wallpapers/spring-skytree-sakura-preview.jpg" alt="Tokyo Skytree framed by pink cherry blossom" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Spring</span></a><a class="wall" href="wallpapers/summer-torii-in-the-waves.jpg" download="lim-karhong-summer-torii-in-the-waves.jpg" data-wall="summer-torii-in-the-waves"><span class="wscreen"><img src="wallpapers/summer-torii-in-the-waves-preview.jpg" alt="A stone torii standing in rough, misty sea" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Summer</span></a><a class="wall" href="wallpapers/autumn-moon-tokyo-tower.jpg" download="lim-karhong-autumn-moon-tokyo-tower.jpg" data-wall="autumn-moon-tokyo-tower"><span class="wscreen"><img src="wallpapers/autumn-moon-tokyo-tower-preview.jpg" alt="A full moon resting on the tip of Tokyo Tower" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Autumn</span></a><a class="wall" href="wallpapers/winter-torii-snowfall.jpg" download="lim-karhong-winter-torii-snowfall.jpg" data-wall="winter-torii-snowfall"><span class="wscreen"><img src="wallpapers/winter-torii-snowfall-preview.jpg" alt="A red torii gate in heavy snowfall" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Winter</span></a></div>
+    <div class="wgrid"><a class="wall" href="wallpapers/spring-skytree-sakura.jpg" download="lim-karhong-spring-skytree-sakura.jpg" data-wall="spring-skytree-sakura"><span class="wscreen"><img data-near="wallpapers/spring-skytree-sakura-preview.jpg" alt="Tokyo Skytree framed by pink cherry blossom" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Spring</span></a><a class="wall" href="wallpapers/summer-torii-in-the-waves.jpg" download="lim-karhong-summer-torii-in-the-waves.jpg" data-wall="summer-torii-in-the-waves"><span class="wscreen"><img data-near="wallpapers/summer-torii-in-the-waves-preview.jpg" alt="A stone torii standing in rough, misty sea" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Summer</span></a><a class="wall" href="wallpapers/autumn-moon-tokyo-tower.jpg" download="lim-karhong-autumn-moon-tokyo-tower.jpg" data-wall="autumn-moon-tokyo-tower"><span class="wscreen"><img data-near="wallpapers/autumn-moon-tokyo-tower-preview.jpg" alt="A full moon resting on the tip of Tokyo Tower" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Autumn</span></a><a class="wall" href="wallpapers/winter-torii-snowfall.jpg" download="lim-karhong-winter-torii-snowfall.jpg" data-wall="winter-torii-snowfall"><span class="wscreen"><img data-near="wallpapers/winter-torii-snowfall-preview.jpg" alt="A red torii gate in heavy snowfall" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Winter</span></a></div>
     <p class="wnote">For personal use, please.</p>
     <form class="wreq" id="wreq" novalidate>
       <label for="wreqt">Want a different photo?</label>
@@ -1035,7 +1040,9 @@ const flOf=p=>{const v=+(p.fl35||p.fl);return v>0?Math.round(v):null};
 const ORD={hue:'by colour',time:'by time',fl:'by focal length'};
 /* the grid shows 150 tiles at a time and adds more as you scroll */
 let PAGE=150;let gl=[],shown=0;
-const tileHtml=p=>`<button type="button" data-id="${esc(p.id)}" class="${p.id===sel?'sel':''}" style="${tile(p.ar)}" aria-label="${esc(label(p))}"><img src="${esc(p.turl||p.url)}"${p.murl?` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 50vw, 300px"`:''} alt="" loading="lazy" decoding="async" style="background:${esc(p.sw)}"><i style="background:${esc(p.sw)}"></i>${order==='fl'&&flOf(p)?`<b class="fl">${flOf(p)} mm</b>`:''}${p.fav&&!pub?'<b class="star" aria-hidden="true">★</b>':''}</button>`;
+/* tiles load as they come near the screen (gridIO), so the ones in view never queue behind the rest.
+   Phone tiles are half the screen wide; sizes says 34vw so 3x phones take the 400 px thumbnail (still about 2x sharp) instead of the 800 px copy */
+const tileHtml=p=>`<button type="button" data-id="${esc(p.id)}" class="${p.id===sel?'sel':''}" style="${tile(p.ar)}" aria-label="${esc(label(p))}"><img data-src="${esc(p.turl||p.url)}"${p.murl?` data-srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 34vw, 300px"`:''} alt="" decoding="async" style="background:${esc(p.sw)}"><i style="background:${esc(p.sw)}"></i>${order==='fl'&&flOf(p)?`<b class="fl">${flOf(p)} mm</b>`:''}${p.fav&&!pub?'<b class="star" aria-hidden="true">★</b>':''}</button>`;
 /* ---------- search by place ---------- */
 const PSUG=['Tokyo','Fuji','Kyoto','Nikko','Kanazawa','Hokkaido','Toyama','Kumamoto','Hiroshima','Kamakura','Kawagoe','Nagano','Ibaraki','Kobe','Miyajima'];
 /* the chips are built once; later only their pressed state changes, so a tap never lands on a button that was just replaced */
@@ -1077,9 +1084,11 @@ function drawGrid(){
   gl=gridList();shown=Math.min(Math.max(shown,PAGE),gl.length);$('order').textContent='Order: '+(ORD[order]||ORD.hue);
   const top=order==='fl'?Object.entries(gl.reduce((m,p)=>{const v=flOf(p);if(v)m[v]=(m[v]||0)+1;return m},{})).sort((x,y)=>y[1]-x[1])[0]:null;
   $('gcount').textContent=`${nf(gl.length)} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':' · '+(mood==='fav'?'Favourites':MOOD[mood].n))+(pq?' · '+pqRaw:'');
-  $('grid').innerHTML=gl.length?gl.slice(0,shown).map(tileHtml).join(''):`<p class="empty">No photos ${pq?'from '+esc(pqRaw)+(mood==='all'?'':' in this mood'):'in this mood'}.</p>`;moreBtn();shownOk();
+  $('grid').innerHTML=gl.length?gl.slice(0,shown).map(tileHtml).join(''):`<p class="empty">No photos ${pq?'from '+esc(pqRaw)+(mood==='all'?'':' in this mood'):'in this mood'}.</p>`;moreBtn();shownOk();watchGrid();
 }
-function more(){if(shown>=gl.length)return;$('grid').insertAdjacentHTML('beforeend',gl.slice(shown,shown+PAGE).map(tileHtml).join(''));shown=Math.min(shown+PAGE,gl.length);moreBtn();shownOk()}
+function more(){if(shown>=gl.length)return;$('grid').insertAdjacentHTML('beforeend',gl.slice(shown,shown+PAGE).map(tileHtml).join(''));shown=Math.min(shown+PAGE,gl.length);moreBtn();shownOk();watchGrid()}
+const gridIO=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const im=e.target;gridIO.unobserve(im);if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src}},{rootMargin:'250px 0px'});
+function watchGrid(){for(const im of $('grid').querySelectorAll('img[data-src]:not([src])'))gridIO.observe(im)}
 function moreBtn(){const left=gl.length-shown;$('more').hidden=left<=0;$('more').textContent=`Show ${nf(Math.min(PAGE,left))} more · ${nf(left)} left`}
 $('more').onclick=more;
 /* the published page has more below the grid, so it grows only when asked (Show more) */
@@ -1091,11 +1100,18 @@ const shownOk=()=>requestAnimationFrame(()=>{for(const im of $('grid').querySele
 /* ---------- full-screen photo ---------- */
 const lb=$('lb');let lbL=[],lbX=null,lbSwiped=false;
 function openLb(id,list){lbL=(list&&list.some(p=>p.id===id)?list:byTime()).map(p=>p.id);if(sel!==id)select(id);if(!lb.open)lb.showModal();drawLb()}
+/* after the photo on screen: the 800 px copies of its neighbours first (quick), then their full photos */
+function lbAhead(id){const i=lbL.indexOf(id),ns=[1,-1].map(d=>photos.find(q=>q.id===lbL[i+d])).filter(n=>n&&!n.sample&&n.full);
+  const load=u=>new Promise(ok=>{const im=new Image();im.onload=im.onerror=ok;im.src=u});
+  (async()=>{for(const n of ns)if(n.murl)await load(n.murl);for(const n of ns){if(sel!==id)return;await load(n.full)}})()}
 function lbStep(d){const i=lbL.indexOf(sel),id=lbL[i+d];if(i>=0&&id)select(id)}
 function drawLb(){const p=cur();if(!p)return lb.close();const i=lbL.indexOf(p.id);
-  const f=$('lbf'),im=$('lbimg');f.style.setProperty('--ar',String(p.ar||1.5));f.style.backgroundImage=`url("${p.turl||p.url}")`;
+  const f=$('lbf'),im=$('lbimg');f.style.setProperty('--ar',String(p.ar||1.5));f.style.backgroundImage=(p.murl?`url("${p.murl}"),`:'')+`url("${p.turl||p.url}")`;
+  /* the thumbnail and then the 800 px copy show at once underneath; the full photo fades in over them,
+     and only once it has arrived do the next and previous photos start loading, so they never slow it down */
   if(im.dataset.id!==p.id){im.dataset.id=p.id;im.classList.remove('ok');im.removeAttribute('src');
-    (p.sample?Promise.resolve(p.url):fullUrl(p)).then(u=>{if(sel===p.id&&u&&lb.open)im.src=u})}
+    (p.sample?Promise.resolve(p.url):fullUrl(p)).then(u=>{if(sel!==p.id||!u||!lb.open)return;im.src=u;
+      const next=()=>{if(im.dataset.id===p.id)lbAhead(p.id)};if(im.complete&&im.naturalWidth)next();else{im.addEventListener('load',next,{once:true});im.addEventListener('error',next,{once:true})}})}
   im.alt=label(p);
   const sp=$('lbstamp');if(p.time!=null&&!p.timeGuess){const d=new Date(p.time);sp.textContent="'"+String(d.getFullYear()).slice(2)+' '+(d.getMonth()+1)+' '+d.getDate();sp.hidden=false}else sp.hidden=true;
   $('lbn').textContent=i>=0?`${nf(i+1)} / ${nf(lbL.length)}`:'';
@@ -1107,7 +1123,6 @@ function drawLb(){const p=cur();if(!p)return lb.close();const i=lbL.indexOf(p.id
   $('lbcopy').hidden=!pub||!(navigator.share||navigator.clipboard);if(navigator.share)$('lbcopy').textContent='Share';
   const fv=$('lbfav');fv.hidden=!!p.sample;fv.setAttribute('aria-pressed',String(!!p.fav));fv.textContent=p.fav?'★ Favourite':'☆ Favourite';
   $('lbp').disabled=i<=0;$('lbq').disabled=i<0||i>=lbL.length-1;
-  for(const d of[-1,1]){const n=photos.find(q=>q.id===lbL[i+d]);if(n&&!n.sample)fullUrl(n).then(u=>{if(u&&n.full)new Image().src=u})}
   try{history.replaceState(null,'','#photo-'+p.id)}catch(e){}
 }
 $('lbimg').addEventListener('load',e=>e.target.classList.add('ok'));

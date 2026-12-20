@@ -313,6 +313,8 @@ function setup() {
   }
   build();
 
+  let stripNear = false;
+  const fillStrip = () => $('mstrip').querySelectorAll('img[data-src]:not([src])').forEach(im => { im.src = im.dataset.src; });
   function show(m, user) {
     const list = byMonth[m];
     pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
@@ -329,12 +331,15 @@ function setup() {
     const strip = $('mstrip');
     strip.innerHTML = list.map(p => {
       const ar = Math.min(Math.max(p.ar || 1.5, 0.6), 1.8);
-      return `<button type="button" data-id="${esc(p.id)}" style="aspect-ratio:${ar.toFixed(3)};background:${esc(p.sw || '#ccc')}" aria-label="Open ${esc(label(p))}"><img src="${esc(p.murl || p.turl)}" alt="${esc(label(p))}" loading="lazy" decoding="async"></button>`;
+      return `<button type="button" data-id="${esc(p.id)}" style="aspect-ratio:${ar.toFixed(3)};background:${esc(p.sw || '#ccc')}" aria-label="Open ${esc(label(p))}"><img data-src="${esc(p.murl || p.turl)}" alt="${esc(label(p))}" loading="lazy" decoding="async"></button>`;
     }).join('');
     strip.scrollLeft = 0;
+    if (stripNear) fillStrip();
     if (user) { navigator.vibrate?.(8); window.track('month-' + MONTHS[m].toLowerCase()); }
   }
   pick.addEventListener('click', e => { const b = e.target.closest('button:not(:disabled)'); if (b) show(+b.dataset.m, true); });
+  // the strip's photos wait until the visitor comes near this section, so they never slow down the grid above it
+  new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { stripNear = true; fillStrip(); } }, { rootMargin: '300px 0px' }).observe($('mstrip'));
   $('mstrip').addEventListener('click', e => {
     const b = e.target.closest('button[data-id]');
     if (!b) return;
@@ -356,3 +361,15 @@ function setup() {
 }
 if (window.atlasData) setup(); else addEventListener('atlas-ready', setup, { once: true });
 })();
+
+// ---- Images marked data-near load only when within about a screen of view ----
+// (the browser's own lazy loading reaches up to 2,500 px ahead on slow connections,
+// which made far-down photos compete with the ones on screen)
+{
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    // a sideways row (the wallpapers) loads together, so swiping never shows an empty frame
+    for (const im of (e.target.closest('.wgrid') || e.target.parentNode).querySelectorAll('img[data-near]:not([src])')) { io.unobserve(im); im.src = im.dataset.near; }
+  }), { rootMargin: '400px 0px' });
+  document.querySelectorAll('img[data-near]').forEach(im => io.observe(im));
+}

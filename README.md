@@ -99,3 +99,9 @@ When the map is zoomed in past `THS` (map units per screen pixel, in `index.html
 The two fonts (M PLUS 2 and DotGothic16) are served from `fonts/`: Latin letters only, since the page has no Japanese text, and one M PLUS 2 file covers every weight. Their licences are in `fonts/OFL-*.txt`. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
 
 Other loading choices: the slideshow loads the photo on screen first and its neighbours once it arrives; the map viewer and chapter photos give phones the 800 px copy instead of the 1600 px one; the photo-details reader (`exifr`) loads only in the atlas tool when photos are added.
+
+Photo loading, in order of what the visitor sees:
+- **Cover:** a small script at the top of `<head>` starts the opening cover photo before anything else. It opens on the season it is in Japan, so its list must name the first photo of each season in the slideshow (`spring/1-skytree-sakura`, `summer/1-doctor-yellow-rain`, `autumn/1-moon-tokyo-tower`, `winter/1-enoden-dusk`). If you change the first photo of a season, change it there too.
+- **Grid:** tiles load as they come within 250 px of the screen (`gridIO`), and phones take the 400 px thumbnails.
+- **Full screen:** the 800 px copy shows at once under the full photo; the next and previous photos load only after the one on screen has arrived (`lbAhead`).
+- **Month strip and wallpapers:** their photos wait until the visitor is near (the month strip's observer, and `img[data-near]` in `extras.js`), because the browser's own lazy loading reaches up to 2,500 px ahead on slow connections.

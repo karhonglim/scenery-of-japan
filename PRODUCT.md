@@ -142,3 +142,7 @@ Selling prints, presets, licensing, travel guides.
 - Zoom the map in far enough (about three taps of + on a phone, two on a laptop) and the pins turn into small prints of the photos, each in its own shape. Nearby photos share one print with a count badge; tap the badge to zoom in, tap a print to open that photo. The open photo is a larger print with a dark border and its place name.
 - Prints use the 400 px thumbnails, which load only when a print first appears, and are kept while the map moves so they never flicker.
 - The map hint now says that zooming in shows the photos.
+
+## Photos load sooner (21 Dec 2026)
+
+Measured on a slow phone connection, photos now arrive in this order: what is on screen first, the rest after. The cover photo starts with the page instead of after the scripts; the grid loads only the tiles near the screen and uses thumbnails on phones (it was loading 34 large copies at once); full-screen photos show the 800 px copy at once and no longer share the connection with their neighbours; the month strip and wallpapers wait until the visitor gets near them.
