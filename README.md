@@ -1,5 +1,13 @@
 # lim.karhong — site
 
+One page in two parts:
+1. **Slideshow** (top, full screen): a few favourite photos per season, playing on their own.
+2. **Photo atlas** (scroll down): every photo pinned on a map of Japan, with trip replay,
+   the trip in chapters, and colour and mood. Its photos live in `gallery/`.
+
+The page's code is in `index.html`. The slideshow's own files are `style.css`, `year.js` and `photos/`.
+The atlas code comes from the ichigo-ichie atlas project and is embedded in `index.html`.
+
 Open `index.html` in a browser to see it. There is nothing to install.
 
 ## How it's organised
@@ -27,3 +35,8 @@ After the last photo there is an end card asking visitors to follow; it names th
 Keep it as the last `<section>` inside `<main>`.
 
 Portrait (3:4 or taller) looks best on phones. Export at about 2000–2400 px on the long edge, JPEG quality ~80.
+
+## Updating the atlas photos
+In the photo atlas on claude.ai, star favourites, click **Publish favourites**, then **Export zip**.
+Unzip it here so the new `gallery/` folder replaces the old one (keep `index.html` as it is), then commit and push.
+The atlas's own cover photo isn't shown on this page; the slideshow takes its place.

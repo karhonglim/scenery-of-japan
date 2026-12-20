@@ -39,6 +39,13 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - Pauses while held, while the browser tab is hidden, and with the pause button (top right). Tapping or swiping skips ahead and restarts the timer.
 - Visitors who ask their device for reduced motion start paused.
 
+## Combined with the photo atlas (20 Dec 2026)
+- The slideshow is the landing screen; scrolling down (or the "Map ↓" link) goes to the photo atlas from the ichigo-ichie project:
+  the map with trip replay first, then the trip chapters, then colour and mood.
+- The atlas's cover is replaced by the slideshow. The slideshow pauses and stops loading photos while scrolled away.
+- Atlas photos: 146, but only 13 have a location, so the map shows few pins. Placing more photos in the atlas tool fills the map.
+- The ichigo-ichie site still exists separately at its own address.
+
 ## Open decisions
 - Custom domain
 - Whether to add an about or contact section

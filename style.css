@@ -1,122 +1,142 @@
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#111;color:#fff;overflow:hidden}
-body{font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-.name,.cap{font-family:Georgia,"Times New Roman",serif;font-weight:400}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* The slideshow sits in #hero at the top of the page; the photo atlas follows below. */
+#hero{position:relative;height:100vh;height:100svh;min-height:420px;overflow:hidden;background:#111;color:#fff;
+  font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent;isolation:isolate}
+#hero *{box-sizing:border-box;margin:0;padding:0}
+#hero h1{font-size:20px;letter-spacing:0;color:inherit}
+#hero button{font:inherit;color:inherit;box-shadow:none;min-height:0}
+/* the atlas's own cover header is replaced by the slideshow */
+body > header.band{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#hero .name,#hero .cap{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+#hero .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* the photos: a horizontal row of full-screen slides */
-.year{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;outline:none;
+#hero .year{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;outline:none;
   scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.year::-webkit-scrollbar{display:none}
-.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden;background:var(--c,#222)}
-.slide picture,.slide img{position:absolute;inset:0;width:100%;height:100%}
-.slide img{object-fit:cover;opacity:0;transition:opacity .5s}
-.slide img.in{opacity:1}
-.slide img:not([src]){visibility:hidden}
-.slide::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .3s;
+#hero .year::-webkit-scrollbar{display:none}
+#hero .slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden;background:var(--c,#222)}
+#hero .slide picture,#hero .slide img{position:absolute;inset:0;width:100%;height:100%}
+#hero .slide img{object-fit:cover;opacity:0;transition:opacity .5s}
+#hero .slide img.in{opacity:1}
+#hero .slide img:not([src]){visibility:hidden}
+#hero .slide::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .3s;
   background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 20%,transparent 62%,rgba(0,0,0,.4) 76%,rgba(0,0,0,.7))}
 
 /* text: the name at the top, one caption per photo */
-.top{position:fixed;z-index:2;top:max(20px,env(safe-area-inset-top));left:22px;right:22px;pointer-events:none;
+#hero .top{position:absolute;z-index:2;top:max(20px,env(safe-area-inset-top));left:22px;right:22px;pointer-events:none;
   text-shadow:0 1px 6px rgba(0,0,0,.4)}
-.name{font-size:20px;line-height:1.2}
-.tagline{font-size:13px;opacity:.85;margin-top:2px;transition:opacity .8s}
-.cap{position:absolute;z-index:1;left:22px;right:22px;bottom:calc(132px + env(safe-area-inset-bottom));
+#hero .name{font-size:20px;line-height:1.2}
+#hero .tagline{font-size:13px;opacity:.85;margin-top:2px;transition:opacity .8s}
+#hero .cap{position:absolute;z-index:1;left:22px;right:22px;bottom:calc(132px + env(safe-area-inset-bottom));
   font-size:clamp(24px,6.6vw,34px);line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 
 /* season row with a bar showing position within the season */
-.seasons{position:fixed;z-index:2;left:22px;right:22px;bottom:calc(70px + env(safe-area-inset-bottom));
+#hero .seasons{position:absolute;z-index:2;left:22px;right:22px;bottom:calc(70px + env(safe-area-inset-bottom));
   display:flex;justify-content:space-between;align-items:baseline}
-.seasons a{color:rgba(255,255,255,.72);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.02em;
+#hero .seasons a{color:rgba(255,255,255,.72);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.02em;
   padding:10px 0;text-shadow:0 1px 4px rgba(0,0,0,.7),0 0 12px rgba(0,0,0,.35)}
-.seasons a[aria-current]{color:#fff}
-.seasons a .count{display:block;height:2px;margin-top:6px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.seasons a .count i{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.45);transition:left .25s,width .25s}
-.seasons a .count b{position:absolute;left:0;top:0;bottom:0;width:var(--p,100%);background:#fff}
-.seasons a:not([aria-current]) .count{visibility:hidden}
-.seasons a.off{display:none}
+#hero .seasons a[aria-current]{color:#fff}
+#hero .seasons a .count{display:block;height:2px;margin-top:6px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+#hero .seasons a .count i{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.45);transition:left .25s,width .25s}
+#hero .seasons a .count b{position:absolute;left:0;top:0;bottom:0;width:var(--p,100%);background:#fff}
+#hero .seasons a:not([aria-current]) .count{visibility:hidden}
+#hero .seasons a.off{display:none}
 
-.follow{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));
+#hero .follow{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.94);color:#111;text-decoration:none;text-align:center;font-weight:600;font-size:14px;
   border-radius:999px;padding:11px 22px;white-space:nowrap;box-shadow:0 2px 14px rgba(0,0,0,.25);transition:opacity .3s}
-.follow:active{transform:translateX(-50%) scale(.97)}
+#hero .follow:active{transform:translateX(-50%) scale(.97)}
 
 /* tap zones: left third goes back, the rest goes forward (like Instagram Stories) */
-.nav{position:fixed;z-index:1;top:0;bottom:calc(140px + env(safe-area-inset-bottom));background:none;border:0;cursor:pointer;color:#fff;pointer-events:none}
+#hero .nav{position:absolute;z-index:1;top:0;bottom:calc(140px + env(safe-area-inset-bottom));background:none;border:0;cursor:pointer;color:#fff;pointer-events:none}
 /* on touch screens taps go to the photo itself so swiping still works; mouse users get real buttons */
-@media (hover:hover) and (pointer:fine){.nav{pointer-events:auto}}
-.prev{left:0;width:33%;cursor:w-resize}
-.next{right:0;width:67%;cursor:e-resize}
+@media (hover:hover) and (pointer:fine){#hero .nav{pointer-events:auto}}
+#hero .prev{left:0;width:33%;cursor:w-resize}
+#hero .next{right:0;width:67%;cursor:e-resize}
 
 /* first-visit hint */
-.hint{position:fixed;z-index:2;right:22px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;
+#hero .hint{position:absolute;z-index:2;right:22px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;
   background:rgba(0,0,0,.45);padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .4s}
-.hint.show{opacity:1}
+#hero .hint.show{opacity:1}
 
 /* clear keyboard focus over busy photos */
-a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px rgba(0,0,0,.5)}
-.nav:focus-visible{outline-offset:-6px}
+#hero a:focus-visible,#hero button:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px rgba(0,0,0,.5)}
+#hero .nav:focus-visible{outline-offset:-6px}
 
 /* wide screens: whole photo with a soft blurred fill, visible arrows */
 @media (min-width:800px){
-  .top{left:48px;top:36px}.name{font-size:24px}
-  .cap{left:48px;right:auto;max-width:40vw;bottom:110px;font-size:36px}
-  .seasons{left:auto;right:48px;bottom:44px;width:380px}
-  .follow{left:48px;transform:none;bottom:40px;padding:12px 26px}
-  .follow:active{transform:scale(.97)}
-  .slide::before{content:"";position:absolute;inset:-40px;background:var(--photo) center/cover;filter:blur(30px) brightness(.55)}
-  .slide img{object-fit:contain;object-position:center!important}
-  .nav{bottom:0}
-  .nav::after{content:"";position:absolute;top:50%;width:14px;height:14px;border:solid #fff;border-width:0 2px 2px 0;opacity:0;transition:opacity .2s;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
-  .prev::after{left:40px;transform:translateY(-50%) rotate(135deg)}
-  .next::after{right:40px;transform:translateY(-50%) rotate(-45deg)}
-  .nav:hover::after,.nav:focus-visible::after{opacity:.9}
+  #hero .top{left:48px;top:36px}#hero .name{font-size:24px}
+  #hero .cap{left:48px;right:auto;max-width:40vw;bottom:110px;font-size:36px}
+  #hero .seasons{left:auto;right:48px;bottom:44px;width:380px}
+  #hero .follow{left:48px;transform:none;bottom:40px;padding:12px 26px}
+  #hero .follow:active{transform:scale(.97)}
+  #hero .slide::before{content:"";position:absolute;inset:-40px;background:var(--photo) center/cover;filter:blur(30px) brightness(.55)}
+  #hero .slide img{object-fit:contain;object-position:center!important}
+  #hero .nav{bottom:0}
+  #hero .nav::after{content:"";position:absolute;top:50%;width:14px;height:14px;border:solid #fff;border-width:0 2px 2px 0;opacity:0;transition:opacity .2s;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+  #hero .prev::after{left:40px;transform:translateY(-50%) rotate(135deg)}
+  #hero .next::after{right:40px;transform:translateY(-50%) rotate(-45deg)}
+  #hero .nav:hover::after,#hero .nav:focus-visible::after{opacity:.9}
 }
 
 /* phones held sideways: everything in a slim band at the bottom */
 @media (max-height:500px) and (orientation:landscape){
-  .tagline{display:none}
-  .top{top:12px}.name{font-size:16px}
-  .cap{bottom:58px;font-size:20px;right:50%}
-  .seasons{left:auto;right:22px;width:46%;bottom:50px}
-  .seasons a{font-size:12px;padding:6px 0}
-  .follow{left:auto;right:22px;transform:none;bottom:10px;padding:8px 18px;font-size:13px}
-  .slide::after{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 18%,transparent 66%,rgba(0,0,0,.6))}
-  .nav{bottom:110px}
+  #hero .tagline{display:none}
+  #hero .top{top:12px}#hero .name{font-size:16px}
+  #hero .cap{bottom:58px;font-size:20px;right:50%}
+  #hero .seasons{left:auto;right:22px;width:46%;bottom:50px}
+  #hero .seasons a{font-size:12px;padding:6px 0}
+  #hero .follow{left:auto;right:22px;transform:none;bottom:10px;padding:8px 18px;font-size:13px}
+  #hero .slide::after{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 18%,transparent 66%,rgba(0,0,0,.6))}
+  #hero .nav{bottom:110px}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .slide img{transition:none}
+  #hero .slide img{transition:none}
 }
 
 /* touch and hold (or hold the mouse down): hide everything but the photo */
-.slide img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.top,.cap,.seasons,.follow,.hint{transition:opacity .25s}
-body.clean .top,body.clean .cap,body.clean .seasons,body.clean .follow,body.clean .hint{opacity:0;pointer-events:none}
-body.clean .slide::after{opacity:0}
+#hero .slide img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#hero .top,#hero .cap,#hero .seasons,#hero .follow,#hero .hint{transition:opacity .25s}
+body.clean #hero .top,body.clean #hero .cap,body.clean #hero .seasons,body.clean #hero .follow,body.clean #hero .hint{opacity:0;pointer-events:none}
+body.clean #hero .slide::after{opacity:0}
 
 /* end card: one clear reason to follow */
-.slide.end{display:flex;align-items:center;justify-content:center;background:#111 center/cover}
-.slide.end::before{content:"";position:absolute;inset:0;background:inherit;filter:blur(18px) brightness(.32);transform:scale(1.1)}
-.slide.end::after{display:none}
-.end-in{position:relative;z-index:1;text-align:center;padding:0 32px;max-width:460px}
-.end-kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
-.end-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,7.6vw,40px);line-height:1.15;margin:14px 0 28px}
-.end-follow{display:inline-block;background:#fff;color:#111;text-decoration:none;font-weight:600;font-size:16px;
+#hero .slide.end{display:flex;align-items:center;justify-content:center;background:#111 center/cover}
+#hero .slide.end::before{content:"";position:absolute;inset:0;background:inherit;filter:blur(18px) brightness(.32);transform:scale(1.1)}
+#hero .slide.end::after{display:none}
+#hero .end-in{position:relative;z-index:1;text-align:center;padding:0 32px;max-width:460px}
+#hero .end-kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+#hero .end-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,7.6vw,40px);line-height:1.15;margin:14px 0 28px}
+#hero .end-follow{display:inline-block;background:#fff;color:#111;text-decoration:none;font-weight:600;font-size:16px;
   border-radius:999px;padding:15px 30px;box-shadow:0 2px 18px rgba(0,0,0,.3)}
-.end-follow:active{transform:scale(.97)}
-.again{display:block;margin:22px auto 0;background:none;border:0;color:#fff;opacity:.75;font:600 14px/1 inherit;font-family:inherit;
+#hero .end-follow:active{transform:scale(.97)}
+#hero .again{display:block;margin:22px auto 0;background:none;border:0;color:#fff;opacity:.75;font:600 14px/1 inherit;font-family:inherit;
   text-decoration:underline;text-underline-offset:4px;padding:10px;cursor:pointer}
-body.at-end .seasons,body.at-end .follow,body.at-end .nav.next{opacity:0;pointer-events:none}
-@media (min-width:800px){.slide.end .end-title{font-size:44px}}
+body.at-end #hero .seasons,body.at-end #hero .follow,body.at-end #hero .nav.next{opacity:0;pointer-events:none}
+@media (min-width:800px){#hero .slide.end .end-title{font-size:44px}}
 
 /* slideshow pause / play button, top right */
-.play{position:fixed;z-index:3;top:max(14px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border:0;border-radius:50%;
+#hero .play{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border:0;border-radius:50%;
   background:rgba(0,0,0,.28);cursor:pointer;transition:opacity .25s}
-.play::before,.play::after{content:"";position:absolute;top:15px;height:14px;background:#fff;border-radius:1px}
-.play::before{left:16px;width:4px}.play::after{left:24px;width:4px}
-.play.paused::before{left:17px;width:0;height:0;background:none;border-radius:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
-.play.paused::after{display:none}
-body.clean .play{opacity:0;pointer-events:none}
-@media (min-width:800px){.play{top:30px;right:40px}}
-@media (max-height:500px) and (orientation:landscape){.play{top:6px}}
+#hero .play::before,#hero .play::after{content:"";position:absolute;top:15px;height:14px;background:#fff;border-radius:1px}
+#hero .play::before{left:16px;width:4px}#hero .play::after{left:24px;width:4px}
+#hero .play.paused::before{left:17px;width:0;height:0;background:none;border-radius:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
+#hero .play.paused::after{display:none}
+body.clean #hero .play{opacity:0;pointer-events:none}
+@media (min-width:800px){#hero .play{top:30px;right:40px}}
+@media (max-height:500px) and (orientation:landscape){#hero .play{top:6px}}
+
+/* link down to the map */
+#hero .tomap{position:absolute;z-index:2;right:22px;bottom:calc(30px + env(safe-area-inset-bottom));color:#fff;text-decoration:none;
+  font-weight:600;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.6);padding:6px 0;transition:opacity .25s}
+#hero .tomap span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(3px)}}
+body.clean #hero .tomap,body.at-end #hero .tomap{opacity:0;pointer-events:none}
+#hero .end-map{display:block;margin:20px auto 0;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+#hero .again{margin-top:8px}
+@media (min-width:800px){#hero .tomap{right:auto;left:50%;transform:translateX(-50%);bottom:44px}}
+@media (max-height:500px) and (orientation:landscape){#hero .tomap{display:none}}
+@media (prefers-reduced-motion:reduce){#hero .tomap span{animation:none}}

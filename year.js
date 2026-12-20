@@ -1,7 +1,11 @@
+// Slideshow at the top of the page (the photo atlas follows below).
+// Wrapped in a function so its names never clash with the atlas script.
+(() => {
+const hero = document.getElementById('hero');
 // Swipe or tap through every photo. The season row shows where you are.
 // Photos load on demand: the one on screen first, then its neighbours.
 const year = document.getElementById('year');
-const tabs = [...document.querySelectorAll('.seasons a')];
+const tabs = [...hero.querySelectorAll('.seasons a')];
 const slides = [...year.querySelectorAll('.slide')];
 const photos = slides.filter(s => !s.classList.contains('end'));
 const endCard = year.querySelector('.slide.end');
@@ -62,7 +66,7 @@ year.addEventListener('scroll', update, { passive: true });
 // Touch and hold (or hold the mouse button) hides the text so the photo is clear.
 let holdTimer = 0, held = false;
 function holdStart(e) {
-  if (e.target.closest('a, .seasons, .follow, .again, .play') || document.body.classList.contains('at-end')) return;
+  if (!hero.contains(e.target) || e.target.closest('a, .seasons, .follow, .again, .play') || document.body.classList.contains('at-end')) return;
   clearTimeout(holdTimer);
   holdTimer = setTimeout(() => { held = true; document.body.classList.add('clean'); }, 380);
 }
@@ -74,33 +78,26 @@ function holdEnd() {
 addEventListener('pointerdown', holdStart);
 ['pointerup', 'pointercancel', 'blur'].forEach(ev => addEventListener(ev, holdEnd));
 year.addEventListener('scroll', () => clearTimeout(holdTimer), { passive: true });
-addEventListener('contextmenu', e => { if (held || document.body.classList.contains('clean')) e.preventDefault(); });
+hero.addEventListener('contextmenu', e => { if (held || document.body.classList.contains('clean')) e.preventDefault(); });
 
 // Touch: tap the left third to go back, anywhere else on the photo to go forward.
 year.addEventListener('click', e => {
   if (held || e.target.closest('a, button')) return;
   go(index() + (e.clientX < innerWidth / 3 ? -1 : 1));
 });
-document.querySelector('.prev').addEventListener('click', () => { if (!held) go(index() - 1); });
-document.querySelector('.next').addEventListener('click', () => { if (!held) go(index() + 1); });
+hero.querySelector('.prev').addEventListener('click', () => { if (!held) go(index() - 1); });
+hero.querySelector('.next').addEventListener('click', () => { if (!held) go(index() + 1); });
 endCard.querySelector('.again').addEventListener('click', () => go(0));
 tabs.forEach(t => t.addEventListener('click', e => {
   e.preventDefault();
   go(slides.findIndex(s => s.dataset.season === t.dataset.season));
 }));
 addEventListener('keydown', e => {
+  if (!inView || document.querySelector('dialog[open]') || e.target.closest('input, textarea, select')) return;
   if (e.key === 'ArrowRight') go(index() + 1);
   if (e.key === 'ArrowLeft') go(index() - 1);
 });
-// Mouse wheel on a computer moves one photo at a time.
-let wheelLock = 0;
-addEventListener('wheel', e => {
-  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;   // let trackpads swipe sideways
-  e.preventDefault();
-  if (Date.now() < wheelLock) return;
-  wheelLock = Date.now() + 600;
-  go(index() + (e.deltaY > 0 ? 1 : -1));
-}, { passive: false });
+// Vertical scrolling moves down the page to the map; sideways trackpad swipes still move photos.
 addEventListener('resize', () => go(lastIndex < 0 ? 0 : lastIndex, false));
 
 // Open on the season it is now in Japan (spring Mar–May, summer Jun–Aug,
@@ -116,14 +113,17 @@ go(start, false);
 update();
 
 // The tagline fades once the visitor starts browsing.
-const tagline = document.querySelector('.tagline');
+const tagline = hero.querySelector('.tagline');
 year.addEventListener('scroll', () => { if (index() !== start) tagline.style.opacity = 0; }, { passive: true, once: false });
 
 // ---- Slideshow: each photo plays for a few seconds, like Instagram Stories ----
 // Pauses while held, while the tab is hidden, or when the pause button is used.
 // Tapping or swiping just moves on and restarts the clock for that photo.
 const PHOTO_MS = 5000, END_MS = 7000;
-const playBtn = document.querySelector('.play');
+// Only play while at least a third of the slideshow is on screen.
+let inView = true;
+new IntersectionObserver(([en]) => { inView = en.intersectionRatio > 0.33; }, { threshold: [0, 0.33, 0.66, 1] }).observe(hero);
+const playBtn = hero.querySelector('.play');
 let paused = reduce;                 // people who ask for less motion start paused
 let elapsed = 0, shownIndex = -1, lastTick = performance.now();
 
@@ -142,10 +142,10 @@ function tick(now) {
   const dt = Math.min(now - lastTick, 100); lastTick = now;
   const i = index(), s = slides[i];
   if (i !== shownIndex) { shownIndex = i; elapsed = 0; }
-  const running = !paused && !document.hidden && !document.body.classList.contains('clean') && ready(s);
+  const running = !paused && inView && !document.hidden && !document.body.classList.contains('clean') && ready(s);
   if (running) elapsed += dt;
   const limit = s === endCard ? END_MS : PHOTO_MS;
-  const bar = document.querySelector('.seasons a[aria-current] .count b');
+  const bar = hero.querySelector('.seasons a[aria-current] .count b');
   if (bar) bar.style.setProperty('--p', Math.min(100, elapsed / limit * 100) + '%');
   if (elapsed >= limit) { elapsed = 0; i + 1 < slides.length ? go(i + 1) : go(0, false); }   // after the end card, jump back to spring
   requestAnimationFrame(tick);
@@ -157,10 +157,12 @@ function hintOnce() {
   try {
     if (localStorage.getItem('seen-hint')) return;
     localStorage.setItem('seen-hint', '1');
-    const hint = document.querySelector('.hint');
+    const hint = hero.querySelector('.hint');
     setTimeout(() => hint.classList.add('show'), 600);
     setTimeout(() => hint.classList.remove('show'), 3400);
   } catch (e) {}
 }
 const firstImg = slides[start].querySelector('img');
 firstImg.complete && firstImg.naturalWidth ? hintOnce() : firstImg.addEventListener('load', hintOnce, { once: true });
+
+})();
