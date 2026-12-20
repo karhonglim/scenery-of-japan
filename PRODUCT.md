@@ -155,3 +155,12 @@ Measured on a slow phone connection, photos now arrive in this order: what is on
 ## Trip list (21 Dec 2026)
 
 Visitors save the places they want to visit ("+ Save to trip" on the map viewer and on full-screen photos). A Trip list button opens them in route order with Google Maps links, a one-tap route through the first 10, and a share link that a friend can open and save. Kept on the visitor's phone, no sign-in. The list ends with a Follow prompt, since anyone planning a trip is the most likely new follower.
+
+## Seasons collage, page colour, next-season card and contour lines (21 Dec 2026)
+
+Ideas borrowed from big personal sites and redone in this site's own style:
+- **Seasons collage**, the first thing under the cover: one big line ("Chasing sakura in spring, hydrangeas in summer, red leaves in autumn and snow in winter") with each season's word in its own colour in the pixel font, and eight photos, two per season, scattered around it. They drift at different speeds as the page scrolls, carry a small "PLACE · MONTH YEAR" caption, and open full screen when tapped. A Follow link sits under the line.
+- **The page colour follows the section on screen.** Each section's blurred photo now fades out at its top and bottom, and the page underneath slowly changes to the colour of whichever section is in the middle of the screen, so sections melt into each other instead of meeting at a hard edge. Works in light and dark.
+- **"Next in Japan" card**: a small card pinned bottom left counting down to the next big moment (now "Sakura season in about 95 days"). Tapping it opens Japan by month on that month. It shows only over the collage and at the end of the page, never over the map or the photo grids, and its × hides it for a week.
+- **Contour lines**: a faint survey-map texture behind the page, seen in the collage, where sections meet and in the footer.
+- None of it slows the cover photo: the collage photos wait until the collage starts to show and the texture waits until the page has loaded. Still for visitors who ask for less motion.

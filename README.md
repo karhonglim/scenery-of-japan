@@ -102,6 +102,14 @@ Visitors tap "+ Save to trip" in the map viewer or on a full-screen photo (shown
 
 The photo on screen slowly zooms and pans (`@keyframes drift` in `style.css`; `year.js` marks it `.live`). Four movements take turns by slide position. It pauses while the photo is held and is off for visitors who ask for less motion.
 
+## Seasons collage, page colour, next-season card, contour lines (`seasons.js`)
+
+- **Collage** (`#collage`, right under the cover): the photos are plain `<figure class="cl-ph">` in `index.html`. Each has `data-id` (a photo id from `gallery/photos.json`, so a tap opens it full screen), `data-speed` (how fast it drifts while scrolling: negative moves ahead of the page, positive lags behind), and its place in `style`: `--x`/`--y`/`--w` for wide screens, `--px`/`--py`/`--pw` for phones (positions are % of the stage; `--w` is vw, `--pw` is %). Phones show the 400 px thumbnail, wider screens the 800 px copy. To swap a photo, change its id in `data-id` and the three file names, and the caption.
+- **Page colour**: `seasons.js` sets `body[data-tone]` to the section in the middle of the screen; the colours are in `style.css` (each section photo's average, light and dark). Each section's photo is drawn on its `::before` and fades out at the top and bottom (`--fade`).
+- **Next in Japan card** (`#nextcard`): uses the countdown worked out in `year.js` (`window.nextMoment`); the thumbnails per moment are in `PHOTO` in `seasons.js`.
+- **Contour lines**: `bg/contours.svg`, made by `python3 tools/contours.py` (`--seed N` for a different landscape). It is a mask on `body::before`, so its colour follows the text colour in light and dark.
+- GoatCounter counts `collage-open`, `nextcard-open`, `nextcard-hide` and `follow-collage`.
+
 ## Fonts and loading speed
 
 The two fonts (M PLUS 2 and DotGothic16) are served from `fonts/`: Latin letters only, since the page has no Japanese text, and one M PLUS 2 file covers every weight. Their licences are in `fonts/OFL-*.txt`. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
