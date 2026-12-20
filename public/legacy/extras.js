@@ -27,9 +27,11 @@ if (gc) {
   document.head.appendChild(s);
 }
 // Once counted, tidy the address so a visitor who copies it doesn't pass the tag on.
-if (ref) addEventListener('load', () => setTimeout(() => {
+// (this script starts once the page is on screen, which can be after the page has finished loading)
+const tidy = () => setTimeout(() => {
   history.replaceState(history.state, '', location.pathname + location.hash);
-}, 2000), { once: true });
+}, 2000);
+if (ref) { if (document.readyState === 'complete') tidy(); else addEventListener('load', tidy, { once: true }); }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href*="instagram.com/lim.karhong"]');
   if (a) window.track('follow-' + (a.dataset.where || 'link'));

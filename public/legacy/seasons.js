@@ -64,7 +64,7 @@ else addEventListener('load', () => document.body.classList.add('ready'), { once
     for (const e of es) if (e.isIntersecting) document.body.dataset.tone = e.target.id || 'foot';
   }, { rootMargin: '-50% 0px -50% 0px' });
   ids.map($).filter(Boolean).forEach(el => io.observe(el));
-  const foot = document.querySelector('body > footer');
+  const foot = document.querySelector('#site > footer, body > footer');
   if (foot) io.observe(foot);
 }
 

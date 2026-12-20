@@ -1,0 +1,95 @@
+[
+ {
+  "season": "spring",
+  "file": "1-skytree-sakura",
+  "color": "#6e565a",
+  "alt": "Tokyo Skytree framed by pink cherry blossom",
+  "caption": "Skytree in early sakura"
+ },
+ {
+  "season": "spring",
+  "file": "2-yellow-train-sakura",
+  "color": "#958c85",
+  "alt": "A yellow train passing a level crossing lined with cherry blossom",
+  "caption": "Sakura at the level crossing"
+ },
+ {
+  "season": "spring",
+  "file": "3-tulips-windmill",
+  "color": "#815f55",
+  "alt": "A windmill behind a field of red, pink and yellow tulips",
+  "caption": "Tulips by the windmill"
+ },
+ {
+  "season": "spring",
+  "file": "4-tateyama-train",
+  "color": "#676a69",
+  "alt": "A red train on the coast with the snowy Tateyama range across the bay",
+  "caption": "Tateyama across Toyama Bay",
+  "position": "62% center"
+ },
+ {
+  "season": "summer",
+  "file": "1-doctor-yellow-rain",
+  "color": "#5e5c5a",
+  "alt": "The yellow Doctor Yellow shinkansen crossing a viaduct in the rain",
+  "caption": "Doctor Yellow in the rain, Tokyo"
+ },
+ {
+  "season": "summer",
+  "file": "2-torii-in-the-waves",
+  "color": "#9fadb1",
+  "alt": "A stone torii standing on rocks in rough, misty sea",
+  "caption": "Torii in the waves"
+ },
+ {
+  "season": "summer",
+  "file": "3-fireworks-lake",
+  "color": "#62443e",
+  "alt": "A huge golden firework bursting over a lake and lakeside hotels at night",
+  "caption": "Fireworks over the lake"
+ },
+ {
+  "season": "autumn",
+  "file": "1-moon-tokyo-tower",
+  "color": "#1b242a",
+  "alt": "A full moon resting on the tip of Tokyo Tower at night",
+  "caption": "Moon over Tokyo Tower"
+ },
+ {
+  "season": "winter",
+  "file": "1-enoden-dusk",
+  "color": "#7b573b",
+  "alt": "The Enoden train at golden dusk with Mount Fuji behind",
+  "caption": "Enoden at dusk, Kamakura",
+  "position": "68% center"
+ },
+ {
+  "season": "winter",
+  "file": "2-neon-corner-dusk",
+  "color": "#5a4d51",
+  "alt": "A lit izakaya on a Tokyo street corner under a violet winter sky",
+  "caption": "Winter dusk on a Tokyo corner"
+ },
+ {
+  "season": "winter",
+  "file": "3-tokyo-tower-through-glass",
+  "color": "#252121",
+  "alt": "Tokyo Tower glowing orange over the night city, with a reflection on the window glass",
+  "caption": "Tokyo Tower through the glass"
+ },
+ {
+  "season": "winter",
+  "file": "4-torii-snowfall",
+  "color": "#998d91",
+  "alt": "A red torii gate in heavy snowfall",
+  "caption": "Snowfall at the shrine gate"
+ },
+ {
+  "season": "winter",
+  "file": "5-hill-of-the-buddha",
+  "color": "#474648",
+  "alt": "A snow-covered stone Buddha inside a concrete dome open to the sky",
+  "caption": "Hill of the Buddha, Sapporo"
+ }
+]

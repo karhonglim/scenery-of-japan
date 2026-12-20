@@ -4,5 +4,7 @@ const nextConfig = {
   basePath: '/scenery-of-japan',
   trailingSlash: true,       // /scenery-of-japan/ and /scenery-of-japan/p/<id>/, as GitHub Pages serves them
   images: { unoptimized: true },
+  // the styles go inside the page instead of a separate file, so nothing holds up the cover photo
+  experimental: { inlineCss: true },
 };
 export default nextConfig;

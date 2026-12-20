@@ -66,14 +66,15 @@ def main():
     n = 0
     desc = f'Photo by {NAME} ({HANDLE}). Japan, season by season.'
     # slideshow photos
-    index = (root.parent / 'legacy' / 'body.html').read_text()   # the slideshow markup
-    for m in re.finditer(r'data-src="(photos/([a-z]+)/([^"]+?))\.jpg".*?<p class="cap">([^<]+)</p>', index):
-        path, season, stem, cap = m.groups()
+    slides = json.loads((root.parent / 'app' / 'slides.json').read_text())   # the slideshow's photos
+    for sl in slides:
+        season, stem, cap = sl['season'], sl['file'], sl['caption']
+        path = f'photos/{season}/{stem}'
         slug = f'{season}-{stem}'
         phone = f'{path}-1080.jpg'
         image = phone if (root / phone).exists() else path + '.jpg'
         (out / slug).mkdir(parents=True)
-        (out / slug / 'index.html').write_text(page(slug, html.unescape(cap), desc, image, f'#s-{slug}'))
+        (out / slug / 'index.html').write_text(page(slug, cap, desc, image, f'#s-{slug}'))
         n += 1
     # atlas photos
     gal = root / 'gallery' / 'photos.json'
