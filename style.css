@@ -9,7 +9,7 @@ body > header.band{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-#hero .name,#hero .cap{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+#hero .name,#hero .cap{font-family:var(--font);font-weight:700;letter-spacing:-.02em}
 #hero .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* the photos: a horizontal row of full-screen slides */
@@ -108,8 +108,8 @@ body.clean #hero .slide::after{opacity:0}
 #hero .slide.end::before{content:"";position:absolute;inset:0;background:inherit;filter:blur(18px) brightness(.32);transform:scale(1.1)}
 #hero .slide.end::after{display:none}
 #hero .end-in{position:relative;z-index:1;text-align:center;padding:0 32px;max-width:460px}
-#hero .end-kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
-#hero .end-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,7.6vw,40px);line-height:1.15;margin:14px 0 28px}
+#hero .end-kicker{font-size:13px;font-weight:600;letter-spacing:.01em;opacity:.8}
+#hero .end-title{font-family:var(--font);font-weight:800;letter-spacing:-.03em;font-size:clamp(28px,7.6vw,40px);line-height:1.15;margin:14px 0 28px}
 #hero .end-follow{display:inline-block;background:#fff;color:#111;text-decoration:none;font-weight:600;font-size:16px;
   border-radius:999px;padding:15px 30px;box-shadow:0 2px 18px rgba(0,0,0,.3)}
 #hero .end-follow:active{transform:scale(.97)}
@@ -140,3 +140,13 @@ body.clean #hero .tomap,body.at-end #hero .tomap{opacity:0;pointer-events:none}
 @media (min-width:800px){#hero .tomap{right:auto;left:50%;transform:translateX(-50%);bottom:44px}}
 @media (max-height:500px) and (orientation:landscape){#hero .tomap{display:none}}
 @media (prefers-reduced-motion:reduce){#hero .tomap span{animation:none}}
+
+/* polish: one type family top to bottom, and the page ends on the follow */
+#hero .name{font-weight:800}
+#atlas #status{margin:-12px 0 20px;font-size:15px}
+footer.endfoot{border-top:0;padding-block:clamp(48px,8vw,96px)}
+footer.endfoot #foot{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:none}
+footer.endfoot .fby{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+footer.endfoot .ffollow{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+footer.endfoot .ffollow:hover{opacity:.88}
+footer.endfoot .fmap{font-size:13px;color:var(--mute);margin-top:18px}

@@ -60,3 +60,10 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 
 ## Out of scope (for now)
 Selling prints, presets, licensing, travel guides.
+
+## Design polish (Dec 2026)
+- One type family (M PLUS 2) from the slideshow down; the serif is gone.
+- The map opens on a placed Fujifilm photo, not one without GPS.
+- The photo count and date range sit under the map heading.
+- Chapters show 4 at a time and repeat visits are titled by place only (the date stamp tells them apart).
+- The page ends on "Photos by Lim Kar Hong" and a Follow button.

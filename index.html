@@ -1014,7 +1014,7 @@ function chapters(list){
   const seen={};
   return runs.map(r=>{const n=seen[r.city]=(seen[r.city]||0)+1,ts=r.ps.map(p=>p.time).filter(t=>t!=null);
     const cs=[...new Set(r.ps.map(cityOf))],nm=cs.length>2?cs.slice(0,2).join(', ')+' and more':cs.join(' and ');
-    return{...r,title:n>1&&cs.length===1?r.city+', again':nm,days:new Set(ts.map(dkey)).size,key:r.city+'|'+(ts.length?dkey(ts[0]):'undated'),d0:ts.length?dkey(ts[0]):null,d1:ts.length?dkey(ts[ts.length-1]):null}})
+    return{...r,title:n>1&&cs.length===1&&!pub?r.city+', again':nm,days:new Set(ts.map(dkey)).size,key:r.city+'|'+(ts.length?dkey(ts[0]):'undated'),d0:ts.length?dkey(ts[0]):null,d1:ts.length?dkey(ts[ts.length-1]):null}})
 }
 const ledDate=(t,yr)=>{const d=new Date(t);return(yr?"'"+String(d.getFullYear()).slice(2)+' ':'')+(d.getMonth()+1)+' '+d.getDate()};
 function chStamp(c){const ts=c.ps.map(p=>p.time).filter(t=>t!=null);if(!ts.length)return'';const a=ts[0],b=ts[ts.length-1];
@@ -1024,7 +1024,7 @@ let notes={};try{notes=JSON.parse(st?.getItem('jpa-notes')||'{}')||{}}catch(e){n
 function noteKey(c){if(notes[c.key]!=null)return c.key;if(!c.d0)return c.key;
   return Object.keys(notes).find(k=>{const [city,d]=k.split('|');return city===c.city&&d>=c.d0&&d<=c.d1})||c.key}
 const leadOf=c=>c.ps.find(p=>p.id===coverId)||c.ps.find(p=>p.cap&&(p.ar||1.5)>=1.2)||c.ps.filter(p=>(p.ar||1.5)>=1.2).sort((a,b)=>b.c-a.c)[0]||c.ps[0];
-let chs=[],chShown=0;const CHPAGE=8;
+let chs=[],chShown=0;let CHPAGE=8;
 const chSrc=()=>pub?photos:photos.some(p=>p.fav&&!p.sample)?photos.filter(p=>p.fav&&!p.sample):photos.every(p=>p.sample)?photos:[];
 function imgTag(p,big){const s=p.sample?p.url:big&&p.full?p.full:p.turl;
   const ss=p.murl?(big&&p.full?` srcset="${esc(p.murl)} 800w, ${esc(p.full)} 1600w" sizes="(min-width:861px) 62vw, 100vw"`:` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 33vw, 200px"`):'';
@@ -1136,12 +1136,15 @@ async function upgrade(p){
     const mids=Array.isArray(pub.sizes)&&pub.sizes.includes('mid');
     photos=pub.photos.filter(p=>/^[a-z0-9]+$/i.test(p.id)&&Number.isFinite(p.h)).map(p=>({...p,fav:false,turl:'gallery/thumb/'+p.id+'.jpg',murl:mids?'gallery/mid/'+p.id+'.jpg':null,full:'gallery/full/'+p.id+'.jpg'}));
     if(typeof pub.cover==='string')coverId=pub.cover;
+    {const placed=photos.filter(p=>p.lat!=null).sort((a,b)=>(a.time??9e15)-(b.time??9e15)),fuji=placed.filter(p=>/fujifilm/i.test(p.cam||''));const c=fuji.find(p=>p.id===coverId)||fuji[0]||placed.find(p=>p.id===coverId)||placed[0];if(c)sel=c.id}
     notes=pub.notes&&typeof pub.notes==='object'?pub.notes:{};
-    $('atlas').after($('chapters'));
+    $('atlas').after($('chapters'));CHPAGE=4;
+    $('atlas').querySelector('.mapsec').after($('status'));
     const places=new Set(photos.filter(p=>p.lat!=null).map(pname)).size,ts=photos.map(p=>p.time).filter(Number.isFinite);
     const range=ts.length?[Math.min(...ts),Math.max(...ts)].map(t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'})):[];
     setStatus(`${nf(photos.length)} photo${photos.length===1?'':'s'}`+(places?` from ${nf(places)} place${places===1?'':'s'}`:'')+(range.length?', '+(range[0]===range[1]?range[0]:range.join(' to ')):''));
-    $('foot').textContent='All photos by the author. Base map: Natural Earth.';
+    $('foot').closest('footer').classList.add('endfoot');
+    $('foot').innerHTML='<span class="fby">Photos by Lim Kar Hong.</span> <a class="ffollow" href="https://www.instagram.com/lim.karhong/" rel="me">Follow @lim.karhong</a><span class="fmap">Base map: Natural Earth.</span>';
     refresh(true);fromHash();return;
   }else pub=null;
   const saved=await tx(['photos'],'readonly',s=>s.getAll())||[];
