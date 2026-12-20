@@ -9,8 +9,8 @@ const STEPS: Step[] = [
   'legacy/atlas.js',                    // the map, place search, colour, chapters, full-screen viewer
   () => import('../behaviour/year'),    // the cover slideshow
   () => import('../behaviour/extras'),  // visit counting, toast, months, wallpapers, edits, press and hold
-  'legacy/trip.js',                     // the trip list
-  'legacy/seasons.js',                  // collage, page colour, next-season card (needs the slideshow's countdown)
+  () => import('../behaviour/trip'),    // the trip list
+  () => import('../behaviour/seasons'), // collage, page colour, next-season card (needs the slideshow's countdown)
 ];
 let started = false;
 

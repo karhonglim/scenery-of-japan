@@ -1,6 +1,8 @@
 // Trip list: visitors save the places they want to visit, then open them in Google Maps
 // or share the list. Kept on the visitor's own device (localStorage); nothing is sent anywhere
 // except the named counts below (GoatCounter: trip-save, trip-open, trip-route, trip-share ...).
+// Started by app/components/Behaviour.tsx once React has taken over the page.
+export function start() {
 (() => {
 const $ = id => document.getElementById(id);
 const KEY = 'trip-list';
@@ -170,3 +172,4 @@ function setup() {
 }
 if (window.atlasData) setup(); else addEventListener('atlas-ready', setup, { once: true });
 })();
+}

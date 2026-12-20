@@ -1,3 +1,5 @@
+// Started by app/components/Behaviour.tsx once React has taken over the page.
+export function start() {
 /* Seasons: the collage under the cover, the page colour that follows the section on screen,
    and the "Next in Japan" card. */
 (() => {
@@ -120,3 +122,4 @@ else addEventListener('load', () => document.body.classList.add('ready'), { once
   }
 }
 })();
+}
