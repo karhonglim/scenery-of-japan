@@ -81,7 +81,7 @@ def main():
         names = {}
         ch = root / 'chapters.json'
         if ch.exists():
-            names = {k: v for k, v in json.loads(ch.read_text()).items() if not k.startswith('_')}
+            names = {k: (v if isinstance(v, str) else v.get('name', '')) for k, v in json.loads(ch.read_text()).items() if not k.startswith('_')}
         for p in json.loads(gal.read_text())['photos']:
             pid = p['id']
             if not re.fullmatch(r'[a-z0-9]+', pid, re.I):

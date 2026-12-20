@@ -53,3 +53,11 @@ The trip chapters take their names from `chapters.json`, keyed by the id of any 
 - **About**: the text is in `index.html` (search for `id="about"`). To add a portrait, save it as `me.jpg` and follow the comment there.
 - **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. After adding slideshow photos or a new atlas export, run `python3 tools/share_pages.py`.
 - **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `<meta name="goatcounter" content="xxx">` in `index.html`. Events counted: `follow-slideshow`, `follow-end-card`, `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `before-after`.
+
+## Spot tips
+
+Each named chapter shows a small card: when the photo was taken (Japan time), the camera settings, a tip, and a "Where I stood" link to Google Maps. The tip is the `tip` in `chapters.json`, next to the chapter's `name`; a chapter without one still shows the time and settings.
+
+## Links from Instagram
+
+Use `https://karhonglim.github.io/scenery-of-japan/?ref=instagram` as the link in your bio. Any `?ref=` word works for other places, for example `?ref=ig-story` for a story link. In GoatCounter these visits show as a referrer and as a `from-instagram` (or `from-ig-story`) event; the page view itself is counted on the main page. The tag is removed from the address bar after counting, so it isn't passed on when someone copies the link.

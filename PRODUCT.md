@@ -90,3 +90,5 @@ Selling prints, presets, licensing, travel guides.
 - Before and after slider, waiting for pairs in edits.json.
 - About block with the Follow button; footer is now just the copyright.
 - Phone tab bar: Map, Trip, Months, Colour, Follow. Laptop bar adds Wallpapers and About.
+- Spot tips on each named chapter: when (Japan time), settings, a short tip (chapters.json), "Where I stood" map link.
+- Instagram bio link: https://karhonglim.github.io/scenery-of-japan/?ref=instagram (counted as from-instagram; ?ref=ig-story etc. for other links).

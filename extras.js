@@ -13,7 +13,12 @@ window.track = name => {
   if (window.goatcounter?.count) window.goatcounter.count({ path: name, title: name, event: true });
   else queue.push(name);
 };
+// Tagged links (?ref=instagram, ?ref=ig-story...) show up in GoatCounter as where visitors came from.
+// Page views are counted without the tag, so they all add up under one page.
+const ref = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
 if (gc) {
+  window.goatcounter = { path: p => p.split('?')[0] };   // events keep their own names
+  if (ref) window.track('from-' + ref);
   const s = document.createElement('script');
   s.async = true;
   s.src = 'https://gc.zgo.at/count.js';
@@ -21,6 +26,10 @@ if (gc) {
   s.onload = () => queue.splice(0).forEach(window.track);
   document.head.appendChild(s);
 }
+// Once counted, tidy the address so a visitor who copies it doesn't pass the tag on.
+if (ref) addEventListener('load', () => setTimeout(() => {
+  history.replaceState(history.state, '', location.pathname + location.hash);
+}, 2000), { once: true });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href*="instagram.com/lim.karhong"]');
   if (a) window.track('follow-' + (a.dataset.where || 'link'));
