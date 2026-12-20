@@ -122,4 +122,4 @@ Selling prints, presets, licensing, travel guides.
 - 92 photos without GPS now have an approximate map pin at the landmark they show (`_pins` in `places.json`), so the map holds 103 photos instead of 11. The 19 guesses were confirmed on 21 Dec 2026, with sharper names for three (Arakurayama Sengen Park, Lake Tanuki, Kanazawa Castle Park).
 - The trip line breaks between trips (more than 2 days apart) rather than joining two years of photos into one line. Trip replay now covers 46 days.
 - Trip chapters stay on GPS photos only.
-- 21 Dec 2026, later: 24 of the remaining 38 photos named. 13 confident ones are pinned (Ofuna Kannon, Kiyosu Castle, Sendai Daikannon, Hananomiyako Park, Meigetsu-in and others); 11 guesses wait in `_check`. 14 photos still have no place, so the map holds 116 of 141.
+- 21 Dec 2026, later: 24 of the remaining 38 photos named. 13 confident ones are pinned (Ofuna Kannon, Kiyosu Castle, Sendai Daikannon, Hananomiyako Park, Meigetsu-in and others); The 11 guesses were confirmed and pinned the same day. 14 photos still have no place, so the map holds 127 of 141.

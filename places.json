@@ -1,6 +1,6 @@
 {
  "_about": "Place names for photos without GPS, keyed by photo id (see gallery/photos.json). Shown as the photo's place and used by place search. Ids in _check are best guesses: please confirm or correct them, then remove them from _check. _pins gives each place name an approximate map position (latitude, longitude): a photo whose name is in _pins, and not in _check, is pinned there and marked as approximate. Change or add a position here to move a pin.",
- "_check": ["pmxuhkd13t2zj8", "pmxuhlf7ie6vtq", "pmxuhlznlazc0k", "pmxuhm2eqk9ljw", "pmxuhl5ix3wjm4", "pmxuhizyk5mk1g", "pmxuhj0dacpkb3", "pmxuhl5ehp4vs0", "pmxuhio4pvy456", "pmxuhiyep39x31", "pmxuhk8zafu7or"],
+ "_check": [],
  "_pins": {
   "Akashi Kaikyo Bridge, Kobe": [34.6166, 135.0213],
   "Akihabara, Tokyo": [35.6984, 139.7731],
