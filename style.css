@@ -135,7 +135,7 @@ body.clean #hero .play{opacity:0;pointer-events:none}
 #hero .tomap span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:none}50%{transform:translateY(3px)}}
 body.clean #hero .tomap,body.at-end #hero .tomap{opacity:0;pointer-events:none}
-#hero .end-map{display:block;margin:20px auto 0;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+#hero .end-map{display:block;width:max-content;margin:8px auto 0;padding:12px 16px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 #hero .again{margin-top:8px}
 @media (min-width:800px){#hero .tomap{right:auto;left:50%;transform:translateX(-50%);bottom:44px}}
 @media (max-height:500px) and (orientation:landscape){#hero .tomap{display:none}}
