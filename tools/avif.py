@@ -1,6 +1,6 @@
 """Make a smaller AVIF copy next to every photo the site shows.
 
-    python3 tools/avif.py          # only photos without an up-to-date .avif
+    python3 tools/avif.py          # only new or changed photos
     python3 tools/avif.py --all    # redo every one
 
 Browsers that read AVIF (nearly all today) load the .avif; the rest load the .jpg.
@@ -9,7 +9,7 @@ so busy photos such as star fields keep their fine detail, and never larger than
 Thumbnails stay JPEG.
 Needs Pillow 11.3 or later (AVIF built in) and NumPy.
 """
-import os, sys, io, glob, json
+import os, sys, io, glob, json, hashlib
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
@@ -20,6 +20,7 @@ GLOBS = ['photos/*/*.jpg', 'gallery/mid/*.jpg', 'gallery/full/*.jpg']
 QUALITIES = (60, 65, 70, 75, 80, 85)
 FALLBACK = (55, 50)   # used only if every quality above is no smaller than the JPEG
 TARGET_PSNR = 39.0
+MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'avif-sources.json')
 
 
 def psnr(a, b):
@@ -52,14 +53,25 @@ def convert(path):
 
 def main():
     redo = '--all' in sys.argv
-    todo = []
+    # tools/avif-sources.json remembers which version of each JPEG its AVIF was made from
+    # (by content, so a fresh copy of the project doesn't redo everything)
+    try:
+        with open(MANIFEST) as f:
+            made = json.load(f)
+    except (OSError, ValueError):
+        made = {}
+    todo, seen = [], {}
     for g in GLOBS:
         for p in sorted(glob.glob(os.path.join(ROOT, g))):
+            rel = os.path.relpath(p, ROOT)
+            with open(p, 'rb') as f:
+                seen[rel] = h = hashlib.sha1(f.read()).hexdigest()
             a = p[:-4] + '.avif'
-            if redo or not os.path.exists(a) or os.path.getmtime(a) < os.path.getmtime(p):
+            if redo or not os.path.exists(a) or made.get(rel, h) != h:
                 todo.append(p)
     if not todo:
         print('All AVIF copies are up to date.')
+        save_manifest(seen)
         mark_gallery()
         return
     jpg = avif = 0
@@ -69,7 +81,13 @@ def main():
             avif += a
             print(f'{name}  q{q}  {j // 1024} KB -> {a // 1024} KB')
     print(f'{len(todo)} photos: {jpg / 1e6:.1f} MB as JPEG, {avif / 1e6:.1f} MB as AVIF ({100 * avif / jpg:.0f}%)')
+    save_manifest(seen)
     mark_gallery()
+
+
+def save_manifest(seen):
+    with open(MANIFEST, 'w') as f:
+        json.dump(seen, f, indent=0, sort_keys=True)
 
 
 def mark_gallery():
