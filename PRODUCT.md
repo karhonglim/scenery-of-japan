@@ -113,3 +113,7 @@ Selling prints, presets, licensing, travel guides.
 - Story image (1080 x 1920) from the slideshow and from any full-screen photo: photo, name, date, @lim.karhong. Share sheet on phones, download on laptops. Counted as story-slideshow / story-photo.
 - "Ask for wallpaper" on every full-screen photo: Instagram chat with the photo's link copied. Counted as wallpaper-request-photo.
 - End card countdown, e.g. "Sakura season in about 94 days".
+
+## Search by place (21 Dec 2026)
+- A search box and place chips above the map. They filter the map, grid, colour wheel and months together. Results appear as a strip that supports press-and-hold.
+- `places.json` names 95 of the 133 photos that have no GPS, found from the landmarks in them; 22 are marked to confirm. Counted as `place-…` and `search`.

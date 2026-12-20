@@ -101,6 +101,21 @@ textarea.chn:focus,.capin:focus{border-style:solid;border-color:var(--ink);outli
 .vcap{margin:0;font-size:17px;line-height:1.6;white-space:pre-line}
 .mapsec{display:none}
 body.pub .mapsec{display:block;margin:0 0 20px}
+.psearch{margin:-6px 0 26px;max-width:760px}
+#pq{width:100%;min-height:50px;padding:0 18px 0 46px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none;
+  background:var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") 17px center/19px no-repeat}
+#pq:focus{outline:2px solid var(--ink);outline-offset:1px}
+#pq::-webkit-search-cancel-button{cursor:pointer}
+.pchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px calc(-1 * max(5vw,16px)) 0;padding:2px max(5vw,16px)}
+.pchips::-webkit-scrollbar{display:none}
+@media(min-width:861px){.pchips{flex-wrap:wrap;margin-inline:0;padding-inline:0}}
+.pchips button{flex:0 0 auto;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pchips button b{font-weight:500;color:var(--mute);margin-left:2px}
+.pchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pchips button[aria-pressed=true] b{color:inherit;opacity:.7}
+.pres{margin:16px 0 10px;color:var(--mute);font-size:15px}
+.pres b{color:var(--ink)}
+.pres button{border:0;background:none;padding:10px 4px;margin:-10px 0;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #lbcap{margin:8px 0 0;max-width:62ch;font-size:16px;line-height:1.55;color:#e9ece8;white-space:pre-line}
 #lb .capin{color:#e9ece8;border-color:rgba(255,255,255,.25);margin-top:8px;min-width:min(60ch,80vw)}
 #lb .capin:focus{border-color:#e9ece8}
@@ -368,7 +383,14 @@ html:has(#lb[open]){overflow:hidden}
 </header>
 
 <section class="band" id="atlas" aria-label="Map and photo">
-  <div class="wrap"><h2 class="mapsec">Where each photo was taken</h2></div>
+  <div class="wrap"><h2 class="mapsec">Where each photo was taken</h2>
+    <div class="psearch" id="psearch" hidden>
+      <input type="search" id="pq" placeholder="Search a place: Kyoto, Fuji, Nikko…" aria-label="Search the photos by place" autocomplete="off" enterkeyhint="search" spellcheck="false">
+      <div class="pchips" id="pchips" role="group" aria-label="Places"></div>
+      <p class="pres" id="pres" aria-live="polite" hidden></p>
+      <div class="mstrip pstrip" id="pstrip" hidden></div>
+    </div>
+  </div>
   <div class="wrap main">
     <div>
       <div class="mapbox">
@@ -532,8 +554,8 @@ const MOOD=Object.fromEntries(MOODS.map(m=>[m.k,m]));
 const PLACES=[["Sapporo",43.06,141.35],["Hakodate",41.77,140.73],["Asahikawa",43.77,142.36],["Otaru",43.19,141.0],["Furano",43.34,142.38],["Kushiro",42.98,144.38],["Aomori",40.82,140.74],["Morioka",39.70,141.15],["Sendai",38.27,140.87],["Akita",39.72,140.10],["Yamagata",38.24,140.36],["Fukushima",37.75,140.47],["Mito",36.37,140.47],["Utsunomiya",36.56,139.88],["Nikko",36.75,139.60],["Maebashi",36.39,139.06],["Saitama",35.86,139.65],["Chiba",35.61,140.12],["Narita",35.78,140.32],["Tokyo",35.68,139.76],["Yokohama",35.44,139.64],["Kamakura",35.32,139.55],["Hakone",35.23,139.11],["Niigata",37.92,139.04],["Toyama",36.70,137.21],["Kanazawa",36.56,136.66],["Fukui",36.06,136.22],["Kofu",35.66,138.57],["Fuji Five Lakes",35.50,138.76],["Nagano",36.65,138.19],["Matsumoto",36.24,137.97],["Takayama",36.15,137.25],["Gifu",35.42,136.76],["Shizuoka",34.98,138.38],["Hamamatsu",34.71,137.73],["Nagoya",35.18,136.91],["Tsu",34.73,136.51],["Ise",34.46,136.72],["Otsu",35.00,135.87],["Kyoto",35.01,135.77],["Osaka",34.69,135.50],["Kobe",34.69,135.20],["Nara",34.68,135.84],["Wakayama",34.23,135.17],["Himeji",34.84,134.69],["Tottori",35.50,134.24],["Matsue",35.47,133.05],["Okayama",34.66,133.93],["Hiroshima",34.39,132.46],["Miyajima",34.30,132.32],["Yamaguchi",34.18,131.47],["Shimonoseki",33.96,130.94],["Tokushima",34.07,134.55],["Takamatsu",34.34,134.05],["Matsuyama",33.84,132.77],["Kochi",33.56,133.53],["Fukuoka",33.59,130.40],["Kitakyushu",33.88,130.88],["Saga",33.25,130.30],["Nagasaki",32.75,129.88],["Kumamoto",32.80,130.71],["Oita",33.24,131.61],["Beppu",33.28,131.49],["Miyazaki",31.91,131.42],["Kagoshima",31.60,130.56],["Naha",26.21,127.68],["Ishigaki",24.34,124.16],["Shibuya Crossing",35.6595,139.7005,1],["Shinjuku",35.6909,139.7003,1],["Asakusa Senso-ji",35.7148,139.7967,1],["Akihabara",35.6984,139.7731,1],["Harajuku",35.6702,139.7027,1],["Meiji Shrine",35.6764,139.6993,1],["Ginza",35.6717,139.7650,1],["Tokyo Tower",35.6586,139.7454,1],["Tokyo Skytree",35.7101,139.8107,1],["Odaiba",35.6267,139.7757,1],["Shinjuku Gyoen",35.6852,139.7101,1],["Ueno Park",35.7156,139.7745,1],["Imperial Palace",35.6852,139.7528,1],["Yanaka",35.7266,139.7671,1],["Shimokitazawa",35.6614,139.6680,1],["Kawagoe",35.9251,139.4858,1],["Yokohama Chinatown",35.4437,139.6460,1],["Minato Mirai",35.4570,139.6320,1],["Kamakura Great Buddha",35.3168,139.5358,1],["Enoshima",35.2994,139.4802,1],["Hakone Lake Ashi",35.2048,139.0251,1],["Lake Kawaguchi",35.5167,138.7517,1],["Chureito Pagoda",35.5011,138.8016,1],["Mount Fuji",35.3606,138.7274,1],["Nikko Toshogu",36.7580,139.5988,1],["Kegon Falls",36.7383,139.5025,1],["Kusatsu Onsen",36.6206,138.5961,1],["Karuizawa",36.3484,138.5970,1],["Jigokudani Snow Monkeys",36.7327,138.4622,1],["Matsumoto Castle",36.2386,137.9689,1],["Kamikochi",36.2490,137.6380,1],["Magome",35.5255,137.5652,1],["Tsumago",35.5770,137.5965,1],["Takayama Old Town",36.1408,137.2593,1],["Shirakawa-go",36.2578,136.9063,1],["Gokayama",36.4258,136.9343,1],["Kenroku-en",36.5621,136.6627,1],["Higashi Chaya",36.5725,136.6666,1],["Tateyama Kurobe",36.5770,137.6180,1],["Tojinbo",36.2380,136.1257,1],["Fushimi Inari",34.9671,135.7727,1],["Kiyomizu-dera",34.9949,135.7850,1],["Kinkaku-ji",35.0394,135.7292,1],["Ginkaku-ji",35.0270,135.7982,1],["Arashiyama Bamboo Grove",35.0170,135.6713,1],["Gion",35.0037,135.7788,1],["Philosopher's Path",35.0213,135.7944,1],["Nishiki Market",35.0050,135.7649,1],["Kyoto Station",34.9858,135.7588,1],["Uji Byodo-in",34.8892,135.8077,1],["Nara Park",34.6851,135.8430,1],["Todai-ji",34.6890,135.8398,1],["Kasuga Taisha",34.6812,135.8484,1],["Dotonbori",34.6687,135.5013,1],["Osaka Castle",34.6873,135.5262,1],["Universal Studios Japan",34.6654,135.4323,1],["Shinsekai",34.6525,135.5063,1],["Umeda Sky Building",34.7053,135.4906,1],["Kobe Harborland",34.6795,135.1860,1],["Arima Onsen",34.7966,135.2475,1],["Himeji Castle",34.8394,134.6939,1],["Koyasan",34.2130,135.5856,1],["Kumano Hongu Taisha",33.8405,135.7734,1],["Nachi Falls",33.6705,135.8906,1],["Shirahama",33.6780,135.3480,1],["Ise Grand Shrine",34.4550,136.7250,1],["Amanohashidate",35.5690,135.1910,1],["Kinosaki Onsen",35.6262,134.8122,1],["Tottori Sand Dunes",35.5408,134.2285,1],["Izumo Taisha",35.4020,132.6855,1],["Kurashiki",34.5955,133.7716,1],["Korakuen",34.6672,133.9354,1],["Naoshima",34.4600,133.9950,1],["Onomichi",34.4090,133.2050,1],["Itsukushima Shrine",34.2960,132.3198,1],["Hiroshima Peace Memorial",34.3955,132.4536,1],["Hagi",34.4081,131.3990,1],["Ritsurin Garden",34.3297,134.0441,1],["Naruto Whirlpools",34.2380,134.6510,1],["Iya Valley",33.8750,133.8350,1],["Dogo Onsen",33.8519,132.7863,1],["Kochi Castle",33.5607,133.5313,1],["Dazaifu",33.5215,130.5349,1],["Nagasaki Glover Garden",32.7340,129.8690,1],["Kumamoto Castle",32.8063,130.7058,1],["Mount Aso",32.8842,131.1040,1],["Takachiho Gorge",32.7030,131.3080,1],["Beppu Hells",33.3160,131.4720,1],["Yufuin",33.2650,131.3560,1],["Sakurajima",31.5850,130.6570,1],["Yakushima",30.3580,130.5280,1],["Shurijo Castle",26.2170,127.7195,1],["Churaumi Aquarium",26.6944,127.8779,1],["Kabira Bay",24.4485,124.1440,1],["Iriomote",24.3400,123.8100,1],["Miyakojima",24.8050,125.2810,1],["Kerama Islands",26.2000,127.3000,1],["Sapporo Odori Park",43.0605,141.3485,1],["Otaru Canal",43.1977,140.9940,1],["Furano Lavender Farm",43.4180,142.4280,1],["Biei Blue Pond",43.4930,142.6140,1],["Asahiyama Zoo",43.7685,142.4800,1],["Hakodate Mount",41.7593,140.7043,1],["Noboribetsu Jigokudani",42.4960,141.1480,1],["Lake Toya",42.6060,140.8540,1],["Niseko",42.8048,140.6874,1],["Shiretoko Five Lakes",44.1220,145.0800,1],["Kushiro Wetland",43.1000,144.3800,1],["Matsushima Bay",38.3680,141.0630,1],["Yamadera",38.3127,140.4372,1],["Ginzan Onsen",38.5700,140.5300,1],["Zao Snow Monsters",38.1500,140.4400,1],["Kakunodate",39.5940,140.5620,1],["Hirosaki Castle",40.6075,140.4637,1],["Oirase Gorge",40.5600,140.4500,1],["Lake Towada",40.4700,140.8800,1],["Ouchi-juku",37.2160,139.8580,1],["Aizu Tsuruga Castle",37.4878,139.9297,1],["Sado Island",38.0500,138.3700,1],["Atami",35.0959,139.0717,1],["Shimoda",34.6795,138.9453,1],["Inuyama Castle",35.3884,136.9393,1],["Nagoya Castle",35.1856,136.8991,1],["Hikone Castle",35.2764,136.2519,1]];
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*6371};
 function placeName(p){
-  if(p.lat==null)return'Unplaced photo';
   if(p.where)return p.where;
+  if(p.lat==null)return'Unplaced photo';
   let best=null,bd=1e9,sb=null,sd=1e9;for(const q of PLACES){const d=km(p.lat,p.lon,q[1],q[2]);if(q[3]){if(d<sd){sd=d;sb=q}}else if(d<bd){bd=d;best=q}}
   if(sb&&sd<2)return sb[0];
   return bd<35?best[0]:bd<130?'Near '+best[0]:p.lat.toFixed(3)+'°N, '+p.lon.toFixed(3)+'°E';
@@ -622,7 +644,13 @@ const SAMPLES=[
 /* ---------- state ---------- */
 let pub=null,photos=[],sel=null,mood='all',order='hue',dayIdx=0,days=[],placing=false,playT=null,busy=false;
 const st=(()=>{try{return localStorage}catch(e){return null}})();
-const inF=p=>mood==='all'||(mood==='fav'?!!p.fav:p.mood===mood);
+/* search by place: the typed words must start a word of the photo's place name, so "kyoto" finds Kyoto and not "Tokyo Tower" */
+let pq='',pqRaw='';
+const words=t=>' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const hay=p=>p._hay??(p._hay=label(p)==='Unplaced photo'?'':words(label(p)));
+const has=(p,q)=>hay(p).includes(q);
+const hit=p=>!pq||has(p,pq);
+const inF=p=>(mood==='all'||(mood==='fav'?!!p.fav:p.mood===mood))&&hit(p);
 try{order=st?.getItem('jpa-order')||'hue'}catch(e){}
 
 /* IndexedDB, device-only: "photos" holds details + a small thumbnail, "full" holds the 1600 px image */
@@ -839,7 +867,7 @@ function showViewer(){
   $('vpal').innerHTML=p.pal.map(c=>`<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join('');
   const m=MOOD[p.mood],set=[p.f&&'f/'+(+p.f).toFixed(1).replace(/\.0$/,''),p.exp&&fmtExp(p.exp),p.iso&&'ISO '+p.iso,p.fl&&Math.round(p.fl)+' mm'+(p.fl35&&Math.round(p.fl35)!==Math.round(p.fl)?` (${Math.round(p.fl35)} mm equiv.)`:'')].filter(Boolean).join(' · ');
   const rows=[
-    ['Place',p.lat!=null?pname(p):'No GPS in this photo'],
+    ['Place',p.lat!=null?pname(p):p.where?p.where+' (no map pin: the photo has no GPS)':'No GPS in this photo'],
     ['Taken',p.time!=null?fmtTime(p.time)+(p.timeGuess?' (file date)':''):'Unknown'],
     ['Mood',`<span class="mood"><span class="dot" style="background:${m.c}"></span>${esc(m.n)}</span>`,1],
     p.cam&&['Camera',p.cam],p.lens&&['Lens',p.lens],set&&['Settings',set],
@@ -964,11 +992,48 @@ const ORD={hue:'by colour',time:'by time',fl:'by focal length'};
 /* the grid shows 150 tiles at a time and adds more as you scroll */
 let PAGE=150;let gl=[],shown=0;
 const tileHtml=p=>`<button type="button" data-id="${esc(p.id)}" class="${p.id===sel?'sel':''}" style="${tile(p.ar)}" aria-label="${esc(label(p))}"><img src="${esc(p.turl||p.url)}"${p.murl?` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 50vw, 300px"`:''} alt="" loading="lazy" decoding="async" style="background:${esc(p.sw)}"><i style="background:${esc(p.sw)}"></i>${order==='fl'&&flOf(p)?`<b class="fl">${flOf(p)} mm</b>`:''}${p.fav&&!pub?'<b class="star" aria-hidden="true">★</b>':''}</button>`;
+/* ---------- search by place ---------- */
+const PSUG=['Tokyo','Fuji','Kyoto','Nikko','Kanazawa','Hokkaido','Toyama','Kumamoto','Hiroshima','Kamakura','Kawagoe','Nagano','Ibaraki','Kobe','Miyajima'];
+/* the chips are built once; later only their pressed state changes, so a tap never lands on a button that was just replaced */
+function drawPsearch(){
+  const c=PSUG.map(w=>[w,photos.filter(p=>has(p,words(w))).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  $('pchips').innerHTML=c.map(([w,n])=>`<button type="button" data-w="${esc(w)}" aria-pressed="false">${esc(w)} <b>${nf(n)}</b></button>`).join('');
+}
+const pressChips=()=>$('pchips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',pq===words(b.dataset.w)));
+function setPlace(v,how){
+  const raw=v.trim(),q=raw?words(raw):'';
+  if(q===pq&&raw.toLowerCase()===pqRaw.toLowerCase()){if(how&&pq)window.track?.(how==='chip'?'place-'+pq.trim().replace(/ /g,'-'):'search');return}
+  pqRaw=raw;pq=q;
+  if($('pq').value.trim()!==pqRaw)$('pq').value=pqRaw;
+  pressChips();drawGrid();drawWheel();markSel();drawPins();
+  const placed=byTime().filter(p=>p.lat!=null&&hit(p));
+  const list=byTime().filter(hit),res=$('pres'),strip=$('pstrip');
+  /* the viewer beside the map always shows a match: a pinned one when there is one, else the first match */
+  if(pq&&placed.length){fit(placed,60,true);if(!placed.some(p=>p.id===sel))select(placed[0].id)}
+  else if(pq&&list.length){fit(photos,60,true);if(!list.some(p=>p.id===sel))select(list[0].id)}
+  else if(!pq)fit(photos,60,true);
+  res.hidden=!pq;strip.hidden=!pq||!list.length;
+  if(pq){
+    res.innerHTML=(list.length?`${nf(list.length)} photo${list.length===1?'':'s'} from <b>${esc(pqRaw)}</b>`:`No photos from <b>${esc(pqRaw)}</b> yet.`)+' <button type="button" id="pclear">Clear</button>';
+    strip.innerHTML=list.map(p=>{const ar=Math.min(Math.max(p.ar||1.5,.6),1.8);
+      return`<button type="button" data-id="${esc(p.id)}" style="aspect-ratio:${ar.toFixed(3)};background:${esc(p.sw||'#ccc')}" aria-label="Open ${esc(label(p))}"><img src="${esc(p.murl||p.turl)}" alt="${esc(label(p))}" loading="lazy" decoding="async"></button>`}).join('');
+    strip.scrollLeft=0;
+  }else strip.innerHTML='';
+  dispatchEvent(new Event('atlas-filter'));
+  if(how&&pq)window.track?.(how==='chip'?'place-'+pq.trim().replace(/ /g,'-'):'search');
+}
+{let t=0;$('pq').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>setPlace(e.target.value),180)})}
+$('pq').addEventListener('change',e=>setPlace(e.target.value,'typed'));
+$('pq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}if(e.key==='Escape')setPlace('')});
+$('pchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;navigator.vibrate?.(8);
+  setPlace(pq===words(b.dataset.w)?'':b.dataset.w,'chip')});
+$('pres').addEventListener('click',e=>{if(e.target.id==='pclear'){setPlace('');$('pq').focus()}});
+$('pstrip').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)openLb(b.dataset.id,byTime().filter(hit))});
 function drawGrid(){
   gl=gridList();shown=Math.min(Math.max(shown,PAGE),gl.length);$('order').textContent='Order: '+(ORD[order]||ORD.hue);
   const top=order==='fl'?Object.entries(gl.reduce((m,p)=>{const v=flOf(p);if(v)m[v]=(m[v]||0)+1;return m},{})).sort((x,y)=>y[1]-x[1])[0]:null;
-  $('gcount').textContent=`${nf(gl.length)} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':' · '+(mood==='fav'?'Favourites':MOOD[mood].n));
-  $('grid').innerHTML=gl.length?gl.slice(0,shown).map(tileHtml).join(''):'<p class="empty">No photos in this mood.</p>';moreBtn();shownOk();
+  $('gcount').textContent=`${nf(gl.length)} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':' · '+(mood==='fav'?'Favourites':MOOD[mood].n))+(pq?' · '+pqRaw:'');
+  $('grid').innerHTML=gl.length?gl.slice(0,shown).map(tileHtml).join(''):`<p class="empty">No photos ${pq?'from '+esc(pqRaw)+(mood==='all'?'':' in this mood'):'in this mood'}.</p>`;moreBtn();shownOk();
 }
 function more(){if(shown>=gl.length)return;$('grid').insertAdjacentHTML('beforeend',gl.slice(shown,shown+PAGE).map(tileHtml).join(''));shown=Math.min(shown+PAGE,gl.length);moreBtn();shownOk()}
 function moreBtn(){const left=gl.length-shown;$('more').hidden=left<=0;$('more').textContent=`Show ${nf(Math.min(PAGE,left))} more · ${nf(left)} left`}
@@ -990,7 +1055,7 @@ function drawLb(){const p=cur();if(!p)return lb.close();const i=lbL.indexOf(p.id
   im.alt=label(p);
   const sp=$('lbstamp');if(p.time!=null&&!p.timeGuess){const d=new Date(p.time);sp.textContent="'"+String(d.getFullYear()).slice(2)+' '+(d.getMonth()+1)+' '+d.getDate();sp.hidden=false}else sp.hidden=true;
   $('lbn').textContent=i>=0?`${nf(i+1)} / ${nf(lbL.length)}`:'';
-  $('lbt').textContent=p.lat!=null||p.sample?label(p):'Place unknown';
+  $('lbt').textContent=p.lat!=null||p.sample||p.where?label(p):'Place unknown';
   const m=MOOD[p.mood],set=[p.f&&'f/'+(+p.f).toFixed(1).replace(/\.0$/,''),p.exp&&fmtExp(p.exp),p.iso&&'ISO '+p.iso,flOf(p)&&flOf(p)+' mm'].filter(Boolean).join(', ');
   $('lbm').innerHTML=[p.time!=null&&!p.timeGuess&&esc(fmtTime(p.time)),p.cam&&esc(p.cam),set&&esc(set),m&&`<span><span class="dot" style="background:${m.c}"></span>${esc(m.n)}</span>`].filter(Boolean).map(x=>x.startsWith('<span')?x:`<span>${x}</span>`).join('');
   const a=$('lbmap');a.hidden=p.lat==null;if(p.lat!=null)a.href=`https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;
@@ -1217,14 +1282,15 @@ async function upgrade(p){
     notes=pub.notes&&typeof pub.notes==='object'?pub.notes:{};
     $('atlas').after($('chapters'));CHPAGE=4;PAGE=matchMedia('(max-width:860px)').matches?24:48;
     try{const r=await fetch('chapters.json',{cache:'no-cache'});if(r.ok)chNames=await r.json()}catch(e){}
-    $('atlas').querySelector('.mapsec').after($('status'));
-    const places=new Set(photos.filter(p=>p.lat!=null).map(pname)).size,ts=photos.map(p=>p.time).filter(Number.isFinite);
+    try{const r=await fetch('places.json',{cache:'no-cache'});if(r.ok){const pl=await r.json();for(const p of photos)if(!p.where&&typeof pl[p.id]==='string'){p.where=pl[p.id];p._pl=null}}}catch(e){}
+    $('atlas').querySelector('.mapsec').after($('status'));$('psearch').hidden=false;drawPsearch();
+    const places=new Set(photos.map(label).filter(n=>n!=='Unplaced photo')).size,ts=photos.map(p=>p.time).filter(Number.isFinite);
     const range=ts.length?[Math.min(...ts),Math.max(...ts)].map(t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'})):[];
     setStatus(`${nf(photos.length)} photo${photos.length===1?'':'s'}`+(places?` from ${nf(places)} place${places===1?'':'s'}`:'')+(range.length?', '+(range[0]===range[1]?range[0]:range.join(' to ')):''));
     $('foot').closest('footer').classList.add('endfoot');
     $('foot').innerHTML='<span class="fmap">© '+new Date().getFullYear()+' Lim Kar Hong. Base map: Natural Earth.</span>';
     refresh(true);fromHash();
-    window.atlasData={photos,openLb,MOOD,esc,nf,label};dispatchEvent(new Event('atlas-ready'));return;
+    window.atlasData={photos,openLb,MOOD,esc,nf,label,hit};dispatchEvent(new Event('atlas-ready'));return;
   }else pub=null;
   const saved=await tx(['photos'],'readonly',s=>s.getAll())||[];
   if(saved.length){

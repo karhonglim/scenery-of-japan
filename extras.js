@@ -53,7 +53,7 @@ function toast(text) {
 /* ---------- press and hold a photo to see it big ----------
    Works on the trip, months, colour grid and wallpapers. Let go and it shrinks back;
    a quick tap still does what it did before (opens full screen, or saves a wallpaper). */
-const PEEK = '#chlist button[data-id], #mstrip button[data-id], #grid button[data-id], .wall';
+const PEEK = '#chlist button[data-id], #mstrip button[data-id], #pstrip button[data-id], #grid button[data-id], .wall';
 const peekEl = document.createElement('div');
 peekEl.className = 'peek';
 peekEl.setAttribute('aria-hidden', 'true');
@@ -302,18 +302,23 @@ function setup() {
   order.forEach(id => { prev.after($(id)); prev = $(id); });
   ['months', 'wallpapers', 'about'].forEach(id => { $(id).hidden = false; });
 
-  const byMonth = MONTHS.map(() => []);
-  photos.filter(p => Number.isFinite(p.time) && !p.timeGuess).forEach(p => byMonth[jstMonth(p.time)].push(p));
-  byMonth.forEach(l => l.sort((a, b) => a.time - b.time));
+  // Months follow the place search above the map (A.hit), when there is one.
+  let byMonth = [];
   const pick = $('mpick');
-  pick.innerHTML = MONTHS.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false"${byMonth[i].length ? '' : ' disabled'} aria-label="${m}${byMonth[i].length ? ', ' + byMonth[i].length + ' photos' : ', no photos yet'}">${m.slice(0, 3)}</button>`).join('');
+  function build() {
+    byMonth = MONTHS.map(() => []);
+    photos.filter(p => Number.isFinite(p.time) && !p.timeGuess && (!A.hit || A.hit(p))).forEach(p => byMonth[jstMonth(p.time)].push(p));
+    byMonth.forEach(l => l.sort((a, b) => a.time - b.time));
+    pick.innerHTML = MONTHS.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false"${byMonth[i].length ? '' : ' disabled'} aria-label="${m}${byMonth[i].length ? ', ' + byMonth[i].length + ' photos' : ', no photos yet'}">${m.slice(0, 3)}</button>`).join('');
+  }
+  build();
 
   function show(m, user) {
     const list = byMonth[m];
     pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
     const on = pick.querySelector(`[data-m="${m}"]`);
     pick.scrollLeft = on.offsetLeft - pick.offsetLeft - (pick.clientWidth - on.offsetWidth) / 2;   // keep the chosen month in view
-    const places = [...new Set(list.filter(p => p.lat != null).map(label))].slice(0, 4);
+    const places = [...new Set(list.map(label).filter(n => !/^unplaced/i.test(n)))].slice(0, 4);
     $('msum').textContent = `${nf(list.length)} photo${list.length === 1 ? '' : 's'} from ${MONTHS[m]}.` +
       (places.length ? ` Places include ${places.join(', ')}.` : '');
     const strip = $('mstrip');
@@ -336,6 +341,13 @@ function setup() {
   let m = now;
   for (let k = 0; k < 12 && !byMonth[m].length; k++) m = (now + k) % 12;
   show(m, false);
+  addEventListener('atlas-filter', () => {
+    const cur = +(pick.querySelector('[aria-pressed=true]')?.dataset.m ?? now);
+    build();
+    let k = byMonth[cur].length ? cur : byMonth.findIndex(l => l.length);
+    if (k < 0) { $('msum').textContent = 'No photos from this place yet.'; $('mstrip').innerHTML = ''; return; }
+    show(k, false);
+  });
 }
 if (window.atlasData) setup(); else addEventListener('atlas-ready', setup, { once: true });
 })();

@@ -54,7 +54,7 @@ The trip chapters take their names from `chapters.json`, keyed by the id of any 
 - **Before and after** appears once `edits.json` lists a pair; see `edits/README.md`.
 - **About**: the text is in `index.html` (search for `id="about"`). To add a portrait, save it as `me.jpg` and follow the comment there.
 - **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. After adding slideshow photos or a new atlas export, run `python3 tools/share_pages.py`.
-- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `<meta name="goatcounter" content="xxx">` in `index.html`. Events counted: `follow-slideshow`, `follow-end-card`, `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `wallpaper-request-photo`, `story-slideshow`, `story-photo`, `peek`, `before-after`.
+- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `<meta name="goatcounter" content="xxx">` in `index.html`. Events counted: `follow-slideshow`, `follow-end-card`, `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `wallpaper-request-photo`, `story-slideshow`, `story-photo`, `peek`, `before-after`, `place-…` (a place chip, e.g. `place-fuji`), `search` (typed a place).
 
 ## Spot tips
 
@@ -81,3 +81,9 @@ Every slideshow photo and every atlas photo (except the small thumbnails) has an
 - **Story**: the slideshow (the icon left of share) and every full-screen photo have a Story button. It makes a 1080 × 1920 image: the photo on a blurred copy of itself, its name and date, and @lim.karhong. On phones the share sheet opens (Instagram Stories is one of the choices); on laptops the image downloads. The code is in `extras.js` (search for `storyCard`).
 - **Ask for wallpaper**: every full-screen photo has this button. It copies a message with the photo's link and opens an Instagram chat with you, like the box under the wallpapers.
 - **Countdown**: the end card of the slideshow counts down to the next big moment of Japan's year: sakura (25 March), summer fireworks (26 July), autumn leaves (15 November) and snow (10 December). These are rough Tokyo dates; change them in `MOMENTS` in `year.js`.
+
+## Search by place and `places.json`
+
+A search box above the map ("Search a place: Kyoto, Fuji, Nikko…") with chips for the places with the most photos. A search filters the map, the grid, the colour wheel and Japan by month together, and shows the matches in a strip under the box. Typed words must start a word of the place name, so "kyoto" finds Kyoto but not "Tokyo Tower".
+
+Most atlas photos have no GPS, so `places.json` names their place by hand, keyed by photo id (`"id": "Kifune Shrine, Kyoto"`). The ids listed in `_check` are guesses worth confirming. A named photo is searchable and shows its place name, but still has no map pin. To change a name, edit `places.json`. A photo's GPS place always wins over its name here.
