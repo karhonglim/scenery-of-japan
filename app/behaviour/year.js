@@ -1,5 +1,7 @@
 // Slideshow at the top of the page (the photo atlas follows below).
 // Wrapped in a function so its names never clash with the atlas script.
+// Started by app/components/Behaviour.tsx once React has taken over the page.
+export function start() {
 (() => {
 const hero = document.getElementById('hero');
 // Swipe or tap through every photo. The season row shows where you are.
@@ -275,3 +277,4 @@ firstImg.complete && firstImg.naturalWidth ? hintOnce() : firstImg.addEventListe
   }, { threshold: [0, .1, .25, .5, .75, 1] });
   secs.forEach(s => io.observe(s));
 })();
+}
