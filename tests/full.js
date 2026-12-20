@@ -44,7 +44,7 @@ ok('phone: slideshow paused while away',await (async()=>{const a=await cap(p);aw
 ok('phone: map has pins',await p.evaluate(()=>document.querySelectorAll('#map circle, #map .pin, #map g g').length)>0);
 ok('phone: photo shown has a place',!/Unplaced/.test(await p.evaluate(()=>document.getElementById('viewer')?.innerText||'')),await p.evaluate(()=>(document.getElementById('viewer')?.innerText||'').split('\n')[0]));
 await p.tap('.bar-links a[href="#chapters"]');await p.waitForTimeout(1500);ok('phone: Trip tab scrolls to chapters',Math.abs(await p.evaluate(()=>document.getElementById('chapters').getBoundingClientRect().top))<5);
-ok('phone: chapter names',(await p.evaluate(()=>[...document.querySelectorAll('#chlist h3')].map(h=>h.textContent).join('|')))==='Tokyo Station after dark|Fuji under the stars|Tokyo Tower in light trails|Red-capped Jizo, Nikko');
+ok('phone: chapter names',(await p.evaluate(()=>[...document.querySelectorAll('#chlist h3')].map(h=>h.textContent).join('|')))==='Tokyo Station after dark|Fuji under the stars|Red-capped Jizo, Nikko|Tokyo Tower through the glass');
 await p.tap('#chmore');await p.waitForTimeout(600);ok('phone: show more chapters',await p.evaluate(()=>document.querySelectorAll('#chlist .ch').length)===8);
 // lightbox
 await p.tap('#chlist .chlead');await p.waitForTimeout(1200);ok('phone: photo opens full screen',await p.evaluate(()=>document.getElementById('lb').open));
