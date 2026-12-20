@@ -1,4 +1,6 @@
 // The photo atlas (map, trip, colour), moved from the old index.html as it was.
+// Started by app/components/Behaviour.tsx once React has taken over the page.
+export function start() {
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -818,4 +820,5 @@ async function upgrade(p){
   else{loadSamples();setStatus('Showing 12 sample scenes. Add your own photos to replace them.')}
   refresh(true);fromHash();
 })();
+}
 }
