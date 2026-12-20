@@ -43,7 +43,7 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - The slideshow is the landing screen; scrolling down (or the "Map ↓" link) goes to the photo atlas from the ichigo-ichie project:
   the map with trip replay first, then the trip chapters, then colour and mood.
 - The atlas's cover is replaced by the slideshow. The slideshow pauses and stops loading photos while scrolled away.
-- Atlas photos: 146, but only 13 have a location, so the map shows few pins. Placing more photos in the atlas tool fills the map.
+- Atlas photos: 141 (5 removed on 21 Dec 2026), but only 11 have a location, so the map shows few pins. Placing more photos in the atlas tool fills the map.
 - The ichigo-ichie site still exists separately at its own address.
 
 ## Open decisions
@@ -116,4 +116,4 @@ Selling prints, presets, licensing, travel guides.
 
 ## Search by place (21 Dec 2026)
 - A search box and place chips above the map. They filter the map, grid, colour wheel and months together. Results appear as a strip that supports press-and-hold.
-- `places.json` names 95 of the 133 photos that have no GPS, found from the landmarks in them; 22 are marked to confirm. Counted as `place-…` and `search`.
+- `places.json` names 92 of the 130 photos that have no GPS, found from the landmarks in them; 19 are marked to confirm. Counted as `place-…` and `search`.

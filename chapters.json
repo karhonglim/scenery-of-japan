@@ -2,12 +2,10 @@
   "_about": "Chapter names and spot tips for the trip section. Each key is the id of a photo in that chapter (from gallery/photos.json); that photo leads the chapter. Lives outside gallery/ so a new atlas export doesn't replace it. name: the chapter title. tip: one or two short sentences for someone who wants the same shot.",
   "pmxuhigmtwvr91": { "name": "Tokyo Station after dark", "tip": "The red-brick Marunouchi side is lit up every evening. Stand in the plaza in front for this straight-on view." },
   "pmxuhjhfrsyrg7": { "name": "Fuji under the stars", "tip": "Clear winter nights give the sharpest view of Fuji across Lake Kawaguchi. Bring a tripod: this was a 25-second exposure." },
-  "pmxuhlvqk8enxv": { "name": "Tokyo Tower in light trails", "tip": "Find a spot above a busy road, use a tripod and a long exposure (10 seconds here) to turn the traffic into ribbons of light." },
   "pmxuhi38y1ofxe": { "name": "Red-capped Jizo, Nikko", "tip": "Shoot along the row with a wide aperture so only one statue stays sharp. The soft light under the trees suits the middle of the day." },
   "pmxuhiw85h0kdy": { "name": "Tokyo Tower through the glass", "tip": "Shooting through a window at night? Let the reflection in. Here it adds a second layer over the city." },
   "pmxuhkamp6ynug": { "name": "Dusk on a Tokyo corner", "tip": "In February the sky turns violet around 5:30 pm, just as the shop signs come on. Be in place ten minutes early." },
   "pmxuhlsrl6t0hk": { "name": "Skytree at sunset", "tip": "In mid-February the sun sets around 5:30 pm. The colour peaks in the twenty minutes after, so stay once the sun is gone." },
-  "pmxuhirsg600hg": { "name": "Sakura in the rain, Akihabara", "tip": "Don't skip rainy days. They thin the crowds and turn the pavement into a mirror for the blossom and the lights." },
   "pmxuhlf0lbxeyy": { "name": "Skytree through the red frame", "tip": "Look for frames around the tower. A red sculpture, a gate or a gap between buildings makes a famous view your own." },
   "pmxuhljgvr4jyl": { "name": "Cherry blossom in Kawagoe", "tip": "Early April is peak bloom here. Come in the morning, before the crowds fill the bridge." },
   "pmxuhhwpa2vxiy": { "name": "Hill of the Buddha, Sapporo", "tip": "Tadao Ando's dome at Makomanai Takino Cemetery. Come in winter, when snow settles around the Buddha's head." }
