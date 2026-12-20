@@ -1,5 +1,5 @@
 {
- "_about": "Place names for photos without GPS, keyed by photo id (see gallery/photos.json). Shown as the photo's place and used by place search. Ids in _check are best guesses: please confirm or correct them, then remove them from _check. _pins gives each place name an approximate map position (latitude, longitude): a photo whose name is in _pins, and not in _check, is pinned there and marked as approximate. Change or add a position here to move a pin.",
+ "_about": "Place names for the photos, keyed by photo id. For a photo with GPS the name is only a label: its pin stays where the GPS says (see gallery/photos.json). Shown as the photo's place and used by place search. Ids in _check are best guesses: please confirm or correct them, then remove them from _check. _pins gives each place name an approximate map position (latitude, longitude): a photo whose name is in _pins, and not in _check, is pinned there and marked as approximate. Change or add a position here to move a pin.",
  "_check": [],
  "_pins": {
   "Akashi Kaikyo Bridge, Kobe": [34.6166, 135.0213],
@@ -186,5 +186,14 @@
  "pmxuhl5ehp4vs0": "Nishihirabatake Park and Mount Fuji, Matsuda",
  "pmxuhio4pvy456": "Sumida, Tokyo",
  "pmxuhiyep39x31": "Kamakura, Kanagawa",
- "pmxuhk8zafu7or": "Tokyo"
+ "pmxuhk8zafu7or": "Tokyo",
+ "pmxuhigmtwvr91": "Tokyo Station, Marunouchi, Tokyo",
+ "pmxuhjhfrsyrg7": "Lake Kawaguchi and Mount Fuji, Fuji Five Lakes",
+ "pmxuhjmdvhv0wj": "Tokyo Tower from Ebisu, Tokyo",
+ "pmxuhi38y1ofxe": "Kanmangafuchi Jizo, Nikko, Tochigi",
+ "pmxuhlsrl6t0hk": "Skytree from the Arakawa River, Tokyo",
+ "pmxuhlf0lbxeyy": "Tokyo Skytree, Tokyo",
+ "pmxuhljgvr4jyl": "Shingashi River, Kawagoe",
+ "pmxuhlwf74xfg9": "Shingashi River, Kawagoe",
+ "pmxuhhwpa2vxiy": "Hill of the Buddha, Sapporo"
 }

@@ -123,3 +123,9 @@ Selling prints, presets, licensing, travel guides.
 - The trip line breaks between trips (more than 2 days apart) rather than joining two years of photos into one line. Trip replay now covers 46 days.
 - Trip chapters stay on GPS photos only.
 - 21 Dec 2026, later: 24 of the remaining 38 photos named. 13 confident ones are pinned (Ofuna Kannon, Kiyosu Castle, Sendai Daikannon, Hananomiyako Park, Meigetsu-in and others); The 11 guesses were confirmed and pinned the same day. 14 photos still have no place, so the map holds 127 of 141.
+
+## Polish (21 Dec 2026, evening)
+- The 11 GPS photos have landmark names too (Tokyo Station, Kanmangafuchi Jizo, Hill of the Buddha…); their pins stay where the GPS says.
+- Japan by month lists landmarks only, most photographed first ("Lake Kawaguchi, Rainbow Bridge, Chureito Pagoda and Shirakawa-go").
+- Laptop: a portrait chapter photo keeps the rest of its chapter beside it; the wallpaper request box sits beside the phones on wide screens.
+- Tried and rejected: building the trip chapters from landmark pins too. It made 44 thin chapters with town-list titles, so chapters stay on GPS photos.

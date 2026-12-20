@@ -318,9 +318,14 @@ function setup() {
     pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
     const on = pick.querySelector(`[data-m="${m}"]`);
     pick.scrollLeft = on.offsetLeft - pick.offsetLeft - (pick.clientWidth - on.offsetWidth) / 2;   // keep the chosen month in view
-    const places = [...new Set(list.map(label).filter(n => !/^unplaced/i.test(n)))].slice(0, 4);
+    // the landmark only ("Kiyosu Castle", not "Kiyosu Castle, Aichi"), most photographed first
+    const short = n => n.split(',')[0].replace(/ and (Mount Fuji|Tateyama)$/, '').trim();
+    const seen = new Map();
+    for (const n of list.map(label)) if (!/^unplaced/i.test(n)) seen.set(short(n), (seen.get(short(n)) || 0) + 1);
+    const places = [...seen].sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 4);
+    const said = places.length > 1 ? places.slice(0, -1).join(', ') + ' and ' + places[places.length - 1] : places[0];
     $('msum').textContent = `${nf(list.length)} photo${list.length === 1 ? '' : 's'} from ${MONTHS[m]}.` +
-      (places.length ? ` Places include ${places.join(', ')}.` : '');
+      (places.length ? ` Places include ${said}.` : '');
     const strip = $('mstrip');
     strip.innerHTML = list.map(p => {
       const ar = Math.min(Math.max(p.ar || 1.5, 0.6), 1.8);

@@ -787,7 +787,7 @@ function drawPins(){
     if(n===1)return`<circle class="pin" data-id="${esc(p.id)}" cx="${X(p.lon).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="${7*s}" fill="${esc(p.sw)}" stroke-width="${2*s}" opacity="${op}"><title>${esc(label(p))}${p.approx?' (approximate)':''}</title></circle>`;
     const cx=b.sx/n,cy=b.sy/n,r=(10+Math.min(9,Math.log2(n)*2))*s;
     return`<g class="pin" data-k="${i}" opacity="${op}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${esc(p.sw)}" stroke-width="${2*s}"><title>${n} photos around ${esc(pname(p))}, click to zoom in</title></circle><text class="n" x="${cx.toFixed(1)}" y="${(cy+4*s).toFixed(1)}" font-size="${11*s}" stroke-width="${2.5*s}" text-anchor="middle">${n>999?Math.round(n/100)/10+'k':n}</text></g>`}).join('');
-  if(me)html+=`<circle class="pin sel" data-id="${esc(me.id)}" cx="${X(me.lon).toFixed(1)}" cy="${Y(me.lat).toFixed(1)}" r="${11*s}" fill="${esc(me.sw)}" stroke-width="${3.5*s}"><title>${esc(label(me))}</title></circle><text x="${(X(me.lon)+14*s).toFixed(1)}" y="${(Y(me.lat)+5*s).toFixed(1)}" font-size="${14*s}" stroke-width="${3*s}">${esc(me.approx?me.where.split(',')[0]:pname(me))}</text>`;
+  if(me)html+=`<circle class="pin sel" data-id="${esc(me.id)}" cx="${X(me.lon).toFixed(1)}" cy="${Y(me.lat).toFixed(1)}" r="${11*s}" fill="${esc(me.sw)}" stroke-width="${3.5*s}"><title>${esc(label(me))}</title></circle><text x="${(X(me.lon)+14*s).toFixed(1)}" y="${(Y(me.lat)+5*s).toFixed(1)}" font-size="${14*s}" stroke-width="${3*s}">${esc(me.where?me.where.split(',')[0]:pname(me))}</text>`;
   $('pins').innerHTML=html;
 }
 function zoomAt(f,cxp,cyp){
@@ -1177,7 +1177,7 @@ function spotHtml(c,p){if(!p||(!c.tip&&!Number.isFinite(p.time)))return'';
     (p.lat!=null?`<a class="spotmap" href="${esc(gmap(p))}" target="_blank" rel="noopener">${p.approx?'Find it on Google Maps':'Where I stood, on Google Maps'}</a>`:'')+`</div>`}
 function chHtml(c,i){const lead=leadOf(c),rest=c.ps.filter(p=>p!==lead).slice(0,6),k=noteKey(c),note=notes[k]||'',ar=Math.min(Math.max(lead.ar||1.5,.8),2.2);
   const n=c.ps.length,meta=c.place?c.place+(n>1?`, ${nf(n)} photos`:''):`${nf(n)} photo${n===1?'':'s'}`+(c.days>1?` over ${nf(c.days)} days`:'');
-  return`<article class="ch" data-c="${i}"><div class="cht">${chStamp(c)?`<span class="chs" aria-hidden="true">${esc(chStamp(c))}</span>`:''}<h3>${esc(c.title)}</h3><p class="chm">${meta}</p>`+
+  return`<article class="ch${ar<1.05?' port':''}" data-c="${i}"><div class="cht">${chStamp(c)?`<span class="chs" aria-hidden="true">${esc(chStamp(c))}</span>`:''}<h3>${esc(c.title)}</h3><p class="chm">${meta}</p>`+
    (pub?(note?`<p class="chn">${esc(note)}</p>`:'')+spotHtml(c,lead):`<textarea class="chn" id="chn-${i}" data-k="${esc(k)}" rows="3" maxlength="600" aria-label="A few words about ${esc(c.title)}" placeholder="A few words about ${esc(c.title)} (optional)">${esc(note)}</textarea>`)+
    `</div><div><figure><button type="button" class="chlead" data-id="${esc(lead.id)}" style="aspect-ratio:${ar.toFixed(3)};--ar:${ar.toFixed(3)};background-color:${esc(lead.sw)}" aria-label="Open ${esc(label(lead))}">${imgTag(lead,1)}</button>`+
    (lead.cap?`<figcaption>${esc(lead.cap)}</figcaption>`:'')+`</figure>`+
