@@ -30,7 +30,8 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - Caption is the main text; the season name appears only in the season row. Less overlay on photos.
 - Compact layout for phones held sideways; arrows and mouse-wheel paging on computers.
 - Clear keyboard focus, screen-reader announcement of each photo, page heading.
-- Not done yet: tap-and-hold to hide text, slimmer Follow button / end-of-year follow card.
+- Touch and hold (or hold the mouse) hides all text to see a photo clean.
+- Slimmer Follow button; after the last photo, an end card: "<next season> is coming — See each season in Japan as it arrives" with a big Follow button and "Start from spring".
 
 ## Open decisions
 - Custom domain

@@ -21,11 +21,11 @@ body{font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-
   text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .name{font-size:20px;line-height:1.2}
 .tagline{font-size:13px;opacity:.85;margin-top:2px;transition:opacity .8s}
-.cap{position:absolute;z-index:1;left:22px;right:22px;bottom:calc(146px + env(safe-area-inset-bottom));
+.cap{position:absolute;z-index:1;left:22px;right:22px;bottom:calc(132px + env(safe-area-inset-bottom));
   font-size:clamp(24px,6.6vw,34px);line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 
 /* season row with a bar showing position within the season */
-.seasons{position:fixed;z-index:2;left:22px;right:22px;bottom:calc(82px + env(safe-area-inset-bottom));
+.seasons{position:fixed;z-index:2;left:22px;right:22px;bottom:calc(70px + env(safe-area-inset-bottom));
   display:flex;justify-content:space-between;align-items:baseline}
 .seasons a{color:rgba(255,255,255,.72);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.02em;
   padding:10px 0;text-shadow:0 1px 4px rgba(0,0,0,.7),0 0 12px rgba(0,0,0,.35)}
@@ -35,10 +35,10 @@ body{font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-
 .seasons a:not([aria-current]) .count{visibility:hidden}
 .seasons a.off{display:none}
 
-.follow{position:fixed;z-index:2;left:22px;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));
-  background:#fff;color:#111;text-decoration:none;text-align:center;font-weight:600;
-  border-radius:999px;padding:14px 20px}
-.follow:active{transform:scale(.98)}
+.follow{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.94);color:#111;text-decoration:none;text-align:center;font-weight:600;font-size:14px;
+  border-radius:999px;padding:11px 22px;white-space:nowrap;box-shadow:0 2px 14px rgba(0,0,0,.25);transition:opacity .3s}
+.follow:active{transform:translateX(-50%) scale(.97)}
 
 /* tap zones: left third goes back, the rest goes forward (like Instagram Stories) */
 .nav{position:fixed;z-index:1;top:0;bottom:calc(140px + env(safe-area-inset-bottom));background:none;border:0;cursor:pointer;color:#fff;pointer-events:none}
@@ -61,7 +61,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;b
   .top{left:48px;top:36px}.name{font-size:24px}
   .cap{left:48px;right:auto;max-width:40vw;bottom:110px;font-size:36px}
   .seasons{left:auto;right:48px;bottom:44px;width:380px}
-  .follow{left:48px;right:auto;bottom:40px;padding:14px 32px}
+  .follow{left:48px;transform:none;bottom:40px;padding:12px 26px}
+  .follow:active{transform:scale(.97)}
   .slide::before{content:"";position:absolute;inset:-40px;background:var(--photo) center/cover;filter:blur(30px) brightness(.55)}
   .slide img{object-fit:contain;object-position:center!important}
   .nav{bottom:0}
@@ -78,7 +79,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;b
   .cap{bottom:58px;font-size:20px;right:50%}
   .seasons{left:auto;right:22px;width:46%;bottom:50px}
   .seasons a{font-size:12px;padding:6px 0}
-  .follow{left:auto;right:22px;bottom:10px;width:46%;padding:8px 16px;font-size:14px}
+  .follow{left:auto;right:22px;transform:none;bottom:10px;padding:8px 18px;font-size:13px}
   .slide::after{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 18%,transparent 66%,rgba(0,0,0,.6))}
   .nav{bottom:110px}
 }
@@ -86,3 +87,24 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;b
 @media (prefers-reduced-motion:reduce){
   .slide img{transition:none}
 }
+
+/* touch and hold (or hold the mouse down): hide everything but the photo */
+.slide img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.top,.cap,.seasons,.follow,.hint{transition:opacity .25s}
+body.clean .top,body.clean .cap,body.clean .seasons,body.clean .follow,body.clean .hint{opacity:0;pointer-events:none}
+body.clean .slide::after{opacity:0}
+
+/* end card: one clear reason to follow */
+.slide.end{display:flex;align-items:center;justify-content:center;background:#111 center/cover}
+.slide.end::before{content:"";position:absolute;inset:0;background:inherit;filter:blur(18px) brightness(.32);transform:scale(1.1)}
+.slide.end::after{display:none}
+.end-in{position:relative;z-index:1;text-align:center;padding:0 32px;max-width:460px}
+.end-kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.end-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,7.6vw,40px);line-height:1.15;margin:14px 0 28px}
+.end-follow{display:inline-block;background:#fff;color:#111;text-decoration:none;font-weight:600;font-size:16px;
+  border-radius:999px;padding:15px 30px;box-shadow:0 2px 18px rgba(0,0,0,.3)}
+.end-follow:active{transform:scale(.97)}
+.again{display:block;margin:22px auto 0;background:none;border:0;color:#fff;opacity:.75;font:600 14px/1 inherit;font-family:inherit;
+  text-decoration:underline;text-underline-offset:4px;padding:10px;cursor:pointer}
+body.at-end .seasons,body.at-end .follow,body.at-end .nav.next{opacity:0;pointer-events:none}
+@media (min-width:800px){.slide.end .end-title{font-size:44px}}

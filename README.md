@@ -19,4 +19,7 @@ The site opens on the season it currently is in Japan.
    - the caption in `<p>…</p>`
 3. Seasons with no photos are hidden automatically.
 
+After the last photo there is an end card asking visitors to follow; it names the next season automatically.
+Keep it as the last `<section>` inside `<main>`.
+
 Portrait (3:4 or taller) looks best on phones. Export at about 2000–2400 px on the long edge, JPEG quality ~80.

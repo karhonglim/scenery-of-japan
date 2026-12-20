@@ -3,18 +3,21 @@
 const year = document.getElementById('year');
 const tabs = [...document.querySelectorAll('.seasons a')];
 const slides = [...year.querySelectorAll('.slide')];
+const photos = slides.filter(s => !s.classList.contains('end'));
+const endCard = year.querySelector('.slide.end');
 const live = document.getElementById('live');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastIndex = -1;
 
 tabs.forEach(t => {
   t.insertAdjacentHTML('beforeend', '<span class="count"><i></i></span>');
-  t.classList.toggle('off', !slides.some(s => s.dataset.season === t.dataset.season));
+  t.classList.toggle('off', !photos.some(s => s.dataset.season === t.dataset.season));
 });
 
 function load(slide) {
   if (!slide || slide.dataset.loaded) return;
   slide.dataset.loaded = '1';
+  if (slide.dataset.bg) { slide.style.backgroundImage = `url("${slide.dataset.bg}")`; return; }
   const src = slide.querySelector('source'), img = slide.querySelector('img');
   if (src) src.srcset = src.dataset.srcset;
   img.addEventListener('load', () => {
@@ -35,6 +38,13 @@ function update() {
   const i = index(), s = slides[i];
   if (!s) return;
   [i, i + 1, i - 1, i + 2].forEach(n => load(slides[n]));
+  const atEnd = s === endCard;
+  document.body.classList.toggle('at-end', atEnd);
+  if (atEnd) {
+    tabs.forEach(t => t.removeAttribute('aria-current'));
+    if (i !== lastIndex) { live.textContent = 'End. ' + endCard.querySelector('.end-title').textContent; lastIndex = i; }
+    return;
+  }
   const group = slides.filter(x => x.dataset.season === s.dataset.season);
   const k = group.indexOf(s);
   tabs.forEach(t => {
@@ -49,12 +59,31 @@ function update() {
 }
 year.addEventListener('scroll', update, { passive: true });
 
+// Touch and hold (or hold the mouse button) hides the text so the photo is clear.
+let holdTimer = 0, held = false;
+function holdStart(e) {
+  if (e.target.closest('a, .seasons, .follow, .again') || document.body.classList.contains('at-end')) return;
+  clearTimeout(holdTimer);
+  holdTimer = setTimeout(() => { held = true; document.body.classList.add('clean'); }, 380);
+}
+function holdEnd() {
+  clearTimeout(holdTimer);
+  if (held) setTimeout(() => { held = false; }, 0);   // let the click after a hold be ignored
+  document.body.classList.remove('clean');
+}
+addEventListener('pointerdown', holdStart);
+['pointerup', 'pointercancel', 'blur'].forEach(ev => addEventListener(ev, holdEnd));
+year.addEventListener('scroll', () => clearTimeout(holdTimer), { passive: true });
+addEventListener('contextmenu', e => { if (held || document.body.classList.contains('clean')) e.preventDefault(); });
+
 // Touch: tap the left third to go back, anywhere else on the photo to go forward.
 year.addEventListener('click', e => {
+  if (held || e.target.closest('a, button')) return;
   go(index() + (e.clientX < innerWidth / 3 ? -1 : 1));
 });
-document.querySelector('.prev').addEventListener('click', () => go(index() - 1));
-document.querySelector('.next').addEventListener('click', () => go(index() + 1));
+document.querySelector('.prev').addEventListener('click', () => { if (!held) go(index() - 1); });
+document.querySelector('.next').addEventListener('click', () => { if (!held) go(index() + 1); });
+endCard.querySelector('.again').addEventListener('click', () => go(0));
 tabs.forEach(t => t.addEventListener('click', e => {
   e.preventDefault();
   go(slides.findIndex(s => s.dataset.season === t.dataset.season));
@@ -78,6 +107,9 @@ addEventListener('resize', () => go(lastIndex < 0 ? 0 : lastIndex, false));
 // autumn Sep–Nov, winter Dec–Feb), loading that photo before any other.
 const now = ['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()];
 const start = Math.max(0, slides.findIndex(s => s.dataset.season === now));
+const order = ['spring', 'summer', 'autumn', 'winter'];
+const next = order[(order.indexOf(now) + 1) % 4];
+document.getElementById('next-season').textContent = next[0].toUpperCase() + next.slice(1);
 load(slides[start]);
 slides[start].querySelector('img').fetchPriority = 'high';
 go(start, false);

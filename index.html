@@ -25,7 +25,7 @@
   <p class="tagline">Japan, season by season</p>
 </header>
 
-<main class="year" id="year" tabindex="-1" aria-label="Photos. Tap the right side or swipe for the next photo.">
+<main class="year" id="year" tabindex="-1" aria-label="Photos. Tap the right side or swipe for the next photo. Touch and hold to hide the text.">
   <!-- One <section> per photo, grouped by season in the order of the year.
        To add a photo: copy a <section>, then change data-season, both file names
        (the phone copy ends in -1080.jpg), the alt text and the caption.
@@ -47,11 +47,19 @@
   <section class="slide" data-season="winter" style="--c:#252121"><picture><source media="(max-width: 799px)" data-srcset="photos/winter/3-tokyo-tower-through-glass-1080.jpg"><img data-src="photos/winter/3-tokyo-tower-through-glass.jpg" alt="Tokyo Tower glowing orange over the night city, with a reflection on the window glass" decoding="async"></picture><p class="cap">Tokyo Tower through the glass</p></section>
   <section class="slide" data-season="winter" style="--c:#998d91"><picture><source media="(max-width: 799px)" data-srcset="photos/winter/4-torii-snowfall-1080.jpg"><img data-src="photos/winter/4-torii-snowfall.jpg" alt="A red torii gate in heavy snowfall" decoding="async"></picture><p class="cap">Snowfall at the shrine gate</p></section>
   <section class="slide" data-season="winter" style="--c:#474648"><picture><source media="(max-width: 799px)" data-srcset="photos/winter/5-hill-of-the-buddha-1080.jpg"><img data-src="photos/winter/5-hill-of-the-buddha.jpg" alt="A snow-covered stone Buddha inside a concrete dome open to the sky" decoding="async"></picture><p class="cap">Hill of the Buddha, Sapporo</p></section>
+  <section class="slide end" data-bg="og.jpg" aria-label="End">
+    <div class="end-in">
+      <p class="end-kicker"><span id="next-season">Spring</span> is coming</p>
+      <p class="end-title">See each season in Japan as it arrives.</p>
+      <a class="end-follow" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
+      <button class="again" type="button">Start from spring</button>
+    </div>
+  </section>
 </main>
 
 <button class="nav prev" type="button" aria-label="Previous photo"></button>
 <button class="nav next" type="button" aria-label="Next photo"></button>
-<p class="hint" aria-hidden="true">Tap or swipe</p>
+<p class="hint" aria-hidden="true">Tap or swipe · hold to hide text</p>
 <p class="sr-only" aria-live="polite" id="live"></p>
 
 <nav class="seasons" aria-label="Seasons">
