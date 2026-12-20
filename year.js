@@ -77,7 +77,7 @@ year.addEventListener('scroll', update, { passive: true });
 // Touch and hold (or hold the mouse button) hides the text so the photo is clear.
 let holdTimer = 0, held = false;
 function holdStart(e) {
-  if (!hero.contains(e.target) || e.target.closest('a, .seasons, .follow, .again, .play, .share') || document.body.classList.contains('at-end')) return;
+  if (!hero.contains(e.target) || e.target.closest('a, .seasons, .follow, .again, .play, .share, .story') || document.body.classList.contains('at-end')) return;
   clearTimeout(holdTimer);
   holdTimer = setTimeout(() => { held = true; document.body.classList.add('clean'); }, 380);
 }
@@ -140,6 +140,15 @@ hero.querySelector('.share').addEventListener('click', async e => {
   if (navigator.share) { try { await navigator.share(data); } catch (err) {} return; }
   try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch (err) { toast('Copy the address bar to share this page'); }
 });
+// Story: a 9:16 image of this photo with its caption and @lim.karhong (made in extras.js).
+hero.querySelector('.story').addEventListener('click', e => {
+  e.stopPropagation();
+  const s = slides[index()];
+  if (s === endCard || !window.storyShare) return;
+  const img = s.querySelector('img'), season = s.dataset.season;
+  window.storyShare({ src: img.currentSrc || img.src, title: s.querySelector('.cap')?.textContent || '',
+    sub: season[0].toUpperCase() + season.slice(1) + ' in Japan', name: slug(s), from: 'slideshow', button: e.currentTarget });
+});
 hero.querySelector('.prev').addEventListener('click', () => { if (!held) go(index() - 1); });
 hero.querySelector('.next').addEventListener('click', () => { if (!held) go(index() + 1); });
 endCard.querySelector('.again').addEventListener('click', () => go(0));
@@ -166,6 +175,20 @@ const start = linked >= 0 ? linked : Math.max(0, slides.findIndex(s => s.dataset
 const order = ['spring', 'summer', 'autumn', 'winter'];
 const next = order[(order.indexOf(now) + 1) % 4];
 document.getElementById('next-season').textContent = next[0].toUpperCase() + next.slice(1);
+// End card countdown to the next big moment of Japan's year (rough Tokyo dates).
+(() => {
+  const MOMENTS = [['Sakura season', 2, 25], ['Summer fireworks', 6, 26], ['Autumn leaves', 10, 15], ['Snow season', 11, 10]];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let best = null;
+  for (const [name, m, d] of MOMENTS) for (let y = today.getFullYear() - 1; y <= today.getFullYear() + 1; y++) {
+    const days = Math.round((new Date(y, m, d) - today) / 864e5);
+    if (days >= 0 && (!best || days < best.days)) best = { name, days };
+  }
+  const k = document.getElementById('end-kicker');
+  if (!best || !k) return;
+  k.innerHTML = best.days === 0 ? best.name + ' starts about now' : best.days === 1 ? best.name + ' starts tomorrow'
+    : best.name + ' in about <span class="cd">' + best.days + '</span> days';
+})();
 load(slides[start]);
 slides[start].querySelector('img').fetchPriority = 'high';
 go(start, false);
