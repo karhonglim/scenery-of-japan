@@ -188,7 +188,7 @@
 .plan-wide button{grid-column:auto;margin:0;padding:0 24px}
 @media (max-width:640px){.plan-wide{grid-template-columns:1fr 1fr}.plan-wide button{grid-column:1/-1}}
 .plan-moments{margin:16px 0 8px}
-@media (max-width:640px){.plan-moments{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scrollbar-width:none}.plan-moments li>*{white-space:nowrap}}
+@media (max-width:640px){.plan-moments{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scrollbar-width:none}.plan-moments li{flex:0 0 auto}.plan-moments li>*{white-space:nowrap}}
 .plan-moments button{cursor:pointer;font:inherit;font-size:14px}
 .plan-moments button:hover{border-color:var(--ink)}
 .plan-empty{color:var(--mute);padding-block:24px;max-width:60ch}
