@@ -1,5 +1,7 @@
 // Extras below the atlas: visit counting, Japan by month, wallpapers,
 // before-and-after edits and the About block. Wrapped so its names stay private.
+// Started by app/components/Behaviour.tsx once React has taken over the page.
+export function start() {
 (() => {
 const $ = id => document.getElementById(id);
 
@@ -375,4 +377,5 @@ if (window.atlasData) setup(); else addEventListener('atlas-ready', setup, { onc
     for (const im of (e.target.closest('.wgrid') || e.target.parentNode).querySelectorAll('img[data-near]:not([src])')) { io.unobserve(im); im.src = im.dataset.near; }
   }), { rootMargin: '400px 0px' });
   document.querySelectorAll('img[data-near]').forEach(im => io.observe(im));
+}
 }
