@@ -5,9 +5,14 @@ so nothing here reaches visitors until the switch at the end.
 
 ## Where it stands
 
-**Step 1, done:** Next.js builds the site as plain static files (`out/`), just as GitHub Pages serves it now.
-The page is still the old markup and scripts, unchanged, so it behaves exactly like the live site:
-the same checks pass, and every section sits at exactly the same height on the page.
+**Done, ready to switch.** Next.js builds the whole site as plain static files (`out/`), at the same
+address (`basePath` `/scenery-of-japan`, `trailingSlash`). Every part of the page is a React component,
+the old scripts are modules started by React, and the fonts load through `next/font/local`.
+It is up to date with `main` as of the seasons collage (Dec 2026).
+
+The browser checks in `tests/` give the same results as on the live site (see `tests/README.md`;
+`tests/run.sh` runs them all), every section sits at exactly the same height on the page, and the
+built page's markup is item-for-item the same as the old `index.html`.
 
 ## Running it
 
@@ -17,30 +22,54 @@ npm run build        # writes the whole site to out/
 ```
 
 To look at it, serve `out/` so that it appears at `/scenery-of-japan/`, as on GitHub Pages.
+`npm run dev` runs it with live reloading while working on it.
+
+## Switching the live site over
+
+`.github/workflows/pages.yml` builds the site and publishes `out/` on every push to `main`. It does
+nothing until then. To switch:
+
+1. In the repository's **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**
+   (it is "Deploy from a branch" now).
+2. Merge `nextjs` into `main` and push. The workflow builds and publishes the site; the Actions tab shows it.
+
+To go back, set the source to "Deploy from a branch" (`main`, `/ (root)`) and revert the merge.
 
 ## What moved where
 
-| Before (`main`)         | Now                                     |
-|-------------------------|-----------------------------------------|
-| `index.html` head       | `app/layout.tsx` (title, previews, fonts) |
-| `index.html` body       | `legacy/body.html`, shown by `app/page.tsx` |
-| atlas script in `index.html` | `public/legacy/atlas.js`           |
-| `year.js`, `extras.js`  | `public/legacy/`                        |
-| styles in `index.html`  | `app/atlas.css`                         |
-| `style.css`             | `app/site.css`                          |
-| `404.html`              | `app/not-found.tsx`                     |
-| photos, gallery, wallpapers, `p/`, `bg/`, … | `public/` (same names inside) |
+| Before (`main`)                         | Now                                                        |
+|-----------------------------------------|------------------------------------------------------------|
+| `index.html` `<head>`                   | `app/layout.tsx` (title, previews, cover preload), `app/head.ts` (structured data, AVIF check, search description) |
+| `index.html` `<body>`                   | `app/components/*.tsx`, put together in order in `app/page.tsx` |
+| slideshow `<section class="slide">` lines | `app/slides.json`, drawn by `app/components/Slideshow.tsx` |
+| atlas script in `index.html`            | `app/behaviour/atlas.js`                                   |
+| `year.js`, `extras.js`, `trip.js`, `seasons.js` | `app/behaviour/` (same names)                      |
+| styles in `index.html`                  | `app/atlas.css`                                            |
+| `style.css`                             | `app/site.css`                                             |
+| `fonts/*.woff2`                         | `app/fonts/`, loaded with `next/font/local` (licences stay in `public/fonts/`) |
+| `404.html`                              | `app/not-found.tsx`                                        |
+| photos, gallery, wallpapers, `p/`, `bg/`, `places.json`, … | `public/` (same names inside)          |
 
-The tools in `tools/` now read and write `public/`.
+The tools in `tools/` read and write `public/`; `tools/share_pages.py` reads the slideshow from `app/slides.json`.
 
-## Next steps
+## How the page starts
 
-1. Move the simple sections into React components: About, the footer, Wallpapers (with the request box).
-2. The slideshow (`year.js`) as a component.
-3. The extras: months, before/after, press-and-hold, Story images.
-4. The atlas (map, trip, colour), the largest part, last.
-5. Fonts served from the site itself (`next/font`) instead of Google.
-6. Switch: a GitHub Actions workflow builds the site and publishes `out/`. In the repository's
-   Settings → Pages, the source then changes from the `main` branch to GitHub Actions.
+- The markup is rendered at build time, so the page arrives complete, as before.
+- `COVER` (in `app/layout.tsx`) starts the opening photo for the season it is in Japan, from `slides.json`.
+- `BOOT` (in `app/components/Slideshow.tsx`, right after the slideshow) shows that photo before the page's
+  code arrives. It changes only image addresses, classes and the scroll position, which React accepts.
+- `app/components/Behaviour.tsx` starts the scripts in `app/behaviour/` once React has taken over the page,
+  in the old order: atlas, slideshow, extras, trip list, seasons. Started any earlier, they would change the
+  page under React and make it redraw everything.
+- The scripts are the old ones as modules, not rewritten as React state: the page behaves exactly as before.
+- `experimental.inlineCss` puts the styles in the page itself, so the cover photo's preload is not held
+  back waiting for a stylesheet.
 
-Changes made to `main` in the meantime are merged into this branch as it goes.
+## Differences from `main`
+
+- The small inline helper that keeps typed text when the page is reloaded inside claude.ai (`self.claude?.hot`)
+  is gone: it does nothing on GitHub Pages.
+- Next's own code (about 130 KB compressed) loads alongside the cover photo. On a simulated slow 4G
+  phone the cover appeared at about 2.4 s against 1.9 s for `main`; on normal connections there is
+  no visible difference.
+- Font names are generated by Next (see `--mplus` and `--dotgothic` in `app/atlas.css`).

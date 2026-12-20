@@ -4,7 +4,7 @@ export function About() {
   return (
     <section className="band about" id="about" aria-labelledby="abh" hidden>
       <div className="wrap about-in">
-        {/* To add a portrait: save it as me.jpg and put <img class="about-photo" src="me.jpg" alt="Lim Kar Hong"> here. */}
+        {/* To add a portrait: save it as public/me.jpg and put <img className="about-photo" src="me.jpg" alt="Lim Kar Hong"> here. */}
         {' '}
         <div>
           <h2 id="abh">I’m Kar Hong.</h2>
