@@ -121,6 +121,20 @@ document.querySelectorAll('.wall').forEach(a => a.addEventListener('click', () =
   toast('Saving the wallpaper. Follow @lim.karhong for more.');
 }));
 
+/* Asking for a different wallpaper: the site has no server, so the request goes to an
+   Instagram chat. The message is copied first; Instagram can't take it pre-filled. */
+const wreq = $('wreq');
+if (wreq) wreq.addEventListener('submit', e => {
+  e.preventDefault();
+  const box = $('wreqt'), want = box.value.trim();
+  if (!want) { box.focus(); toast('Tell me which photo first.'); return; }
+  const msg = 'Hi! Could you make a phone wallpaper of: ' + want;
+  navigator.clipboard?.writeText(msg).catch(() => {});
+  window.track('wallpaper-request');
+  window.open('https://ig.me/m/lim.karhong', '_blank', 'noopener');
+  toast('Message copied. Paste it in the Instagram chat.');
+});
+
 /* ---------- before and after (pairs listed in edits.json) ---------- */
 fetch('edits.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(list => {
   list = (Array.isArray(list) ? list : []).filter(x => x && x.before && x.after);

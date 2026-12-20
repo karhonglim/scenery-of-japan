@@ -50,11 +50,11 @@ The trip chapters take their names from `chapters.json`, keyed by the id of any 
 ## Extras (below the map)
 
 - **Japan by month** is built from the atlas photos' dates (Japan time). Nothing to maintain.
-- **Phone wallpapers** live in `wallpapers/`. To change them, edit `PICKS` in `tools/wallpapers.py` and run `python3 tools/wallpapers.py`.
+- **Phone wallpapers** live in `wallpapers/`. To change them, edit `PICKS` in `tools/wallpapers.py` and run `python3 tools/wallpapers.py`. Under them, a "Want a different photo?" box lets visitors ask for another one: it copies their message and opens an Instagram chat with you (`ig.me/m/lim.karhong`), since the site has no server to receive messages. To change the account, search `ig.me` in `extras.js`.
 - **Before and after** appears once `edits.json` lists a pair; see `edits/README.md`.
 - **About**: the text is in `index.html` (search for `id="about"`). To add a portrait, save it as `me.jpg` and follow the comment there.
 - **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. After adding slideshow photos or a new atlas export, run `python3 tools/share_pages.py`.
-- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `<meta name="goatcounter" content="xxx">` in `index.html`. Events counted: `follow-slideshow`, `follow-end-card`, `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `before-after`.
+- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `<meta name="goatcounter" content="xxx">` in `index.html`. Events counted: `follow-slideshow`, `follow-end-card`, `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `peek`, `before-after`.
 
 ## Spot tips
 

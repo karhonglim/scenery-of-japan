@@ -102,3 +102,9 @@ Selling prints, presets, licensing, travel guides.
 ## Faster photos (Dec 2026)
 - AVIF copies of the slideshow photos and the atlas's mid and full sizes: about 20% fewer bytes on a typical visit (phone 4.8 MB to 4.1 MB, laptop 7.5 MB to 6.1 MB, measured on the same visit). JPEG is used where AVIF isn't supported or a copy is missing.
 - Thumbnails stay JPEG: AVIF saved only 8% there and was larger for 30 of them.
+
+## Polish (21 Dec 2026)
+- About now reads "I'm Kar Hong." (the site name elsewhere stays Lim Kar Hong).
+- Wallpapers: a "Want a different photo?" box; the request goes to an Instagram chat (message copied, chat opened), counted as `wallpaper-request`.
+- Laptop: the colour wheel stays in view while the grid scrolls beside it. The unreadable "muted" label in the wheel is gone.
+- Larger tap areas for "Where I stood, on Google Maps" and the end card's "Explore the map".
