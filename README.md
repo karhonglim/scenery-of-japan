@@ -89,3 +89,9 @@ A search box above the map ("Search a place: Kyoto, Fuji, Nikko…") with chips 
 Most atlas photos have no GPS, so `places.json` names their place by hand, keyed by photo id (`"id": "Kifune Shrine, Kyoto"`). The ids listed in `_check` are guesses worth confirming. A named photo is searchable and shows its place name. `_pins` in the same file gives each place name an approximate position (latitude, longitude), so the photo also gets a map pin at that landmark. It is marked "pinned at the landmark" in the viewer, and its Google Maps link searches the landmark by name. Guesses in `_check` get no pin until you confirm them (take the id out of `_check`). To change a name, edit `places.json`; if the new name is not in `_pins`, add its position there too. A photo's real GPS always wins.
 
 Trip chapters use only GPS photos, so their hand-written names and tips stay with the right photos. The trip line on the map breaks wherever more than 2 days pass between photos, so each trip has its own route.
+
+## Fonts and loading speed
+
+The two fonts (M PLUS 2 and DotGothic16) are served from `fonts/`: Latin letters only, since the page has no Japanese text, and one M PLUS 2 file covers every weight. Their licences are in `fonts/OFL-*.txt`. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
+
+Other loading choices: the slideshow loads the photo on screen first and its neighbours once it arrives; the map viewer and chapter photos give phones the 800 px copy instead of the 1600 px one; the photo-details reader (`exifr`) loads only in the atlas tool when photos are added.

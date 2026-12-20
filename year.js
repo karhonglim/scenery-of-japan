@@ -52,7 +52,11 @@ function go(i, smooth = !reduce) {
 function update() {
   const i = index(), s = slides[i];
   if (!s) return;
-  [i, i + 1, i - 1, i + 2, i + 3].forEach(n => load(slides[n]));
+  // the photo on screen first, with the whole connection to itself; its neighbours once it has arrived
+  load(s);
+  const more = () => [i + 1, i - 1, i + 2].forEach(n => load(slides[n]));
+  const im = s.querySelector('img');
+  if (!im || (im.complete && im.naturalWidth)) more(); else im.addEventListener('load', more, { once: true });
   const atEnd = s === endCard;
   document.body.classList.toggle('at-end', atEnd);
   if (atEnd) {

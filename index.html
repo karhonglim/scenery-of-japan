@@ -22,9 +22,12 @@ window.avifOk=new Promise(r=>{const i=new Image();i.onload=()=>r(i.width===2);i.
 <meta property="og:image:alt" content="Four photos of Japan: cherry blossom, fireworks, a moon over Tokyo Tower and a torii in snow">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A personal photo atlas of Japan: drop in your photos and each one is pinned on a map of Japan from its GPS data, with a timeline slider that replays the trip day by day and draws the route. A second view sorts the photos by colour and mood, such as sakura pink, neon night or blue hour, on a colour wheel. Photos are read in the browser and never uploaded. Like a travel map, photo journal or colour-sorted gallery. Photos without GPS can be placed by typing a place name, searching the web or asking Claude to recognise the photo. Favourites can be published as a public read-only gallery.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+2:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/mplus2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* fonts served from this site (Latin only: the page has no Japanese text), SIL Open Font License: fonts/OFL-*.txt */
+@font-face{font-family:'M PLUS 2';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/mplus2-latin.woff2) format('woff2')}
+@font-face{font-family:'DotGothic16';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dotgothic16-latin.woff2) format('woff2')}
+</style>
 <style>
 /* Pocket photo album: cool album board, white prints, slate ink.
    One loud element: the orange LED date stamp of a film compact. Orange always means time (stamps, replay readout, route). */
@@ -408,7 +411,7 @@ html:has(#lb[open]){overflow:hidden}
     </div>
 
     <div class="viewer" id="viewer">
-      <div class="shot" id="shot"><img id="vimg" alt=""><span class="tag" id="vtag" hidden>Sample</span><span class="stamp" id="vstamp" aria-hidden="true" hidden></span><button class="vopen" id="vopen" type="button" aria-label="View this photo full screen"></button></div>
+      <div class="shot" id="shot"><img id="vimg" alt="" loading="lazy" decoding="async"><span class="tag" id="vtag" hidden>Sample</span><span class="stamp" id="vstamp" aria-hidden="true" hidden></span><button class="vopen" id="vopen" type="button" aria-label="View this photo full screen"></button></div>
       <div class="vh"><h3 id="vplace"></h3><span id="vpos"></span></div>
       <p class="vcap" id="vcapt" hidden></p>
       <textarea class="capin own" id="vcap" rows="2" maxlength="280" aria-label="Caption" placeholder="Write a caption (optional, shown on your site)" hidden></textarea>
@@ -535,7 +538,6 @@ html:has(#lb[open]){overflow:hidden}
 </dialog>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
-<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -693,6 +695,8 @@ async function addFiles(list){
   if(!files.length)return;
   busy=true;try{navigator.storage?.persist?.()}catch(e){}
   if(photos.some(p=>p.sample)){photos=[];sel=null;refresh(false)}
+  /* the photo-details reader loads only here, when someone adds photos; visitors never download it */
+  if(!window.exifr)await new Promise(ok=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js';s.onload=s.onerror=ok;document.head.appendChild(s)});
   const keys=new Set(photos.map(p=>p.fk).filter(Boolean));
   const fresh=[];let ok=0,dup=0,bad=[],nogps=0,next=0,done=0,lastDraw=0;const t0=performance.now();
   const work=async()=>{while(next<files.length){const f=files[next++];
@@ -864,8 +868,10 @@ function markSel(){
 function showViewer(){
   const p=cur(),list=byTime();
   if(!p){$('vimg').removeAttribute('src');$('vplace').textContent='No photos yet';$('vmeta').innerHTML='';$('vpal').innerHTML='';$('vpos').textContent='';return}
-  shape(p.ar||1.5);$('vimg').src=p.turl||p.url;$('vimg').alt=label(p);$('vtag').hidden=!p.sample;{const sp=$('vstamp');if(p.time!=null&&!p.timeGuess){const d=new Date(p.time);sp.textContent="'"+String(d.getFullYear()).slice(2)+' '+(d.getMonth()+1)+' '+d.getDate();sp.hidden=false}else sp.hidden=true}
-  if(!p.sample)fullUrl(p).then(u=>{if(sel===p.id&&u)$('vimg').src=u});
+  shape(p.ar||1.5);
+  /* published: the browser picks the size that fits (a phone gets the 800 px copy, not the 1600 px one) */
+  {const v=$('vimg');if(pub&&p.murl){v.sizes='(min-width:861px) 520px, 60vw';v.srcset=`${p.turl} 400w, ${p.murl} 800w`+(p.full?`, ${p.full} 1600w`:'');v.src=p.murl}else{v.removeAttribute('srcset');v.src=p.turl||p.url}}$('vimg').alt=label(p);$('vtag').hidden=!p.sample;{const sp=$('vstamp');if(p.time!=null&&!p.timeGuess){const d=new Date(p.time);sp.textContent="'"+String(d.getFullYear()).slice(2)+' '+(d.getMonth()+1)+' '+d.getDate();sp.hidden=false}else sp.hidden=true}
+  if(!p.sample&&!(pub&&p.murl))fullUrl(p).then(u=>{if(sel===p.id&&u)$('vimg').src=u});
   $('vplace').textContent=label(p);
   const i=list.indexOf(p);$('vpos').textContent=`${nf(i+1)} of ${nf(list.length)}`;
   $('vpal').innerHTML=p.pal.map(c=>`<i style="background:${esc(c)}" title="${esc(c)}"></i>`).join('');
@@ -1161,7 +1167,7 @@ const leadOf=c=>c.ps.find(p=>p.id===c.leadId)||c.ps.find(p=>p.id===coverId)||c.p
 let chs=[],chShown=0,chNames={};let CHPAGE=8;
 const chSrc=()=>pub?photos:photos.some(p=>p.fav&&!p.sample)?photos.filter(p=>p.fav&&!p.sample):photos.every(p=>p.sample)?photos:[];
 function imgTag(p,big){const s=p.sample?p.url:big&&p.full?p.full:p.turl;
-  const ss=p.murl?(big&&p.full?` srcset="${esc(p.murl)} 800w, ${esc(p.full)} 1600w" sizes="(min-width:861px) 62vw, 100vw"`:` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 33vw, 200px"`):'';
+  const ss=p.murl?(big&&p.full?` srcset="${esc(p.murl)} 800w, ${esc(p.full)} 1600w" sizes="(min-width:861px) 600px, 60vw"`:` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 33vw, 200px"`):'';
   return`<img src="${esc(big&&!pub&&!p.sample?p.turl:s)}"${ss} alt="${esc(label(p))}" loading="lazy" decoding="async"${big&&!pub&&!p.sample?` data-full="${esc(p.id)}"`:''}>`}
 /* spot card: when, settings, a tip and where it was taken, for anyone who wants the same shot */
 const JST=t=>new Date(t+9*3600e3);

@@ -129,3 +129,10 @@ Selling prints, presets, licensing, travel guides.
 - Japan by month lists landmarks only, most photographed first ("Lake Kawaguchi, Rainbow Bridge, Chureito Pagoda and Shirakawa-go").
 - Laptop: a portrait chapter photo keeps the rest of its chapter beside it; the wallpaper request box sits beside the phones on wide screens.
 - Tried and rejected: building the trip chapters from landmark pins too. It made 44 thin chapters with town-list titles, so chapters stay on GPS photos.
+
+## Faster loading (21 Dec 2026)
+- Fonts served from the site (45 KB) instead of a 553 KB, page-blocking Google Fonts stylesheet.
+- Slideshow: the photo on screen first, then its neighbours (was five photos at once).
+- Map viewer and chapter photos: phones get the 800 px copy; the viewer waits until it is near the screen.
+- The add-photos tool's EXIF reader no longer loads for visitors (it was a blocking script from a third-party CDN).
+- Checked and kept: thumbnails as JPEG (AVIF or re-saving saves 6 to 12%).
