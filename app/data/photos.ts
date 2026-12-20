@@ -1,0 +1,88 @@
+// Read at build time only: the atlas photos (public/gallery/photos.json) with their place names from
+// public/places.json, worked out the same way as the atlas does in the browser (app/behaviour/atlas.js).
+import fs from 'node:fs';
+import path from 'node:path';
+import { AREAS, type Area } from './areas';
+import { MOMENTS, SEASONS, inWindow, seasonOfMonth, type Season } from './moments';
+
+const PUB = path.join(process.cwd(), 'public');
+const json = (f: string) => JSON.parse(fs.readFileSync(path.join(PUB, f), 'utf8'));
+
+export type Photo = {
+  id: string; label: string; placed: boolean;   // placed: has a place name (not "Unplaced photo")
+  time: number; md: string; month: number; year: number; season: Season;
+  lat: number | null; lon: number | null; approx: boolean;
+  ar: number; sw: string; mood: string;
+  cam?: string; set?: string;                   // camera and settings, as the atlas viewer shows them
+  thumb: string; mid: string; full: string; avif: boolean;
+};
+
+const words = (t: string) => ' ' + t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const fmtExp = (e: number) => e >= 1 ? `${+e.toFixed(1)} s` : `1/${Math.round(1 / e)} s`;
+
+let cache: Photo[] | null = null;
+export function photos(): Photo[] {
+  if (cache) return cache;
+  const g = json('gallery/photos.json'), pl = json('places.json');
+  const chk = new Set<string>(pl._check || []), pins: Record<string, [number, number]> = pl._pins || {};
+  const avif = !!g.avif;
+  cache = (g.photos as any[]).map(p => {
+    const where = typeof pl[p.id] === 'string' ? pl[p.id] as string : null;
+    const label: string = where || p.place;
+    let lat = p.lat ?? null, lon = p.lon ?? null, approx = false;
+    const c = where ? pins[where] : undefined;
+    if (lat == null && where && !chk.has(p.id) && Array.isArray(c)) { [lat, lon] = c; approx = true; }
+    const d = new Date(p.time + 9 * 3600e3);   // Japan time
+    const month = d.getUTCMonth() + 1;
+    const flv = Math.round(+(p.fl35 || p.fl)) || null;
+    const set = [p.f && 'f/' + (+p.f).toFixed(1).replace(/\.0$/, ''), p.exp && fmtExp(p.exp), p.iso && 'ISO ' + p.iso, flv && flv + ' mm'].filter(Boolean).join(', ');
+    return {
+      id: p.id, label, placed: label !== 'Unplaced photo', time: p.time,
+      md: String(month).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'), month, year: d.getUTCFullYear(),
+      season: seasonOfMonth(month), lat, lon, approx, ar: p.ar || 1.5, sw: p.sw || '#888', mood: p.mood,
+      cam: p.cam, set: set || undefined,
+      thumb: `gallery/thumb/${p.id}.jpg`, mid: `gallery/mid/${p.id}`, full: `gallery/full/${p.id}`, avif,
+    } satisfies Photo;
+  }).sort((a, b) => a.time - b.time);
+  return cache;
+}
+
+export const byId = (id: string) => photos().find(p => p.id === id);
+
+export const inArea = (p: Photo, a: Area) => p.placed && a.q.some(w => words(p.label).includes(words(w)));
+export const areaPhotos = (a: Area) => photos().filter(p => inArea(p, a));
+export const areas = () => AREAS.map(a => ({ ...a, photos: areaPhotos(a) })).filter(a => a.photos.length >= 3);
+export const areaOf = (p: Photo) => areas().find(a => inArea(p, a));
+
+export const seasonPhotos = (s: Season) => photos().filter(p => p.season === s);
+export const momentsOf = (s: Season) => MOMENTS.filter(m => m.season === s);
+export const momentsFor = (p: Photo) => MOMENTS.filter(m => m.ids.includes(p.id));
+export { SEASONS, MOMENTS, inWindow };
+
+// The photo that stands for a list (a page's cover, a card): one named first in prefer, else the most
+// colourful wide photo that is neither very dark nor very pale. Stable, so pages don't change on every build.
+export function heroOf(list: Photo[], prefer: string[] = []) {
+  for (const id of prefer) { const p = list.find(x => x.id === id); if (p) return p; }
+  const raw = json('gallery/photos.json').photos as any[];
+  const score = (p: Photo) => { const r = raw.find(x => x.id === p.id) || {}; const l = r.l ?? .5; return (r.c ?? 0) * (l > .18 && l < .8 ? 1 : .3) * (p.ar >= 1.3 ? 1 : .55); };
+  return [...list].sort((a, b) => score(b) - score(a))[0];
+}
+
+// Short place name for chips: the part before the first comma ("Senso-ji, Asakusa, Tokyo" -> "Senso-ji")
+export const short = (label: string) => label.split(',')[0];
+
+// Places within a list of photos, most photos first
+export function spots(list: Photo[]) {
+  const n = new Map<string, number>();
+  for (const p of list) if (p.placed) n.set(short(p.label), (n.get(short(p.label)) || 0) + 1);
+  return [...n].sort((a, b) => b[1] - a[1]);
+}
+
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// chapters.json: names and spot tips, keyed by the id of a photo in the chapter
+export function tips(): { id: string; name: string; tip: string }[] {
+  const c = json('chapters.json');
+  return Object.entries(c).filter(([k, v]: any) => !k.startsWith('_') && v && v.tip).map(([id, v]: any) => ({ id, name: v.name, tip: v.tip }));
+}

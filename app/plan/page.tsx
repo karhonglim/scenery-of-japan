@@ -1,0 +1,35 @@
+// /plan/: the trip planner. The page is built with every photo's place, date and position; the planning
+// itself happens in the browser (app/components/sub/Planner.tsx).
+import type { Metadata } from 'next';
+import { areaOf, MOMENTS, photos } from '../data/photos';
+import { Page } from '../components/sub/Shell';
+import { Planner, type PPhoto } from '../components/sub/Planner';
+import { when } from '../components/sub/Tiles';
+import { ogImage, SITE } from '../components/sub/meta';
+
+const title = 'Plan a trip to Japan by date: what will be in season · Lim Kar Hong';
+const description = 'Put in your travel dates and see what will be in season in Japan (cherry blossom, wisteria, autumn leaves, snow), where I photographed it and a route between the places.';
+export const metadata: Metadata = {
+  title, description, alternates: { canonical: `${SITE}plan/` },
+  openGraph: { type: 'website', url: `${SITE}plan/`, title: 'What will be in season on your Japan trip?', description, images: [ogImage('plan')] },
+  twitter: { card: 'summary_large_image' },
+};
+
+export default function Plan() {
+  const list: PPhoto[] = photos().map(p => {
+    const a = areaOf(p);
+    return { id: p.id, l: p.label, a: a?.slug, an: a?.name, md: p.md, lat: p.lat, lon: p.lon, sw: p.sw, ar: +p.ar.toFixed(3), mid: p.mid, full: p.full, avif: p.avif, when: when(p), set: [p.cam, p.set].filter(Boolean).join(' · ') };
+  });
+  return (
+    <Page here="plan">
+      <div className="pg-in plan">
+        <header className="plan-top">
+          <div className="pg-kick">Trip planner</div>
+          <h1>What will be in season on your trip?</h1>
+          <p className="pg-sub">Put in your dates. You’ll see what’s usually in season then, the places I photographed at that time of year, and a route between them that you can keep as a trip list or open in Google Maps.</p>
+        </header>
+        <Planner photos={list} moments={MOMENTS} />
+      </div>
+    </Page>
+  );
+}

@@ -500,6 +500,8 @@ let PAGE=150;let gl=[],shown=0;
    Phone tiles are half the screen wide; sizes says 34vw so 3x phones take the 400 px thumbnail (still about 2x sharp) instead of the 800 px copy */
 const tileHtml=p=>`<button type="button" data-id="${esc(p.id)}" class="${p.id===sel?'sel':''}" style="${tile(p.ar)}" aria-label="${esc(label(p))}"><img data-src="${esc(p.turl||p.url)}"${p.murl?` data-srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 34vw, 300px"`:''} alt="" decoding="async" style="background:${esc(p.sw)}"><i style="background:${esc(p.sw)}"></i>${order==='fl'&&flOf(p)?`<b class="fl">${flOf(p)} mm</b>`:''}${p.fav&&!pub?'<b class="star" aria-hidden="true">★</b>':''}</button>`;
 /* ---------- search by place ---------- */
+/* the place pages (app/data/areas.ts), passed in by the page as data-areas on #psearch */
+const AREAS=(()=>{try{return JSON.parse($('psearch').dataset.areas||'[]')}catch(e){return[]}})();
 const PSUG=['Tokyo','Fuji','Kyoto','Nikko','Kanazawa','Hokkaido','Toyama','Kumamoto','Hiroshima','Kamakura','Kawagoe','Nagano','Ibaraki','Kobe','Miyajima'];
 /* the chips are built once; later only their pressed state changes, so a tap never lands on a button that was just replaced */
 function drawPsearch(){
@@ -521,7 +523,8 @@ function setPlace(v,how){
   else if(!pq)fit(photos,60,true);
   res.hidden=!pq;strip.hidden=!pq||!list.length;
   if(pq){
-    res.innerHTML=(list.length?`${nf(list.length)} photo${list.length===1?'':'s'} from <b>${esc(pqRaw)}</b>`:`No photos from <b>${esc(pqRaw)}</b> yet.`)+' <button type="button" id="pclear">Clear</button>';
+    res.innerHTML=(list.length?`${nf(list.length)} photo${list.length===1?'':'s'} from <b>${esc(pqRaw)}</b>`:`No photos from <b>${esc(pqRaw)}</b> yet.`)+' <button type="button" id="pclear">Clear</button>'
+    const ar=AREAS.find(a=>a.q.some(w=>words(w)===pq));if(ar&&list.length)res.insertAdjacentHTML('beforeend',` <a class="parea" href="places/${esc(ar.slug)}/">${esc(ar.name)}: when to go →</a>`);
     strip.innerHTML=list.map(p=>{const ar=Math.min(Math.max(p.ar||1.5,.6),1.8);
       return`<button type="button" data-id="${esc(p.id)}" style="aspect-ratio:${ar.toFixed(3)};background:${esc(p.sw||'#ccc')}" aria-label="Open ${esc(label(p))}"><img src="${esc(p.murl||p.turl)}" alt="${esc(label(p))}" loading="lazy" decoding="async"></button>`}).join('');
     strip.scrollLeft=0;
@@ -555,7 +558,30 @@ const shownOk=()=>requestAnimationFrame(()=>{for(const im of $('grid').querySele
 
 /* ---------- full-screen photo ---------- */
 const lb=$('lb');let lbL=[],lbX=null,lbSwiped=false;
-function openLb(id,list){lbL=(list&&list.some(p=>p.id===id)?list:byTime()).map(p=>p.id);if(sel!==id)select(id);if(!lb.open)lb.showModal();drawLb()}
+/* the photo tapped grows into the full-screen view, and shrinks back into its tile on close (view transitions;
+   browsers without them, and visitors who ask for less motion, get the plain open and close) */
+const vtOK=!!document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tapImg=null,tapAt=0,lbBusy=false;
+/* one transition at a time; a skipped one is not an error */
+const lbMorph=fn=>{lbBusy=true;const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.finished.finally(()=>{lbBusy=false});return t};
+document.addEventListener('click',e=>{const el=e.target.closest?.('button,a,figure');const im=el&&!lb.contains(el)&&el.querySelector('img');if(im){tapImg=im;tapAt=Date.now()}},true);
+const onScreen=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+function openLb(id,list){lbL=(list&&list.some(p=>p.id===id)?list:byTime()).map(p=>p.id);if(sel!==id)select(id);
+  if(!lb.open){const from=vtOK&&!lbBusy&&!document.hidden&&Date.now()-tapAt<800&&tapImg?.isConnected&&onScreen(tapImg)?tapImg:null;
+    if(from){const f=$('lbf');from.style.viewTransitionName='lbph';
+      const t=lbMorph(()=>{from.style.viewTransitionName='';lb.showModal();drawLb();f.style.viewTransitionName='lbph'});
+      t.finished.finally(()=>{f.style.viewTransitionName=''});tapImg=null;return}
+    lb.showModal()}
+  drawLb()}
+{const shut=lb.close.bind(lb);
+  lb.close=function(){if(!lb.open)return;
+    if(lbBusy)return;
+    const to=vtOK&&!document.hidden&&[...document.querySelectorAll(`[data-id="${CSS.escape(sel||'')}"] img`)].find(im=>!lb.contains(im)&&onScreen(im));
+    if(!to)return shut();
+    const f=$('lbf');f.style.viewTransitionName='lbph';
+    const t=lbMorph(()=>{f.style.viewTransitionName='';shut();to.style.viewTransitionName='lbph'});
+    t.finished.finally(()=>{to.style.viewTransitionName=''})};
+  lb.addEventListener('cancel',e=>{e.preventDefault();lb.close()})}
 /* after the photo on screen: the 800 px copies of its neighbours first (quick), then their full photos */
 function lbAhead(id){const i=lbL.indexOf(id),ns=[1,-1].map(d=>photos.find(q=>q.id===lbL[i+d])).filter(n=>n&&!n.sample&&n.full);
   const load=u=>new Promise(ok=>{const im=new Image();im.onload=im.onerror=ok;im.src=u});
@@ -595,7 +621,10 @@ $('lbs').addEventListener('pointerup',e=>{if(!lbX)return;const dx=e.clientX-lbX.
 $('lbs').addEventListener('pointercancel',()=>{lbX=null});
 lb.addEventListener('click',e=>{if(lbSwiped){lbSwiped=false;return}if(e.target===lb||e.target===$('lbs'))lb.close()});
 /* a link ending in #photo-ID opens that photo */
-function fromHash(){const m=/^#photo-([a-z0-9_-]+)$/i.exec(location.hash);if(m&&photos.some(p=>p.id===m[1]))openLb(m[1],byTime())}
+function fromHash(){const m=/^#photo-([a-z0-9_-]+)$/i.exec(location.hash);if(m&&photos.some(p=>p.id===m[1]))openLb(m[1],byTime());
+  /* #place-Tokyo (from a place page's map): search that place and show the map */
+  const pl=/^#place-([\w%-]+)$/.exec(location.hash);
+  if(pl){const w=decodeURIComponent(pl[1]).replace(/-/g,' ');setPlace(w);$('atlas').scrollIntoView({behavior:'instant'});history.replaceState(history.state,'',location.pathname+location.search)}}
 addEventListener('hashchange',fromHash);
 $('order').onclick=()=>{const k=Object.keys(ORD);order=k[(k.indexOf(order)+1)%k.length];try{st?.setItem('jpa-order',order)}catch(e){}shown=0;drawGrid()};
 addEventListener('claude:export',e=>e.detail.setRows('#grid',byTime().map(p=>({Photo:p.sample?p.title+' (sample)':p.name,Place:pname(p),Taken:p.time!=null?fmtTime(p.time):'',Mood:MOOD[p.mood].n,'Main colour':p.sw,Camera:p.cam||'',Latitude:p.lat??'',Longitude:p.lon??''}))));

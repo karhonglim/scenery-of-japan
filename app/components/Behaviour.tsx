@@ -5,9 +5,10 @@ import { useEffect } from 'react';
 // in the order the old page ran them. Starting earlier would change the page under React and
 // make it redraw everything. Each is its own file: all download at once, then start in turn.
 const STEPS = [
+  () => import('../behaviour/count'),   // visit counting and Follow taps (GoatCounter)
   () => import('../behaviour/atlas'),   // the map, place search, colour, chapters, full-screen viewer
   () => import('../behaviour/year'),    // the cover slideshow
-  () => import('../behaviour/extras'),  // visit counting, toast, months, wallpapers, edits, press and hold
+  () => import('../behaviour/extras'),  // toast, months, wallpapers, edits, press and hold
   () => import('../behaviour/trip'),    // the trip list
   () => import('../behaviour/seasons'), // collage, page colour, next-season card (needs the slideshow's countdown)
 ];

@@ -4,6 +4,7 @@ import { LD, AVIF, SEARCH } from './head';
 import slides from './slides.json';
 import './atlas.css';
 import './site.css';
+import './pages.css';
 
 const SITE = 'https://karhonglim.github.io/scenery-of-japan/';
 const BASE = '/scenery-of-japan';
@@ -19,11 +20,12 @@ const first = Object.fromEntries(['spring', 'summer', 'autumn', 'winter'].flatMa
   const s = slides.find(x => x.season === season);
   return s ? [[season, `${season}/${s.file}`]] : [];
 }));
-const COVER = `(()=>{if(/^#s-/.test(location.hash))return;const s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()],
+const COVER = `(()=>{if(/^#s-/.test(location.hash)||!['${BASE}','${BASE}/'].includes(location.pathname))return;const s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()],
   f=${JSON.stringify(first)}[s];if(!f)return;
   for(const[m,v]of[['(max-width: 799px)','-1080'],['(min-width: 800px)','']]){const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.media=m;l.href='photos/'+f+v+'.avif';l.fetchPriority='high';document.head.appendChild(l)}})();`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: 'Lim Kar Hong · Japan, season by season',
   description: 'Japan, season by season: sakura, summer fireworks, autumn moons and winter snow. Photography by @lim.karhong.',
   icons: { icon: { url: `${BASE}/favicon.png`, type: 'image/png' }, apple: `${BASE}/apple-touch-icon.png` },
