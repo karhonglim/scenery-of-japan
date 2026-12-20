@@ -28,7 +28,7 @@ MUTE_LIGHT, MUTE_DARK = '#435053', '#b3bdbe'
 MIN_CONTRAST = 4.9
 STRENGTH_LIGHT, STRENGTH_DARK = 0.62, 0.30   # most colour allowed (0 = none)
 
-root = Path(__file__).resolve().parent.parent
+root = Path(__file__).resolve().parent.parent / 'public'   # the files the site serves
 out = root / 'bg'
 out.mkdir(exist_ok=True)
 

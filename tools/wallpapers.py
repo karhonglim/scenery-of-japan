@@ -15,7 +15,7 @@ PICKS = [  # (file name for visitors, source photo, crop centre x)
     ('winter-torii-snowfall', 'photos/winter/4-torii-snowfall.jpg', 0.5),
 ]
 W, H = 1179, 2556
-root = Path(__file__).resolve().parent.parent
+root = Path(__file__).resolve().parent.parent / 'public'   # the files the site serves
 out = root / 'wallpapers'
 out.mkdir(exist_ok=True)
 for name, src, x in PICKS:

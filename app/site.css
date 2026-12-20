@@ -5,7 +5,7 @@
 #hero h1{font-size:20px;letter-spacing:0;color:inherit}
 #hero button{font:inherit;color:inherit;box-shadow:none;min-height:0}
 /* the atlas's own cover header is replaced by the slideshow */
-body > header.band{display:none!important}
+#site > header.band{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -287,29 +287,29 @@ footer.endfoot .fmap{margin-top:0}
 #atlas,#chapters,#months,#mood,#wallpapers,#edits,#about{
   --mute:light-dark(#435053,#b3bdbe);
   background:var(--bg) var(--sbg) center/100% 100% no-repeat;border-top:0;margin-top:0}
-#atlas{--sbg:url(bg/atlas.jpg)}
-#chapters{--sbg:url(bg/chapters.jpg)}
-#months{--sbg:url(bg/months.jpg)}
-#mood{--sbg:url(bg/mood.jpg)}
-#wallpapers{--sbg:url(bg/wallpapers.jpg)}
-#edits{--sbg:url(bg/edits.jpg)}
-#about{--sbg:url(bg/about.jpg)}
+#atlas{--sbg:url(/scenery-of-japan/bg/atlas.jpg)}
+#chapters{--sbg:url(/scenery-of-japan/bg/chapters.jpg)}
+#months{--sbg:url(/scenery-of-japan/bg/months.jpg)}
+#mood{--sbg:url(/scenery-of-japan/bg/mood.jpg)}
+#wallpapers{--sbg:url(/scenery-of-japan/bg/wallpapers.jpg)}
+#edits{--sbg:url(/scenery-of-japan/bg/edits.jpg)}
+#about{--sbg:url(/scenery-of-japan/bg/about.jpg)}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]) #atlas{--sbg:url(bg/atlas-dark.jpg)}
-  :root:not([data-theme=light]) #chapters{--sbg:url(bg/chapters-dark.jpg)}
-  :root:not([data-theme=light]) #months{--sbg:url(bg/months-dark.jpg)}
-  :root:not([data-theme=light]) #mood{--sbg:url(bg/mood-dark.jpg)}
-  :root:not([data-theme=light]) #wallpapers{--sbg:url(bg/wallpapers-dark.jpg)}
-  :root:not([data-theme=light]) #edits{--sbg:url(bg/edits-dark.jpg)}
-  :root:not([data-theme=light]) #about{--sbg:url(bg/about-dark.jpg)}
+  :root:not([data-theme=light]) #atlas{--sbg:url(/scenery-of-japan/bg/atlas-dark.jpg)}
+  :root:not([data-theme=light]) #chapters{--sbg:url(/scenery-of-japan/bg/chapters-dark.jpg)}
+  :root:not([data-theme=light]) #months{--sbg:url(/scenery-of-japan/bg/months-dark.jpg)}
+  :root:not([data-theme=light]) #mood{--sbg:url(/scenery-of-japan/bg/mood-dark.jpg)}
+  :root:not([data-theme=light]) #wallpapers{--sbg:url(/scenery-of-japan/bg/wallpapers-dark.jpg)}
+  :root:not([data-theme=light]) #edits{--sbg:url(/scenery-of-japan/bg/edits-dark.jpg)}
+  :root:not([data-theme=light]) #about{--sbg:url(/scenery-of-japan/bg/about-dark.jpg)}
 }
-:root[data-theme=dark] #atlas{--sbg:url(bg/atlas-dark.jpg)}
-:root[data-theme=dark] #chapters{--sbg:url(bg/chapters-dark.jpg)}
-:root[data-theme=dark] #months{--sbg:url(bg/months-dark.jpg)}
-:root[data-theme=dark] #mood{--sbg:url(bg/mood-dark.jpg)}
-:root[data-theme=dark] #wallpapers{--sbg:url(bg/wallpapers-dark.jpg)}
-:root[data-theme=dark] #edits{--sbg:url(bg/edits-dark.jpg)}
-:root[data-theme=dark] #about{--sbg:url(bg/about-dark.jpg)}
+:root[data-theme=dark] #atlas{--sbg:url(/scenery-of-japan/bg/atlas-dark.jpg)}
+:root[data-theme=dark] #chapters{--sbg:url(/scenery-of-japan/bg/chapters-dark.jpg)}
+:root[data-theme=dark] #months{--sbg:url(/scenery-of-japan/bg/months-dark.jpg)}
+:root[data-theme=dark] #mood{--sbg:url(/scenery-of-japan/bg/mood-dark.jpg)}
+:root[data-theme=dark] #wallpapers{--sbg:url(/scenery-of-japan/bg/wallpapers-dark.jpg)}
+:root[data-theme=dark] #edits{--sbg:url(/scenery-of-japan/bg/edits-dark.jpg)}
+:root[data-theme=dark] #about{--sbg:url(/scenery-of-japan/bg/about-dark.jpg)}
 /* room to breathe now that sections meet edge to edge */
 #atlas,#chapters,#months,#mood,#wallpapers,#edits{padding-block:clamp(48px,7vw,96px)}
 

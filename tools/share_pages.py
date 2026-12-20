@@ -12,7 +12,7 @@ from pathlib import Path
 
 SITE = 'https://karhonglim.github.io/scenery-of-japan/'
 NAME, HANDLE = 'Lim Kar Hong', '@lim.karhong'
-root = Path(__file__).resolve().parent.parent
+root = Path(__file__).resolve().parent.parent / 'public'   # the files the site serves
 out = root / 'p'
 JST = timezone(timedelta(hours=9))
 
@@ -66,7 +66,7 @@ def main():
     n = 0
     desc = f'Photo by {NAME} ({HANDLE}). Japan, season by season.'
     # slideshow photos
-    index = (root / 'index.html').read_text()
+    index = (root.parent / 'legacy' / 'body.html').read_text()   # the slideshow markup
     for m in re.finditer(r'data-src="(photos/([a-z]+)/([^"]+?))\.jpg".*?<p class="cap">([^<]+)</p>', index):
         path, season, stem, cap = m.groups()
         slug = f'{season}-{stem}'
