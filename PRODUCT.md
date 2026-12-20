@@ -67,3 +67,10 @@ Selling prints, presets, licensing, travel guides.
 - The photo count and date range sit under the map heading.
 - Chapters show 4 at a time, each with its own name from chapters.json (the named photo leads the chapter; the place sits under the name).
 - The page ends on "Photos by Lim Kar Hong" and a Follow button.
+
+## Brand-site polish (Dec 2026)
+- A slim bar slides in once the slideshow is scrolled away: name, Map / Trip / Colour, Follow.
+- Shorter intros for the trip and colour sections.
+- Footer: "More of Japan, season by season, on Instagram.", Follow, © year.
+- 404.html with a winter photo and a way back.
+- Person structured data (name, Instagram) for search engines.

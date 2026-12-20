@@ -150,3 +150,19 @@ footer.endfoot .fby{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spac
 footer.endfoot .ffollow{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 footer.endfoot .ffollow:hover{opacity:.88}
 footer.endfoot .fmap{font-size:13px;color:var(--mute);margin-top:18px}
+
+/* slim bar once the slideshow is scrolled away: name, sections, follow */
+.bar{position:fixed;z-index:50;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:28px;padding:0 max(5vw,16px,calc((100% - 1240px) / 2));
+  background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--line);font-family:var(--font);transform:translateY(-100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.bar a{color:var(--ink);text-decoration:none}
+.bar-name{font-weight:800;font-size:17px;letter-spacing:-.02em;margin-right:auto}
+.bar-links{display:flex;gap:24px;font-size:15px;font-weight:500}
+.bar-links a{color:var(--mute)}
+.bar-links a:hover,.bar-links a[aria-current]{color:var(--ink)}
+.bar-follow{font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;background:var(--ink);color:var(--bg)!important}
+.bar-follow:hover{opacity:.88}
+@media (max-width:640px){.bar-links{display:none}.bar{height:52px}}
+@media (prefers-reduced-motion:reduce){.bar,body.past-hero .bar{transition:none}}
+#atlas,#chapters,#mood{scroll-margin-top:56px}

@@ -122,7 +122,7 @@ year.addEventListener('scroll', () => { if (index() !== start) tagline.style.opa
 const PHOTO_MS = 2000, END_MS = 7000;
 // Only play while at least a third of the slideshow is on screen.
 let inView = true;
-new IntersectionObserver(([en]) => { inView = en.intersectionRatio > 0.33; }, { threshold: [0, 0.33, 0.66, 1] }).observe(hero);
+new IntersectionObserver(([en]) => { inView = en.intersectionRatio > 0.33; document.body.classList.toggle('past-hero', en.intersectionRatio < 0.1 && en.boundingClientRect.top < 0); }, { threshold: [0, 0.1, 0.33, 0.66, 1] }).observe(hero);
 const playBtn = hero.querySelector('.play');
 let paused = reduce;                 // people who ask for less motion start paused
 let elapsed = 0, shownIndex = -1, lastTick = performance.now();

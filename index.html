@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lim Kar Hong · Japan, season by season</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lim Kar Hong","url":"https://karhonglim.github.io/scenery-of-japan/","sameAs":["https://www.instagram.com/lim.karhong/"],"knowsAbout":["Landscape photography","Travel photography","Japan"]}</script>
 <meta name="description" content="Japan, season by season: sakura, summer fireworks, autumn moons and winter snow. Photography by @lim.karhong.">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -72,7 +73,7 @@ body.pub .chap{border-top:0}
 .chap .lead{color:var(--mute);margin:0;max-width:62ch}
 #chlist{display:grid;gap:clamp(56px,8vw,112px);margin-top:clamp(28px,4vw,56px)}
 .ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(18px,3.5vw,56px);align-items:start}
-@media(min-width:861px){.cht{position:sticky;top:28px}}
+@media(min-width:861px){.cht{position:sticky;top:88px}}
 @media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}}
 .chs{font:15px/1 var(--dot);color:var(--stamp);letter-spacing:.08em;white-space:pre}
 .cht h3{font-size:clamp(32px,4.2vw,54px);line-height:1;margin:12px 0 10px;font-weight:800;letter-spacing:-.035em}
@@ -279,6 +280,11 @@ html:has(#lb[open]){overflow:hidden}
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="bar" id="bar" aria-label="Site">
+  <a class="bar-name" href="#hero">Lim Kar Hong</a>
+  <div class="bar-links"><a href="#atlas">Map</a><a href="#chapters">Trip</a><a href="#mood">Colour</a></div>
+  <a class="bar-follow" href="https://www.instagram.com/lim.karhong/">Follow</a>
+</nav>
 <div id="hero" aria-label="Slideshow">
 <div class="top">
   <h1 class="name">Lim Kar Hong</h1>
@@ -396,10 +402,10 @@ html:has(#lb[open]){overflow:hidden}
   </div>
 </section>
 
-<section class="band mx" aria-label="Colour and mood">
+<section class="band mx" id="mood" aria-label="Colour and mood">
   <div class="wrap">
     <h2>Colour and mood</h2>
-    <p class="lead">Every dot on the wheel is a photo, placed by its main colour; the more colourful it is, the closer it sits to the ring. Pick a mood to filter the wheel, the map and the grid, then open any photo to see it full screen.</p>
+    <p class="lead">Each dot is a photo, placed by its main colour. Pick a mood to filter the wheel, the map and the grid.</p>
     <div class="mgrid">
       <div class="wheel"><div class="ring"></div><svg id="wheel" viewBox="-100 -100 200 200" aria-label="Colour wheel of photos"></svg></div>
       <div>
@@ -1044,7 +1050,7 @@ function drawChapters(){
   const src=chSrc();chs=chapters(src);for(const c of chs){const id=c.ps.map(p=>p.id).find(id=>typeof chNames[id]==='string');if(id){c.place=c.title;c.title=chNames[id];c.leadId=id}}const sec=$('chapters');sec.hidden=!chs.length&&(!!pub||photos.every(p=>p.sample));
   for(const u of leadUrls)URL.revokeObjectURL(u);leadUrls=[];
   const sample=photos.length&&photos.every(p=>p.sample);
-  $('chl').textContent=pub?`${nf(chs.length)} chapter${chs.length===1?'':'s'}, in the order I travelled. Open any photo to see it full screen.`
+  $('chl').textContent=pub?`In the order I travelled.`
     :sample?'Sample chapters. Add your photos and star your favourites to build the chapters of your own trip.'
     :!chs.length?'Star your favourite photos and they’ll be grouped here by place, in the order you travelled.'
     :'Your favourites, grouped by place in the order you travelled. This is how visitors will see your trip. Add a few words to any chapter, and captions to photos above.';
@@ -1145,7 +1151,7 @@ async function upgrade(p){
     const range=ts.length?[Math.min(...ts),Math.max(...ts)].map(t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'})):[];
     setStatus(`${nf(photos.length)} photo${photos.length===1?'':'s'}`+(places?` from ${nf(places)} place${places===1?'':'s'}`:'')+(range.length?', '+(range[0]===range[1]?range[0]:range.join(' to ')):''));
     $('foot').closest('footer').classList.add('endfoot');
-    $('foot').innerHTML='<span class="fby">Photos by Lim Kar Hong.</span> <a class="ffollow" href="https://www.instagram.com/lim.karhong/" rel="me">Follow @lim.karhong</a><span class="fmap">Base map: Natural Earth.</span>';
+    $('foot').innerHTML='<span class="fby">More of Japan, season by season, on Instagram.</span> <a class="ffollow" href="https://www.instagram.com/lim.karhong/" rel="me">Follow @lim.karhong</a><span class="fmap">© '+new Date().getFullYear()+' Lim Kar Hong. Base map: Natural Earth.</span>';
     refresh(true);fromHash();return;
   }else pub=null;
   const saved=await tx(['photos'],'readonly',s=>s.getAll())||[];
