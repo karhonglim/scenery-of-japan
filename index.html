@@ -3,35 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lim Kar Hong · Japan through the seasons</title>
-<meta name="description" content="Japan, season by season. Landscape photography by @lim.karhong.">
+<title>Lim Kar Hong · Japan, season by season</title>
+<meta name="description" content="Japan, season by season: sakura, summer fireworks, autumn moons and winter snow. Photography by @lim.karhong.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karhonglim.github.io/scenery-of-japan/">
+<meta property="og:title" content="Lim Kar Hong · Japan, season by season">
+<meta property="og:description" content="Sakura, summer fireworks, autumn moons and winter snow. Follow @lim.karhong for each season as it arrives.">
+<meta property="og:image" content="https://karhonglim.github.io/scenery-of-japan/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four photos of Japan: cherry blossom, fireworks, a moon over Tokyo Tower and a torii in snow">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="name">Lim Kar Hong</header>
+<header class="top">
+  <h1 class="name">Lim Kar Hong</h1>
+  <p class="tagline">Japan, season by season</p>
+</header>
 
-<main class="year" id="year" aria-label="Japan through the seasons">
-  <!-- One <section> per photo. data-season says which season it belongs to; keep each
-       season's photos together, in the order they happen in the year.
-       To add a photo: copy a <section>, change the file, the season and the caption. -->
+<main class="year" id="year" tabindex="-1" aria-label="Photos. Tap the right side or swipe for the next photo.">
+  <!-- One <section> per photo, grouped by season in the order of the year.
+       To add a photo: copy a <section>, then change data-season, both file names
+       (the phone copy ends in -1080.jpg), the alt text and the caption.
+       --c is the colour shown while the photo loads. -->
 
-  <section class="slide" data-season="spring"><img src="photos/spring/1-skytree-sakura.jpg" alt="Tokyo Skytree framed by pink cherry blossom"><div class="text"><h2>Spring</h2><p>Skytree in early sakura</p></div></section>
-  <section class="slide" data-season="spring"><img src="photos/spring/2-yellow-train-sakura.jpg" alt="A yellow train passing a level crossing lined with cherry blossom"><div class="text"><h2>Spring</h2><p>Sakura at the level crossing</p></div></section>
-  <section class="slide" data-season="spring"><img src="photos/spring/3-tulips-windmill.jpg" alt="A windmill behind a field of red, pink and yellow tulips"><div class="text"><h2>Spring</h2><p>Tulips by the windmill</p></div></section>
-  <section class="slide" data-season="spring"><img style="object-position:62% center" src="photos/spring/4-tateyama-train.jpg" alt="A red train on the coast with the snowy Tateyama range across the bay"><div class="text"><h2>Spring</h2><p>Tateyama across Toyama Bay</p></div></section>
+  <section class="slide" data-season="spring" style="--c:#6e565a"><picture><source media="(max-width: 799px)" data-srcset="photos/spring/1-skytree-sakura-1080.jpg"><img data-src="photos/spring/1-skytree-sakura.jpg" alt="Tokyo Skytree framed by pink cherry blossom" decoding="async"></picture><p class="cap">Skytree in early sakura</p></section>
+  <section class="slide" data-season="spring" style="--c:#958c85"><picture><source media="(max-width: 799px)" data-srcset="photos/spring/2-yellow-train-sakura-1080.jpg"><img data-src="photos/spring/2-yellow-train-sakura.jpg" alt="A yellow train passing a level crossing lined with cherry blossom" decoding="async"></picture><p class="cap">Sakura at the level crossing</p></section>
+  <section class="slide" data-season="spring" style="--c:#815f55"><picture><source media="(max-width: 799px)" data-srcset="photos/spring/3-tulips-windmill-1080.jpg"><img data-src="photos/spring/3-tulips-windmill.jpg" alt="A windmill behind a field of red, pink and yellow tulips" decoding="async"></picture><p class="cap">Tulips by the windmill</p></section>
+  <section class="slide" data-season="spring" style="--c:#676a69"><picture><source media="(max-width: 799px)" data-srcset="photos/spring/4-tateyama-train-1080.jpg"><img style="object-position:62% center" data-src="photos/spring/4-tateyama-train.jpg" alt="A red train on the coast with the snowy Tateyama range across the bay" decoding="async"></picture><p class="cap">Tateyama across Toyama Bay</p></section>
 
-  <section class="slide" data-season="summer"><img src="photos/summer/1-doctor-yellow-rain.jpg" alt="The yellow Doctor Yellow shinkansen crossing a viaduct in the rain"><div class="text"><h2>Summer</h2><p>Doctor Yellow in the rain, Tokyo</p></div></section>
-  <section class="slide" data-season="summer"><img src="photos/summer/2-torii-in-the-waves.jpg" alt="A stone torii standing on rocks in rough, misty sea"><div class="text"><h2>Summer</h2><p>Torii in the waves</p></div></section>
-  <section class="slide" data-season="summer"><img src="photos/summer/3-fireworks-lake.jpg" alt="A huge golden firework bursting over a lake and lakeside hotels at night"><div class="text"><h2>Summer</h2><p>Fireworks over the lake</p></div></section>
+  <section class="slide" data-season="summer" style="--c:#5e5c5a"><picture><source media="(max-width: 799px)" data-srcset="photos/summer/1-doctor-yellow-rain-1080.jpg"><img data-src="photos/summer/1-doctor-yellow-rain.jpg" alt="The yellow Doctor Yellow shinkansen crossing a viaduct in the rain" decoding="async"></picture><p class="cap">Doctor Yellow in the rain, Tokyo</p></section>
+  <section class="slide" data-season="summer" style="--c:#9fadb1"><picture><source media="(max-width: 799px)" data-srcset="photos/summer/2-torii-in-the-waves-1080.jpg"><img data-src="photos/summer/2-torii-in-the-waves.jpg" alt="A stone torii standing on rocks in rough, misty sea" decoding="async"></picture><p class="cap">Torii in the waves</p></section>
+  <section class="slide" data-season="summer" style="--c:#62443e"><picture><source media="(max-width: 799px)" data-srcset="photos/summer/3-fireworks-lake-1080.jpg"><img data-src="photos/summer/3-fireworks-lake.jpg" alt="A huge golden firework bursting over a lake and lakeside hotels at night" decoding="async"></picture><p class="cap">Fireworks over the lake</p></section>
 
-  <section class="slide" data-season="autumn"><img src="photos/autumn/1-moon-tokyo-tower.jpg" alt="A full moon resting on the tip of Tokyo Tower at night"><div class="text"><h2>Autumn</h2><p>Moon over Tokyo Tower</p></div></section>
+  <section class="slide" data-season="autumn" style="--c:#1b242a"><picture><source media="(max-width: 799px)" data-srcset="photos/autumn/1-moon-tokyo-tower-1080.jpg"><img data-src="photos/autumn/1-moon-tokyo-tower.jpg" alt="A full moon resting on the tip of Tokyo Tower at night" decoding="async"></picture><p class="cap">Moon over Tokyo Tower</p></section>
 
-  <section class="slide" data-season="winter"><img style="object-position:68% center" src="photos/winter/1-enoden-dusk.jpg" alt="The Enoden train at golden dusk with Mount Fuji behind"><div class="text"><h2>Winter</h2><p>Enoden at dusk, Kamakura</p></div></section>
-  <section class="slide" data-season="winter"><img src="photos/winter/2-neon-corner-dusk.jpg" alt="A lit izakaya on a Tokyo street corner under a violet winter sky"><div class="text"><h2>Winter</h2><p>Winter dusk on a Tokyo corner</p></div></section>
-  <section class="slide" data-season="winter"><img src="photos/winter/3-tokyo-tower-through-glass.jpg" alt="Tokyo Tower glowing orange over the night city, with a reflection on the window glass"><div class="text"><h2>Winter</h2><p>Tokyo Tower through the glass</p></div></section>
-  <section class="slide" data-season="winter"><img src="photos/winter/4-torii-snowfall.jpg" alt="A red torii gate in heavy snowfall"><div class="text"><h2>Winter</h2><p>Snowfall at the shrine gate</p></div></section>
-  <section class="slide" data-season="winter"><img src="photos/winter/5-hill-of-the-buddha.jpg" alt="A snow-covered stone Buddha inside a concrete dome open to the sky"><div class="text"><h2>Winter</h2><p>Hill of the Buddha, Sapporo</p></div></section>
+  <section class="slide" data-season="winter" style="--c:#7b573b"><picture><source media="(max-width: 799px)" data-srcset="photos/winter/1-enoden-dusk-1080.jpg"><img style="object-position:68% center" data-src="photos/winter/1-enoden-dusk.jpg" alt="The Enoden train at golden dusk with Mount Fuji behind" decoding="async"></picture><p class="cap">Enoden at dusk, Kamakura</p></section>
+  <section class="slide" data-season="winter" style="--c:#5a4d51"><picture><source media="(max-width: 799px)" data-srcset="photos/winter/2-neon-corner-dusk-1080.jpg"><img data-src="photos/winter/2-neon-corner-dusk.jpg" alt="A lit izakaya on a Tokyo street corner under a violet winter sky" decoding="async"></picture><p class="cap">Winter dusk on a Tokyo corner</p></section>
+  <section class="slide" data-season="winter" style="--c:#252121"><picture><source media="(max-width: 799px)" data-srcset="photos/winter/3-tokyo-tower-through-glass-1080.jpg"><img data-src="photos/winter/3-tokyo-tower-through-glass.jpg" alt="Tokyo Tower glowing orange over the night city, with a reflection on the window glass" decoding="async"></picture><p class="cap">Tokyo Tower through the glass</p></section>
+  <section class="slide" data-season="winter" style="--c:#998d91"><picture><source media="(max-width: 799px)" data-srcset="photos/winter/4-torii-snowfall-1080.jpg"><img data-src="photos/winter/4-torii-snowfall.jpg" alt="A red torii gate in heavy snowfall" decoding="async"></picture><p class="cap">Snowfall at the shrine gate</p></section>
+  <section class="slide" data-season="winter" style="--c:#474648"><picture><source media="(max-width: 799px)" data-srcset="photos/winter/5-hill-of-the-buddha-1080.jpg"><img data-src="photos/winter/5-hill-of-the-buddha.jpg" alt="A snow-covered stone Buddha inside a concrete dome open to the sky" decoding="async"></picture><p class="cap">Hill of the Buddha, Sapporo</p></section>
 </main>
+
+<button class="nav prev" type="button" aria-label="Previous photo"></button>
+<button class="nav next" type="button" aria-label="Next photo"></button>
+<p class="hint" aria-hidden="true">Tap or swipe</p>
+<p class="sr-only" aria-live="polite" id="live"></p>
 
 <nav class="seasons" aria-label="Seasons">
   <a href="#" data-season="spring">Spring</a>

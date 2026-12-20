@@ -1,54 +1,88 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#111;color:#fff;overflow:hidden}
-body{font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-h2,.name{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+body{font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.name,.cap{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* the year: a horizontal row of full-screen slides you swipe through */
-.year{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;
+/* the photos: a horizontal row of full-screen slides */
+.year{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;outline:none;
   scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .year::-webkit-scrollbar{display:none}
-.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slide img.missing{display:none}
-.slide::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 26%,transparent 46%,rgba(0,0,0,.45) 66%,rgba(0,0,0,.72))}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden;background:var(--c,#222)}
+.slide picture,.slide img{position:absolute;inset:0;width:100%;height:100%}
+.slide img{object-fit:cover;opacity:0;transition:opacity .5s}
+.slide img.in{opacity:1}
+.slide img:not([src]){visibility:hidden}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .3s;
+  background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 20%,transparent 62%,rgba(0,0,0,.4) 76%,rgba(0,0,0,.7))}
 
+/* text: the name at the top, one caption per photo */
+.top{position:fixed;z-index:2;top:max(20px,env(safe-area-inset-top));left:22px;right:22px;pointer-events:none;
+  text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.name{font-size:20px;line-height:1.2}
+.tagline{font-size:13px;opacity:.85;margin-top:2px;transition:opacity .8s}
+.cap{position:absolute;z-index:1;left:22px;right:22px;bottom:calc(146px + env(safe-area-inset-bottom));
+  font-size:clamp(24px,6.6vw,34px);line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 
-.name{position:fixed;z-index:2;top:max(22px,env(safe-area-inset-top));left:22px;font-size:20px;
-  text-shadow:0 1px 6px rgba(0,0,0,.35)}
-.text{position:absolute;z-index:1;left:22px;right:22px;bottom:calc(170px + env(safe-area-inset-bottom))}
-.text h2{font-size:clamp(44px,12vw,72px);line-height:1}
-.text p{margin-top:10px;opacity:.9}
-
-.seasons{position:fixed;z-index:2;left:22px;right:22px;bottom:calc(88px + env(safe-area-inset-bottom));
+/* season row with a bar showing position within the season */
+.seasons{position:fixed;z-index:2;left:22px;right:22px;bottom:calc(82px + env(safe-area-inset-bottom));
   display:flex;justify-content:space-between;align-items:baseline}
-.seasons a{color:rgba(255,255,255,.62);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.02em;
-  padding:10px 0;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.seasons a{color:rgba(255,255,255,.72);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.02em;
+  padding:10px 0;text-shadow:0 1px 4px rgba(0,0,0,.7),0 0 12px rgba(0,0,0,.35)}
 .seasons a[aria-current]{color:#fff}
 .seasons a .count{display:block;height:2px;margin-top:6px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.seasons a .count i{position:absolute;top:0;bottom:0;background:#fff}
+.seasons a .count i{position:absolute;top:0;bottom:0;background:#fff;transition:left .25s,width .25s}
 .seasons a:not([aria-current]) .count{visibility:hidden}
-
-.follow{position:fixed;z-index:2;left:22px;right:22px;bottom:calc(24px + env(safe-area-inset-bottom));
-  background:#fff;color:#111;text-decoration:none;text-align:center;font-weight:600;
-  border-radius:999px;padding:15px 20px}
-.follow:active{transform:scale(.98)}
-
-/* wider screens: same idea, text and controls get room */
-@media (min-width:800px){
-  .name{left:48px;top:36px;font-size:24px}
-  .text{left:48px;bottom:200px}
-  .seasons{left:auto;right:48px;bottom:44px;width:380px}
-  .follow{left:48px;right:auto;bottom:40px;padding:14px 32px}
-}
-@media (prefers-reduced-motion:no-preference){.year{scroll-behavior:smooth}}
-
-/* photos that fail to load, and seasons with no photos, are left out */
-.slide.empty{display:none}
 .seasons a.off{display:none}
 
-/* wide screens: show the whole portrait photo, with a soft blurred copy filling the sides */
+.follow{position:fixed;z-index:2;left:22px;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));
+  background:#fff;color:#111;text-decoration:none;text-align:center;font-weight:600;
+  border-radius:999px;padding:14px 20px}
+.follow:active{transform:scale(.98)}
+
+/* tap zones: left third goes back, the rest goes forward (like Instagram Stories) */
+.nav{position:fixed;z-index:1;top:0;bottom:calc(140px + env(safe-area-inset-bottom));background:none;border:0;cursor:pointer;color:#fff;pointer-events:none}
+/* on touch screens taps go to the photo itself so swiping still works; mouse users get real buttons */
+@media (hover:hover) and (pointer:fine){.nav{pointer-events:auto}}
+.prev{left:0;width:33%;cursor:w-resize}
+.next{right:0;width:67%;cursor:e-resize}
+
+/* first-visit hint */
+.hint{position:fixed;z-index:2;right:22px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;
+  background:rgba(0,0,0,.45);padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .4s}
+.hint.show{opacity:1}
+
+/* clear keyboard focus over busy photos */
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px rgba(0,0,0,.5)}
+.nav:focus-visible{outline-offset:-6px}
+
+/* wide screens: whole photo with a soft blurred fill, visible arrows */
 @media (min-width:800px){
+  .top{left:48px;top:36px}.name{font-size:24px}
+  .cap{left:48px;right:auto;max-width:40vw;bottom:110px;font-size:36px}
+  .seasons{left:auto;right:48px;bottom:44px;width:380px}
+  .follow{left:48px;right:auto;bottom:40px;padding:14px 32px}
   .slide::before{content:"";position:absolute;inset:-40px;background:var(--photo) center/cover;filter:blur(30px) brightness(.55)}
-  .slide img{object-fit:contain;object-position:center!important;z-index:0}
+  .slide img{object-fit:contain;object-position:center!important}
+  .nav{bottom:0}
+  .nav::after{content:"";position:absolute;top:50%;width:14px;height:14px;border:solid #fff;border-width:0 2px 2px 0;opacity:0;transition:opacity .2s;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+  .prev::after{left:40px;transform:translateY(-50%) rotate(135deg)}
+  .next::after{right:40px;transform:translateY(-50%) rotate(-45deg)}
+  .nav:hover::after,.nav:focus-visible::after{opacity:.9}
+}
+
+/* phones held sideways: everything in a slim band at the bottom */
+@media (max-height:500px) and (orientation:landscape){
+  .tagline{display:none}
+  .top{top:12px}.name{font-size:16px}
+  .cap{bottom:58px;font-size:20px;right:50%}
+  .seasons{left:auto;right:22px;width:46%;bottom:50px}
+  .seasons a{font-size:12px;padding:6px 0}
+  .follow{left:auto;right:22px;bottom:10px;width:46%;padding:8px 16px;font-size:14px}
+  .slide::after{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 18%,transparent 66%,rgba(0,0,0,.6))}
+  .nav{bottom:110px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .slide img{transition:none}
 }

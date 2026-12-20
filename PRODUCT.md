@@ -23,6 +23,15 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - English only.
 - Showcase pages start from an image mockup and are approved before they are coded.
 
+## UX audit fixes (20 Dec 2026)
+- Photos load on demand, the opening one first; phones get 1080 px copies. First photo on slow 4G: ~25 s → ~4 s.
+- Tap right/left to move (like Instagram Stories), plus a one-time "Tap or swipe" nudge.
+- Share previews (four-season image, title, description) and site icons.
+- Caption is the main text; the season name appears only in the season row. Less overlay on photos.
+- Compact layout for phones held sideways; arrows and mouse-wheel paging on computers.
+- Clear keyboard focus, screen-reader announcement of each photo, page heading.
+- Not done yet: tap-and-hold to hide text, slimmer Follow button / end-of-year follow card.
+
 ## Open decisions
 - Custom domain
 - Whether to add an about or contact section
