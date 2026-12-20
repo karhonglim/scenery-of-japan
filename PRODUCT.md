@@ -136,3 +136,9 @@ Selling prints, presets, licensing, travel guides.
 - Map viewer and chapter photos: phones get the 800 px copy; the viewer waits until it is near the screen.
 - The add-photos tool's EXIF reader no longer loads for visitors (it was a blocking script from a third-party CDN).
 - Checked and kept: thumbnails as JPEG (AVIF or re-saving saves 6 to 12%).
+
+## Photo pins (21 Dec 2026)
+
+- Zoom the map in far enough (about three taps of + on a phone, two on a laptop) and the pins turn into small prints of the photos, each in its own shape. Nearby photos share one print with a count badge; tap the badge to zoom in, tap a print to open that photo. The open photo is a larger print with a dark border and its place name.
+- Prints use the 400 px thumbnails, which load only when a print first appears, and are kept while the map moves so they never flicker.
+- The map hint now says that zooming in shows the photos.

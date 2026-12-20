@@ -152,6 +152,8 @@ header .btn input{position:absolute;opacity:0;width:1px;height:1px}
 #map .route{fill:none;stroke:var(--stamp);stroke-linecap:round;stroke-linejoin:round}
 #map .pin{cursor:pointer;stroke:var(--sheet)}
 #map .pin.sel{stroke:var(--ink)}
+#map .print rect{fill:var(--sheet);stroke:rgba(20,26,30,.35)}
+#map .print.sel rect{fill:var(--ink);stroke:none}
 #map text{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--land)}
 #map text.n{fill:#fff;stroke:rgba(0,0,0,.4)}
 .zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
@@ -781,12 +783,32 @@ function drawPins(){
    $('route').setAttribute('d',d)}
   const rt=$('route');
   rt.style.strokeWidth=2.5*s;rt.style.strokeDasharray=`${6*s} ${5*s}`;
-  const cell=30*s,x0=vb.x-cell,x1=vb.x+vb.w+cell,y0=vb.y-cell,y1=vb.y+vb.h+cell,B=new Map();let me=null;
+  /* zoomed in far enough, pins turn into little prints of the photos */
+  const th=s<=THS,cell=(th?54:30)*s,x0=vb.x-cell,x1=vb.x+vb.w+cell,y0=vb.y-cell,y1=vb.y+vb.h+cell,B=new Map();let me=null;
   for(const p of loc){if(!inF(p))continue;if(p.id===sel){me=p;continue}
     const x=X(p.lon),y=Y(p.lat);if(x<x0||x>x1||y<y0||y>y1)continue;
-    const k=Math.floor(x/cell)+','+Math.floor(y/cell);let b=B.get(k);if(!b)B.set(k,b={sx:0,sy:0,ps:[],early:0});
+    let b;if(th){const D=cell*cell;for(const c of B.values()){const n=c.ps.length,dx=c.sx/n-x,dy=c.sy/n-y;if(dx*dx+dy*dy<D){b=c;break}}}
+    else{const k=Math.floor(x/cell)+','+Math.floor(y/cell);b=B.get(k)}
+    if(!b)B.set(th?p.id:Math.floor(x/cell)+','+Math.floor(y/cell),b={sx:0,sy:0,ps:[],early:0});
     b.sx+=x;b.sy+=y;b.ps.push(p);if(!(p.time!=null&&p.time>endT))b.early++}
   clus=[...B.values()];
+  /* prints: merge groups that still sit on top of each other */
+  if(th)for(let i=0;i<clus.length;i++)for(let j=i+1;j<clus.length;j++){const a=clus[i],c=clus[j],na=a.ps.length,nc=c.ps.length,dx=a.sx/na-c.sx/nc,dy=a.sy/na-c.sy/nc;
+    if(dx*dx+dy*dy<cell*cell){a.sx+=c.sx;a.sy+=c.sy;a.ps=a.ps.concat(c.ps).sort((u,v)=>(u.time??0)-(v.time??0));a.early+=c.early;clus.splice(j,1);j=i}}
+  svg.classList.toggle('prints',th);
+  if(th){const box=$('pins'),badges=[];box.replaceChildren();
+    clus.forEach((b,i)=>{const n=b.ps.length,p=b.ps[n-1],g=print(p,b.sx/n,b.sy/n,44*s,s);
+      g.setAttribute('opacity',b.early?1:.28);
+      if(n>1){g.removeAttribute('data-id');g.dataset.k=i;g.lastChild.textContent=`${n} photos around ${pname(p)}, click to zoom in`;
+        const bx=+g.dataset.bx,by=+g.dataset.by;
+        badges.push(`<g class="pin" data-k="${i}" opacity="${b.early?1:.28}"><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${10*s}" fill="${esc(p.sw)}" stroke-width="${2*s}"></circle><text class="n" x="${bx.toFixed(1)}" y="${(by+4*s).toFixed(1)}" font-size="${11*s}" stroke-width="${2.5*s}" text-anchor="middle">${n}</text></g>`)}
+      else{g.removeAttribute('data-k');g.dataset.id=p.id;g.lastChild.textContent=label(p)+(p.approx?' (approximate)':'')}
+      box.appendChild(g)});
+    let html=badges.join('');
+    if(me){const g=print(me,X(me.lon),Y(me.lat),64*s,s);g.classList.add('sel');g.removeAttribute('data-k');g.dataset.id=me.id;g.removeAttribute('opacity');g.lastChild.textContent=label(me);box.appendChild(g);
+      html+=`<text x="${(+g.dataset.rx+8*s).toFixed(1)}" y="${(Y(me.lat)+5*s).toFixed(1)}" font-size="${14*s}" stroke-width="${3*s}">${esc(me.where?me.where.split(',')[0]:pname(me))}</text>`}
+    box.insertAdjacentHTML('beforeend',html);return}
+  for(const g of PR.values())g.classList.remove('sel');
   let html=clus.map((b,i)=>{const n=b.ps.length,p=b.ps[n-1],op=b.early?1:.28;
     if(n===1)return`<circle class="pin" data-id="${esc(p.id)}" cx="${X(p.lon).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="${7*s}" fill="${esc(p.sw)}" stroke-width="${2*s}" opacity="${op}"><title>${esc(label(p))}${p.approx?' (approximate)':''}</title></circle>`;
     const cx=b.sx/n,cy=b.sy/n,r=(10+Math.min(9,Math.log2(n)*2))*s;
@@ -794,6 +816,18 @@ function drawPins(){
   if(me)html+=`<circle class="pin sel" data-id="${esc(me.id)}" cx="${X(me.lon).toFixed(1)}" cy="${Y(me.lat).toFixed(1)}" r="${11*s}" fill="${esc(me.sw)}" stroke-width="${3.5*s}"><title>${esc(label(me))}</title></circle><text x="${(X(me.lon)+14*s).toFixed(1)}" y="${(Y(me.lat)+5*s).toFixed(1)}" font-size="${14*s}" stroke-width="${3*s}">${esc(me.where?me.where.split(',')[0]:pname(me))}</text>`;
   $('pins').innerHTML=html;
 }
+/* one print per photo, kept between redraws so its picture never reloads while the map moves */
+const THS=.45,PR=new Map(),SVGNS='http://www.w3.org/2000/svg';
+function print(p,cx,cy,L,s){let g=PR.get(p.id);
+  if(!g){g=document.createElementNS(SVGNS,'g');g.setAttribute('class','pin print');
+    const r=document.createElementNS(SVGNS,'rect'),im=document.createElementNS(SVGNS,'image'),t=document.createElementNS(SVGNS,'title');
+    im.setAttribute('preserveAspectRatio','xMidYMid slice');im.setAttribute('href',p.turl);g.append(r,im,t);PR.set(p.id,g)}
+  g.classList.remove('sel');
+  const ar=Math.min(Math.max(p.ar||1.5,.62),1.6),w=ar>=1?L:L*ar,h=ar>=1?L/ar:L,m=3*s,x=cx-w/2,y=cy-h/2,[r,im]=g.children;
+  r.setAttribute('x',(x-m).toFixed(2));r.setAttribute('y',(y-m).toFixed(2));r.setAttribute('width',(w+2*m).toFixed(2));r.setAttribute('height',(h+2*m).toFixed(2));
+  r.setAttribute('stroke-width',(1*s).toFixed(3));
+  im.setAttribute('x',x.toFixed(2));im.setAttribute('y',y.toFixed(2));im.setAttribute('width',w.toFixed(2));im.setAttribute('height',h.toFixed(2));
+  g.dataset.bx=x+w+m;g.dataset.by=y-m;g.dataset.rx=x+w+m;return g}
 function zoomAt(f,cxp,cyp){
   const nw=Math.min(Math.max(vb.w*f,4),W*2.2),k=nw/vb.w;
   vb={x:cxp-(cxp-vb.x)*k,y:cyp-(cyp-vb.y)*k,w:nw,h:vb.h*k};setVB();
@@ -801,7 +835,7 @@ function zoomAt(f,cxp,cyp){
 function toSvg(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
 /* the page keeps scrolling over the map: zoom with Ctrl + scroll (or a trackpad pinch), and two fingers on a phone */
 const coarse=matchMedia('(pointer:coarse)').matches,mac=/Mac|iP/.test(navigator.platform||'');
-const TIP=coarse?'Pinch with two fingers to zoom, tap a pin':'Drag to move, '+(mac?'⌘':'Ctrl')+' + scroll to zoom, click a pin';
+const TIP=coarse?'Pinch with two fingers to zoom in on the photos':'Drag to move, '+(mac?'⌘':'Ctrl')+' + scroll to zoom in on the photos';
 $('tip').textContent=TIP;
 let hintT=0;function hint(t){const h=$('mhint');h.textContent=t;h.classList.add('on');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('on'),1300)}
 svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey){hint((mac?'⌘':'Ctrl')+' + scroll to zoom the map');return}

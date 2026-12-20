@@ -90,6 +90,10 @@ Most atlas photos have no GPS, so `places.json` names their place by hand, keyed
 
 Trip chapters use only GPS photos, so their hand-written names and tips stay with the right photos. The trip line on the map breaks wherever more than 2 days pass between photos, so each trip has its own route.
 
+## Photo pins on the map
+
+When the map is zoomed in past `THS` (map units per screen pixel, in `index.html`), `drawPins()` draws each group of photos as a small print (`print()`), using the photo's thumbnail. Prints are cached in `PR` so moving the map never reloads them. Lower `THS` to make prints appear later (more zoom needed), raise it to make them appear sooner.
+
 ## Fonts and loading speed
 
 The two fonts (M PLUS 2 and DotGothic16) are served from `fonts/`: Latin letters only, since the page has no Japanese text, and one M PLUS 2 file covers every weight. Their licences are in `fonts/OFL-*.txt`. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
