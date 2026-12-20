@@ -171,8 +171,11 @@ function rounded(x, X, Y, w, h, r) {
   x.beginPath();
   if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h);
 }
+// the page's fonts come from next/font, which gives them generated family names: read them from the page
+const fam = (v, alt) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || alt;
 async function storyCard({ src, title, sub, stamp }) {
-  await Promise.all(['800 64px "M PLUS 2"', '500 34px "M PLUS 2"', '40px "DotGothic16"']
+  const M = fam('--mplus', '"M PLUS 2"'), D = fam('--dotgothic', '"DotGothic16"');
+  await Promise.all([`800 64px ${M}`, `500 34px ${M}`, `40px ${D}`]
     .map(f => document.fonts?.load(f).catch(() => {})));
   const img = await loadImg(src);
   const c = document.createElement('canvas'); c.width = SW; c.height = SH;
@@ -185,7 +188,7 @@ async function storyCard({ src, title, sub, stamp }) {
   // the photo, as large as fits
   const r = img.naturalWidth / img.naturalHeight, maxW = 920, maxH = 1040;
   const pw = Math.round(r >= maxW / maxH ? maxW : maxH * r), ph = Math.round(pw / r);
-  x.font = '800 64px "M PLUS 2", sans-serif';
+  x.font = `800 64px ${M}, sans-serif`;
   const tl = title ? lines(x, title, 920, 2) : [];
   const block = ph + (tl.length ? 64 + tl.length * 76 : 0) + (sub ? 52 : 0);
   const top = Math.max(250, Math.round(250 + (1300 - block) / 2)), left = Math.round((SW - pw) / 2);
@@ -193,21 +196,21 @@ async function storyCard({ src, title, sub, stamp }) {
   rounded(x, left, top, pw, ph, 28); x.fillStyle = '#111'; x.fill(); x.restore();
   x.save(); rounded(x, left, top, pw, ph, 28); x.clip(); x.drawImage(img, left, top, pw, ph); x.restore();
   if (stamp) {                              // the orange date stamp, as on the site
-    x.font = '40px "DotGothic16", monospace'; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
+    x.font = `40px ${D}, monospace`; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
     x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8; x.fillStyle = '#ff8a2e';
     x.fillText(stamp, left + pw - 28, top + ph - 28); x.shadowBlur = 0;
   }
   // name, date, handle
   x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
   let y = top + ph + 64 + 58;
-  x.font = '800 64px "M PLUS 2", sans-serif';
+  x.font = `800 64px ${M}, sans-serif`;
   for (const l of tl) { x.fillText(l, SW / 2, y); y += 76; }
   if (sub) {                                // just under the name (or the photo, if there is no name)
-    x.font = '500 34px "M PLUS 2", sans-serif'; x.fillStyle = 'rgba(255,255,255,.8)';
+    x.font = `500 34px ${M}, sans-serif`; x.fillStyle = 'rgba(255,255,255,.8)';
     x.fillText(sub, SW / 2, tl.length ? y - 76 + 60 : top + ph + 64 + 34);
   }
-  x.fillStyle = '#fff'; x.font = '800 46px "M PLUS 2", sans-serif'; x.fillText('@lim.karhong', SW / 2, 1606);
-  x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '500 30px "M PLUS 2", sans-serif'; x.fillText('Japan, season by season', SW / 2, 1652);
+  x.fillStyle = '#fff'; x.font = `800 46px ${M}, sans-serif`; x.fillText('@lim.karhong', SW / 2, 1606);
+  x.fillStyle = 'rgba(255,255,255,.75)'; x.font = `500 30px ${M}, sans-serif`; x.fillText('Japan, season by season', SW / 2, 1652);
   return new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.9));
 }
 const stories = new Map();

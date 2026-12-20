@@ -8,7 +8,7 @@ export default function NotFound() {
       <style>{`
 html,html body{margin:0;height:100%}
 html body{background:#222 url(${BASE}/photos/winter/4-torii-snowfall-1080.jpg) center/cover}
-.lost{position:fixed;inset:0;display:grid;place-items:end start;padding:max(6vw,24px);box-sizing:border-box;color:#fff;font-family:"M PLUS 2",system-ui,sans-serif;z-index:100}
+.lost{position:fixed;inset:0;display:grid;place-items:end start;padding:max(6vw,24px);box-sizing:border-box;color:#fff;font-family:var(--mplus),system-ui,sans-serif;z-index:100}
 .lost::before{content:"";position:fixed;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.1) 60%)}
 .lost main{position:relative;max-width:30ch}
 .lost h1{font-size:clamp(32px,6vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 12px;color:#fff}

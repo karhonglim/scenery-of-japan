@@ -1,12 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { legacyHead } from './legacy';
+import localFont from 'next/font/local';
+import { LD, AVIF, SEARCH } from './head';
 import slides from './slides.json';
 import './atlas.css';
 import './site.css';
 
 const SITE = 'https://karhonglim.github.io/scenery-of-japan/';
 const BASE = '/scenery-of-japan';
-const head = legacyHead();
+
+// The two fonts are served from this site (Latin only: the page has no Japanese text), SIL Open Font
+// License: public/fonts/OFL-*.txt. Their family names are in --mplus and --dotgothic (see atlas.css).
+const mplus = localFont({ src: './fonts/mplus2-latin.woff2', weight: '100 900', style: 'normal', display: 'swap', variable: '--mplus' });
+const dotgothic = localFont({ src: './fonts/dotgothic16-latin.woff2', weight: '400', style: 'normal', display: 'swap', variable: '--dotgothic', preload: false });
 
 // Starts the opening cover photo with the page instead of waiting for the slideshow. The slideshow
 // opens on the season it is in Japan, so this preloads that season's first photo (from slides.json).
@@ -30,23 +35,20 @@ export const metadata: Metadata = {
     images: [{ url: `${SITE}og.jpg`, width: 1200, height: 630, alt: 'Four photos of Japan: cherry blossom, fireworks, a moon over Tokyo Tower and a torii in snow' }],
   },
   twitter: { card: 'summary_large_image' },
-  other: { goatcounter: 'karhong', 'claude:search': head.search },
+  other: { goatcounter: 'karhong', 'claude:search': SEARCH },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#111111' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${mplus.variable} ${dotgothic.variable}`}>
       <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: head.ld }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
         {/* AVIF photos are a little under half the size of the JPEGs; browsers that cannot show them get the JPEGs */}
-        <script dangerouslySetInnerHTML={{ __html: head.avif }} />
+        <script dangerouslySetInnerHTML={{ __html: AVIF }} />
         {/* start the opening cover photo now instead of waiting for the slideshow script */}
         <script dangerouslySetInnerHTML={{ __html: COVER }} />
-        <link rel="preload" href={`${BASE}/fonts/mplus2-latin.woff2`} as="font" type="font/woff2" crossOrigin="" />
-        {/* fonts served from this site (Latin only), SIL Open Font License: fonts/OFL-*.txt */}
-        <style dangerouslySetInnerHTML={{ __html: head.fonts }} />
       </head>
       <body>{children}</body>
     </html>
