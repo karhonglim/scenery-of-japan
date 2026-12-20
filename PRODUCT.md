@@ -92,3 +92,9 @@ Selling prints, presets, licensing, travel guides.
 - Phone tab bar: Map, Trip, Months, Colour, Follow. Laptop bar adds Wallpapers and About.
 - Spot tips on each named chapter: when (Japan time), settings, a short tip (chapters.json), "Where I stood" map link.
 - Instagram bio link: https://karhonglim.github.io/scenery-of-japan/?ref=instagram (counted as from-instagram; ?ref=ig-story etc. for other links).
+
+## Sections and photo size (Dec 2026)
+- Each section has its own blurred photo background (pale in light mode, deep in dark mode), so sections are clearly separate. Grey text stays at 4.7:1 contrast or better on every background.
+- Photos are smaller: trip photos at most half the screen height (38% on phones), smaller thumbnails, the map photo at 48% of the screen height, a 3-column colour grid on phones.
+- Press and hold any photo (trip, months, colour grid, wallpapers) to see it big; let go to close. A light buzz on Android. Counted as `peek`.
+- The colour grid shows 24 photos on phones (48 on laptops) with a "Show more" button, so the sections after it stay close.

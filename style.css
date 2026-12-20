@@ -260,3 +260,59 @@ footer.endfoot .fmap{margin-top:0}
 @media (min-width:1000px){.bar-links a.wide{display:inline}}
 #months,#wallpapers,#edits,#about{scroll-margin-top:56px}
 @media (max-width:640px){#months,#wallpapers,#edits,#about{scroll-margin-top:0}}
+
+/* ---------- each section on its own blurred photo ----------
+   bg/<section>.jpg (light) and bg/<section>-dark.jpg are made by tools/section_backgrounds.py:
+   blurred, kept to a brightness the text stays readable on, and stretched so a tall section
+   shows the photo's whole run of colour. The small grey text is a touch darker here to match. */
+#atlas,#chapters,#months,#mood,#wallpapers,#edits,#about{
+  --mute:light-dark(#435053,#b3bdbe);
+  background:var(--bg) var(--sbg) center/100% 100% no-repeat;border-top:0;margin-top:0}
+#atlas{--sbg:url(bg/atlas.jpg)}
+#chapters{--sbg:url(bg/chapters.jpg)}
+#months{--sbg:url(bg/months.jpg)}
+#mood{--sbg:url(bg/mood.jpg)}
+#wallpapers{--sbg:url(bg/wallpapers.jpg)}
+#edits{--sbg:url(bg/edits.jpg)}
+#about{--sbg:url(bg/about.jpg)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) #atlas{--sbg:url(bg/atlas-dark.jpg)}
+  :root:not([data-theme=light]) #chapters{--sbg:url(bg/chapters-dark.jpg)}
+  :root:not([data-theme=light]) #months{--sbg:url(bg/months-dark.jpg)}
+  :root:not([data-theme=light]) #mood{--sbg:url(bg/mood-dark.jpg)}
+  :root:not([data-theme=light]) #wallpapers{--sbg:url(bg/wallpapers-dark.jpg)}
+  :root:not([data-theme=light]) #edits{--sbg:url(bg/edits-dark.jpg)}
+  :root:not([data-theme=light]) #about{--sbg:url(bg/about-dark.jpg)}
+}
+:root[data-theme=dark] #atlas{--sbg:url(bg/atlas-dark.jpg)}
+:root[data-theme=dark] #chapters{--sbg:url(bg/chapters-dark.jpg)}
+:root[data-theme=dark] #months{--sbg:url(bg/months-dark.jpg)}
+:root[data-theme=dark] #mood{--sbg:url(bg/mood-dark.jpg)}
+:root[data-theme=dark] #wallpapers{--sbg:url(bg/wallpapers-dark.jpg)}
+:root[data-theme=dark] #edits{--sbg:url(bg/edits-dark.jpg)}
+:root[data-theme=dark] #about{--sbg:url(bg/about-dark.jpg)}
+/* room to breathe now that sections meet edge to edge */
+#atlas,#chapters,#months,#mood,#wallpapers,#edits{padding-block:clamp(48px,7vw,96px)}
+
+/* ---------- smaller pictures (press and hold one to see it big) ---------- */
+#chapters .chlead{--mh:min(50vh,440px);max-height:var(--mh);max-width:calc(var(--mh) * var(--ar,1.5))}
+@media (max-width:860px){#chapters .chlead{--mh:min(38vh,320px)}}
+#chapters .chr{--rh:clamp(72px,9vw,120px)}
+@media (max-width:600px){#chapters .chr{--rh:72px}}
+#atlas .shot{max-height:min(48vh,460px)}
+#atlas .shot.tall{width:min(100%,calc(min(48vh,460px) * var(--ar)))}
+.mstrip button{height:clamp(150px,26vh,280px)}
+@media (max-width:600px){#grid button{flex:1 1 calc(33.33% - 7px)!important}}
+
+/* ---------- press and hold to enlarge ---------- */
+#chlist button,#mstrip button,#grid button,.wall{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#chlist img,#mstrip img,#grid img,.wall,.wall img{-webkit-user-drag:none}
+.peek{position:fixed;inset:0;z-index:80;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;
+  background:rgba(8,10,12,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s;pointer-events:none}
+.peek.on{opacity:1;visibility:visible;transition:opacity .18s}
+.peek img{max-width:min(94vw,1400px);max-height:78vh;width:auto;height:auto;border-radius:10px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);
+  transform:scale(.86);transition:transform .26s cubic-bezier(.2,.8,.2,1.15)}
+.peek.on img{transform:none}
+.peek p{margin:0;color:#fff;font:700 16px/1.3 var(--font);text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+body.peeking{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.peek,.peek img{transition:none}.peek img{transform:none}}

@@ -46,6 +46,69 @@ function toast(text) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
 }
 
+/* ---------- press and hold a photo to see it big ----------
+   Works on the trip, months, colour grid and wallpapers. Let go and it shrinks back;
+   a quick tap still does what it did before (opens full screen, or saves a wallpaper). */
+const PEEK = '#chlist button[data-id], #mstrip button[data-id], #grid button[data-id], .wall';
+const peekEl = document.createElement('div');
+peekEl.className = 'peek';
+peekEl.setAttribute('aria-hidden', 'true');
+peekEl.innerHTML = '<img alt=""><p></p>';
+document.body.appendChild(peekEl);
+const peekImg = peekEl.querySelector('img'), peekCap = peekEl.querySelector('p');
+let holdT = 0, held = null, peeking = false, swallowClick = false;
+
+function peekCaption(t, p) {
+  if (t.classList.contains('chlead')) return t.closest('.ch')?.querySelector('h3')?.textContent || '';
+  if (!p) return t.querySelector('.wname')?.textContent || '';
+  const place = window.atlasData.label(p);
+  if (!/^unplaced/i.test(place)) return place;
+  return Number.isFinite(p.time) && !p.timeGuess
+    ? new Date(p.time + 9 * 3600e3).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    : '';
+}
+function showPeek(t) {
+  const shown = t.querySelector('img');
+  const p = t.dataset.id && window.atlasData?.photos.find(x => x.id === t.dataset.id);
+  peekImg.src = shown?.currentSrc || shown?.src || '';
+  const big = p ? (p.full || p.murl) : t.getAttribute('href');      // sharper copy, swapped in once loaded
+  if (big && big !== peekImg.src) { const pre = new Image(); pre.onload = () => { if (peeking) peekImg.src = big; }; pre.src = big; }
+  peekCap.textContent = peekCaption(t, p);
+  peeking = true;
+  peekEl.classList.add('on');
+  document.body.classList.add('peeking');
+  navigator.vibrate?.(10);
+  window.track('peek');
+}
+function endHold() {
+  clearTimeout(holdT);
+  held = null;
+  if (!peeking) return;
+  peeking = false;
+  peekEl.classList.remove('on');
+  document.body.classList.remove('peeking');
+  swallowClick = true;                                               // letting go isn't a tap
+  setTimeout(() => { swallowClick = false; }, 400);
+}
+document.addEventListener('pointerdown', e => {
+  const t = e.target.closest(PEEK);
+  if (!t || e.button > 0) return;
+  held = { x: e.clientX, y: e.clientY };
+  clearTimeout(holdT);
+  holdT = setTimeout(() => showPeek(t), 380);
+});
+document.addEventListener('pointermove', e => {                      // moving first means scrolling, not holding
+  if (held && !peeking && Math.hypot(e.clientX - held.x, e.clientY - held.y) > 10) { clearTimeout(holdT); held = null; }
+}, { passive: true });
+['pointerup', 'pointercancel', 'blur'].forEach(ev => addEventListener(ev, endHold));
+document.addEventListener('touchmove', e => { if (peeking) e.preventDefault(); }, { passive: false });
+document.addEventListener('click', e => {
+  if (swallowClick && e.target.closest(PEEK)) { e.preventDefault(); e.stopImmediatePropagation(); swallowClick = false; }
+}, true);
+document.addEventListener('contextmenu', e => { if (e.target.closest(PEEK)) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.closest(PEEK)) e.preventDefault(); });   // a held link would start dragging
+document.querySelectorAll('.wall').forEach(a => { a.draggable = false; });
+
 /* ---------- wallpapers ---------- */
 function clocks() {
   const t = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M$/i, '');
