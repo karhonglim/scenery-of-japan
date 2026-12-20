@@ -427,6 +427,7 @@ html:has(#lb[open]){overflow:hidden}
       <div class="vb">
         <button id="prev" type="button">Earlier</button>
         <button id="next" type="button">Later</button>
+        <button id="vtrip" class="tripsave" type="button" aria-pressed="false" hidden>+ Save to trip</button>
         <button id="fav" class="own" type="button" aria-pressed="false">☆ Favourite</button>
         <button id="place" class="own" type="button">Set place</button>
         <button id="setcover" class="own" type="button" aria-pressed="false">Use as cover</button>
@@ -540,10 +541,24 @@ html:has(#lb[open]){overflow:hidden}
     <button class="lbnav" id="lbp" type="button" aria-label="Previous photo">‹</button><button class="lbnav" id="lbq" type="button" aria-label="Next photo">›</button></div>
   <div class="lbc">
     <div><h2 id="lbt"></h2><p class="lbm" id="lbm"></p><p id="lbcap" hidden></p><textarea class="capin own" id="lbcapin" rows="2" maxlength="280" aria-label="Caption" placeholder="Write a caption (optional)" hidden></textarea></div>
-    <div class="lba"><a id="lbmap" target="_blank" rel="noopener">Open in Google Maps</a><button id="lbcopy" type="button" hidden>Copy link</button><button id="lbstory" type="button" aria-label="Make an Instagram Story image of this photo" hidden>Story</button><button id="lbwall" type="button" aria-label="Ask for this photo as a phone wallpaper" hidden>Ask for wallpaper</button><button id="lbfav" class="own" type="button" aria-pressed="false">☆ Favourite</button></div>
+    <div class="lba"><button id="lbtrip" class="tripsave" type="button" aria-pressed="false" hidden>+ Save to trip</button><a id="lbmap" target="_blank" rel="noopener">Open in Google Maps</a><button id="lbcopy" type="button" hidden>Copy link</button><button id="lbstory" type="button" aria-label="Make an Instagram Story image of this photo" hidden>Story</button><button id="lbwall" type="button" aria-label="Ask for this photo as a phone wallpaper" hidden>Ask for wallpaper</button><button id="lbfav" class="own" type="button" aria-pressed="false">☆ Favourite</button></div>
   </div>
 </dialog>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
+<button class="trippill" id="trippill" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg><span>Trip list</span><b id="tripn">0</b></button>
+<dialog class="trip" id="trip" aria-labelledby="triph">
+  <div class="triptop"><h2 id="triph">Your trip list</h2><button id="tripx" type="button" aria-label="Close">×</button></div>
+  <p class="tripsum" id="tripsum"></p>
+  <div class="tripact" id="tripact">
+    <a class="btn" id="triproute" target="_blank" rel="noopener">Route in Google Maps</a>
+    <button id="tripshare" type="button">Share list</button>
+    <button id="tripkeep" type="button" hidden>Save these to my list</button>
+    <button id="tripclear" class="quiet" type="button">Clear list</button>
+  </div>
+  <p class="tripnote" id="tripnote"></p>
+  <ol class="triplist" id="triplist"></ol>
+  <p class="tripfollow">Going? Follow <a href="https://www.instagram.com/lim.karhong/" data-where="trip">@lim.karhong</a> to see when each place is at its best.</p>
+</dialog>
 
 <script>
 {
@@ -926,6 +941,7 @@ function showViewer(){
   $('prev').disabled=i<=0;$('next').disabled=i>=list.length-1;
   $('place').textContent=p.lat!=null?'Change place':'Set place';$('fav').hidden=!!p.sample;$('fav').setAttribute('aria-pressed',String(!!p.fav));$('fav').textContent=p.fav?'★ Favourite':'☆ Favourite';$('del').hidden=!!p.sample;coverUI();capUI(p,'vcapt','vcap');
   if(lb.open)drawLb();
+  dispatchEvent(new Event('atlas-select'));
 }
 const stepSel=d=>{const l=byTime(),i=l.findIndex(p=>p.id===sel);const n=l[i+d];if(n)select(n.id)};
 $('prev').onclick=()=>stepSel(-1);$('next').onclick=()=>stepSel(1);
@@ -1353,7 +1369,7 @@ async function upgrade(p){
     $('foot').closest('footer').classList.add('endfoot');
     $('foot').innerHTML='<span class="fmap">© '+new Date().getFullYear()+' Lim Kar Hong. Base map: Natural Earth.</span>';
     refresh(true);fromHash();
-    window.atlasData={photos,openLb,MOOD,esc,nf,label,hit};dispatchEvent(new Event('atlas-ready'));return;
+    window.atlasData={photos,openLb,MOOD,esc,nf,label,hit,gmap,selId:()=>sel};dispatchEvent(new Event('atlas-ready'));return;
   }else pub=null;
   const saved=await tx(['photos'],'readonly',s=>s.getAll())||[];
   if(saved.length){
@@ -1369,5 +1385,6 @@ async function upgrade(p){
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script src="year.js" defer></script>
 <script src="extras.js" defer></script>
+<script src="trip.js" defer></script>
 </body>
 </html>

@@ -49,6 +49,7 @@ function toast(text) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
 }
+window.toast = toast;   // trip.js uses it too
 
 /* ---------- press and hold a photo to see it big ----------
    Works on the trip, months, colour grid and wallpapers. Let go and it shrinks back;

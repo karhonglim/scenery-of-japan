@@ -151,3 +151,7 @@ Measured on a slow phone connection, photos now arrive in this order: what is on
 
 - Every website copy of every photo was re-saved at the "Smaller" quality Kar Hong picked in a side-by-side test: all photo copies together went from 77 MB to 45 MB. Phone cover photos average 133 KB (was 180), the 800 px copies 53 KB (was 82), the full-size copies 222 KB (was 410). Originals, wallpapers and thumbnails are unchanged.
 - The cover slideshow photo slowly zooms and pans while it is on screen, four different movements in turn. Still for visitors who ask for less motion; pauses while the photo is held.
+
+## Trip list (21 Dec 2026)
+
+Visitors save the places they want to visit ("+ Save to trip" on the map viewer and on full-screen photos). A Trip list button opens them in route order with Google Maps links, a one-tap route through the first 10, and a share link that a friend can open and save. Kept on the visitor's phone, no sign-in. The list ends with a Follow prompt, since anyone planning a trip is the most likely new follower.
