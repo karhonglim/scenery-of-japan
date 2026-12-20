@@ -41,7 +41,7 @@ function go(i, smooth = !reduce) {
 function update() {
   const i = index(), s = slides[i];
   if (!s) return;
-  [i, i + 1, i - 1, i + 2].forEach(n => load(slides[n]));
+  [i, i + 1, i - 1, i + 2, i + 3].forEach(n => load(slides[n]));
   const atEnd = s === endCard;
   document.body.classList.toggle('at-end', atEnd);
   if (atEnd) {
@@ -119,7 +119,7 @@ year.addEventListener('scroll', () => { if (index() !== start) tagline.style.opa
 // ---- Slideshow: each photo plays for a few seconds, like Instagram Stories ----
 // Pauses while held, while the tab is hidden, or when the pause button is used.
 // Tapping or swiping just moves on and restarts the clock for that photo.
-const PHOTO_MS = 5000, END_MS = 7000;
+const PHOTO_MS = 2000, END_MS = 7000;
 // Only play while at least a third of the slideshow is on screen.
 let inView = true;
 new IntersectionObserver(([en]) => { inView = en.intersectionRatio > 0.33; }, { threshold: [0, 0.33, 0.66, 1] }).observe(hero);

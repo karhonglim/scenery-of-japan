@@ -17,7 +17,7 @@ they're in, with a thin bar showing how far through that season they are.
 The site opens on the season it currently is in Japan.
 
 ## Slideshow
-Photos advance on their own (5 s each; the end card 7 s, then back to spring).
+Photos advance on their own (2 s each; the end card 7 s, then back to spring).
 To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `year.js`.
 
 ## Adding a photo
