@@ -74,3 +74,10 @@ Selling prints, presets, licensing, travel guides.
 - Footer: "More of Japan, season by season, on Instagram.", Follow, © year.
 - 404.html with a winter photo and a way back.
 - Person structured data (name, Instagram) for search engines.
+
+## Phone-first interactions (Dec 2026)
+- On phones the site bar is a bottom tab bar (Map, Trip, Colour, Follow) in thumb reach; the current section is marked.
+- Double-tap a slideshow photo to like it: a heart, a light buzz (Android), the Follow button pulses; the first like shows "Glad you like it. Follow for more."
+- Share button in the slideshow opens the phone's share sheet (copies the link elsewhere). In full screen, "Copy link" becomes "Share" on phones.
+- Full-screen photos: swipe sideways for the next one, swipe down to close.
+- Season tabs give a light buzz on Android.

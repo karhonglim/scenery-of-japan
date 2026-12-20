@@ -66,7 +66,7 @@ year.addEventListener('scroll', update, { passive: true });
 // Touch and hold (or hold the mouse button) hides the text so the photo is clear.
 let holdTimer = 0, held = false;
 function holdStart(e) {
-  if (!hero.contains(e.target) || e.target.closest('a, .seasons, .follow, .again, .play') || document.body.classList.contains('at-end')) return;
+  if (!hero.contains(e.target) || e.target.closest('a, .seasons, .follow, .again, .play, .share') || document.body.classList.contains('at-end')) return;
   clearTimeout(holdTimer);
   holdTimer = setTimeout(() => { held = true; document.body.classList.add('clean'); }, 380);
 }
@@ -81,15 +81,58 @@ year.addEventListener('scroll', () => clearTimeout(holdTimer), { passive: true }
 hero.addEventListener('contextmenu', e => { if (held || document.body.classList.contains('clean')) e.preventDefault(); });
 
 // Touch: tap the left third to go back, anywhere else on the photo to go forward.
+// On touch screens a quick second tap is a like, so a single tap waits a moment before moving on.
+const touchUI = matchMedia('(hover: none)').matches;
+let tapTimer = 0, lastTap = 0, liked = false;
 year.addEventListener('click', e => {
   if (held || e.target.closest('a, button')) return;
-  go(index() + (e.clientX < innerWidth / 3 ? -1 : 1));
+  const now = performance.now(), dir = e.clientX < innerWidth / 3 ? -1 : 1;
+  if (touchUI && now - lastTap < 320) { clearTimeout(tapTimer); lastTap = 0; like(e); return; }
+  lastTap = now;
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => go(index() + dir), touchUI ? 260 : 0);
+});
+function like(e) {
+  if (slides[index()] === endCard) return;
+  const h = document.createElement('span');
+  h.className = 'heart';
+  h.style.left = e.clientX + 'px';
+  h.style.top = (e.clientY - hero.getBoundingClientRect().top) + 'px';
+  hero.appendChild(h);
+  setTimeout(() => h.remove(), 1000);
+  navigator.vibrate?.(12);
+  const f = hero.querySelector('.follow');
+  f.classList.remove('nudge'); void f.offsetWidth; f.classList.add('nudge');
+  elapsed = 0;                       // give a liked photo its full time again
+  if (!liked) { liked = true; toast('Glad you like it. Follow for more.'); }
+}
+
+// A short message at the bottom of the screen.
+const toastEl = document.getElementById('toast');
+let toastTimer = 0;
+function toast(text) {
+  if (!toastEl) return;
+  toastEl.textContent = text;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+// Share: the phone's own share sheet, or copy the link where there isn't one.
+hero.querySelector('.share').addEventListener('click', async e => {
+  e.stopPropagation();
+  const cap = slides[index()].querySelector('.cap')?.textContent;
+  const url = location.origin + location.pathname;
+  const data = { title: 'Lim Kar Hong · Japan, season by season', text: cap ? cap + ', photographed by @lim.karhong' : 'Japan, season by season, by @lim.karhong', url };
+  if (navigator.share) { try { await navigator.share(data); } catch (err) {} return; }
+  try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch (err) { toast('Copy the address bar to share this page'); }
 });
 hero.querySelector('.prev').addEventListener('click', () => { if (!held) go(index() - 1); });
 hero.querySelector('.next').addEventListener('click', () => { if (!held) go(index() + 1); });
 endCard.querySelector('.again').addEventListener('click', () => go(0));
 tabs.forEach(t => t.addEventListener('click', e => {
   e.preventDefault();
+  navigator.vibrate?.(8);
   go(slides.findIndex(s => s.dataset.season === t.dataset.season));
 }));
 addEventListener('keydown', e => {
@@ -165,4 +208,18 @@ function hintOnce() {
 const firstImg = slides[start].querySelector('img');
 firstImg.complete && firstImg.naturalWidth ? hintOnce() : firstImg.addEventListener('load', hintOnce, { once: true });
 
+})();
+
+// Phone tab bar: mark the section being read.
+(() => {
+  const links = [...document.querySelectorAll('.bar-links a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const seen = new Map();
+  const io = new IntersectionObserver(es => {
+    es.forEach(en => seen.set(en.target, en.isIntersecting ? en.intersectionRect.height : 0));
+    let best = null, h = 0;
+    seen.forEach((v, k) => { if (v > h) { h = v; best = k; } });
+    links.forEach(a => a.toggleAttribute('aria-current', !!best && a.getAttribute('href') === '#' + best.id));
+  }, { threshold: [0, .1, .25, .5, .75, 1] });
+  secs.forEach(s => io.observe(s));
 })();
