@@ -32,6 +32,7 @@ const page = async (c, errs) => {
 
     // a place page: cover, months, map, tiles, viewer with morph, arrows, Esc
     await p.goto(SITE + 'places/tokyo/', { waitUntil: 'load' });
+    await p.waitForSelector('dialog.pg-view', { state: 'attached' });   // the viewer's script has started
     await p.waitForTimeout(800);
     const tk = await p.evaluate(() => ({
       h1: document.querySelector('h1')?.textContent, tiles: document.querySelectorAll('.pg-tiles [data-ph]').length,
@@ -126,6 +127,7 @@ const page = async (c, errs) => {
     await c.addInitScript(() => { delete Document.prototype.startViewTransition; });
     const p = await page(c, errs);
     await p.goto(SITE + 'places/fuji/', { waitUntil: 'load' });
+    await p.waitForSelector('dialog.pg-view', { state: 'attached' });
     await p.locator('.pg-tiles [data-ph]').first().click(); await p.waitForTimeout(400);
     const o = await p.evaluate(() => document.querySelector('dialog.pg-view')?.open);
     await p.locator('.pg-vx').click(); await p.waitForTimeout(300);
