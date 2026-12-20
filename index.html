@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lim Kar Hong · Japan, season by season</title>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lim Kar Hong","url":"https://karhonglim.github.io/scenery-of-japan/","sameAs":["https://www.instagram.com/lim.karhong/"],"knowsAbout":["Landscape photography","Travel photography","Japan"]}</script>
+<meta name="goatcounter" content="">
 <meta name="description" content="Japan, season by season: sakura, summer fireworks, autumn moons and winter snow. Photography by @lim.karhong.">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -282,8 +283,8 @@ html:has(#lb[open]){overflow:hidden}
 <body>
 <nav class="bar" id="bar" aria-label="Site">
   <a class="bar-name" href="#hero">Lim Kar Hong</a>
-  <div class="bar-links"><a href="#atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Map</span></a><a href="#chapters"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 15l5-4.5 4 3.5 3-2.5 5 4"/></svg><span>Trip</span></a><a href="#mood"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="7.5" r="1.4"/><circle cx="8" cy="13.5" r="1.4"/><circle cx="16" cy="13.5" r="1.4"/></svg><span>Colour</span></a></div>
-  <a class="bar-follow" href="https://www.instagram.com/lim.karhong/">Follow</a>
+  <div class="bar-links"><a href="#atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Map</span></a><a href="#chapters"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 15l5-4.5 4 3.5 3-2.5 5 4"/></svg><span>Trip</span></a><a href="#months"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Months</span></a><a href="#mood"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="7.5" r="1.4"/><circle cx="8" cy="13.5" r="1.4"/><circle cx="16" cy="13.5" r="1.4"/></svg><span>Colour</span></a><a class="wide" href="#wallpapers"><span>Wallpapers</span></a><a class="wide" href="#about"><span>About</span></a></div>
+  <a class="bar-follow" data-where="bar" href="https://www.instagram.com/lim.karhong/">Follow</a>
 </nav>
 <div id="hero" aria-label="Slideshow">
 <div class="top">
@@ -317,7 +318,7 @@ html:has(#lb[open]){overflow:hidden}
     <div class="end-in">
       <p class="end-kicker"><span id="next-season">Spring</span> is coming</p>
       <p class="end-title">See each season in Japan as it arrives.</p>
-      <a class="end-follow" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
+      <a class="end-follow" data-where="end-card" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
       <a class="end-map" href="#atlas">Explore the map <span aria-hidden="true">↓</span></a>
       <button class="again" type="button">Start from spring</button>
     </div>
@@ -338,7 +339,7 @@ html:has(#lb[open]){overflow:hidden}
   <a href="#" data-season="winter">Winter</a>
 </nav>
 
-<a class="follow" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
+<a class="follow" data-where="slideshow" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
 <a class="tomap" href="#atlas">Map <span aria-hidden="true">↓</span></a>
 
 </div>
@@ -426,6 +427,45 @@ html:has(#lb[open]){overflow:hidden}
     <p class="lead" id="chl"></p>
     <div id="chlist"></div>
     <button id="chmore" type="button" hidden>Show more chapters</button>
+  </div>
+</section>
+
+<section class="band months" id="months" aria-labelledby="mth" hidden>
+  <div class="wrap">
+    <h2 id="mth">Japan by month</h2>
+    <p class="lead">Planning a trip? Pick a month to see what it looked like.</p>
+    <div class="mpick" id="mpick" role="group" aria-label="Month"></div>
+    <p class="msum" id="msum" aria-live="polite"></p>
+    <div class="mstrip" id="mstrip"></div>
+  </div>
+</section>
+
+<section class="band walls" id="wallpapers" aria-labelledby="wph" hidden>
+  <div class="wrap">
+    <h2 id="wph">Phone wallpapers</h2>
+    <p class="lead">One for each season, free for your phone. Tap to save.</p>
+    <div class="wgrid"><a class="wall" href="wallpapers/spring-skytree-sakura.jpg" download="lim-karhong-spring-skytree-sakura.jpg" data-wall="spring-skytree-sakura"><span class="wscreen"><img src="wallpapers/spring-skytree-sakura-preview.jpg" alt="Tokyo Skytree framed by pink cherry blossom" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Spring</span></a><a class="wall" href="wallpapers/summer-torii-in-the-waves.jpg" download="lim-karhong-summer-torii-in-the-waves.jpg" data-wall="summer-torii-in-the-waves"><span class="wscreen"><img src="wallpapers/summer-torii-in-the-waves-preview.jpg" alt="A stone torii standing in rough, misty sea" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Summer</span></a><a class="wall" href="wallpapers/autumn-moon-tokyo-tower.jpg" download="lim-karhong-autumn-moon-tokyo-tower.jpg" data-wall="autumn-moon-tokyo-tower"><span class="wscreen"><img src="wallpapers/autumn-moon-tokyo-tower-preview.jpg" alt="A full moon resting on the tip of Tokyo Tower" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Autumn</span></a><a class="wall" href="wallpapers/winter-torii-snowfall.jpg" download="lim-karhong-winter-torii-snowfall.jpg" data-wall="winter-torii-snowfall"><span class="wscreen"><img src="wallpapers/winter-torii-snowfall-preview.jpg" alt="A red torii gate in heavy snowfall" loading="lazy" width="360" height="780"><span class="wclock" aria-hidden="true"></span></span><span class="wname">Winter</span></a></div>
+    <p class="wnote">For personal use, please.</p>
+  </div>
+</section>
+
+<section class="band edits" id="edits" aria-labelledby="edh" hidden>
+  <div class="wrap">
+    <h2 id="edh">Before and after</h2>
+    <p class="lead">Straight from the camera, then edited. Drag across the photo.</p>
+    <div class="egrid" id="egrid"></div>
+  </div>
+</section>
+
+<section class="band about" id="about" aria-labelledby="abh" hidden>
+  <div class="wrap about-in">
+    <!-- To add a portrait: save it as me.jpg and put <img class="about-photo" src="me.jpg" alt="Lim Kar Hong"> here. -->
+    <div>
+      <h2 id="abh">I’m Lim Kar Hong.</h2>
+      <p>I photograph Japan through its seasons, from the first sakura to the deepest snow, mostly on a Fujifilm X-T5.</p>
+      <p>New photos go up on Instagram first.</p>
+      <a class="ffollow" data-where="about" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
+    </div>
   </div>
 </section>
 
@@ -951,7 +991,7 @@ $('lbp').onclick=()=>lbStep(-1);$('lbq').onclick=()=>lbStep(1);
 $('lbfav').onclick=toggleFav;
 $('vopen').onclick=()=>{if(sel)openLb(sel,byTime())};
 lb.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
-$('lbcopy').onclick=async()=>{const b=$('lbcopy');if(navigator.share){try{await navigator.share({title:$('lbt').textContent+' · Lim Kar Hong',url:location.href})}catch(e){}return}try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>{b.textContent='Copy link'},2000)};
+$('lbcopy').onclick=async()=>{const b=$('lbcopy');const url=new URL('p/'+sel+'/',location.href).href;window.track?.('share-photo');if(navigator.share){try{await navigator.share({title:$('lbt').textContent+' · Lim Kar Hong',url})}catch(e){}return}try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>{b.textContent='Copy link'},2000)};
 /* swipe sideways for the next photo; tap the dark mat to close */
 $('lbs').addEventListener('pointerdown',e=>{lbX={x:e.clientX,y:e.clientY};lbSwiped=false});
 $('lbs').addEventListener('pointerup',e=>{if(!lbX)return;const dx=e.clientX-lbX.x,dy=e.clientY-lbX.y;lbX=null;
@@ -1153,8 +1193,9 @@ async function upgrade(p){
     const range=ts.length?[Math.min(...ts),Math.max(...ts)].map(t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'})):[];
     setStatus(`${nf(photos.length)} photo${photos.length===1?'':'s'}`+(places?` from ${nf(places)} place${places===1?'':'s'}`:'')+(range.length?', '+(range[0]===range[1]?range[0]:range.join(' to ')):''));
     $('foot').closest('footer').classList.add('endfoot');
-    $('foot').innerHTML='<span class="fby">More of Japan, season by season, on Instagram.</span> <a class="ffollow" href="https://www.instagram.com/lim.karhong/" rel="me">Follow @lim.karhong</a><span class="fmap">© '+new Date().getFullYear()+' Lim Kar Hong. Base map: Natural Earth.</span>';
-    refresh(true);fromHash();return;
+    $('foot').innerHTML='<span class="fmap">© '+new Date().getFullYear()+' Lim Kar Hong. Base map: Natural Earth.</span>';
+    refresh(true);fromHash();
+    window.atlasData={photos,openLb,MOOD,esc,nf,label};dispatchEvent(new Event('atlas-ready'));return;
   }else pub=null;
   const saved=await tx(['photos'],'readonly',s=>s.getAll())||[];
   if(saved.length){
@@ -1169,5 +1210,6 @@ async function upgrade(p){
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script src="year.js" defer></script>
+<script src="extras.js" defer></script>
 </body>
 </html>

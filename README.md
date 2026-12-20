@@ -44,3 +44,12 @@ The atlas's own cover photo isn't shown on this page; the slideshow takes its pl
 ## Chapter names
 
 The trip chapters take their names from `chapters.json`, keyed by the id of any photo in the chapter (ids are in `gallery/photos.json`). It sits outside `gallery/`, so exporting the atlas again doesn't replace it. A chapter with no entry falls back to its place name. Under each name, the place and photo count are shown.
+
+## Extras (below the map)
+
+- **Japan by month** is built from the atlas photos' dates (Japan time). Nothing to maintain.
+- **Phone wallpapers** live in `wallpapers/`. To change them, edit `PICKS` in `tools/wallpapers.py` and run `python3 tools/wallpapers.py`.
+- **Before and after** appears once `edits.json` lists a pair; see `edits/README.md`.
+- **About**: the text is in `index.html` (search for `id="about"`). To add a portrait, save it as `me.jpg` and follow the comment there.
+- **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. After adding slideshow photos or a new atlas export, run `python3 tools/share_pages.py`.
+- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `<meta name="goatcounter" content="xxx">` in `index.html`. Events counted: `follow-slideshow`, `follow-end-card`, `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `before-after`.

@@ -32,6 +32,8 @@ function load(slide) {
   img.src = img.dataset.src;
 }
 
+// photos/spring/1-skytree-sakura.jpg -> spring-1-skytree-sakura (the name of its share page)
+function slug(s) { return (s.querySelector('img')?.dataset.src || '').replace(/^photos\//, '').replace(/\.jpg$/, '').replace('/', '-'); }
 const index = () => Math.min(slides.length - 1, Math.max(0, Math.round(year.scrollLeft / year.clientWidth)));
 function go(i, smooth = !reduce) {
   i = Math.max(0, Math.min(slides.length - 1, i));
@@ -101,6 +103,7 @@ function like(e) {
   hero.appendChild(h);
   setTimeout(() => h.remove(), 1000);
   navigator.vibrate?.(12);
+  window.track?.('like');
   const f = hero.querySelector('.follow');
   f.classList.remove('nudge'); void f.offsetWidth; f.classList.add('nudge');
   elapsed = 0;                       // give a liked photo its full time again
@@ -121,8 +124,9 @@ function toast(text) {
 // Share: the phone's own share sheet, or copy the link where there isn't one.
 hero.querySelector('.share').addEventListener('click', async e => {
   e.stopPropagation();
-  const cap = slides[index()].querySelector('.cap')?.textContent;
-  const url = location.origin + location.pathname;
+  const s = slides[index()], cap = s.querySelector('.cap')?.textContent;
+  const url = s === endCard ? new URL('./', location.href).href : new URL('p/' + slug(s) + '/', location.href).href;
+  window.track?.('share-slideshow');
   const data = { title: 'Lim Kar Hong · Japan, season by season', text: cap ? cap + ', photographed by @lim.karhong' : 'Japan, season by season, by @lim.karhong', url };
   if (navigator.share) { try { await navigator.share(data); } catch (err) {} return; }
   try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch (err) { toast('Copy the address bar to share this page'); }
@@ -146,7 +150,10 @@ addEventListener('resize', () => go(lastIndex < 0 ? 0 : lastIndex, false));
 // Open on the season it is now in Japan (spring Mar–May, summer Jun–Aug,
 // autumn Sep–Nov, winter Dec–Feb), loading that photo before any other.
 const now = ['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()];
-const start = Math.max(0, slides.findIndex(s => s.dataset.season === now));
+// A link ending in #s-<season>-<photo> (from a shared photo page) opens on that photo.
+const fromLink = /^#s-([a-z0-9-]+)$/.exec(location.hash);
+const linked = fromLink ? slides.findIndex(s => slug(s) === fromLink[1]) : -1;
+const start = linked >= 0 ? linked : Math.max(0, slides.findIndex(s => s.dataset.season === now));
 const order = ['spring', 'summer', 'autumn', 'winter'];
 const next = order[(order.indexOf(now) + 1) % 4];
 document.getElementById('next-season').textContent = next[0].toUpperCase() + next.slice(1);
@@ -167,7 +174,7 @@ const PHOTO_MS = 2000, END_MS = 7000;
 let inView = true;
 new IntersectionObserver(([en]) => { inView = en.intersectionRatio > 0.33; document.body.classList.toggle('past-hero', en.intersectionRatio < 0.1 && en.boundingClientRect.top < 0); }, { threshold: [0, 0.1, 0.33, 0.66, 1] }).observe(hero);
 const playBtn = hero.querySelector('.play');
-let paused = reduce;                 // people who ask for less motion start paused
+let paused = reduce || linked >= 0;  // less motion asked for, or opened from a shared photo: start paused
 let elapsed = 0, shownIndex = -1, lastTick = performance.now();
 
 function setPaused(p) {

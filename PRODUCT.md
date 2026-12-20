@@ -81,3 +81,12 @@ Selling prints, presets, licensing, travel guides.
 - Share button in the slideshow opens the phone's share sheet (copies the link elsewhere). In full screen, "Copy link" becomes "Share" on phones.
 - Full-screen photos: swipe sideways for the next one, swipe down to close.
 - Season tabs give a light buzz on Android.
+
+## Extras (Dec 2026)
+- Visit and Follow-tap counting, ready for GoatCounter (off until a site code is added).
+- Share pages under p/ (159): link previews show the photo itself; slideshow links open on that photo, paused.
+- Japan by month: month chips (opens on this month), a swipeable strip, places where known.
+- Four phone wallpapers (one per season, 1179 x 2556) with a live lock-screen clock on the previews.
+- Before and after slider, waiting for pairs in edits.json.
+- About block with the Follow button; footer is now just the copyright.
+- Phone tab bar: Map, Trip, Months, Colour, Follow. Laptop bar adds Wallpapers and About.
