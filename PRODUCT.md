@@ -146,3 +146,8 @@ Selling prints, presets, licensing, travel guides.
 ## Photos load sooner (21 Dec 2026)
 
 Measured on a slow phone connection, photos now arrive in this order: what is on screen first, the rest after. The cover photo starts with the page instead of after the scripts; the grid loads only the tiles near the screen and uses thumbnails on phones (it was loading 34 large copies at once); full-screen photos show the 800 px copy at once and no longer share the connection with their neighbours; the month strip and wallpapers wait until the visitor gets near them.
+
+## Lighter photos and a moving cover (21 Dec 2026)
+
+- Every website copy of every photo was re-saved at the "Smaller" quality Kar Hong picked in a side-by-side test: all photo copies together went from 77 MB to 45 MB. Phone cover photos average 133 KB (was 180), the 800 px copies 53 KB (was 82), the full-size copies 222 KB (was 410). Originals, wallpapers and thumbnails are unchanged.
+- The cover slideshow photo slowly zooms and pans while it is on screen, four different movements in turn. Still for visitors who ask for less motion; pauses while the photo is held.

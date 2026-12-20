@@ -49,9 +49,17 @@ function go(i, smooth = !reduce) {
   year.scrollTo({ left: i * year.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
 }
 
+let liveSlide = null;
 function update() {
   const i = index(), s = slides[i];
   if (!s) return;
+  // the photo on screen slowly zooms and pans (style.css); its neighbours keep where they got to,
+  // so nothing jumps mid-swipe, and photos further away reset to move again next time
+  if (s !== liveSlide) {
+    liveSlide = s;
+    slides.forEach((x, n) => { if (Math.abs(n - i) > 1) x.classList.remove('live'); });
+    s.classList.add('live');
+  }
   // the photo on screen first, with the whole connection to itself; its neighbours once it has arrived
   load(s);
   const more = () => [i + 1, i - 1, i + 2].forEach(n => load(slides[n]));

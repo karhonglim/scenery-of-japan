@@ -74,7 +74,7 @@ Pressing and holding a photo in the trip, month strip or colour grid, or a wallp
 
 ## Faster photos (AVIF)
 
-Every slideshow photo and every atlas photo (except the small thumbnails) has an `.avif` copy next to its `.jpg`, about a fifth smaller at the same look. Browsers that can show AVIF (nearly all) load those; the rest load the JPEGs. `tools/avif.py` makes the copies: each photo gets the lowest quality that still measures close to the JPEG, so star fields and other fine detail keep their sharpness. It then sets `"avif": true` in `gallery/photos.json`; without that mark, the atlas uses the JPEGs. Share previews, wallpapers and thumbnails stay JPEG.
+Every slideshow photo and every atlas photo (except the small thumbnails) has an `.avif` copy next to its `.jpg`, a little under half the size. Browsers that can show AVIF (nearly all) load those; the rest load the JPEGs. `tools/avif.py` makes the copies, all at AVIF quality 55 (chosen in a side-by-side test in Dec 2026: no visible difference on a phone, and about a quarter lighter than the earlier near-lossless copies). Change `QUALITY` in the script and run it with `--all` to redo them. It then sets `"avif": true` in `gallery/photos.json`; without that mark, the atlas uses the JPEGs. Share previews, wallpapers and thumbnails stay JPEG.
 
 ## Story images, wallpaper requests and the countdown
 
@@ -93,6 +93,10 @@ Trip chapters use only GPS photos, so their hand-written names and tips stay wit
 ## Photo pins on the map
 
 When the map is zoomed in past `THS` (map units per screen pixel, in `index.html`), `drawPins()` draws each group of photos as a small print (`print()`), using the photo's thumbnail. Prints are cached in `PR` so moving the map never reloads them. Lower `THS` to make prints appear later (more zoom needed), raise it to make them appear sooner.
+
+## Slideshow motion
+
+The photo on screen slowly zooms and pans (`@keyframes drift` in `style.css`; `year.js` marks it `.live`). Four movements take turns by slide position. It pauses while the photo is held and is off for visitors who ask for less motion.
 
 ## Fonts and loading speed
 

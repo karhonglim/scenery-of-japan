@@ -4,28 +4,22 @@
     python3 tools/avif.py --all    # redo every one
 
 Browsers that read AVIF (nearly all today) load the .avif; the rest load the .jpg.
-Each photo gets the lowest quality that stays close to the JPEG (PSNR >= 39 dB),
-so busy photos such as star fields keep their fine detail, and never larger than the JPEG.
+Every copy is saved at AVIF quality 55 ("Smaller" in the Dec 2026 side-by-side test:
+about a quarter lighter than the old near-lossless copies, with no visible difference
+on a phone), and never larger than the JPEG.
 Thumbnails stay JPEG.
-Needs Pillow 11.3 or later (AVIF built in) and NumPy.
+Needs Pillow 11.3 or later (AVIF built in).
 """
 import os, sys, io, glob, json, hashlib
 from concurrent.futures import ProcessPoolExecutor
-import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Thumbnails stay JPEG: at 300 px AVIF saves almost nothing and is sometimes larger.
 GLOBS = ['photos/*/*.jpg', 'gallery/mid/*.jpg', 'gallery/full/*.jpg']
-QUALITIES = (60, 65, 70, 75, 80, 85)
-FALLBACK = (55, 50)   # used only if every quality above is no smaller than the JPEG
-TARGET_PSNR = 39.0
+QUALITY = 55
+FALLBACK = (50, 45)   # used only if quality 55 is no smaller than the JPEG
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'avif-sources.json')
-
-
-def psnr(a, b):
-    m = ((a - b) ** 2).mean()
-    return 99.0 if m == 0 else 10 * np.log10(255 ** 2 / m)
 
 
 def convert(path):
@@ -33,13 +27,8 @@ def convert(path):
     im = Image.open(path)
     icc = im.info.get('icc_profile')
     im = im.convert('RGB')
-    ref = np.asarray(im, float)
-    for q in QUALITIES:
-        buf = io.BytesIO()
-        im.save(buf, 'AVIF', quality=q, speed=6, **({'icc_profile': icc} if icc else {}))
-        back = np.asarray(Image.open(io.BytesIO(buf.getvalue())).convert('RGB'), float)
-        if psnr(ref, back) >= TARGET_PSNR:
-            break
+    q, buf = QUALITY, io.BytesIO()
+    im.save(buf, 'AVIF', quality=q, speed=6, **({'icc_profile': icc} if icc else {}))
     size = os.path.getsize(path)
     for q2 in FALLBACK:          # never serve an AVIF that is bigger than its JPEG
         if buf.tell() < size:

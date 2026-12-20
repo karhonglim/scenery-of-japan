@@ -93,8 +93,18 @@ html{scroll-behavior:smooth}
   #hero .nav{bottom:110px}
 }
 
+/* slow zoom and pan while a photo is on screen (year.js marks it .live); four movements take turns */
+@keyframes drift{from{transform:scale(var(--s0)) translate(var(--x0),var(--y0))}to{transform:scale(var(--s1)) translate(var(--x1),var(--y1))}}
+#hero .slide{--s0:1.12;--x0:2%;--y0:0%;--s1:1;--x1:0%;--y1:0%}
+#hero .slide:nth-child(4n+2){--s0:1;--x0:0%;--s1:1.12;--x1:-2%}
+#hero .slide:nth-child(4n+3){--x0:0%;--y0:2%}
+#hero .slide:nth-child(4n){--s0:1;--x0:0%;--s1:1.12;--x1:2%;--y1:-1.5%}
+#hero .slide.live img.in{animation:drift 6s linear both}
+body.clean #hero .slide img{animation-play-state:paused}
+
 @media (prefers-reduced-motion:reduce){
   #hero .slide img{transition:none}
+  #hero .slide.live img.in{animation:none}
 }
 
 /* touch and hold (or hold the mouse down): hide everything but the photo */
