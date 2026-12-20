@@ -1,0 +1,39 @@
+# PRODUCT.md — lim.karhong portfolio site
+
+## What it is
+A portfolio website for @lim.karhong: Japan travel and seasonal landscape photography, shot on a Fujifilm X-T5.
+
+## Main job
+Turn Instagram visitors into followers. The main action on every page is **Follow on Instagram**.
+
+## Visitors
+Mostly people on phones, arriving from the Instagram bio link or a shared post. Design for phones first.
+
+## What sets the work apart
+**Seasonal timing**: being in the right place in Japan at the right moment of the year (snow, plum, sakura, summer green, momiji, winter light).
+
+## Home page
+- Shows **the whole year** first, grouped by **season** (Spring, Summer, Autumn, Winter), not by month.
+- Starts with about 12 finished, high-res photos covering all seasons (the owner supplies them).
+- Light on text. Must not look like a template.
+- Chosen look (20 Dec 2026): **C · Swipe through the year**: full-screen photos, a Spring/Summer/Autumn/Winter row with a thin progress bar per season, a Follow button. Opens on the current season in Japan.
+
+## Build
+- Simple static site: plain HTML and CSS, no framework. Free static hosting.
+- English only.
+- Showcase pages start from an image mockup and are approved before they are coded.
+
+## Open decisions
+- Custom domain
+- Whether to add an about or contact section
+
+## Photos so far (20 Dec 2026)
+- Spring (4): Skytree in early sakura · Sakura at the level crossing · Tulips by the windmill · Tateyama across Toyama Bay
+- Summer (3): Doctor Yellow in the rain, Tokyo · Torii in the waves · Fireworks over the lake
+- Autumn (1): Moon over Tokyo Tower
+- Winter (5): Enoden at dusk, Kamakura · Winter dusk on a Tokyo corner · Tokyo Tower through the glass · Snowfall at the shrine gate · Hill of the Buddha, Sapporo
+- Autumn is thinnest (1 photo); more autumn photos are the priority.
+- Each photo has a one-line caption naming the place or moment.
+
+## Out of scope (for now)
+Selling prints, presets, licensing, travel guides.
