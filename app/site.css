@@ -9,7 +9,6 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-#hero .name,#hero .cap{font-family:var(--font);font-weight:700;letter-spacing:-.02em}
 #hero .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* the photos: a horizontal row of full-screen slides */
@@ -21,33 +20,7 @@ html{scroll-behavior:smooth}
 #hero .slide img{object-fit:cover;opacity:0;transition:opacity .5s}
 #hero .slide img.in{opacity:1}
 #hero .slide img:not([src]){visibility:hidden}
-#hero .slide::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .3s;
-  background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 20%,transparent 62%,rgba(0,0,0,.4) 76%,rgba(0,0,0,.7))}
 
-/* text: the name at the top, one caption per photo */
-#hero .top{position:absolute;z-index:2;top:max(20px,env(safe-area-inset-top));left:22px;right:22px;pointer-events:none;
-  text-shadow:0 1px 6px rgba(0,0,0,.4)}
-#hero .name{font-size:20px;line-height:1.2}
-#hero .tagline{font-size:13px;opacity:.85;margin-top:2px;transition:opacity .8s}
-#hero .cap{position:absolute;z-index:1;left:22px;right:22px;bottom:calc(132px + env(safe-area-inset-bottom));
-  font-size:clamp(24px,6.6vw,34px);line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-
-/* season row with a bar showing position within the season */
-#hero .seasons{position:absolute;z-index:2;left:22px;right:22px;bottom:calc(70px + env(safe-area-inset-bottom));
-  display:flex;justify-content:space-between;align-items:baseline}
-#hero .seasons a{color:rgba(255,255,255,.72);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.02em;
-  padding:10px 0;text-shadow:0 1px 4px rgba(0,0,0,.7),0 0 12px rgba(0,0,0,.35)}
-#hero .seasons a[aria-current]{color:#fff}
-#hero .seasons a .count{display:block;height:2px;margin-top:6px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-#hero .seasons a .count i{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.45);transition:left .25s,width .25s}
-#hero .seasons a .count b{position:absolute;left:0;top:0;bottom:0;width:var(--p,100%);background:#fff}
-#hero .seasons a:not([aria-current]) .count{visibility:hidden}
-#hero .seasons a.off{display:none}
-
-#hero .follow{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));
-  background:rgba(255,255,255,.94);color:#111;text-decoration:none;text-align:center;font-weight:600;font-size:14px;
-  border-radius:999px;padding:11px 22px;white-space:nowrap;box-shadow:0 2px 14px rgba(0,0,0,.25);transition:opacity .3s}
-#hero .follow:active{transform:translateX(-50%) scale(.97)}
 
 /* tap zones: left third goes back, the rest goes forward (like Instagram Stories) */
 #hero .nav{position:absolute;z-index:1;top:0;bottom:calc(140px + env(safe-area-inset-bottom));background:none;border:0;cursor:pointer;color:#fff;pointer-events:none}
@@ -57,7 +30,7 @@ html{scroll-behavior:smooth}
 #hero .next{right:0;width:67%;cursor:e-resize}
 
 /* first-visit hint */
-#hero .hint{position:absolute;z-index:2;right:22px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;
+#hero .hint{position:absolute;z-index:2;left:50%;top:56%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600;
   background:rgba(0,0,0,.45);padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .4s}
 #hero .hint.show{opacity:1}
 
@@ -67,11 +40,6 @@ html{scroll-behavior:smooth}
 
 /* wide screens: whole photo with a soft blurred fill, visible arrows */
 @media (min-width:800px){
-  #hero .top{left:48px;top:36px}#hero .name{font-size:24px}
-  #hero .cap{left:48px;right:auto;max-width:40vw;bottom:110px;font-size:36px}
-  #hero .seasons{left:auto;right:48px;bottom:44px;width:380px}
-  #hero .follow{left:48px;transform:none;bottom:40px;padding:12px 26px}
-  #hero .follow:active{transform:scale(.97)}
   #hero:not(.pnl) .slide::before{content:"";position:absolute;inset:-40px;background:var(--photo) center/cover;filter:blur(30px) brightness(.55)}
   #hero:not(.pnl) .slide img{object-fit:contain;object-position:center!important}
   #hero .nav{bottom:0}
@@ -83,13 +51,6 @@ html{scroll-behavior:smooth}
 
 /* phones held sideways: everything in a slim band at the bottom */
 @media (max-height:500px) and (orientation:landscape){
-  #hero .tagline{display:none}
-  #hero .top{top:12px}#hero .name{font-size:16px}
-  #hero .cap{bottom:58px;font-size:20px;right:50%}
-  #hero .seasons{left:auto;right:22px;width:46%;bottom:50px}
-  #hero .seasons a{font-size:12px;padding:6px 0}
-  #hero .follow{left:auto;right:22px;transform:none;bottom:10px;padding:8px 18px;font-size:13px}
-  #hero .slide::after{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 18%,transparent 66%,rgba(0,0,0,.6))}
   #hero .nav{bottom:110px}
 }
 
@@ -109,8 +70,6 @@ body.clean #hero .slide img{animation-play-state:paused}
 
 /* touch and hold (or hold the mouse down): hide everything but the photo */
 #hero .slide img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-#hero .top,#hero .cap,#hero .seasons,#hero .follow,#hero .hint{transition:opacity .25s}
-body.clean #hero .top,body.clean #hero .cap,body.clean #hero .seasons,body.clean #hero .follow,body.clean #hero .hint{opacity:0;pointer-events:none}
 body.clean #hero .slide::after{opacity:0}
 
 /* end card: one clear reason to follow */
@@ -119,40 +78,19 @@ body.clean #hero .slide::after{opacity:0}
 #hero .slide.end::after{display:none}
 #hero .end-in{position:relative;z-index:1;text-align:center;padding:0 32px;max-width:460px}
 #hero .end-kicker{font-size:13px;font-weight:600;letter-spacing:.01em;opacity:.8}
-#hero .end-title{font-family:var(--font);font-weight:800;letter-spacing:-.03em;font-size:clamp(28px,7.6vw,40px);line-height:1.15;margin:14px 0 28px}
+#hero .end-title{font-family:var(--book);font-weight:500;font-size:clamp(28px,7.6vw,40px);line-height:1.15;margin:14px 0 28px}
 #hero .end-follow{display:inline-block;background:#fff;color:#111;text-decoration:none;font-weight:600;font-size:16px;
   border-radius:999px;padding:15px 30px;box-shadow:0 2px 18px rgba(0,0,0,.3)}
 #hero .end-follow:active{transform:scale(.97)}
 #hero .again{display:block;margin:22px auto 0;background:none;border:0;color:#fff;opacity:.75;font:600 14px/1 inherit;font-family:inherit;
   text-decoration:underline;text-underline-offset:4px;padding:10px;cursor:pointer}
-body.at-end #hero .seasons,body.at-end #hero .follow,body.at-end #hero .nav.next{opacity:0;pointer-events:none}
+body.at-end #hero .nav.next{opacity:0;pointer-events:none}
 @media (min-width:800px){#hero .slide.end .end-title{font-size:44px}}
 
-/* slideshow pause / play button, top right */
-#hero .play{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border:0;border-radius:50%;
-  background:rgba(0,0,0,.28);cursor:pointer;transition:opacity .25s}
-#hero .play::before,#hero .play::after{content:"";position:absolute;top:15px;height:14px;background:#fff;border-radius:1px}
-#hero .play::before{left:16px;width:4px}#hero .play::after{left:24px;width:4px}
-#hero .play.paused::before{left:17px;width:0;height:0;background:none;border-radius:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
-#hero .play.paused::after{display:none}
-body.clean #hero .play{opacity:0;pointer-events:none}
-@media (min-width:800px){#hero .play{top:30px;right:40px}}
-@media (max-height:500px) and (orientation:landscape){#hero .play{top:6px}}
-
-/* link down to the map */
-#hero .tomap{position:absolute;z-index:2;right:22px;bottom:calc(30px + env(safe-area-inset-bottom));color:#fff;text-decoration:none;
-  font-weight:600;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.6);padding:13px 0 13px 12px;margin-bottom:-7px;transition:opacity .25s}
-#hero .tomap span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:none}50%{transform:translateY(3px)}}
-body.clean #hero .tomap,body.at-end #hero .tomap{opacity:0;pointer-events:none}
 #hero .end-map{display:block;width:max-content;margin:8px auto 0;padding:12px 16px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 #hero .again{margin-top:8px}
-@media (min-width:800px){#hero .tomap{right:auto;left:50%;transform:translateX(-50%);bottom:44px}}
-@media (max-height:500px) and (orientation:landscape){#hero .tomap{display:none}}
-@media (prefers-reduced-motion:reduce){#hero .tomap span{animation:none}}
 
 /* polish: one type family top to bottom, and the page ends on the follow */
-#hero .name{font-weight:800}
 #atlas #status{margin:-12px 0 20px;font-size:15px}
 footer.endfoot{border-top:0;padding-block:clamp(48px,8vw,96px)}
 footer.endfoot #foot{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:none}
@@ -178,20 +116,6 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 
 /* phone-first interactions */
 #hero .year{touch-action:manipulation}            /* no double-tap zoom: double-tap likes */
-#hero .share{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));right:64px;width:44px;height:44px;border:0;border-radius:50%;
-  background:rgba(0,0,0,.28);cursor:pointer;display:grid;place-items:center;transition:opacity .25s}
-#hero .share svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body.clean #hero .share,body.at-end #hero .share{opacity:0;pointer-events:none}
-@media (min-width:800px){#hero .share{top:30px;right:92px}}
-@media (max-height:500px) and (orientation:landscape){#hero .share{top:6px}}
-/* Story image button, left of share */
-#hero .story{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));right:116px;width:44px;height:44px;border:0;border-radius:50%;
-  background:rgba(0,0,0,.28);cursor:pointer;display:grid;place-items:center;transition:opacity .25s}
-#hero .story svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body.clean #hero .story,body.at-end #hero .story{opacity:0;pointer-events:none}
-#hero .story.busy{opacity:.5}
-@media (min-width:800px){#hero .story{top:30px;right:144px}}
-@media (max-height:500px) and (orientation:landscape){#hero .story{top:6px}}
 /* end card countdown: the number in the date-stamp font */
 #hero .end-kicker .cd{font:22px/1 var(--dot);color:#ff8a2e;letter-spacing:.04em;margin:0 2px;vertical-align:-2px}
 #hero .heart{position:absolute;z-index:4;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;
@@ -558,11 +482,8 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 }
 @media (min-width:641px){.chpos{display:none}}
 
-/* cover: a word under each round button, and the caption links to the photo's place */
 @media (min-width:800px) and (hover:hover){#hero .nav{bottom:200px}}   /* mouse: the click zones stop above the caption link */
-#hero .ilbl{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:600 10.5px/1 var(--font);letter-spacing:.02em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none}
 #hero .cap a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
-#hero .cap a::after{content:"\00a0→";font-weight:400;opacity:.75}   /* no-break space: the arrow stays with the last word */
 #hero .cap a:hover,#hero .cap a:focus-visible{background-size:100% 1.5px}
 
 /* wide screens: the four seasons side by side (layout: PANELS in app/components/Slideshow.tsx).
@@ -570,29 +491,111 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 #hero .panels{display:none}
 #hero.pnl .panels{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
 #hero.pnl .year{right:auto;transition:left .8s cubic-bezier(.4,0,.2,1)}
-#hero .pn{position:absolute;top:0;bottom:0;padding:0;border:0;border-left:2px solid #0b0b0b;background:var(--c,#222);color:#fff;text-align:left;
+#hero .pn{position:absolute;top:0;bottom:0;padding:0;border:0;background:var(--cs);color:var(--ct);text-align:left;
   overflow:hidden;cursor:pointer;pointer-events:auto;font:inherit;transition:left .8s cubic-bezier(.4,0,.2,1),width .8s cubic-bezier(.4,0,.2,1)}
 #hero .pn picture,#hero .pn img{position:absolute;inset:0;width:100%;height:100%}
-#hero .pn img{object-fit:cover;opacity:0;filter:brightness(.7);transition:opacity .6s,filter .35s,transform .8s cubic-bezier(.2,.7,.2,1)}
-#hero .pn img.in{opacity:1}
 #hero .pn img:not([src]){visibility:hidden}
-#hero .pn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 22%,transparent 60%,rgba(0,0,0,.65));pointer-events:none}
-#hero .pn:hover img,#hero .pn:focus-visible img{filter:brightness(.95);transform:scale(1.04)}
-#hero .pn-l{position:absolute;z-index:1;left:24px;bottom:44px;font:15px/1 var(--dot);letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-#hero .pn-go{position:absolute;z-index:1;left:24px;right:16px;bottom:72px;font-weight:700;font-size:20px;letter-spacing:-.01em;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 #hero .pn:hover .pn-go,#hero .pn:focus-visible .pn-go{opacity:1;transform:none}
-/* the season on show: no picture of its own (the slideshow shows through), only its name */
-#hero .pn.on{background:none;pointer-events:none;border-left-color:transparent}
-#hero .pn.on picture,#hero .pn.on .pn-go,#hero .pn.on::after{display:none}
-#hero .pn.on .pn-l{color:var(--stamp,#ff8a3d)}
-/* text and controls in this layout */
-#hero.pnl .cap{left:32px;right:32px;max-width:none;bottom:96px;font-size:clamp(26px,2.3vw,34px)}
 #hero.pnl .prev{left:var(--al);width:calc(var(--aw) / 3)}
 #hero.pnl .next{left:calc(var(--al) + var(--aw) / 3);right:auto;width:calc(var(--aw) * 2 / 3)}
-#hero.pnl .seasons{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* still there for keyboards and screen readers */
-#hero.pnl .tomap,#hero.pnl .hint{display:none}
-#hero.pnl .follow{top:30px;bottom:auto;left:50%;transform:translateX(-50%);z-index:3}
-#hero.pnl .follow:active{transform:translateX(-50%) scale(.97)}
-#hero.pnl .top{z-index:3}
-body.clean #hero .panels .pn-l,body.clean #hero .panels .pn-go{opacity:0}
 @media (prefers-reduced-motion:reduce){#hero .pn,#hero.pnl .year,#hero .pn img{transition:none}}
+
+/* ---- cover, photo book style ----
+   The photo is left clear: only the name, the season's character, the caption and Follow. A tap (.open,
+   year.js) brings up the other seasons and the buttons; with a mouse they show while it moves (.stirred).
+   Each photo brings its own colours from slides.json: --ct for the type and --cs for the soft shade behind
+   it, either way round (dark type on a pale photo works too). --now-ct/--now-cs are those of the photo on
+   show and --name-ct/--name-cs those under the name (PANELS in app/components/Slideshow.tsx). */
+#hero{--ct:#fff;--cs:#1c1a1c;--in:24px;--foot:calc(24px + env(safe-area-inset-bottom));
+  --k:min(29vw,17vh,150px);--ktop:max(22px,env(safe-area-inset-top))}
+#hero .s-char{font-family:var(--book);font-weight:500;line-height:1}
+#hero .cap .nb{white-space:nowrap}   /* Meigetsu-in, Narai-juku: never split at the hyphen */
+/* small type gets a soft glow of the shade, so the wider shade over the photo can stay light */
+#hero .name,#hero .cap,#hero .mark .en,#hero .seasons a,#hero .acts,#hero .pn-go{text-shadow:0 0 3px var(--s),0 0 10px var(--s),0 0 22px var(--s)}
+#hero .name,#hero .spine,#hero .seasons a,#hero .acts,#hero .follow{transition:color .5s,background-color .5s,opacity .25s}
+
+#hero .slide::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .3s;
+  background:radial-gradient(95% 58% at 100% 0,color-mix(in srgb,var(--cs) 62%,transparent),transparent 72%),
+    linear-gradient(0deg,color-mix(in srgb,var(--cs) 84%,transparent),transparent 30%),
+    linear-gradient(180deg,color-mix(in srgb,var(--cs) 55%,transparent),transparent 16%)}
+#hero .slide picture{transition:opacity .35s}
+#hero.open .slide:not(.end){background:var(--cs)}
+#hero.open .slide picture{opacity:.45}
+#hero.open .hint{opacity:0}
+
+#hero .top{position:absolute;z-index:2;top:max(28px,env(safe-area-inset-top));left:var(--in);pointer-events:none;transition:opacity .25s}
+#hero .name{--s:var(--name-cs,var(--cs));font:500 20px/1.2 var(--book);color:var(--name-ct,var(--ct))}
+#hero .cap{--s:var(--cs);position:absolute;z-index:1;left:var(--in);right:var(--in);bottom:calc(var(--foot) + 58px);
+  font:500 21px/1.3 var(--book);color:var(--ct);text-wrap:balance;transition:opacity .25s}
+#hero .cap a::after{content:"\00a0→";opacity:0;transition:opacity .3s}   /* no-break space: the arrow stays with the last word */
+#hero.open .cap a::after,#hero .cap a:hover::after,#hero .cap a:focus-visible::after{opacity:.8}
+#hero .follow{position:absolute;z-index:3;left:var(--in);bottom:var(--foot);display:inline-flex;align-items:center;min-height:44px;padding:0 20px;
+  border-radius:999px;background:var(--now-ct,var(--ct));color:var(--now-cs,var(--cs));font:700 14px/1 var(--font);text-decoration:none;white-space:nowrap}
+#hero .follow:active{transform:scale(.97)}
+
+/* the season's character down the right edge */
+#hero .mark{display:flex;flex-direction:column;align-items:flex-end}
+#hero .mark .s-char{font-size:var(--k)}
+#hero .mark .en{writing-mode:vertical-rl;font:500 17px/1 var(--book);margin:12px 4px 0 0}
+#hero .spine{--s:var(--now-cs,var(--cs));position:absolute;z-index:2;top:var(--ktop);right:20px;display:grid;color:var(--now-ct,var(--ct));pointer-events:none}
+#hero .spine .mark{grid-area:1/1;opacity:0;transition:opacity .5s}
+#hero[data-season=spring] .spine [data-season=spring],#hero[data-season=summer] .spine [data-season=summer],
+#hero[data-season=autumn] .spine [data-season=autumn],#hero[data-season=winter] .spine [data-season=winter]{opacity:1}
+
+/* the menu: the other seasons under the big character, the buttons above the caption */
+#hero .seasons,#hero .acts{--s:var(--now-cs,var(--cs));position:absolute;z-index:3;display:flex;opacity:0;pointer-events:none;transition:opacity .3s,transform .35s}
+#hero .seasons{top:calc(var(--ktop) + var(--k) + 92px);right:20px;flex-direction:column;transform:translateY(-10px)}
+#hero .seasons a{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:120px;height:clamp(44px,8vh,56px);
+  font:500 17px/1 var(--book);color:var(--now-ct,var(--ct));text-decoration:none}
+#hero .seasons .s-char{font-size:clamp(30px,5.4vh,38px)}
+#hero .seasons a.off,#hero .seasons a[aria-current]{display:none}
+#hero .acts{left:calc(var(--in) - 4px);bottom:calc(var(--foot) + 58px + var(--cap-h,28px) + 16px);gap:18px;color:var(--now-ct,var(--ct));transform:translateY(10px)}
+#hero.open .seasons,#hero.open .acts,#hero.stirred .seasons,#hero.stirred .acts{opacity:1;pointer-events:auto;transform:none}
+#hero .acts button,#hero .acts a{display:grid;justify-items:center;align-content:center;gap:6px;width:52px;height:52px;padding:0;border:0;background:none;color:inherit;
+  font:600 13px/1 var(--font);text-decoration:none;cursor:pointer}
+/* a soft pool of the shade behind the buttons, for busy photos */
+#hero .acts::before{content:"";position:absolute;z-index:-1;inset:-14px -22px;border-radius:40px;background:var(--s);opacity:.5;filter:blur(16px)}
+#hero .acts svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px var(--s))}
+#hero .play .i-play{fill:currentColor;display:none}
+#hero .play.paused .i-play{display:inline}#hero .play.paused .i-pause{display:none}
+#hero .story.busy{opacity:.5}
+
+/* nothing but the photo while it is held; the end card has its own Follow */
+body.clean #hero :is(.top,.cap,.spine,.mark,.seasons,.acts,.follow,.hint,.pn-go),
+body.at-end #hero :is(.spine,.seasons,.acts,.follow){opacity:0;pointer-events:none}
+
+@media (min-width:800px){
+  #hero{--in:48px;--foot:40px;--ktop:36px}
+  #hero .top{top:36px}#hero .name{font-size:24px}
+  #hero .cap{right:auto;max-width:50vw;font-size:28px}
+  #hero .spine,#hero .seasons{right:48px}
+}
+/* phones held sideways */
+@media (max-height:500px) and (orientation:landscape){
+  #hero{--k:20vh;--ktop:14px;--foot:14px;min-height:320px}
+  #hero .top{top:14px}#hero .name{font-size:18px}
+  #hero .cap{font-size:19px;max-width:60vw;bottom:calc(var(--foot) + 50px)}
+  #hero .mark .en{display:none}
+  #hero .seasons{top:calc(var(--ktop) + var(--k) + 14px)}
+}
+/* the four seasons side by side: every panel has its character, the one on show a large one */
+#hero.pnl{--in:36px;--foot:40px}
+#hero.pnl .spine,#hero.pnl .hint{display:none}
+#hero.pnl .top{z-index:3}
+#hero.pnl .name{font-size:21px}
+#hero.pnl .cap{max-width:none;right:var(--in);bottom:calc(var(--foot) + 62px);font-size:clamp(22px,1.95vw,30px)}
+#hero.pnl .follow,#hero.pnl .acts{left:calc(var(--al) + var(--in))}
+#hero.pnl .acts{margin-left:-10px;bottom:calc(var(--foot) + 62px + var(--cap-h,38px) + 16px)}
+#hero .pn img{object-fit:cover;opacity:0;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+#hero .pn img.in{opacity:.62}
+#hero .pn:hover img,#hero .pn:focus-visible img{opacity:.92;transform:scale(1.04)}
+#hero .pn .mark{--s:var(--cs);--k:56px;position:absolute;z-index:1;top:32px;right:20px}
+#hero .pn-go{--s:var(--cs);position:absolute;z-index:1;left:24px;right:16px;bottom:44px;font:500 21px/1.2 var(--book);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+/* the season on show: no picture of its own (the slideshow shows through), only its character */
+#hero .pn.on{background:none;pointer-events:none;color:var(--now-ct,var(--ct))}
+#hero .pn.on picture,#hero .pn.on .pn-go{display:none}
+#hero .pn.on .mark{--s:var(--now-cs,var(--cs));--k:clamp(100px,10.4vw,150px);right:28px}
+/* narrower laptops: the first panel's character sits under the name instead of beside it */
+@media (max-width:1379px){#hero .pn:not(.on) .mark{top:84px}}
+#hero.pnl .seasons{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* still there for keyboards and screen readers */
+@media (prefers-reduced-motion:reduce){#hero :is(.slide picture,.seasons,.acts,.spine .mark,.name,.follow){transition:none}}

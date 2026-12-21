@@ -8,7 +8,8 @@
 --acc:var(--ink);--red:var(--ink);--redink:var(--bg);
 --sea:light-dark(#bfd0d3,#0f1a1e);--land:light-dark(#f9faf7,#273034);--coast:light-dark(#8fa3a6,#46555a);
 --print-shadow:light-dark(0 1px 2px rgba(30,42,47,.14),0 1px 2px rgba(0,0,0,.5));
---font:var(--mplus),"Hiragino Sans","Yu Gothic",system-ui,sans-serif;--dot:var(--dotgothic),ui-monospace,monospace}
+--font:var(--mplus),"Hiragino Sans","Yu Gothic",system-ui,sans-serif;--dot:var(--dotgothic),ui-monospace,monospace;
+--book:var(--mincho),"Hiragino Mincho ProN","Yu Mincho",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}

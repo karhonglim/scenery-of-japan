@@ -9,10 +9,12 @@ import './pages.css';
 const SITE = 'https://karhonglim.github.io/scenery-of-japan/';
 const BASE = '/scenery-of-japan';
 
-// The two fonts are served from this site (Latin only: the page has no Japanese text), SIL Open Font
-// License: public/fonts/OFL-*.txt. Their family names are in --mplus and --dotgothic (see atlas.css).
+// The fonts are served from this site, SIL Open Font License: public/fonts/OFL-*.txt. Their family names
+// are in --mplus, --dotgothic and --mincho (see atlas.css). All are Latin only, except that the cover's
+// font (--mincho) also has the four season characters 春夏秋冬.
 const mplus = localFont({ src: './fonts/mplus2-latin.woff2', weight: '100 900', style: 'normal', display: 'swap', variable: '--mplus' });
 const dotgothic = localFont({ src: './fonts/dotgothic16-latin.woff2', weight: '400', style: 'normal', display: 'swap', variable: '--dotgothic', preload: false });
+const mincho = localFont({ src: './fonts/shippori-mincho-b1.woff2', weight: '500', style: 'normal', display: 'swap', variable: '--mincho' });
 
 // Starts the opening cover photo with the page instead of waiting for the slideshow. The slideshow
 // opens on the season it is in Japan, so this preloads that season's first photo (from slides.json).
@@ -46,7 +48,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${mplus.variable} ${dotgothic.variable}`}>
+    <html lang="en" className={`${mplus.variable} ${dotgothic.variable} ${mincho.variable}`}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
         {/* AVIF photos are a little under half the size of the JPEGs; browsers that cannot show them get the JPEGs */}

@@ -28,8 +28,10 @@ Pushing to `main` builds and publishes it (`.github/workflows/pages.yml`).
 
 ## How it's organised
 Photos are grouped into four seasons: Spring, Summer, Autumn, Winter.
-Visitors swipe or tap (right side: next, left third: back) through every photo; the season row at the bottom shows which season
-they're in, with a thin bar showing how far through that season they are.
+Visitors swipe through every photo. The cover is set like a photo book: only the name, the season's character
+(春 夏 秋 冬), the caption and Follow sit on the photo. A tap brings up the other seasons, Story, Share, Play and
+Map, and pauses the slideshow until the next tap. With a mouse those buttons show while it moves, and a click goes
+to the next photo (left third: back).
 The site opens on the season it currently is in Japan.
 
 ## Slideshow
@@ -43,6 +45,9 @@ To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behav
    paste it where it belongs in that season's order, and change:
    - `file`: the name without `.jpg` (the phone copy is found by adding `-1080`)
    - `color`, the colour shown while the photo loads (any colour from the photo)
+   - `text` and `shade`, the photo's own two colours on the cover: `text` for the name, season, caption and Follow
+     button, `shade` for the soft shadow behind them. Pale type on a dark shade suits most photos; for a bright
+     photo (snow, open sky) swap them, dark type on a pale shade. Without them the cover uses white on near-black
    - `alt`, what's in the photo, for screen readers
    - `caption`
    - optionally `position`, which part of the photo stays in view on narrow screens (e.g. `"30% 50%"`)
@@ -135,7 +140,7 @@ The photo on screen slowly zooms and pans (`@keyframes drift` in `app/site.css`;
 
 ## Fonts and loading speed
 
-The two fonts (M PLUS 2 and DotGothic16) are served from the site itself: the files are in `app/fonts/` and `app/layout.tsx` loads them with `next/font/local`. Latin letters only, since the page has no Japanese text, and one M PLUS 2 file covers every weight. Their licences are in `public/fonts/OFL-*.txt`. Next gives the fonts generated names, so the styles use `--font`/`--dot` (set from `--mplus`/`--dotgothic` in `app/atlas.css`), and the Story card reads the names from the page. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
+The three fonts (M PLUS 2, DotGothic16 and, for the cover, Shippori Mincho B1) are served from the site itself: the files are in `app/fonts/` and `app/layout.tsx` loads them with `next/font/local`. Latin letters only, except that Shippori Mincho B1 also has the four season characters 春夏秋冬 (any other Japanese text would need a new copy of the font), and one M PLUS 2 file covers every weight. Their licences are in `public/fonts/OFL-*.txt`. Next gives the fonts generated names, so the styles use `--font`/`--dot`/`--book` (set from `--mplus`/`--dotgothic`/`--mincho` in `app/atlas.css`), and the Story card reads the names from the page. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
 
 Other loading choices: the slideshow loads the photo on screen first and its neighbours once it arrives; the map viewer and chapter photos give phones the 800 px copy instead of the 1600 px one; the photo-details reader (`exifr`) loads only in the atlas tool when photos are added.
 

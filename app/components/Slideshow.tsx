@@ -1,6 +1,6 @@
 // The cover slideshow. Its photos are listed in app/slides.json, grouped by season in the order of the year.
 // To add a photo: add an entry there (season, file name without .jpg, the colour shown while it loads,
-// alt text, caption, and optionally where to keep the photo centred on narrow screens), and put the
+// alt text, caption, optionally the colours of the type (text) and the shade behind it (shade), and where to keep the photo centred on narrow screens), and put the
 // photo files in public/photos/<season>/ (the .jpg, the -1080.jpg phone copy and both .avif copies).
 // Most phones (sharp screens) get the full-size copy; the -1080 copy is for older, lower-density screens.
 // Wide screens show the four seasons side by side (PANELS below and app/behaviour/panels.js): the season
@@ -10,9 +10,24 @@ import type React from 'react';
 import slidesData from '../slides.json';
 import { SMALL_COVER, SMALL_PANEL } from '../cover-media';
 
-type Slide = { season: string; file: string; color: string; alt: string; caption: string; position?: string; place?: string };
+type Slide = { season: string; file: string; color: string; text?: string; shade?: string; alt: string; caption: string; position?: string; place?: string };
 const slides = slidesData as Slide[];
 const SEASON_ORDER = ['spring', 'summer', 'autumn', 'winter'];
+const NAMES: Record<string, [string, string]> = { spring: ['Spring', '春'], summer: ['Summer', '夏'], autumn: ['Autumn', '秋'], winter: ['Winter', '冬'] };
+
+// Each photo's own colours: --c while it loads, --ct for the type on it, --cs for the soft shade behind the type.
+const colours = (s: Slide) => ({ '--c': s.color, ...(s.text && s.shade ? { '--ct': s.text, '--cs': s.shade } : {}) } as React.CSSProperties);
+
+// Keeps hyphenated place names on one line.
+const unbroken = (text: string) => text.split(/(\S+-\S+)/).map((t, i) => (i % 2 ? <span key={i} className="nb">{t}</span> : t));
+
+// The season's character with its name running down underneath.
+const SeasonMark = ({ season }: { season: string }) => (
+  <span className="mark" data-season={season}>
+    <span className="s-char" lang="ja">{NAMES[season][1]}</span>
+    <span className="en">{NAMES[season][0]}</span>
+  </span>
+);
 
 // Shows the opening photo as soon as the page arrives, without waiting for the page's scripts
 // (app/behaviour/year.js picks up from here). Same choice of photo as year.js: the one a shared
@@ -35,7 +50,10 @@ im.src=im.dataset.src;window.__pnl&&window.__pnl.L(i);y.scrollLeft=i*y.clientWid
 // Runs before BOOT so the opening photo is laid out right first time; app/behaviour/panels.js keeps it up to date.
 const PANELS = `(()=>{const h=document.getElementById('hero'),y=document.getElementById('year'),mq=matchMedia('(min-width:1000px) and (min-aspect-ratio:5/4)');let last='';
 const load=()=>{if(!mq.matches)return;h.querySelectorAll('.pn source[data-srcset]').forEach(x=>{x.srcset=x.dataset.srcset;x.removeAttribute('data-srcset')});h.querySelectorAll('.pn img[data-src]').forEach(x=>{x.addEventListener('load',()=>x.classList.add('in'),{once:true});x.src=x.dataset.src;x.removeAttribute('data-src')})};
+// the name, season, menu and Follow take the colours of the photo on show; on wide screens the name sits on the first panel
+const tint=(n,e)=>{for(const v of ['ct','cs']){const c=e&&e.style.getPropertyValue('--'+v);c?h.style.setProperty('--'+n+v,c):h.style.removeProperty('--'+n+v)}};
 let at=0;const L=k=>{const on=mq.matches,was=h.classList.contains('pnl'),sl=[...y.children],i=k!=null?k:on!==was?at:Math.round(y.scrollLeft/(y.clientWidth||1));at=i;
+const s0=sl[i];if(s0&&s0.dataset.season){h.dataset.season=s0.dataset.season;tint('now-',s0);const p0=h.querySelector('.pn');tint('name-',on&&p0&&p0.dataset.season!==s0.dataset.season?p0:s0)}
 h.classList.toggle('pnl',on);
 if(on){const ps=[...h.querySelectorAll('.pn')];if(!ps.length)return;const s=(sl[i]&&sl[i].dataset.season)||last||ps[0].dataset.season;last=s;const n=ps.length,o=n>1?60/(n-1):0;let x=0;
 for(const p of ps){const a=p.dataset.season===s,w=a?(n>1?40:100):o;p.style.left=x+'%';p.style.width=w+'%';p.classList.toggle('on',a);if(a){y.style.left=x+'%';y.style.width=w+'%';h.style.setProperty('--al',x+'%');h.style.setProperty('--aw',w+'%')}x+=w}}
@@ -49,13 +67,16 @@ export function Slideshow() {
     <div id="hero" aria-label="Slideshow">
       <div className="top">
         <h1 className="name">Lim Kar Hong</h1>
-        {' '}
-        <p className="tagline">Japan, season by season</p>
       </div>
       {' '}
-      <main className="year" id="year" tabIndex={-1} aria-label="Photos, playing as a slideshow. Tap the right side or swipe for the next photo. Touch and hold to pause and hide the text.">
+      {/* the season on show, set down the right edge like a book spine (wide screens: on each panel instead) */}
+      <div className="spine" aria-hidden="true">
+        {SEASON_ORDER.map(season => <SeasonMark key={season} season={season} />)}
+      </div>
+      {' '}
+      <main className="year" id="year" tabIndex={-1} aria-label="Photos, playing as a slideshow. Swipe for the next photo. Tap for the seasons, sharing and the map. Touch and hold to pause and hide the text.">
         {slides.map(s => (
-          <section key={s.file} className="slide" data-season={s.season} style={{ '--c': s.color } as React.CSSProperties}>
+          <section key={s.file} className="slide" data-season={s.season} style={colours(s)}>
             <picture>
               <source type="image/avif" media={SMALL_COVER} data-srcset={`photos/${s.season}/${s.file}-1080.avif`} />
               <source type="image/avif" data-srcset={`photos/${s.season}/${s.file}.avif`} />
@@ -63,7 +84,7 @@ export function Slideshow() {
               <img style={s.position ? { objectPosition: s.position } : undefined} data-src={`photos/${s.season}/${s.file}.jpg`} alt={s.alt} decoding="async" />
             </picture>
             {/* the caption opens the photo's place page, or its season's page when it has no place page */}
-            <p className="cap"><a href={s.place ? `places/${s.place}/` : `seasons/${s.season}/`}>{s.caption}</a></p>
+            <p className="cap"><a href={s.place ? `places/${s.place}/` : `seasons/${s.season}/`}>{unbroken(s.caption)}</a></p>
           </section>
         ))}
         <section className="slide end" data-bg="og.jpg" aria-label="End">
@@ -95,15 +116,15 @@ export function Slideshow() {
           const f = slides.find(x => x.season === season);
           if (!f) return null;
           return (
-            <button key={season} type="button" tabIndex={-1} className="pn" data-season={season} style={{ '--c': f.color } as React.CSSProperties}>
+            <button key={season} type="button" tabIndex={-1} className="pn" data-season={season} style={colours(f)}>
               <picture>
                 <source type="image/avif" media={SMALL_PANEL} data-srcset={`photos/${season}/${f.file}-1080.avif`} />
                 <source type="image/avif" data-srcset={`photos/${season}/${f.file}.avif`} />
                 <source media={SMALL_PANEL} data-srcset={`photos/${season}/${f.file}-1080.jpg`} />
                 <img data-src={`photos/${season}/${f.file}.jpg`} alt="" decoding="async" style={f.position ? { objectPosition: f.position } : undefined} />
               </picture>
-              <span className="pn-go">See {season} →</span>
-              <span className="pn-l">{season}</span>
+              <span className="pn-go">See {season}</span>
+              <SeasonMark season={season} />
             </button>
           );
         })}
@@ -113,44 +134,52 @@ export function Slideshow() {
       {' '}
       <button className="nav next" type="button" aria-label="Next photo" />
       {' '}
-      <p className="hint" aria-hidden="true">Tap to skip, double-tap to like</p>
+      <p className="hint" aria-hidden="true">Swipe for more, tap for the menu</p>
       {' '}
-      <button className="play" type="button" aria-label="Pause slideshow"><span className="ilbl" aria-hidden="true">Pause</span></button>
+      {/* out of the way until the photo is tapped (or the mouse moves, or they get keyboard focus): year.js */}
+      <nav className="seasons" aria-label="Seasons">
+        {SEASON_ORDER.map(season => (
+          <a key={season} href="#" data-season={season}>
+            {NAMES[season][0]}
+            <span className="s-char" lang="ja" aria-hidden="true">{NAMES[season][1]}</span>
+          </a>
+        ))}
+      </nav>
       {' '}
-      <button className="story" type="button" aria-label="Make an Instagram Story image of this photo">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="5.5" y="2.5" width="13" height="19" rx="3" />
-          <path d="M12 8.5v7M8.5 12h7" />
-        </svg>
-        <span className="ilbl" aria-hidden="true">Story</span>
-      </button>
-      {' '}
-      <button className="share" type="button" aria-label="Share this photo">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 15V3.5M7.5 8 12 3.5 16.5 8" />
-          <path d="M6 11.5H5v9h14v-9h-1" />
-        </svg>
-        <span className="ilbl" aria-hidden="true">Share</span>
-      </button>
+      <div className="acts">
+        <button className="story" type="button" aria-label="Make an Instagram Story image of this photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5.5" y="2.5" width="13" height="19" rx="3" />
+            <path d="M12 8.5v7M8.5 12h7" />
+          </svg>
+          <span className="ilbl" aria-hidden="true">Story</span>
+        </button>
+        <button className="share" type="button" aria-label="Share this photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V3.5M7.5 8 12 3.5 16.5 8" />
+            <path d="M6 11.5H5v9h14v-9h-1" />
+          </svg>
+          <span className="ilbl" aria-hidden="true">Share</span>
+        </button>
+        <button className="play" type="button" aria-label="Pause slideshow">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path className="i-pause" d="M9 5.5v13M15 5.5v13" />
+            <path className="i-play" d="M8 5.5v13l10.5-6.5z" />
+          </svg>
+          <span className="ilbl" aria-hidden="true">Pause</span>
+        </button>
+        <a className="tomap" href="#atlas">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.4" />
+          </svg>
+          <span className="ilbl">Map</span>
+        </a>
+      </div>
       {' '}
       <p className="sr-only" aria-live="polite" id="live" />
       {' '}
-      <nav className="seasons" aria-label="Seasons">
-        <a href="#" data-season="spring">Spring</a>
-        {' '}
-        <a href="#" data-season="summer">Summer</a>
-        {' '}
-        <a href="#" data-season="autumn">Autumn</a>
-        {' '}
-        <a href="#" data-season="winter">Winter</a>
-      </nav>
-      {' '}
       <a className="follow" data-where="slideshow" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
-      {' '}
-      <a className="tomap" href="#atlas">
-        Map{' '}
-        <span aria-hidden="true">↓</span>
-      </a>
     </div>
     <script dangerouslySetInnerHTML={{ __html: PANELS }} />
     <script dangerouslySetInnerHTML={{ __html: BOOT }} />

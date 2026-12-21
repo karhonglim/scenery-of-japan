@@ -3,6 +3,8 @@
   "season": "spring",
   "file": "1-sakura-hill",
   "color": "#81845b",
+  "text": "#ffe9ee",
+  "shade": "#1f3340",
   "alt": "A lone cherry tree in bloom on a grassy hill, with steps climbing past yellow rapeseed flowers",
   "caption": "Sakura at Sakitama Kofun, Saitama",
   "place": "saitama"
@@ -11,6 +13,8 @@
   "season": "spring",
   "file": "2-white-eye-sakura",
   "color": "#a1847d",
+  "text": "#5a1f2a",
+  "shade": "#fbe6e2",
   "alt": "A small green white-eye bird perched among pink cherry blossom",
   "caption": "A white-eye in the blossom, Atami"
  },
@@ -18,6 +22,8 @@
   "season": "spring",
   "file": "2-yellow-train-sakura",
   "color": "#958c85",
+  "text": "#ffe28a",
+  "shade": "#2b2a2e",
   "alt": "A yellow train passing a level crossing lined with cherry blossom",
   "caption": "Sakura at the level crossing, Nakano",
   "place": "tokyo"
@@ -26,6 +32,8 @@
   "season": "spring",
   "file": "4-sakura-temple-gate",
   "color": "#845758",
+  "text": "#ffe0e4",
+  "shade": "#4a1622",
   "alt": "Deep pink cherry trees arching over the path to a temple gate",
   "caption": "Blossom at Meigetsu-in, Kamakura",
   "place": "kamakura"
@@ -34,6 +42,8 @@
   "season": "summer",
   "file": "1-hydrangea-basin",
   "color": "#756e74",
+  "text": "#ece6ff",
+  "shade": "#2a2148",
   "alt": "A bamboo spout over a water basin filled with floating hydrangeas in blue, pink and purple",
   "caption": "Hydrangeas at Tsurugaoka Hachiman-gu, Kamakura",
   "place": "kamakura"
@@ -42,6 +52,8 @@
   "season": "summer",
   "file": "3-train-red-bridge",
   "color": "#6f92a8",
+  "text": "#6e1a1f",
+  "shade": "#d6ecf6",
   "alt": "A small blue train crossing a long red bridge over calm blue water",
   "caption": "Over the Yuragawa railway bridge"
  },
@@ -49,6 +61,8 @@
   "season": "summer",
   "file": "3-fireworks-lake",
   "color": "#62443e",
+  "text": "#ffdcb0",
+  "shade": "#1d0f22",
   "alt": "A huge golden firework bursting over a lake and lakeside hotels at night",
   "caption": "Fireworks over Lake Suwa",
   "place": "nagano"
@@ -57,6 +71,8 @@
   "season": "summer",
   "file": "2-torii-in-the-waves",
   "color": "#9fadb1",
+  "text": "#1f4a57",
+  "shade": "#eef6f6",
   "alt": "A stone torii standing on rocks in rough, misty sea",
   "caption": "Kamiiso-no-torii in the waves",
   "place": "ibaraki"
@@ -65,6 +81,8 @@
   "season": "autumn",
   "file": "1-post-town-autumn",
   "color": "#645548",
+  "text": "#ffe0ae",
+  "shade": "#2a1810",
   "alt": "An old post town street of dark wooden houses below a hillside of autumn colour",
   "caption": "Autumn in Narai-juku",
   "place": "nagano"
@@ -73,6 +91,8 @@
   "season": "autumn",
   "file": "2-kiyomizu-light-up",
   "color": "#573d29",
+  "text": "#ffcf7d",
+  "shade": "#1a0d08",
   "alt": "A wooden temple hall above glowing autumn trees at night, with a blue searchlight across the sky",
   "caption": "Autumn light-up at Kiyomizu-dera, Kyoto"
  },
@@ -80,6 +100,8 @@
   "season": "autumn",
   "file": "3-maple-round-windows",
   "color": "#3c1e21",
+  "text": "#ffc9cf",
+  "shade": "#160a0d",
   "alt": "Red maple leaves seen through round lattice windows in a dark temple room",
   "caption": "Maple through the windows of Yusai-tei"
  },
@@ -87,6 +109,8 @@
   "season": "autumn",
   "file": "4-maple-lake-pavilion",
   "color": "#925b48",
+  "text": "#fff0e2",
+  "shade": "#4a160a",
   "alt": "Red maple branches framing a pavilion on a still lake",
   "caption": "Maple over the Ukimido pavilion, Nara"
  },
@@ -94,6 +118,8 @@
   "season": "winter",
   "file": "5-hill-of-the-buddha",
   "color": "#474648",
+  "text": "#e9eaee",
+  "shade": "#17131b",
   "alt": "A snow-covered stone Buddha inside a concrete dome open to the sky",
   "caption": "Hill of the Buddha, Sapporo",
   "place": "hokkaido"
@@ -102,6 +128,8 @@
   "season": "winter",
   "file": "2-thatched-house-snowfall",
   "color": "#73747c",
+  "text": "#e6ebf4",
+  "shade": "#262b3a",
   "alt": "A thatched farmhouse in heavy falling snow",
   "caption": "Snowfall in Ainokura",
   "place": "toyama"
@@ -110,6 +138,8 @@
   "season": "winter",
   "file": "3-castle-snow-day",
   "color": "#9fa0a0",
+  "text": "#2c3135",
+  "shade": "#f7f8f9",
   "alt": "A white castle turret above snow-covered trees, with people under umbrellas in the snow",
   "caption": "Snow day at Kanazawa Castle",
   "place": "kanazawa"
@@ -118,6 +148,8 @@
   "season": "winter",
   "file": "4-shirahige-falls",
   "color": "#6d7375",
+  "text": "#dcf3f1",
+  "shade": "#123036",
   "alt": "Thin waterfalls pouring from a snowy cliff into a turquoise river",
   "caption": "Shirahige Falls in the snow, Biei",
   "place": "hokkaido"
