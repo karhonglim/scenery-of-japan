@@ -52,10 +52,10 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 
 ## Photos so far (21 Dec 2026)
 The cover set chosen by the owner (folder "cover page"), four per season:
-- Spring: Sakura on the hill · A white-eye in the blossom · Sakura at the level crossing · Blossom over the temple gate
-- Summer: Hydrangeas in the water basin · The train across the red bridge · Fireworks over the lake · Torii in the waves
-- Autumn: Autumn on the old post road · Autumn light-up at the temple · Maple through the round windows · Maple over the lake pavilion
-- Winter: Hill of the Buddha, Sapporo · Thatched house in the snowfall · Snow day at the castle · Shirahige Falls in the snow, Biei
+- Spring: Sakura at Sakitama Kofun, Saitama · A white-eye in the blossom, Atami · Sakura at the level crossing, Nakano · Blossom at Meigetsu-in, Kamakura
+- Summer: Hydrangeas at Tsurugaoka Hachiman-gu, Kamakura · Over the Yuragawa railway bridge · Fireworks over Lake Suwa · Kamiiso-no-torii in the waves
+- Autumn: Autumn in Narai-juku · Autumn light-up at Kiyomizu-dera, Kyoto · Maple through the windows of Yusai-tei · Maple over the Ukimido pavilion, Nara
+- Winter: Hill of the Buddha, Sapporo · Snowfall in Ainokura · Snow day at Kanazawa Castle · Shirahige Falls in the snow, Biei
 - The earlier cover photos stay in public/photos/ because other parts of the site still use them.
 - Each photo has a one-line caption naming the place or moment.
 

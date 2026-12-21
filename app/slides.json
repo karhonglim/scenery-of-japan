@@ -4,84 +4,91 @@
   "file": "1-sakura-hill",
   "color": "#81845b",
   "alt": "A lone cherry tree in bloom on a grassy hill, with steps climbing past yellow rapeseed flowers",
-  "caption": "Sakura on the hill"
+  "caption": "Sakura at Sakitama Kofun, Saitama",
+  "place": "saitama"
  },
  {
   "season": "spring",
   "file": "2-white-eye-sakura",
   "color": "#a1847d",
   "alt": "A small green white-eye bird perched among pink cherry blossom",
-  "caption": "A white-eye in the blossom"
+  "caption": "A white-eye in the blossom, Atami"
  },
  {
   "season": "spring",
   "file": "2-yellow-train-sakura",
   "color": "#958c85",
   "alt": "A yellow train passing a level crossing lined with cherry blossom",
-  "caption": "Sakura at the level crossing"
+  "caption": "Sakura at the level crossing, Nakano",
+  "place": "tokyo"
  },
  {
   "season": "spring",
   "file": "4-sakura-temple-gate",
   "color": "#845758",
   "alt": "Deep pink cherry trees arching over the path to a temple gate",
-  "caption": "Blossom over the temple gate"
+  "caption": "Blossom at Meigetsu-in, Kamakura",
+  "place": "kamakura"
  },
  {
   "season": "summer",
   "file": "1-hydrangea-basin",
   "color": "#756e74",
   "alt": "A bamboo spout over a water basin filled with floating hydrangeas in blue, pink and purple",
-  "caption": "Hydrangeas in the water basin"
+  "caption": "Hydrangeas at Tsurugaoka Hachiman-gu, Kamakura",
+  "place": "kamakura"
  },
  {
   "season": "summer",
   "file": "3-train-red-bridge",
   "color": "#6f92a8",
   "alt": "A small blue train crossing a long red bridge over calm blue water",
-  "caption": "The train across the red bridge"
+  "caption": "Over the Yuragawa railway bridge"
  },
  {
   "season": "summer",
   "file": "3-fireworks-lake",
   "color": "#62443e",
   "alt": "A huge golden firework bursting over a lake and lakeside hotels at night",
-  "caption": "Fireworks over the lake"
+  "caption": "Fireworks over Lake Suwa",
+  "place": "nagano"
  },
  {
   "season": "summer",
   "file": "2-torii-in-the-waves",
   "color": "#9fadb1",
   "alt": "A stone torii standing on rocks in rough, misty sea",
-  "caption": "Torii in the waves"
+  "caption": "Kamiiso-no-torii in the waves",
+  "place": "ibaraki"
  },
  {
   "season": "autumn",
   "file": "1-post-town-autumn",
   "color": "#645548",
   "alt": "An old post town street of dark wooden houses below a hillside of autumn colour",
-  "caption": "Autumn on the old post road"
+  "caption": "Autumn in Narai-juku",
+  "place": "nagano"
  },
  {
   "season": "autumn",
   "file": "2-kiyomizu-light-up",
   "color": "#573d29",
   "alt": "A wooden temple hall above glowing autumn trees at night, with a blue searchlight across the sky",
-  "caption": "Autumn light-up at the temple"
+  "caption": "Autumn light-up at Kiyomizu-dera, Kyoto"
  },
  {
   "season": "autumn",
   "file": "3-maple-round-windows",
   "color": "#3c1e21",
   "alt": "Red maple leaves seen through round lattice windows in a dark temple room",
-  "caption": "Maple through the round windows"
+  "caption": "Maple through the windows of Yusai-tei"
  },
  {
   "season": "autumn",
   "file": "4-maple-lake-pavilion",
   "color": "#925b48",
   "alt": "Red maple branches framing a pavilion on a still lake",
-  "caption": "Maple over the lake pavilion"
+  "caption": "Maple over the Ukimido pavilion, Nara"
  },
  {
   "season": "winter",
@@ -96,14 +103,16 @@
   "file": "2-thatched-house-snowfall",
   "color": "#73747c",
   "alt": "A thatched farmhouse in heavy falling snow",
-  "caption": "Thatched house in the snowfall"
+  "caption": "Snowfall in Ainokura",
+  "place": "toyama"
  },
  {
   "season": "winter",
   "file": "3-castle-snow-day",
   "color": "#9fa0a0",
   "alt": "A white castle turret above snow-covered trees, with people under umbrellas in the snow",
-  "caption": "Snow day at the castle"
+  "caption": "Snow day at Kanazawa Castle",
+  "place": "kanazawa"
  },
  {
   "season": "winter",
