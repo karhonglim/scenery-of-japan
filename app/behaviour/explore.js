@@ -16,7 +16,7 @@ export function start() {
 function glide() {
   const rail = document.querySelector('#explore .ex-rail');
   if (!rail) return;
-  const PX_PER_S = matchMedia('(max-width:820px)').matches ? 28 : 36, REST = 6000;
+  const PX_PER_S = matchMedia('(max-width:820px)').matches ? 42 : 54, REST = 6000;
   const cards = [...rail.children];
   if (cards.length < 3) return;
   // the copy: not read out, not tabbable, and without the morph names (two of a name would stop the morph)
