@@ -16,13 +16,15 @@ const dotgothic = localFont({ src: './fonts/dotgothic16-latin.woff2', weight: '4
 
 // Starts the opening cover photo with the page instead of waiting for the slideshow. The slideshow
 // opens on the season it is in Japan, so this preloads that season's first photo (from slides.json).
+import { SMALL_COVER } from './cover-media';
+
 const first = Object.fromEntries(['spring', 'summer', 'autumn', 'winter'].flatMap(season => {
   const s = slides.find(x => x.season === season);
   return s ? [[season, `${season}/${s.file}`]] : [];
 }));
 const COVER = `(()=>{if(/^#s-/.test(location.hash)||!['${BASE}','${BASE}/'].includes(location.pathname))return;const s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()],
   f=${JSON.stringify(first)}[s];if(!f)return;
-  for(const[m,v]of[['(max-width: 799px) and (max-resolution: 1.5dppx)','-1080'],['(min-width: 800px), (min-resolution: 1.51dppx)','']]){const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.media=m;l.href='photos/'+f+v+'.avif';l.fetchPriority='high';document.head.appendChild(l)}})();`;
+  const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.href='photos/'+f+(matchMedia(${JSON.stringify(SMALL_COVER)}).matches?'-1080':'')+'.avif';l.fetchPriority='high';document.head.appendChild(l)})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

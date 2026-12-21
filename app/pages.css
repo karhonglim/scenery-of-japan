@@ -126,6 +126,8 @@
 .pg-foot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px}
 .pg-foot nav a{text-decoration:none}
 .pg-foot nav a:hover{color:var(--ink);text-decoration:underline}
+/* phones: footer links big enough to tap */
+@media (pointer:coarse){.pg-foot nav{gap:2px 18px}.pg-foot nav a{display:inline-block;padding:11px 0}}
 .pg-foot h3{margin:0 0 8px;font-size:12px;font:12px var(--dot);letter-spacing:.08em;text-transform:uppercase}
 
 /* full-screen viewer on these pages */

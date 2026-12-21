@@ -141,7 +141,7 @@ body.clean #hero .play{opacity:0;pointer-events:none}
 
 /* link down to the map */
 #hero .tomap{position:absolute;z-index:2;right:22px;bottom:calc(30px + env(safe-area-inset-bottom));color:#fff;text-decoration:none;
-  font-weight:600;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.6);padding:6px 0;transition:opacity .25s}
+  font-weight:600;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.6);padding:13px 0 13px 12px;margin-bottom:-7px;transition:opacity .25s}
 #hero .tomap span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:none}50%{transform:translateY(3px)}}
 body.clean #hero .tomap,body.at-end #hero .tomap{opacity:0;pointer-events:none}
@@ -212,7 +212,7 @@ body.clean #hero .story,body.at-end #hero .story{opacity:0;pointer-events:none}
   .bar{top:auto;bottom:0;height:auto;gap:4px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));transform:translateY(100%);border-bottom:0;border-top:1px solid var(--line)}
   .bar-name{display:none}
   .bar-links{display:flex;flex:1;justify-content:space-around;gap:0}
-  .bar-links a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;padding:4px 0;font-size:11px;font-weight:600;-webkit-tap-highlight-color:transparent}
+  .bar-links a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;min-height:48px;justify-content:center;padding:4px 0;font-size:12.5px;font-weight:600;-webkit-tap-highlight-color:transparent}
   .bar-links svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
   .bar-follow{padding:10px 18px}
   footer.endfoot{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
@@ -296,7 +296,7 @@ body.clean #hero .story,body.at-end #hero .story{opacity:0;pointer-events:none}
 .ig{margin-top:clamp(32px,5vw,56px)}
 .ig-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .ig-head h3{margin:0;font-size:clamp(18px,2.2vw,22px)}
-.ig-all{font-weight:700;color:inherit}
+.ig-all{font-weight:700;color:inherit;display:inline-block;padding:12px 0 12px 12px;margin:-12px 0}
 .ig-rail{list-style:none;margin:0;padding:0 0 6px;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(132px,18vw,200px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin}
 .ig-rail li{scroll-snap-align:start}
 .ig-rail a{position:relative;display:block;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,transparent);color:#fff;text-decoration:none}
@@ -362,8 +362,9 @@ footer.endfoot .fmap{margin-top:0}
   #chapters .ch:nth-child(even) .chlead{margin-left:auto}
   #chapters .ch.port{grid-template-columns:minmax(0,1fr) clamp(340px,32vw,460px)}
   #chapters .ch.port:nth-child(even){grid-template-columns:clamp(340px,32vw,460px) minmax(0,1fr)}
-  #chapters .ch.port .chlead{width:100%;max-width:none;max-height:min(76vh,600px)}
-  #chapters .ch.port .chr{--rh:clamp(120px,11vw,160px);margin-top:10px}
+  #chapters .ch.port .chlead{width:100%;max-width:none;max-height:min(62vh,500px)}
+  #chapters .ch.port .chr{--rh:clamp(90px,8vw,120px);margin-top:10px}
+  #chlist{gap:clamp(48px,5.5vw,80px)}
   #chapters .ch.port .cht{justify-self:center;max-width:46ch}
 }
 #chapters .chr{--rh:clamp(72px,9vw,120px)}
@@ -466,7 +467,7 @@ body:not(.past-hero) .trippill{opacity:0;transform:translateY(12px);pointer-even
   .cl-say h2{font-size:clamp(28px,8.4vw,38px)}
   .cl-by{font-size:15px}
   .cl-ph{position:relative;left:auto;top:auto;width:auto;break-inside:avoid;margin-bottom:20px}
-  .cl-ph figcaption{font-size:11.5px;margin-top:6px}
+  .cl-ph figcaption{font-size:12.5px;margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){.cl-ph{will-change:auto}.cl-ph button{transition:none}}
 
@@ -533,6 +534,7 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 .endnav a{color:var(--ink);text-decoration:none;padding-block:6px}
 .endnav a:hover{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.endnav{grid-template-columns:1fr 1fr}.endnav div:first-child{grid-column:1/-1}}
+@media (pointer:coarse){.endnav nav{gap:0 18px}.endnav a{padding-block:12px}}
 
 /* phones: the trip is a sideways row of chapters, one screen each, photo first (swipe for the next) */
 @media (max-width:640px){
@@ -541,7 +543,7 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
   body.pub #chlist::-webkit-scrollbar{display:none}
   body.pub #chlist .ch{display:flex;flex-direction:column;align-items:stretch;gap:12px;scroll-snap-align:start;scroll-snap-stop:always}
   body.pub #chlist .ch>div:last-child{order:-1}
-  body.pub #chapters .chlead{width:100%;max-width:none;max-height:min(46vh,340px)}
+  body.pub #chapters .chlead{width:100%;max-width:none;aspect-ratio:auto!important;height:min(34vh,260px);max-height:none}
   body.pub #chapters .chr{--rh:58px}
   body.pub #chapters .chr button:nth-child(n+5){display:none}
   body.pub #chlist .cht h3{font-size:26px;margin:8px 0 4px}

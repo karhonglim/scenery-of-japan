@@ -8,6 +8,7 @@
 // Behaviour: app/behaviour/year.js.
 import type React from 'react';
 import slidesData from '../slides.json';
+import { SMALL_COVER, SMALL_PANEL } from '../cover-media';
 
 type Slide = { season: string; file: string; color: string; alt: string; caption: string; position?: string; place?: string };
 const slides = slidesData as Slide[];
@@ -56,9 +57,9 @@ export function Slideshow() {
         {slides.map(s => (
           <section key={s.file} className="slide" data-season={s.season} style={{ '--c': s.color } as React.CSSProperties}>
             <picture>
-              <source type="image/avif" media="(max-width: 799px) and (max-resolution: 1.5dppx)" data-srcset={`photos/${s.season}/${s.file}-1080.avif`} />
+              <source type="image/avif" media={SMALL_COVER} data-srcset={`photos/${s.season}/${s.file}-1080.avif`} />
               <source type="image/avif" data-srcset={`photos/${s.season}/${s.file}.avif`} />
-              <source media="(max-width: 799px) and (max-resolution: 1.5dppx)" data-srcset={`photos/${s.season}/${s.file}-1080.jpg`} />
+              <source media={SMALL_COVER} data-srcset={`photos/${s.season}/${s.file}-1080.jpg`} />
               <img style={s.position ? { objectPosition: s.position } : undefined} data-src={`photos/${s.season}/${s.file}.jpg`} alt={s.alt} decoding="async" />
             </picture>
             {/* the caption opens the photo's place page, or its season's page when it has no place page */}
@@ -96,7 +97,9 @@ export function Slideshow() {
           return (
             <button key={season} type="button" tabIndex={-1} className="pn" data-season={season} style={{ '--c': f.color } as React.CSSProperties}>
               <picture>
+                <source type="image/avif" media={SMALL_PANEL} data-srcset={`photos/${season}/${f.file}-1080.avif`} />
                 <source type="image/avif" data-srcset={`photos/${season}/${f.file}.avif`} />
+                <source media={SMALL_PANEL} data-srcset={`photos/${season}/${f.file}-1080.jpg`} />
                 <img data-src={`photos/${season}/${f.file}.jpg`} alt="" decoding="async" style={f.position ? { objectPosition: f.position } : undefined} />
               </picture>
               <span className="pn-go">See {season} →</span>

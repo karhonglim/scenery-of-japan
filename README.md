@@ -51,7 +51,8 @@ To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behav
    the slideshow falls back to the JPEG for that photo, so nothing breaks; it just loads a little slower.
 4. Seasons with no photos are hidden automatically.
 5. Sharp phone screens (most phones) show the full-size `.avif`/`.jpg`; the `-1080` copies are for older,
-   lower-density screens. On laptops the cover shows the four seasons side by side: the season on show is
+   lower-density screens, including laptops whose screen is at most 1440 device pixels tall (the rule is in
+   `app/cover-media.ts`). On laptops the cover shows the four seasons side by side: the season on show is
    the slideshow, and each other panel shows the **first** photo of its season in `app/slides.json`, so put
    the photo you want there first.
 
