@@ -7,8 +7,10 @@ Writes public/ig/latest.json and one small JPEG per post (public/ig/<id>.jpg). T
 reads latest.json; without it the strip is simply left out. public/ig/ is not committed: the
 GitHub Actions build runs this every night and on every push, before `npm run build`.
 
-IG_TOKEN is a long-lived Instagram access token (Instagram API with Instagram Login, for a
-professional account). It lives in the repository's GitHub Secrets only, never in a file.
+IG_TOKEN is an access token for a professional Instagram account, of either kind Meta's App
+Dashboard makes: "API setup with Instagram login" gives one starting with IG (graph.instagram.com),
+"API setup with Unified login" one starting with EAA (graph.facebook.com). It lives in the
+repository's GitHub Secrets only, never in a file.
 See README.md, "Latest on Instagram", for how to make one.
 
 Without IG_TOKEN, or if Instagram can't be reached, this prints a note and exits 0, so the
@@ -28,7 +30,8 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'ig'
-API = os.environ.get('IG_API', 'https://graph.instagram.com').rstrip('/')  # IG_API: tests only
+API = os.environ.get('IG_API', 'https://graph.instagram.com').rstrip('/')    # IG_API, FB_API: tests only
+FB_API = os.environ.get('FB_API', 'https://graph.facebook.com/v27.0').rstrip('/')
 COUNT = 8                 # posts shown
 W, H = 480, 600           # 4:5, the shape of an Instagram post in the feed
 FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp'
@@ -45,8 +48,32 @@ def get(url, timeout=30):
         return r.read()
 
 
-def api(path, **params):
-    return json.loads(get(f'{API}/{path}?{urllib.parse.urlencode(params)}'))
+def api(path, base=None, **params):
+    return json.loads(get(f'{base or API}/{path}?{urllib.parse.urlencode(params)}'))
+
+
+def media_instagram_login(token):
+    # A long-lived token lasts 60 days; refreshing it (allowed once it's a day old) restarts
+    # the 60 days. Nightly builds keep it alive. A failed refresh is not a problem by itself.
+    try:
+        api('refresh_access_token', grant_type='ig_refresh_token', access_token=token)
+    except Exception as e:  # noqa: BLE001
+        note(f'token refresh skipped ({type(e).__name__})')
+    return api('me/media', fields=FIELDS, limit=COUNT * 2, access_token=token).get('data', [])
+
+
+def media_unified_login(token):
+    # Unified login: the token belongs to the app's business, so first find the Instagram
+    # account it was given, then read that account's posts.
+    accts = api('me/assigned_instagram_accounts', base=FB_API, fields='id,username', access_token=token).get('data', [])
+    want = os.environ.get('IG_USERNAME', 'lim.karhong')
+    acct = next((a for a in accts if a.get('username') == want), accts[0] if accts else None)
+    if not acct or not re.fullmatch(r'\d{1,30}', str(acct.get('id', ''))):
+        raise LookupError('no Instagram account is shared with this token')
+    data = api(f"{acct['id']}/media", base=FB_API, fields=FIELDS, limit=COUNT * 2, access_token=token).get('data', [])
+    # if the list came back with ids only, read each post
+    return [m if m.get('permalink') else api(m['id'], base=FB_API, fields=FIELDS, access_token=token)
+            for m in data if re.fullmatch(r'\d{1,30}', str(m.get('id', '')))]
 
 
 def alt_text(caption):
@@ -64,14 +91,8 @@ def main():
     if not token:
         note('no IG_TOKEN, so the strip is left out')
         return
-    # A long-lived token lasts 60 days; refreshing it (allowed once it's a day old) restarts
-    # the 60 days. Nightly builds keep it alive. A failed refresh is not a problem by itself.
     try:
-        api('refresh_access_token', grant_type='ig_refresh_token', access_token=token)
-    except Exception as e:  # noqa: BLE001
-        note(f'token refresh skipped ({type(e).__name__})')
-    try:
-        data = api('me/media', fields=FIELDS, limit=COUNT * 2, access_token=token).get('data', [])
+        data = (media_instagram_login if token.startswith('IG') else media_unified_login)(token)
     except Exception as e:  # noqa: BLE001 (never print the URL: it holds the token)
         note(f'could not read the posts ({type(e).__name__}); is IG_TOKEN still valid? The strip is left out.', warn=True)
         return

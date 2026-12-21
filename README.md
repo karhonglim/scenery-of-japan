@@ -188,13 +188,18 @@ To turn it on (once, about 10 minutes):
 2. On [developers.facebook.com](https://developers.facebook.com/apps/), create an app and choose the
    Instagram use case ("Manage messaging and content on Instagram"). It can stay in development mode, since
    it only reads your own posts.
-3. In the app: Instagram > API setup with Instagram login > Generate access tokens > Add account, sign in as
-   @lim.karhong and copy the token it shows (a long one, starting `IG`).
+3. In the app: Use cases > Manage messaging & content on Instagram > Customize, then whichever of these tabs it has:
+   - **API setup with Instagram login**: Generate access tokens > Add account, sign in as @lim.karhong, Generate
+     token, copy it (starts `IG`, lasts 60 days).
+   - **API setup with Unified login**: first Create new configuration (token type: system-user access token,
+     expiry: never, if offered; redirect URL: the site's address), then Generate access tokens > Add account to invite
+     @lim.karhong as an Instagram Tester; accept on instagram.com (Settings > Website permissions > Apps and
+     websites > Tester invites), then Generate token and copy it (starts `EAA`). The script tells the two apart.
 4. On GitHub: the repository's Settings > Secrets and variables > Actions > New repository secret.
    Name `IG_TOKEN`, value: the token. Never put the token in a file in the repository.
 5. Actions tab > Deploy to GitHub Pages > Run workflow. When it finishes, the strip is on the site.
 
-The token lasts 60 days, and each run asks Instagram to renew it. If the strip disappears, the run's summary
+An `IG` token lasts 60 days, and each run asks Instagram to renew it; an `EAA` token lasts as long as its configuration says. If the strip disappears, the run's summary
 shows a warning ("is IG_TOKEN still valid?"): make a new token (step 3) and replace the secret. GitHub also pauses
 nightly runs in a repository with no pushes for 60 days; Actions > Deploy to GitHub Pages > Enable workflow starts
 them again. To try it locally: `IG_TOKEN=... python3 tools/instagram.py`, then `npm run build`.
