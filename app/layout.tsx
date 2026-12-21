@@ -22,7 +22,7 @@ const first = Object.fromEntries(['spring', 'summer', 'autumn', 'winter'].flatMa
 }));
 const COVER = `(()=>{if(/^#s-/.test(location.hash)||!['${BASE}','${BASE}/'].includes(location.pathname))return;const s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()],
   f=${JSON.stringify(first)}[s];if(!f)return;
-  for(const[m,v]of[['(max-width: 799px)','-1080'],['(min-width: 800px)','']]){const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.media=m;l.href='photos/'+f+v+'.avif';l.fetchPriority='high';document.head.appendChild(l)}})();`;
+  for(const[m,v]of[['(max-width: 799px) and (max-resolution: 1.5dppx)','-1080'],['(min-width: 800px), (min-resolution: 1.51dppx)','']]){const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.media=m;l.href='photos/'+f+v+'.avif';l.fetchPriority='high';document.head.appendChild(l)}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

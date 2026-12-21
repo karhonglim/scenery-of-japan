@@ -8,6 +8,7 @@ const STEPS = [
   () => import('../behaviour/count'),   // visit counting and Follow taps (GoatCounter)
   () => import('../behaviour/atlas'),   // the map, place search, colour, chapters, full-screen viewer
   () => import('../behaviour/year'),    // the cover slideshow
+  () => import('../behaviour/panels'),  // wide screens: the four season panels on the cover
   () => import('../behaviour/extras'),  // toast, months, wallpapers, edits, press and hold
   () => import('../behaviour/trip'),    // the trip list
   () => import('../behaviour/chapters'), // phones: the trip's sideways row, its position and first nudge

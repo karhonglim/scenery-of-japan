@@ -2,12 +2,16 @@
 // To add a photo: add an entry there (season, file name without .jpg, the colour shown while it loads,
 // alt text, caption, and optionally where to keep the photo centred on narrow screens), and put the
 // photo files in public/photos/<season>/ (the .jpg, the -1080.jpg phone copy and both .avif copies).
+// Most phones (sharp screens) get the full-size copy; the -1080 copy is for older, lower-density screens.
+// Wide screens show the four seasons side by side (PANELS below and app/behaviour/panels.js): the season
+// on show is the slideshow, the other three show the first photo of their season from slides.json.
 // Behaviour: app/behaviour/year.js.
 import type React from 'react';
 import slidesData from '../slides.json';
 
 type Slide = { season: string; file: string; color: string; alt: string; caption: string; position?: string; place?: string };
 const slides = slidesData as Slide[];
+const SEASON_ORDER = ['spring', 'summer', 'autumn', 'winter'];
 
 // Shows the opening photo as soon as the page arrives, without waiting for the page's scripts
 // (app/behaviour/year.js picks up from here). Same choice of photo as year.js: the one a shared
@@ -21,9 +25,22 @@ let i=m?sl.findIndex(s=>slug(s)===m[1]):-1;if(i<0)i=Math.max(0,sl.findIndex(s=>s
 const s=sl[i],im=s&&s.querySelector('img');if(!im)return;
 s.dataset.loaded='1';im.fetchPriority='high';
 s.querySelectorAll('source').forEach(x=>{x.srcset=x.dataset.srcset});
-im.addEventListener('load',()=>{im.classList.add('in');s.style.setProperty('--photo','url("'+im.currentSrc+'")')},{once:true});
+im.addEventListener('load',()=>{im.classList.add('in');s.style.setProperty('--photo','url("'+im.currentSrc+'")');window.__pnl&&window.__pnl.load()},{once:true});
 im.addEventListener('error',function f(){if(/\\.avif$/.test(im.currentSrc)&&s.querySelector('source[type="image/avif"]')){s.querySelectorAll('source[type="image/avif"]').forEach(x=>x.remove());im.src=im.dataset.src+'#jpg';return}im.removeEventListener('error',f)});
-im.src=im.dataset.src;y.scrollLeft=i*y.clientWidth})()`;
+im.src=im.dataset.src;window.__pnl&&window.__pnl.L(i);y.scrollLeft=i*y.clientWidth})()`;
+
+// Wide screens (1000 px and wider, landscape): the four seasons side by side. The season on show gets
+// 40% of the width and is the slideshow itself (#year moves to its place); the others share the rest.
+// Runs before BOOT so the opening photo is laid out right first time; app/behaviour/panels.js keeps it up to date.
+const PANELS = `(()=>{const h=document.getElementById('hero'),y=document.getElementById('year'),mq=matchMedia('(min-width:1000px) and (min-aspect-ratio:5/4)');let last='';
+const load=()=>{if(!mq.matches)return;h.querySelectorAll('.pn source[data-srcset]').forEach(x=>{x.srcset=x.dataset.srcset;x.removeAttribute('data-srcset')});h.querySelectorAll('.pn img[data-src]').forEach(x=>{x.addEventListener('load',()=>x.classList.add('in'),{once:true});x.src=x.dataset.src;x.removeAttribute('data-src')})};
+let at=0;const L=k=>{const on=mq.matches,was=h.classList.contains('pnl'),sl=[...y.children],i=k!=null?k:on!==was?at:Math.round(y.scrollLeft/(y.clientWidth||1));at=i;
+h.classList.toggle('pnl',on);
+if(on){const ps=[...h.querySelectorAll('.pn')];if(!ps.length)return;const s=(sl[i]&&sl[i].dataset.season)||last||ps[0].dataset.season;last=s;const n=ps.length,o=n>1?60/(n-1):0;let x=0;
+for(const p of ps){const a=p.dataset.season===s,w=a?(n>1?40:100):o;p.style.left=x+'%';p.style.width=w+'%';p.classList.toggle('on',a);if(a){y.style.left=x+'%';y.style.width=w+'%';h.style.setProperty('--al',x+'%');h.style.setProperty('--aw',w+'%')}x+=w}}
+else{y.style.left='';y.style.width=''}
+if(on!==was&&k==null){y.style.scrollSnapType='none';y.scrollLeft=i*y.clientWidth;y.style.scrollSnapType=''}};
+window.__pnl={L,load,mq}})()`;
 
 export function Slideshow() {
   return (
@@ -39,9 +56,9 @@ export function Slideshow() {
         {slides.map(s => (
           <section key={s.file} className="slide" data-season={s.season} style={{ '--c': s.color } as React.CSSProperties}>
             <picture>
-              <source type="image/avif" media="(max-width: 799px)" data-srcset={`photos/${s.season}/${s.file}-1080.avif`} />
+              <source type="image/avif" media="(max-width: 799px) and (max-resolution: 1.5dppx)" data-srcset={`photos/${s.season}/${s.file}-1080.avif`} />
               <source type="image/avif" data-srcset={`photos/${s.season}/${s.file}.avif`} />
-              <source media="(max-width: 799px)" data-srcset={`photos/${s.season}/${s.file}-1080.jpg`} />
+              <source media="(max-width: 799px) and (max-resolution: 1.5dppx)" data-srcset={`photos/${s.season}/${s.file}-1080.jpg`} />
               <img style={s.position ? { objectPosition: s.position } : undefined} data-src={`photos/${s.season}/${s.file}.jpg`} alt={s.alt} decoding="async" />
             </picture>
             {/* the caption opens the photo's place page, or its season's page when it has no place page */}
@@ -70,6 +87,24 @@ export function Slideshow() {
           </div>
         </section>
       </main>
+      {' '}
+      {/* wide screens: the other seasons beside the slideshow; tapping one goes to that season */}
+      <div className="panels" aria-hidden="true">
+        {SEASON_ORDER.map(season => {
+          const f = slides.find(x => x.season === season);
+          if (!f) return null;
+          return (
+            <button key={season} type="button" tabIndex={-1} className="pn" data-season={season} style={{ '--c': f.color } as React.CSSProperties}>
+              <picture>
+                <source type="image/avif" data-srcset={`photos/${season}/${f.file}.avif`} />
+                <img data-src={`photos/${season}/${f.file}.jpg`} alt="" decoding="async" style={f.position ? { objectPosition: f.position } : undefined} />
+              </picture>
+              <span className="pn-go">See {season} →</span>
+              <span className="pn-l">{season}</span>
+            </button>
+          );
+        })}
+      </div>
       {' '}
       <button className="nav prev" type="button" aria-label="Previous photo" />
       {' '}
@@ -114,6 +149,7 @@ export function Slideshow() {
         <span aria-hidden="true">↓</span>
       </a>
     </div>
+    <script dangerouslySetInnerHTML={{ __html: PANELS }} />
     <script dangerouslySetInnerHTML={{ __html: BOOT }} />
     </>
   );

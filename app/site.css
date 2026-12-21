@@ -72,8 +72,8 @@ html{scroll-behavior:smooth}
   #hero .seasons{left:auto;right:48px;bottom:44px;width:380px}
   #hero .follow{left:48px;transform:none;bottom:40px;padding:12px 26px}
   #hero .follow:active{transform:scale(.97)}
-  #hero .slide::before{content:"";position:absolute;inset:-40px;background:var(--photo) center/cover;filter:blur(30px) brightness(.55)}
-  #hero .slide img{object-fit:contain;object-position:center!important}
+  #hero:not(.pnl) .slide::before{content:"";position:absolute;inset:-40px;background:var(--photo) center/cover;filter:blur(30px) brightness(.55)}
+  #hero:not(.pnl) .slide img{object-fit:contain;object-position:center!important}
   #hero .nav{bottom:0}
   #hero .nav::after{content:"";position:absolute;top:50%;width:14px;height:14px;border:solid #fff;border-width:0 2px 2px 0;opacity:0;transition:opacity .2s;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
   #hero .prev::after{left:40px;transform:translateY(-50%) rotate(135deg)}
@@ -95,10 +95,10 @@ html{scroll-behavior:smooth}
 
 /* slow zoom and pan while a photo is on screen (year.js marks it .live); four movements take turns */
 @keyframes drift{from{transform:scale(var(--s0)) translate(var(--x0),var(--y0))}to{transform:scale(var(--s1)) translate(var(--x1),var(--y1))}}
-#hero .slide{--s0:1.12;--x0:2%;--y0:0%;--s1:1;--x1:0%;--y1:0%}
-#hero .slide:nth-child(4n+2){--s0:1;--x0:0%;--s1:1.12;--x1:-2%}
-#hero .slide:nth-child(4n+3){--x0:0%;--y0:2%}
-#hero .slide:nth-child(4n){--s0:1;--x0:0%;--s1:1.12;--x1:2%;--y1:-1.5%}
+#hero .slide{--s0:1.06;--x0:1.5%;--y0:0%;--s1:1;--x1:0%;--y1:0%}
+#hero .slide:nth-child(4n+2){--s0:1;--x0:0%;--s1:1.06;--x1:-1.5%}
+#hero .slide:nth-child(4n+3){--x0:0%;--y0:1.5%}
+#hero .slide:nth-child(4n){--s0:1;--x0:0%;--s1:1.06;--x1:1.5%;--y1:-1%}
 #hero .slide.live img.in{animation:drift 6s linear both}
 body.clean #hero .slide img{animation-play-state:paused}
 
@@ -560,5 +560,37 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 @media (min-width:800px) and (hover:hover){#hero .nav{bottom:200px}}   /* mouse: the click zones stop above the caption link */
 #hero .ilbl{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:600 10.5px/1 var(--font);letter-spacing:.02em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none}
 #hero .cap a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
-#hero .cap a::after{content:" →";font-weight:400;opacity:.75}
+#hero .cap a::after{content:"\00a0→";font-weight:400;opacity:.75}   /* no-break space: the arrow stays with the last word */
 #hero .cap a:hover,#hero .cap a:focus-visible{background-size:100% 1.5px}
+
+/* wide screens: the four seasons side by side (layout: PANELS in app/components/Slideshow.tsx).
+   The season on show is the slideshow itself, moved to its place; the others are .pn panels. */
+#hero .panels{display:none}
+#hero.pnl .panels{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+#hero.pnl .year{right:auto;transition:left .8s cubic-bezier(.4,0,.2,1)}
+#hero .pn{position:absolute;top:0;bottom:0;padding:0;border:0;border-left:2px solid #0b0b0b;background:var(--c,#222);color:#fff;text-align:left;
+  overflow:hidden;cursor:pointer;pointer-events:auto;font:inherit;transition:left .8s cubic-bezier(.4,0,.2,1),width .8s cubic-bezier(.4,0,.2,1)}
+#hero .pn picture,#hero .pn img{position:absolute;inset:0;width:100%;height:100%}
+#hero .pn img{object-fit:cover;opacity:0;filter:brightness(.7);transition:opacity .6s,filter .35s,transform .8s cubic-bezier(.2,.7,.2,1)}
+#hero .pn img.in{opacity:1}
+#hero .pn img:not([src]){visibility:hidden}
+#hero .pn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 22%,transparent 60%,rgba(0,0,0,.65));pointer-events:none}
+#hero .pn:hover img,#hero .pn:focus-visible img{filter:brightness(.95);transform:scale(1.04)}
+#hero .pn-l{position:absolute;z-index:1;left:24px;bottom:44px;font:15px/1 var(--dot);letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+#hero .pn-go{position:absolute;z-index:1;left:24px;right:16px;bottom:72px;font-weight:700;font-size:20px;letter-spacing:-.01em;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#hero .pn:hover .pn-go,#hero .pn:focus-visible .pn-go{opacity:1;transform:none}
+/* the season on show: no picture of its own (the slideshow shows through), only its name */
+#hero .pn.on{background:none;pointer-events:none;border-left-color:transparent}
+#hero .pn.on picture,#hero .pn.on .pn-go,#hero .pn.on::after{display:none}
+#hero .pn.on .pn-l{color:var(--stamp,#ff8a3d)}
+/* text and controls in this layout */
+#hero.pnl .cap{left:32px;right:32px;max-width:none;bottom:96px;font-size:clamp(26px,2.3vw,34px)}
+#hero.pnl .prev{left:var(--al);width:calc(var(--aw) / 3)}
+#hero.pnl .next{left:calc(var(--al) + var(--aw) / 3);right:auto;width:calc(var(--aw) * 2 / 3)}
+#hero.pnl .seasons{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* still there for keyboards and screen readers */
+#hero.pnl .tomap,#hero.pnl .hint{display:none}
+#hero.pnl .follow{top:30px;bottom:auto;left:50%;transform:translateX(-50%);z-index:3}
+#hero.pnl .follow:active{transform:translateX(-50%) scale(.97)}
+#hero.pnl .top{z-index:3}
+body.clean #hero .panels .pn-l,body.clean #hero .panels .pn-go{opacity:0}
+@media (prefers-reduced-motion:reduce){#hero .pn,#hero.pnl .year,#hero .pn img{transition:none}}

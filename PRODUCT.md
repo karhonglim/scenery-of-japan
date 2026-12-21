@@ -194,3 +194,8 @@ As the page scrolls, each collage photo pans slowly inside its frame and settles
 ## Collage loads sooner (21 Dec 2026)
 
 The collage photos used to wait until the whole page had finished loading, and the page was also fetching about 1.7 MB of Explore and trip-chapter photos from far below before anyone scrolled. Now the collage photos start as soon as the cover photo has arrived, and the Explore and chapter photos wait until their section is close. On a phone with a 4G-like connection, the collage photos appear about 0.03 s after you reach them (was about 1.7 s).
+
+## Sharper cover and season panels (21 Dec 2026)
+
+- **Phones:** the cover photo was a 1080 px copy stretched to fill a sharp phone screen (about 1.8 times), plus a 12% slow zoom, so it looked soft. Sharp phone screens now get the full-size copy and the zoom is 6%. Older, lower-density screens still get the smaller copy.
+- **Laptops:** instead of one photo with blurred sides, the cover shows the four seasons side by side. The season on show is the slideshow (40% of the width, with its caption); the other three show the first photo of their season, dimmed, and "See spring →" on hover. Clicking one goes to that season. The Follow button sits at the top in the middle. The slideshow still moves on by itself, and the panels slide along as the season changes.
