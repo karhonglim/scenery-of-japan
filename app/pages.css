@@ -213,3 +213,11 @@
 .plan-btn:hover{border-color:var(--ink)}
 .pres .parea{display:inline-block;margin-left:6px;font-weight:700;color:var(--ink);text-underline-offset:3px}
 ::view-transition-group(lbph){animation-duration:.4s}
+
+/* Explore motion (app/behaviour/explore.js): the place row glides, so it can't snap to cards */
+#explore .ex-rail.gliding{scroll-snap-type:none;scrollbar-width:none}
+#explore .ex-rail.gliding::-webkit-scrollbar{display:none}
+/* season cards drift with the page: the photo pans inside its frame */
+#explore .ex-seasons.drifting .pg-card{will-change:transform}
+#explore .ex-seasons.drifting .pg-card img{inset:-10% 0;height:120%;transform:translate3d(0,var(--pan,0),0);transition:none}
+#explore .ex-seasons.drifting .pg-card:hover img{transform:translate3d(0,var(--pan,0),0) scale(1.04)}

@@ -164,7 +164,7 @@ shows up on its place's page, its season's page and in the planner by itself.
 - **Morphs**: a tapped photo grows into full screen and shrinks back to its place when closed, on the home page
   and on these pages; a place or season card grows into the next page's cover. Browsers without View
   Transitions (and visitors who ask for less motion) get the plain open and close.
-- **Explore on the home page**: the row of place cards moves on by itself, one card every 3 seconds (`app/behaviour/explore.js`; `STEP` and `REST` at its top). It stops while touched or under the mouse and for 8 seconds after a visitor scrolls it, and stays still for visitors who ask for less motion.
+- **Explore on the home page** (`app/behaviour/explore.js`): the row of place cards glides along continuously (`PX_PER_S`) and loops back to Tokyo without a jump, using a hidden copy of the cards. It stops while touched or under the mouse and for 6 seconds after a visitor scrolls it. The season cards move with the page: their photos pan inside the frame and the cards rise and settle at slightly different speeds as they pass. Both are off for visitors who ask for less motion.
 - **Links**: `…/#place-Tokyo` on the home page runs the map search for Tokyo; the search result links to the
   place page when there is one.
 - GoatCounter counts `page-photo`, `plan`, `plan-moment`, `plan-trip`, `plan-route`, `plan-share` and
