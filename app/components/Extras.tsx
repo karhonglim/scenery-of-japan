@@ -12,6 +12,9 @@ export function Months() {
         {' '}
         <p className="msum" id="msum" aria-live="polite" />
         {' '}
+        {/* to the trip planner with the chosen month's dates (app/behaviour/extras.js) */}
+        <a className="mplan" id="mplan" href="plan/" hidden>Plan a trip</a>
+        {' '}
         <div className="mstrip" id="mstrip" />
       </div>
     </section>

@@ -44,17 +44,18 @@ ok('phone: slideshow paused while away',await (async()=>{const a=await cap(p);aw
 ok('phone: map has pins',await p.evaluate(()=>document.querySelectorAll('#map circle, #map .pin, #map g g').length)>0);
 ok('phone: photo shown has a place',!/Unplaced/.test(await p.evaluate(()=>document.getElementById('viewer')?.innerText||'')),await p.evaluate(()=>(document.getElementById('viewer')?.innerText||'').split('\n')[0]));
 await p.tap('.bar-links a[href="#chapters"]');await p.waitForTimeout(1500);ok('phone: Trip tab scrolls to chapters',Math.abs(await p.evaluate(()=>document.getElementById('chapters').getBoundingClientRect().top))<5);
-ok('phone: chapter names',(await p.evaluate(()=>[...document.querySelectorAll('#chlist h3')].map(h=>h.textContent).join('|')))==='Tokyo Station after dark|Fuji under the stars|Red-capped Jizo, Nikko|Tokyo Tower through the glass');
-await p.tap('#chmore');await p.waitForTimeout(600);ok('phone: show more chapters',await p.evaluate(()=>document.querySelectorAll('#chlist .ch').length)===8);
+ok('phone: chapter names',(await p.evaluate(()=>[...document.querySelectorAll('#chlist h3')].slice(0,4).map(h=>h.textContent).join('|')))==='Tokyo Station after dark|Fuji under the stars|Red-capped Jizo, Nikko|Tokyo Tower through the glass');
+{const c=await p.evaluate(()=>{const l=document.getElementById('chlist');return {n:l.querySelectorAll('.ch').length,side:l.scrollWidth>l.clientWidth+50,pos:document.getElementById('chpos').textContent}});ok('phone: chapters swipe sideways',c.n>=8&&c.side&&/^1 \/ \d+/.test(c.pos),JSON.stringify(c))}
 // lightbox
 await p.tap('#chlist .chlead');await p.waitForTimeout(1200);ok('phone: photo opens full screen',await p.evaluate(()=>document.getElementById('lb').open));
 ok('phone: full-screen image loaded',await p.evaluate(()=>document.getElementById('lbimg').naturalWidth>0));
 await p.evaluate(()=>{const t=document.getElementById('lbs'),r=t.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/3,o={pointerId:1,pointerType:'touch',bubbles:true,clientX:x,clientY:y};t.dispatchEvent(new PointerEvent('pointerdown',o));t.dispatchEvent(new PointerEvent('pointerup',{...o,clientY:y+150}));t.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 await p.waitForTimeout(400);ok('phone: swipe down closes',!(await p.evaluate(()=>document.getElementById('lb').open)));
 await p.tap('.bar-links a[href="#explore"]');await p.waitForTimeout(1500);ok('phone: Explore tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Explore');
-const n0=await p.evaluate(()=>document.querySelectorAll('#grid > *, .grid > *').length);
+const gc=()=>p.evaluate(()=>parseInt(document.getElementById('gcount').textContent.replace(/,/g,'')));   // the grid shows a first few, so count what it lists
+const n0=await gc();
 await p.evaluate(()=>[...document.querySelectorAll('button')].find(b=>/^Sakura pink/.test(b.textContent))?.click());await p.waitForTimeout(800);
-const n1=await p.evaluate(()=>document.querySelectorAll('#grid > *, .grid > *').length);ok('phone: mood filter narrows grid',n1>0&&n1<n0,n0+' -> '+n1);
+const n1=await gc();ok('phone: mood filter narrows grid',n1>0&&n1<n0,n0+' -> '+n1);
 await p.evaluate(()=>scrollTo(0,1e7));await p.waitForTimeout(800);
 const fb=await p.evaluate(()=>{const f=document.querySelector('.ffollow').getBoundingClientRect(),b=document.getElementById('bar').getBoundingClientRect();return f.bottom<=b.top});ok('phone: footer Follow not hidden behind tab bar',fb);
 // images

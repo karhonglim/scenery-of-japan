@@ -46,6 +46,7 @@ To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behav
    - `alt`, what's in the photo, for screen readers
    - `caption`
    - optionally `position`, which part of the photo stays in view on narrow screens (e.g. `"30% 50%"`)
+   - optionally `place`, the place page the caption links to (a slug from `app/data/areas.ts`, e.g. `"tokyo"`); without it the caption links to the season's page
 3. Run `python3 tools/avif.py` to make the smaller AVIF copies (needs Pillow and NumPy). If you skip it,
    the slideshow falls back to the JPEG for that photo, so nothing breaks; it just loads a little slower.
 4. Seasons with no photos are hidden automatically.
@@ -121,7 +122,7 @@ The photo on screen slowly zooms and pans (`@keyframes drift` in `app/site.css`;
 
 ## Seasons collage, page colour, next-season card, contour lines (`app/behaviour/seasons.js`)
 
-- **Collage** (`#collage`, right under the cover): the photos are plain `<figure className="cl-ph">` in `app/components/Seasons.tsx`. Each has `data-id` (a photo id from `gallery/photos.json`, so a tap opens it full screen), `data-speed` (how fast it drifts while scrolling: negative moves ahead of the page, positive lags behind), and its place in `style`: `--x`/`--y`/`--w` for wide screens, `--px`/`--py`/`--pw` for phones (positions are % of the stage; `--w` is vw, `--pw` is %). Phones show the 400 px thumbnail, wider screens the 800 px copy. To swap a photo, change its id in `data-id` and the three file names, and the caption.
+- **Collage** (`#collage`, right under the cover): the photos are plain `<figure className="cl-ph">` in `app/components/Seasons.tsx`. Each has `data-id` (a photo id from `gallery/photos.json`, so a tap opens it full screen), `data-speed` (how fast it drifts while scrolling: negative moves ahead of the page, positive lags behind), and its place in `style`: `--x`/`--y`/`--w` for wide screens, `--px`/`--py`/`--pw` for phones (positions are % of the stage; `--w` is vw, `--pw` is %). Phones show the 400 px thumbnail, wider screens the 800 px copy. To swap a photo, change its id in `data-id` and the three file names, and the caption. On phones the line comes first and the photos sit under it in two columns, so the phone positions (`--px`/`--py`/`--pw`) are no longer used.
 - **Page colour**: `seasons.js` sets `body[data-tone]` to the section in the middle of the screen; the colours are in `app/site.css` (each section photo's average, light and dark). Each section's photo is drawn on its `::before` and fades out at the top and bottom (`--fade`).
 - **Next in Japan card** (`#nextcard`): uses the countdown worked out in `year.js` (`window.nextMoment`); the thumbnails per moment are in `PHOTO` in `seasons.js`.
 - **Contour lines**: `bg/contours.svg`, made by `python3 tools/contours.py` (`--seed N` for a different landscape). It is a mask on `body::before`, so its colour follows the text colour in light and dark.

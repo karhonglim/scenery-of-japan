@@ -100,6 +100,8 @@ document.querySelectorAll('.wall').forEach(a => a.addEventListener('click', () =
 
 /* Asking for a different wallpaper: the site has no server, so the request goes to an
    Instagram chat. The message is copied first; Instagram can't take it pre-filled. */
+// wide screens have room beside the phones, so the request box is open there from the start
+if ($('wreqd') && matchMedia('(min-width:1180px)').matches) $('wreqd').open = true;
 const wreq = $('wreq');
 if (wreq) wreq.addEventListener('submit', e => {
   e.preventDefault();
@@ -304,6 +306,14 @@ function setup() {
     const said = places.length > 1 ? places.slice(0, -1).join(', ') + ' and ' + places[places.length - 1] : places[0];
     $('msum').textContent = `${nf(list.length)} photo${list.length === 1 ? '' : 's'} from ${MONTHS[m]}.` +
       (places.length ? ` Places include ${said}.` : '');
+    // the next time this month comes round: this year's if it isn't over, otherwise next year's
+    const now = new Date(), y = now.getFullYear() + (m < now.getMonth() ? 1 : 0);
+    const pad = n => String(n).padStart(2, '0'), first = m === now.getMonth() && y === now.getFullYear() ? now.getDate() : 1;
+    const plan = $('mplan');
+    if (plan) {
+      plan.href = `plan/?from=${y}-${pad(m + 1)}-${pad(first)}&to=${y}-${pad(m + 1)}-${pad(new Date(y, m + 1, 0).getDate())}`;
+      plan.textContent = `Plan a trip in ${MONTHS[m]} →`; plan.hidden = !list.length;
+    }
     const strip = $('mstrip');
     strip.innerHTML = list.map(p => {
       const ar = Math.min(Math.max(p.ar || 1.5, 0.6), 1.8);

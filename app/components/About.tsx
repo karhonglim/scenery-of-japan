@@ -1,9 +1,13 @@
 // About Kar Hong, and the footer.
 import { Instagram } from './Instagram';
-import { areas } from '../data/photos';
+import { areas, photos } from '../data/photos';
 import { SEASONS } from '../data/moments';
 
 export function About() {
+  // worked out from the photos at build time, so it stays right as photos are added
+  const all = photos();
+  const places = new Set(all.filter(p => p.placed).map(p => p.label)).size;
+  const y0 = Math.min(...all.map(p => p.year)), y1 = Math.max(...all.map(p => p.year));
   return (
     <section className="band about" id="about" aria-labelledby="abh" hidden>
       <div className="wrap about-in">
@@ -16,7 +20,9 @@ export function About() {
             I photograph Japan through its seasons, from the first sakura to the deepest snow, mostly on a Fujifilm X-T5.
           </p>
           {' '}
-          <p>New photos go up on Instagram first.</p>
+          <p className="ab-stats">{all.length} photos · {places} places · {y0 === y1 ? y0 : `${y0}–${y1}`}</p>
+          {' '}
+          <p>New photos go up on Instagram first. Join 4,700+ people following.</p>
           {' '}
           <a className="ffollow" data-where="about" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
         </div>

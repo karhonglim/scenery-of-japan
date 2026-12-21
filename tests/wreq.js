@@ -10,7 +10,9 @@ const U = process.argv[2] || 'http://localhost:8811/';
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(() => { window.__ev = []; window.goatcounter = { count: o => window.__ev.push(o.path) }; });
     await p.goto(U, { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
-    await p.evaluate(() => { window.track = x => window.__ev.push(x); document.getElementById('wreq').scrollIntoView({ block: 'center', behavior: 'instant' }); });
+    await p.evaluate(() => { window.track = x => window.__ev.push(x); const d = document.getElementById('wreqd'); d.scrollIntoView({ block: 'center', behavior: 'instant' }); window.__folded = !d.open; });
+    const folded = await p.evaluate(() => window.__folded); console.log(n, 'request box folded at first:', folded);
+    if (folded) await p.click('#wreqd summary');
     await p.waitForTimeout(500);
     await p.screenshot({ path: S + 'wreq-' + n + '.png' });
     if (n === 'ph') {

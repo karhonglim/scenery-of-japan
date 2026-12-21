@@ -227,6 +227,7 @@ body.clean #hero .story,body.at-end #hero .story{opacity:0;pointer-events:none}
 .mpick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .mpick button:disabled{opacity:.35;cursor:default}
 .msum{margin:16px 0 14px;color:var(--ink);font-size:16px;min-height:1.5em}
+.mplan{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 12px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}.mplan[hidden]{display:none}
 .mstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
 .mstrip::-webkit-scrollbar{display:none}
 .mstrip button{flex:0 0 auto;height:clamp(200px,36vh,420px);min-height:0;padding:0;border:0;border-radius:4px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in}
@@ -248,9 +249,15 @@ body.clean #hero .story,body.at-end #hero .story{opacity:0;pointer-events:none}
 /* wide screens: the request box sits beside the four phones */
 @media (min-width:1180px){.walls .wrap{display:grid;grid-template-columns:minmax(0,900px) minmax(300px,1fr);column-gap:clamp(32px,4vw,64px)}
   .walls .wrap>*{grid-column:1}
-  .walls .wrap>.wreq{grid-column:2;grid-row:3;align-self:center;margin-top:24px;max-width:420px}}
+  .walls .wrap>.wreqd{grid-column:2;grid-row:3;align-self:center;margin-top:24px;max-width:420px}
+  .walls .wreqd>summary{display:none}.wreqd .wreq{margin-top:0}}
 /* request a different wallpaper: goes to an Instagram chat (no server needed) */
-.wreq{max-width:560px;margin-top:28px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--sheet) 88%,transparent)}
+.wreqd{margin-top:22px}
+.wreqd>summary{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid var(--line);border-radius:999px;font-weight:700;cursor:pointer;list-style:none;background:color-mix(in srgb,var(--sheet) 88%,transparent)}
+.wreqd>summary::-webkit-details-marker{display:none}
+.wreqd>summary::after{content:"+";font-weight:400;font-size:20px;line-height:1}
+.wreqd[open]>summary::after{content:"\2212"}
+.wreq{max-width:560px;margin-top:14px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--sheet) 88%,transparent)}
 .wreq label{display:block;font-weight:700;font-size:17px}
 .wreq-sub{margin:4px 0 0;color:var(--mute);font-size:14px}
 .wreq textarea{display:block;width:100%;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;resize:vertical;min-height:56px}
@@ -283,6 +290,7 @@ body.clean #hero .story,body.at-end #hero .story{opacity:0;pointer-events:none}
 .about p{margin:0 0 10px;font-size:17px;line-height:1.6;max-width:46ch}
 .about .ffollow{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:12px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 .about .ffollow:hover{opacity:.88}
+.about .ab-stats{font:14px var(--dot);letter-spacing:.08em;color:var(--stamp);margin-bottom:14px}
 @media (max-width:640px){.about-in{flex-direction:column;align-items:flex-start}}
 /* Latest on Instagram (only there when the build fetched the posts) */
 .ig{margin-top:clamp(32px,5vw,56px)}
@@ -447,11 +455,12 @@ body:not(.past-hero) .trippill{opacity:0;transform:translateY(12px);pointer-even
 .cl-ph figcaption{margin-top:8px;font:12px/1.3 var(--dot);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 .cl-ph figcaption time{color:var(--stamp);margin-left:6px}
 @media (max-width:640px){
-  .cl-stage{height:320vw;max-height:none}
-  .cl-say{width:calc(100% - 8px)}
+  /* phones: the statement comes first, then the photos in two loose columns, so nothing overlaps */
+  .cl-stage{height:auto;max-height:none;columns:2;column-gap:12px}
+  .cl-say{position:static;transform:none;width:auto;column-span:all;margin:0 4px 28px}
   .cl-say h2{font-size:clamp(28px,8.4vw,38px)}
   .cl-by{font-size:15px}
-  .cl-ph{left:var(--px);top:var(--py);width:var(--pw)}
+  .cl-ph{position:relative;left:auto;top:auto;width:auto;break-inside:avoid;margin-bottom:20px}
   .cl-ph figcaption{font-size:11.5px;margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){.cl-ph{will-change:auto}.cl-ph button{transition:none}}
@@ -519,3 +528,32 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 .endnav a{color:var(--ink);text-decoration:none;padding-block:6px}
 .endnav a:hover{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.endnav{grid-template-columns:1fr 1fr}.endnav div:first-child{grid-column:1/-1}}
+
+/* phones: the trip is a sideways row of chapters, one screen each, photo first (swipe for the next) */
+@media (max-width:640px){
+  body.pub #chlist{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;margin-inline:calc(-1 * max(5vw,16px));padding:4px max(5vw,16px) 8px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none}
+  body.pub #chlist::-webkit-scrollbar{display:none}
+  body.pub #chlist .ch{display:flex;flex-direction:column;align-items:stretch;gap:12px;scroll-snap-align:start;scroll-snap-stop:always}
+  body.pub #chlist .ch>div:last-child{order:-1}
+  body.pub #chapters .chlead{width:100%;max-width:none;max-height:min(46vh,340px)}
+  body.pub #chapters .chr{--rh:58px}
+  body.pub #chapters .chr button:nth-child(n+5){display:none}
+  body.pub #chlist .cht h3{font-size:26px;margin:8px 0 4px}
+  body.pub #chlist .chs{font-size:13px}
+  body.pub #chlist .spot{margin-top:10px;padding:10px 12px;font-size:14px}
+  body.pub #chlist .spot .tip{font-size:15px;margin-top:6px}
+  body.pub #chlist .chall{margin-top:8px}
+  body.pub #chmore{display:none}
+  .chpos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font:13px var(--dot);color:var(--mute);letter-spacing:.06em}
+  .chpos i{flex:1;height:2px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+  .chpos i b{position:absolute;inset:0 auto 0 0;background:var(--stamp);border-radius:2px;transition:width .25s}
+}
+@media (min-width:641px){.chpos{display:none}}
+
+/* cover: a word under each round button, and the caption links to the photo's place */
+@media (min-width:800px) and (hover:hover){#hero .nav{bottom:200px}}   /* mouse: the click zones stop above the caption link */
+#hero .ilbl{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:600 10.5px/1 var(--font);letter-spacing:.02em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none}
+#hero .cap a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
+#hero .cap a::after{content:" →";font-weight:400;opacity:.75}
+#hero .cap a:hover,#hero .cap a:focus-visible{background-size:100% 1.5px}

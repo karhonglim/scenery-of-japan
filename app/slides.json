@@ -4,7 +4,8 @@
   "file": "1-skytree-sakura",
   "color": "#6e565a",
   "alt": "Tokyo Skytree framed by pink cherry blossom",
-  "caption": "Skytree in early sakura"
+  "caption": "Skytree in early sakura",
+  "place": "tokyo"
  },
  {
   "season": "spring",
@@ -26,14 +27,16 @@
   "color": "#676a69",
   "alt": "A red train on the coast with the snowy Tateyama range across the bay",
   "caption": "Tateyama across Toyama Bay",
-  "position": "62% center"
+  "position": "62% center",
+  "place": "toyama"
  },
  {
   "season": "summer",
   "file": "1-doctor-yellow-rain",
   "color": "#5e5c5a",
   "alt": "The yellow Doctor Yellow shinkansen crossing a viaduct in the rain",
-  "caption": "Doctor Yellow in the rain, Tokyo"
+  "caption": "Doctor Yellow in the rain, Tokyo",
+  "place": "tokyo"
  },
  {
   "season": "summer",
@@ -54,7 +57,8 @@
   "file": "1-moon-tokyo-tower",
   "color": "#1b242a",
   "alt": "A full moon resting on the tip of Tokyo Tower at night",
-  "caption": "Moon over Tokyo Tower"
+  "caption": "Moon over Tokyo Tower",
+  "place": "tokyo"
  },
  {
   "season": "winter",
@@ -62,21 +66,24 @@
   "color": "#7b573b",
   "alt": "The Enoden train at golden dusk with Mount Fuji behind",
   "caption": "Enoden at dusk, Kamakura",
-  "position": "68% center"
+  "position": "68% center",
+  "place": "kamakura"
  },
  {
   "season": "winter",
   "file": "2-neon-corner-dusk",
   "color": "#5a4d51",
   "alt": "A lit izakaya on a Tokyo street corner under a violet winter sky",
-  "caption": "Winter dusk on a Tokyo corner"
+  "caption": "Winter dusk on a Tokyo corner",
+  "place": "tokyo"
  },
  {
   "season": "winter",
   "file": "3-tokyo-tower-through-glass",
   "color": "#252121",
   "alt": "Tokyo Tower glowing orange over the night city, with a reflection on the window glass",
-  "caption": "Tokyo Tower through the glass"
+  "caption": "Tokyo Tower through the glass",
+  "place": "tokyo"
  },
  {
   "season": "winter",
@@ -90,6 +97,7 @@
   "file": "5-hill-of-the-buddha",
   "color": "#474648",
   "alt": "A snow-covered stone Buddha inside a concrete dome open to the sky",
-  "caption": "Hill of the Buddha, Sapporo"
+  "caption": "Hill of the Buddha, Sapporo",
+  "place": "hokkaido"
  }
 ]

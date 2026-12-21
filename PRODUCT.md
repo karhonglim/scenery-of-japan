@@ -173,3 +173,16 @@ Things the move to Next.js made possible:
 - **Explore** on the home page, under Japan by month: place and season cards and the date form.
 - **Morphs**: a tapped photo grows into full screen and shrinks back into its spot; a place card grows into its page's cover.
 - **Latest on Instagram**: the 8 newest posts under "I'm Kar Hong.", refreshed every night. Off until the Instagram token is added (README, "Latest on Instagram").
+
+## Section by section (21 Dec 2026)
+
+Each section of the home page looked at on its own, then improved:
+- **Cover:** the three round buttons now say what they do (Story, Share, Pause), and the caption links to that photo's place page (or its season's page).
+- **Collage:** on phones the line comes first and the photos follow in two columns, so no caption is hidden under another photo.
+- **Map:** the photo details show only the place, the date and one settings line; mood, camera, lens and position fold under "More details".
+- **The trip:** on phones each chapter is a card with its photo first, swiped sideways, with a "1 / 9" bar and a small nudge the first time it shows. The section went from about 2,900 px tall to under 1,000.
+- **Japan by month:** a "Plan a trip in December →" link under the summary opens the planner with that month's dates.
+- **Explore:** long place names (Kamakura and the Shonan coast) use smaller type so they fit in two lines.
+- **Colour and mood:** shows 9 photos on phones and 18 on laptops, then "See all 141 photos".
+- **Wallpapers:** the "Want a different photo?" box is folded behind a button on phones and tablets (open beside the phones on wide screens).
+- **About:** a line of numbers worked out from the photos ("141 photos · 73 places · 2024–2026") and "Join 4,700+ people following". The follower number is typed in `app/components/About.tsx`; update it now and then.

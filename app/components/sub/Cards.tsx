@@ -16,7 +16,7 @@ export function PlaceCard({ a }: { a: A }) {
   return (
     <a className="pg-card" href={`${B}/places/${a.slug}/`} style={{ '--c': h.sw } as React.CSSProperties}>
       <Pic p={h} size="card" alt="" vt={placeVt(a.slug)} />
-      <span><b>{a.name}</b><small>{a.photos.length} photos</small></span>
+      <span><b className={a.name.length > 16 ? 'long' : undefined}>{a.name}</b><small>{a.photos.length} photos</small></span>
     </a>
   );
 }

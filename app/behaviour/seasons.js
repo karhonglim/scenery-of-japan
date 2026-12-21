@@ -32,7 +32,7 @@ if (col) {
       raf = 0;
       const r = col.getBoundingClientRect();
       const d = innerHeight / 2 - (r.top + r.height / 2);   // 0 when the section is centred
-      const k = innerWidth <= 640 ? .3 : 1;   // phones: photos sit closer together, so they drift less
+      const k = innerWidth <= 640 ? .12 : 1;   // phones: photos sit in columns close together, so they drift only a little
       for (const f of figs) f.style.transform = `translate3d(0,${(d * f.dataset.speed * k).toFixed(1)}px,0)`;
     };
     const ask = () => { if (on && !raf) raf = requestAnimationFrame(drift); };

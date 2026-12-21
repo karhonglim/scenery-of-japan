@@ -377,7 +377,12 @@ function showViewer(){
     p.cam&&['Camera',p.cam],p.lens&&['Lens',p.lens],set&&['Settings',set],
     p.lat!=null&&!p.approx&&['Position',p.lat.toFixed(4)+'°N, '+p.lon.toFixed(4)+'°E'],
     !p.sample&&p.name&&['File',p.name]].filter(Boolean);
-  $('vmeta').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[2]?r[1]:esc(r[1])}</dd>`).join('');
+  const dl=rs=>rs.map(r=>`<dt>${r[0]}</dt><dd>${r[2]?r[1]:esc(r[1])}</dd>`).join('');
+  /* published: visitors see where, when and one settings line; the rest folds under More details */
+  if(pub){const short=[['Place',label(p)+(p.approx?' (near the landmark)':'')],rows.find(r=>r[0]==='Taken'),set&&['Settings',set]].filter(Boolean);
+    const rest=rows.filter(r=>!['Place','Taken','Settings','File'].includes(r[0]));
+    $('vmeta').innerHTML=dl(short);$('vmeta2').innerHTML=dl(rest);$('vextra').hidden=!rest.length}
+  else{$('vmeta').innerHTML=dl(rows);$('vextra').hidden=true}
   $('prev').disabled=i<=0;$('next').disabled=i>=list.length-1;
   $('place').textContent=p.lat!=null?'Change place':'Set place';$('fav').hidden=!!p.sample;$('fav').setAttribute('aria-pressed',String(!!p.fav));$('fav').textContent=p.fav?'★ Favourite':'☆ Favourite';$('del').hidden=!!p.sample;coverUI();capUI(p,'vcapt','vcap');
   if(lb.open)drawLb();
@@ -545,10 +550,10 @@ function drawGrid(){
   $('gcount').textContent=`${nf(gl.length)} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':' · '+(mood==='fav'?'Favourites':MOOD[mood].n))+(pq?' · '+pqRaw:'');
   $('grid').innerHTML=gl.length?gl.slice(0,shown).map(tileHtml).join(''):`<p class="empty">No photos ${pq?'from '+esc(pqRaw)+(mood==='all'?'':' in this mood'):'in this mood'}.</p>`;moreBtn();shownOk();watchGrid();
 }
-function more(){if(shown>=gl.length)return;$('grid').insertAdjacentHTML('beforeend',gl.slice(shown,shown+PAGE).map(tileHtml).join(''));shown=Math.min(shown+PAGE,gl.length);moreBtn();shownOk();watchGrid()}
+function more(){if(shown>=gl.length)return;const n=pub?gl.length:PAGE;$('grid').insertAdjacentHTML('beforeend',gl.slice(shown,shown+n).map(tileHtml).join(''));shown=Math.min(shown+n,gl.length);moreBtn();shownOk();watchGrid()}
 const gridIO=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const im=e.target;gridIO.unobserve(im);if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src}},{rootMargin:'250px 0px'});
 function watchGrid(){for(const im of $('grid').querySelectorAll('img[data-src]:not([src])'))gridIO.observe(im)}
-function moreBtn(){const left=gl.length-shown;$('more').hidden=left<=0;$('more').textContent=`Show ${nf(Math.min(PAGE,left))} more · ${nf(left)} left`}
+function moreBtn(){const left=gl.length-shown;$('more').hidden=left<=0;$('more').textContent=pub?`See all ${nf(gl.length)} photos`:`Show ${nf(Math.min(PAGE,left))} more · ${nf(left)} left`}
 $('more').onclick=more;
 /* the published page has more below the grid, so it grows only when asked (Show more) */
 const ioMore=new IntersectionObserver(es=>{if(!pub&&es.some(e=>e.isIntersecting))more()},{rootMargin:'600px'});ioMore.observe($('more'));
@@ -825,7 +830,7 @@ async function upgrade(p){
     if(typeof pub.cover==='string')coverId=pub.cover;
     {const placed=photos.filter(p=>p.lat!=null).sort((a,b)=>(a.time??9e15)-(b.time??9e15)),fuji=placed.filter(p=>/fujifilm/i.test(p.cam||''));const c=fuji.find(p=>p.id===coverId)||fuji[0]||placed.find(p=>p.id===coverId)||placed[0];if(c)sel=c.id}
     notes=pub.notes&&typeof pub.notes==='object'?pub.notes:{};
-    $('atlas').after($('chapters'));CHPAGE=4;PAGE=matchMedia('(max-width:860px)').matches?24:48;
+    $('atlas').after($('chapters'));CHPAGE=matchMedia('(max-width:640px)').matches?99:4;PAGE=matchMedia('(max-width:860px)').matches?9:18;
     try{const r=await fetch('chapters.json',{cache:'no-cache'});if(r.ok)chNames=await r.json()}catch(e){}
     try{const r=await fetch('places.json',{cache:'no-cache'});if(r.ok){const pl=await r.json(),chk=new Set(pl._check||[]),pins=pl._pins||{};
       for(const p of photos)if(!p.where&&typeof pl[p.id]==='string'){p.where=pl[p.id];p._pl=null;

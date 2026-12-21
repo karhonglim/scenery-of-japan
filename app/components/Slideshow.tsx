@@ -6,7 +6,7 @@
 import type React from 'react';
 import slidesData from '../slides.json';
 
-type Slide = { season: string; file: string; color: string; alt: string; caption: string; position?: string };
+type Slide = { season: string; file: string; color: string; alt: string; caption: string; position?: string; place?: string };
 const slides = slidesData as Slide[];
 
 // Shows the opening photo as soon as the page arrives, without waiting for the page's scripts
@@ -44,7 +44,8 @@ export function Slideshow() {
               <source media="(max-width: 799px)" data-srcset={`photos/${s.season}/${s.file}-1080.jpg`} />
               <img style={s.position ? { objectPosition: s.position } : undefined} data-src={`photos/${s.season}/${s.file}.jpg`} alt={s.alt} decoding="async" />
             </picture>
-            <p className="cap">{s.caption}</p>
+            {/* the caption opens the photo's place page, or its season's page when it has no place page */}
+            <p className="cap"><a href={s.place ? `places/${s.place}/` : `seasons/${s.season}/`}>{s.caption}</a></p>
           </section>
         ))}
         <section className="slide end" data-bg="og.jpg" aria-label="End">
@@ -76,13 +77,14 @@ export function Slideshow() {
       {' '}
       <p className="hint" aria-hidden="true">Tap to skip, double-tap to like</p>
       {' '}
-      <button className="play" type="button" aria-label="Pause slideshow" />
+      <button className="play" type="button" aria-label="Pause slideshow"><span className="ilbl" aria-hidden="true">Pause</span></button>
       {' '}
       <button className="story" type="button" aria-label="Make an Instagram Story image of this photo">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="5.5" y="2.5" width="13" height="19" rx="3" />
           <path d="M12 8.5v7M8.5 12h7" />
         </svg>
+        <span className="ilbl" aria-hidden="true">Story</span>
       </button>
       {' '}
       <button className="share" type="button" aria-label="Share this photo">
@@ -90,6 +92,7 @@ export function Slideshow() {
           <path d="M12 15V3.5M7.5 8 12 3.5 16.5 8" />
           <path d="M6 11.5H5v9h14v-9h-1" />
         </svg>
+        <span className="ilbl" aria-hidden="true">Share</span>
       </button>
       {' '}
       <p className="sr-only" aria-live="polite" id="live" />

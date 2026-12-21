@@ -228,6 +228,7 @@ function setPaused(p) {
   paused = p;
   playBtn.classList.toggle('paused', p);
   playBtn.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+  const l = playBtn.querySelector('.ilbl'); if (l) l.textContent = p ? 'Play' : 'Pause';
 }
 setPaused(paused);
 playBtn.addEventListener('click', e => { e.stopPropagation(); setPaused(!paused); });

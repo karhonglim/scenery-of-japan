@@ -150,6 +150,7 @@ header .btn input{position:absolute;opacity:0;width:1px;height:1px}
 .vh h3{margin:0;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
 .vh span{color:var(--mute);font-size:14px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0;font-size:15px}
+.vextra{margin-top:10px;font-size:15px}.vextra summary{cursor:pointer;color:var(--mute);min-height:40px;display:flex;align-items:center}.vextra summary::-webkit-details-marker{display:none}.vextra summary::before{content:"+";display:inline-block;width:1.2em}.vextra[open] summary::before{content:"\2212"}.vextra dl{margin-top:4px}
 dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
 .pal{display:flex;height:14px;border-radius:2px;overflow:hidden}
 .pal i{flex:1}

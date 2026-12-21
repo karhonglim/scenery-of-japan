@@ -165,6 +165,12 @@ export function Atlas() {
           {' '}
           <dl id="vmeta" />
           {' '}
+          {/* published page: the less-used details (mood, camera, lens, position), folded */}
+          <details id="vextra" className="vextra" hidden>
+            <summary>More details</summary>
+            <dl id="vmeta2" />
+          </details>
+          {' '}
           <div className="vb">
             <button id="prev" type="button">Earlier</button>
             {' '}
@@ -260,6 +266,8 @@ export function Chapters() {
         <p className="lead" id="chl" />
         {' '}
         <div id="chlist" />
+        {/* phones: where you are in the sideways row of chapters (app/behaviour/chapters.js) */}
+        <div className="chpos" id="chpos" aria-hidden="true" />
         {' '}
         <button id="chmore" type="button" hidden>Show more chapters</button>
       </div>

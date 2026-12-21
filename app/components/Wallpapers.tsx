@@ -41,10 +41,11 @@ export function Wallpapers() {
         {' '}
         <p className="wnote">For personal use, please.</p>
         {' '}
+        {/* the request box stays folded until asked for */}
+        <details className="wreqd" id="wreqd">
+          <summary>Want a different photo?</summary>
         <form className="wreq" id="wreq" noValidate>
-          <label htmlFor="wreqt">Want a different photo?</label>
-          {' '}
-          <p className="wreq-sub">Tell me which one and I’ll make it into a wallpaper.</p>
+          <label htmlFor="wreqt">Tell me which one and I’ll make it into a wallpaper.</label>
           {' '}
           <textarea id="wreqt" rows={2} maxLength={300} placeholder="For example: Fuji under the stars" />
           {' '}
@@ -52,6 +53,7 @@ export function Wallpapers() {
           {' '}
           <p className="wreq-sub wreq-how">Opens a chat with @lim.karhong. Your message is copied, so just paste it.</p>
         </form>
+        </details>
       </div>
     </section>
   );
