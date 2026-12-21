@@ -266,7 +266,7 @@ firstImg.complete && firstImg.naturalWidth ? hintOnce() : firstImg.addEventListe
 
 // Phone tab bar: mark the section being read.
 (() => {
-  const links = [...document.querySelectorAll('.bar-links a')];
+  const links = [...document.querySelectorAll('.bar-links a[href^="#"]')];
   const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const seen = new Map();
   const io = new IntersectionObserver(es => {

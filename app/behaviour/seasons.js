@@ -85,7 +85,7 @@ else addEventListener('load', () => document.body.classList.add('ready'), { once
     // shown past the cover while the collage or the end of the page fills the middle of the screen,
     // so it never sits over the map, the photo grids or the month strip
     let closed = false;
-    const months = $('months'), ZONES = ['collage', 'about', 'foot'];
+    const months = $('months'), ZONES = ['collage', 'about'];   // not over the footer's links
     const update = () => {
       const want = document.body.classList.contains('past-hero') && ZONES.includes(document.body.dataset.tone) && !below.size && !closed;
       if (want && card.hidden) {
@@ -100,7 +100,10 @@ else addEventListener('load', () => document.body.classList.add('ready'), { once
     const below = new Set();
     const bio = new IntersectionObserver(es => { for (const e of es) below[e.isIntersecting ? 'add' : 'delete'](e.target); update(); },
       { rootMargin: '-75% 0px 0px 0px' });
-    ['atlas', 'chapters', 'months', 'mood', 'wallpapers', 'edits'].map($).filter(Boolean).forEach(el => bio.observe(el));
+    [...['atlas', 'chapters', 'months', 'explore', 'mood', 'wallpapers', 'edits'].map($), document.querySelector('.endnav')]
+      .filter(Boolean).forEach(el => bio.observe(el));
+    // on phones the card is as wide as the collage's headline, so it also waits for that to pass
+    if (matchMedia('(max-width:640px)').matches) { const say = document.querySelector('.cl-say'); if (say) bio.observe(say); }
     $('ncgo').addEventListener('click', () => {
       track('nextcard-open');
       if (!months || months.hidden) return;

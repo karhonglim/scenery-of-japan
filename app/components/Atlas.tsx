@@ -31,17 +31,21 @@ export function SiteBar() {
           </svg>
           <span>Months</span>
         </a>
-        <a href="#mood">
+        <a href="#explore">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="8.5" />
-            <circle cx="12" cy="7.5" r="1.4" />
-            <circle cx="8" cy="13.5" r="1.4" />
-            <circle cx="16" cy="13.5" r="1.4" />
+            <path d="M15.5 8.5l-2 5-5 2 2-5z" />
           </svg>
+          <span>Explore</span>
+        </a>
+        <a className="wide" href="#mood">
           <span>Colour</span>
         </a>
         <a className="wide" href="#wallpapers">
           <span>Wallpapers</span>
+        </a>
+        <a className="wide" href="plan/">
+          <span>Plan a trip</span>
         </a>
         <a className="wide" href="#about">
           <span>About</span>

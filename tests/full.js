@@ -51,7 +51,7 @@ await p.tap('#chlist .chlead');await p.waitForTimeout(1200);ok('phone: photo ope
 ok('phone: full-screen image loaded',await p.evaluate(()=>document.getElementById('lbimg').naturalWidth>0));
 await p.evaluate(()=>{const t=document.getElementById('lbs'),r=t.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/3,o={pointerId:1,pointerType:'touch',bubbles:true,clientX:x,clientY:y};t.dispatchEvent(new PointerEvent('pointerdown',o));t.dispatchEvent(new PointerEvent('pointerup',{...o,clientY:y+150}));t.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 await p.waitForTimeout(400);ok('phone: swipe down closes',!(await p.evaluate(()=>document.getElementById('lb').open)));
-await p.tap('.bar-links a[href="#mood"]');await p.waitForTimeout(1500);ok('phone: Colour tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Colour');
+await p.tap('.bar-links a[href="#explore"]');await p.waitForTimeout(1500);ok('phone: Explore tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Explore');
 const n0=await p.evaluate(()=>document.querySelectorAll('#grid > *, .grid > *').length);
 await p.evaluate(()=>[...document.querySelectorAll('button')].find(b=>/^Sakura pink/.test(b.textContent))?.click());await p.waitForTimeout(800);
 const n1=await p.evaluate(()=>document.querySelectorAll('#grid > *, .grid > *').length);ok('phone: mood filter narrows grid',n1>0&&n1<n0,n0+' -> '+n1);
