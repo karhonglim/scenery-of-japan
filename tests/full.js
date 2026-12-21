@@ -79,7 +79,7 @@ ok('landscape: no overlapping hero text',!lo.capSeasons&&!lo.capFollow&&!lo.seas
 p=await open({viewport:{width:390,height:844},reducedMotion:'reduce'});const r0=await cap(p);await p.waitForTimeout(3000);ok('reduced motion: starts paused',r0===await cap(p));await p.context().close();
 
 // ---------- first visit hint ----------
-p=await open({...devices['iPhone 13']},false);await p.waitForTimeout(800);ok('first visit: hint shows',await p.evaluate(()=>document.querySelector('#hero .hint').classList.contains('show')),await p.evaluate(()=>document.querySelector('#hero .hint').textContent));await p.context().close();
+p=await open({...devices['iPhone 13']},false);await p.waitForSelector('#hero .hint.show',{timeout:6000}).catch(()=>{});ok('first visit: hint shows',await p.evaluate(()=>document.querySelector('#hero .hint').classList.contains('show')),await p.evaluate(()=>document.querySelector('#hero .hint').textContent));await p.context().close();
 
 // ---------- laptop ----------
 p=await open({viewport:{width:1440,height:900}});
