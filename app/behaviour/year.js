@@ -4,7 +4,7 @@
 export function start() {
 (() => {
 const hero = document.getElementById('hero');
-// Swipe or tap through every photo. The season row shows where you are.
+// Swipe through every photo. A tap brings up the menu: the other seasons, Story, Share, Play and Map.
 // Photos load on demand: the one on screen first, then its neighbours.
 const year = document.getElementById('year');
 const tabs = [...hero.querySelectorAll('.seasons a')];
@@ -16,7 +16,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastIndex = -1;
 
 tabs.forEach(t => {
-  t.insertAdjacentHTML('beforeend', '<span class="count"><i><b></b></i></span>');
   t.classList.toggle('off', !photos.some(s => s.dataset.season === t.dataset.season));
 });
 
@@ -69,17 +68,20 @@ function update() {
   if (!im || (im.complete && im.naturalWidth)) more(); else im.addEventListener('load', more, { once: true });
   const atEnd = s === endCard;
   document.body.classList.toggle('at-end', atEnd);
+  if (atEnd) setOpen(false);
   if (atEnd) {
     tabs.forEach(t => t.removeAttribute('aria-current'));
     if (i !== lastIndex) { live.textContent = 'End. ' + endCard.querySelector('.end-title').textContent; lastIndex = i; }
     return;
   }
+  fitMenu(s);
   const group = slides.filter(x => x.dataset.season === s.dataset.season);
   const k = group.indexOf(s);
   tabs.forEach(t => {
     const on = t.dataset.season === s.dataset.season;
     on ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current');
-    if (on) { const bar = t.querySelector('.count i'); bar.style.left = (k / group.length * 100) + '%'; bar.style.width = (100 / group.length) + '%'; }
+    // the menu lists the other seasons in the order they come after this one
+    t.style.order = (tabs.indexOf(t) - tabs.findIndex(x => x.dataset.season === s.dataset.season) + tabs.length) % tabs.length;
   });
   if (i !== lastIndex) {
     if (lastIndex !== -1) live.textContent = `${s.dataset.season[0].toUpperCase() + s.dataset.season.slice(1)}, ${k + 1} of ${group.length}: ${s.querySelector('.cap').textContent}`;
@@ -88,10 +90,36 @@ function update() {
 }
 year.addEventListener('scroll', update, { passive: true });
 
+// The menu. While it is open the photo is dimmed and the slideshow waits.
+let open = false;
+function setOpen(on) {
+  if (on === open) return;
+  open = on;
+  hero.classList.toggle('open', on);
+  if (on) fitMenu(slides[index()]);
+}
+// the buttons sit just above the caption, however many lines it takes
+function fitMenu(s) {
+  const cap = s?.querySelector('.cap');
+  if (cap) hero.style.setProperty('--cap-h', cap.offsetHeight + 'px');
+}
+const MENU = '.acts, .seasons';
+hero.addEventListener('focusin', e => { if (e.target.closest(MENU) && e.target.matches(':focus-visible')) setOpen(true); });
+hero.addEventListener('focusout', e => { if (e.target.closest(MENU) && e.relatedTarget && !e.relatedTarget.closest(MENU)) setOpen(false); });
+// With a mouse the buttons simply show while it moves, without dimming or stopping anything.
+let peekTimer = 0;
+hero.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  hero.classList.add('stirred');
+  clearTimeout(peekTimer);
+  if (!e.target.closest(MENU)) peekTimer = setTimeout(() => hero.classList.remove('stirred'), 2500);
+});
+hero.addEventListener('pointerleave', () => { clearTimeout(peekTimer); hero.classList.remove('stirred'); });
+
 // Touch and hold (or hold the mouse button) hides the text so the photo is clear.
 let holdTimer = 0, held = false;
 function holdStart(e) {
-  if (!hero.contains(e.target) || e.target.closest('a, .seasons, .follow, .again, .play, .share, .story') || document.body.classList.contains('at-end')) return;
+  if (!hero.contains(e.target) || e.target.closest('a, .seasons, .acts, .follow, .again') || document.body.classList.contains('at-end')) return;
   clearTimeout(holdTimer);
   holdTimer = setTimeout(() => { held = true; document.body.classList.add('clean'); }, 380);
 }
@@ -105,17 +133,22 @@ addEventListener('pointerdown', holdStart);
 year.addEventListener('scroll', () => clearTimeout(holdTimer), { passive: true });
 hero.addEventListener('contextmenu', e => { if (held || document.body.classList.contains('clean')) e.preventDefault(); });
 
-// Touch: tap the left third to go back, anywhere else on the photo to go forward.
-// On touch screens a quick second tap is a like, so a single tap waits a moment before moving on.
+// Touch: a tap opens or closes the menu; a quick second tap is a like, so a single tap waits a moment.
+// Mouse: a click on the left third goes back, anywhere else goes forward.
 const touchUI = matchMedia('(hover: none)').matches;
 let tapTimer = 0, lastTap = 0, liked = false;
 year.addEventListener('click', e => {
   if (held || e.target.closest('a, button')) return;
+  // some Android phones say they have a mouse, so ask the click itself first
+  const touch = e.pointerType ? e.pointerType !== 'mouse' : touchUI;
   const now = performance.now(), dir = e.clientX < innerWidth / 3 ? -1 : 1;
-  if (touchUI && now - lastTap < 320) { clearTimeout(tapTimer); lastTap = 0; like(e); return; }
+  if (touch && now - lastTap < 320) { clearTimeout(tapTimer); lastTap = 0; like(e); return; }
   lastTap = now;
   clearTimeout(tapTimer);
-  tapTimer = setTimeout(() => go(index() + dir), touchUI ? 260 : 0);
+  tapTimer = setTimeout(() => {
+    if (!touch) go(index() + dir);
+    else if (slides[index()] !== endCard) setOpen(!open);
+  }, touch ? 260 : 0);
 });
 function like(e) {
   if (slides[index()] === endCard) return;
@@ -169,10 +202,12 @@ endCard.querySelector('.again').addEventListener('click', () => go(0));
 tabs.forEach(t => t.addEventListener('click', e => {
   e.preventDefault();
   navigator.vibrate?.(8);
+  setOpen(false);
   go(slides.findIndex(s => s.dataset.season === t.dataset.season));
 }));
 addEventListener('keydown', e => {
   if (!inView || document.querySelector('dialog[open]') || e.target.closest('input, textarea, select')) return;
+  if (e.key === 'Escape') setOpen(false);
   if (e.key === 'ArrowRight') go(index() + 1);
   if (e.key === 'ArrowLeft') go(index() - 1);
 });
@@ -209,10 +244,6 @@ slides[start].querySelector('img').fetchPriority = 'high';
 go(start, false);
 update();
 
-// The tagline fades once the visitor starts browsing.
-const tagline = hero.querySelector('.tagline');
-year.addEventListener('scroll', () => { if (index() !== start) tagline.style.opacity = 0; }, { passive: true, once: false });
-
 // ---- Slideshow: each photo plays for a few seconds, like Instagram Stories ----
 // Pauses while held, while the tab is hidden, or when the pause button is used.
 // Tapping or swiping just moves on and restarts the clock for that photo.
@@ -231,7 +262,7 @@ function setPaused(p) {
   const l = playBtn.querySelector('.ilbl'); if (l) l.textContent = p ? 'Play' : 'Pause';
 }
 setPaused(paused);
-playBtn.addEventListener('click', e => { e.stopPropagation(); setPaused(!paused); });
+playBtn.addEventListener('click', e => { e.stopPropagation(); setPaused(!paused); if (!paused) setOpen(false); });
 
 function ready(s) {                  // don't count time until the photo is actually showing
   return s === endCard || !!s.querySelector('img.in');
@@ -240,11 +271,9 @@ function tick(now) {
   const dt = Math.min(now - lastTick, 100); lastTick = now;
   const i = index(), s = slides[i];
   if (i !== shownIndex) { shownIndex = i; elapsed = 0; }
-  const running = !paused && inView && !document.hidden && !document.body.classList.contains('clean') && ready(s);
+  const running = !paused && !open && inView && !document.hidden && !document.body.classList.contains('clean') && ready(s);
   if (running) elapsed += dt;
   const limit = s === endCard ? END_MS : PHOTO_MS;
-  const bar = hero.querySelector('.seasons a[aria-current] .count b');
-  if (bar) bar.style.setProperty('--p', Math.min(100, elapsed / limit * 100) + '%');
   if (elapsed >= limit) { elapsed = 0; i + 1 < slides.length ? go(i + 1) : go(0, false); }   // after the end card, jump back to spring
   requestAnimationFrame(tick);
 }
@@ -253,8 +282,8 @@ requestAnimationFrame(tick);
 // First visit only: a short hint once the first photo is showing.
 function hintOnce() {
   try {
-    if (localStorage.getItem('seen-hint')) return;
-    localStorage.setItem('seen-hint', '1');
+    if (localStorage.getItem('seen-menu-hint')) return;
+    localStorage.setItem('seen-menu-hint', '1');
     const hint = hero.querySelector('.hint');
     setTimeout(() => hint.classList.add('show'), 600);
     setTimeout(() => hint.classList.remove('show'), 3400);
