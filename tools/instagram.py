@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -34,7 +35,10 @@ API = os.environ.get('IG_API', 'https://graph.instagram.com').rstrip('/')    # I
 FB_API = os.environ.get('FB_API', 'https://graph.facebook.com/v27.0').rstrip('/')
 COUNT = 8                 # posts shown
 W, H = 480, 600           # 4:5, the shape of an Instagram post in the feed
-FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp'
+BASE_FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp'
+# media_product_type and is_shared_to_feed tell a trial reel (shown only to non-followers,
+# never on the profile grid) from a normal one; trial reels are left out of the strip.
+FIELDS = BASE_FIELDS + ',media_product_type,is_shared_to_feed'
 
 
 def note(msg, warn=False):
@@ -52,6 +56,21 @@ def api(path, base=None, **params):
     return json.loads(get(f'{base or API}/{path}?{urllib.parse.urlencode(params)}'))
 
 
+def media_api(path, base=None, **params):
+    # If Instagram ever refuses the trial-reel fields, read the posts without them.
+    try:
+        return api(path, base, fields=FIELDS, **params)
+    except urllib.error.HTTPError as e:
+        if e.code != 400:
+            raise
+        note('trial-reel fields refused, so trial reels cannot be told apart', warn=True)
+        return api(path, base, fields=BASE_FIELDS, **params)
+
+
+def is_trial_reel(m):
+    return m.get('media_product_type') == 'REELS' and m.get('is_shared_to_feed') is False
+
+
 def media_instagram_login(token):
     # A long-lived token lasts 60 days; refreshing it (allowed once it's a day old) restarts
     # the 60 days. Nightly builds keep it alive. A failed refresh is not a problem by itself.
@@ -59,7 +78,7 @@ def media_instagram_login(token):
         api('refresh_access_token', grant_type='ig_refresh_token', access_token=token)
     except Exception as e:  # noqa: BLE001
         note(f'token refresh skipped ({type(e).__name__})')
-    return api('me/media', fields=FIELDS, limit=COUNT * 2, access_token=token).get('data', [])
+    return media_api('me/media', limit=COUNT * 2, access_token=token).get('data', [])
 
 
 def media_unified_login(token):
@@ -70,9 +89,9 @@ def media_unified_login(token):
     acct = next((a for a in accts if a.get('username') == want), accts[0] if accts else None)
     if not acct or not re.fullmatch(r'\d{1,30}', str(acct.get('id', ''))):
         raise LookupError('no Instagram account is shared with this token')
-    data = api(f"{acct['id']}/media", base=FB_API, fields=FIELDS, limit=COUNT * 2, access_token=token).get('data', [])
+    data = media_api(f"{acct['id']}/media", base=FB_API, limit=COUNT * 2, access_token=token).get('data', [])
     # if the list came back with ids only, read each post
-    return [m if m.get('permalink') else api(m['id'], base=FB_API, fields=FIELDS, access_token=token)
+    return [m if m.get('permalink') else media_api(m['id'], base=FB_API, access_token=token)
             for m in data if re.fullmatch(r'\d{1,30}', str(m.get('id', '')))]
 
 
@@ -102,6 +121,9 @@ def main():
         if len(posts) >= COUNT:
             break
         pid = str(m.get('id', ''))
+        if is_trial_reel(m):
+            note(f'skipped trial reel {pid}')
+            continue
         link = m.get('permalink', '')
         src = m.get('thumbnail_url') if m.get('media_type') == 'VIDEO' else m.get('media_url')
         if not re.fullmatch(r'\d{1,30}', pid) or not src or not link.startswith('https://www.instagram.com/'):

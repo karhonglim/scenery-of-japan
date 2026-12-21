@@ -183,7 +183,7 @@ once: [Google Search Console](https://search.google.com/search-console), add the
 
 ## Latest on Instagram
 
-Under "I'm Kar Hong." the home page shows the 8 newest Instagram posts, each linking to the post.
+Under "I'm Kar Hong." the home page shows the 8 newest Instagram posts, each linking to the post. Trial reels (shown only to people who don't follow you, and not on your profile grid) are left out.
 `tools/instagram.py` fetches them during the GitHub Actions build (every push to `main` and every night at
 03:23 in Japan) into `public/ig/` (not committed). Without the token below, the strip is simply left out.
 GoatCounter counts taps on a post as `ig-post` and the "See all" link as `follow-ig-strip`.

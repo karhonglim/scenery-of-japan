@@ -72,6 +72,11 @@ class Mock(BaseHTTPRequestHandler):
                 if n == 1:
                     m.update(media_type='VIDEO', media_url=f'{base}/video.mp4', thumbnail_url=f'{base}/img/1.jpg',
                              permalink='https://www.instagram.com/reel/MOCK1/')
+                if n == 4:   # a trial reel: not on the profile grid
+                    m.update(media_type='VIDEO', media_product_type='REELS', is_shared_to_feed=False,
+                             thumbnail_url=f'{base}/img/4.jpg', permalink='https://www.instagram.com/reel/MOCK4/')
+                if n == 1:
+                    m.update(media_product_type='REELS', is_shared_to_feed=True)
                 if n == 2:
                     m['permalink'] = 'https://example.com/not-instagram'
                 data.append(m)
@@ -118,6 +123,7 @@ for kind, tok in (('Instagram login', GOOD), ('Unified login', FB_GOOD)):
     ids = [p['id'] for p in posts]
     ok(f'{kind}: 8 posts', len(posts) == 8, ids)
     ok(f'{kind}: bad link and broken image skipped', '1790000002' not in ids and '1790000003' not in ids, ids)
+    ok(f'{kind}: trial reel left out', '1790000004' not in ids, ids)
     ok(f'{kind}: video uses its thumbnail and is marked', any(p['id'] == '1790000001' and p['video'] for p in posts), posts[:2])
     ok(f'{kind}: alt text has no hashtags or mentions', all('#' not in p['alt'] and '@' not in p['alt'] for p in posts), [p['alt'] for p in posts][:2])
     from PIL import Image  # noqa: E402

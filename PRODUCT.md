@@ -172,7 +172,7 @@ Things the move to Next.js made possible:
 - **Trip planner** (`/plan/`): "When are you going?" Pick dates and see what is in season, which of my places fit those dates, a route, Google Maps directions, a share link, and a one-tap way to turn it into a trip list on the map. Season pages have "Plan a trip for sakura" links.
 - **Explore** on the home page, under Japan by month: place and season cards and the date form.
 - **Morphs**: a tapped photo grows into full screen and shrinks back into its spot; a place card grows into its page's cover.
-- **Latest on Instagram**: the 8 newest posts under "I'm Kar Hong.", refreshed every night. Off until the Instagram token is added (README, "Latest on Instagram").
+- **Latest on Instagram**: the 8 newest posts under "I'm Kar Hong." (trial reels left out), refreshed every night. Off until the Instagram token is added (README, "Latest on Instagram").
 
 ## Section by section (21 Dec 2026)
 
