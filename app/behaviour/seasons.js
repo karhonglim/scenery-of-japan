@@ -28,15 +28,29 @@ if (col) {
 
   if (!reduce) {
     let on = false, raf = 0;
+    // each photo also pans inside its frame (the picture moves against the frame as it crosses the
+    // screen) and settles from a slight zoom the first time it comes into view
+    const pics = figs.map(f => f.querySelector('picture'));
     const drift = () => {
       raf = 0;
+      const phone = innerWidth <= 640, H = innerHeight;
       const r = col.getBoundingClientRect();
-      const d = innerHeight / 2 - (r.top + r.height / 2);   // 0 when the section is centred
-      const k = innerWidth <= 640 ? .12 : 1;   // phones: photos sit in columns close together, so they drift only a little
-      for (const f of figs) f.style.transform = `translate3d(0,${(d * f.dataset.speed * k).toFixed(1)}px,0)`;
+      const d = H / 2 - (r.top + r.height / 2);   // 0 when the section is centred
+      const mid = r.left + r.width / 2;
+      figs.forEach((f, i) => {
+        const b = f.getBoundingClientRect();
+        const t = Math.max(-1, Math.min(1, (b.top + b.height / 2 - H / 2) / H));   // -1 above .. 1 below the screen's middle
+        // laptops: each photo at its own speed around the line; phones: the two columns at two speeds,
+        // so photos in one column never run into each other
+        const y = phone ? (t + 1) / 2 * (b.left + b.width / 2 < mid ? 14 : 40) : d * f.dataset.speed;   // phones: only downwards, so nothing rises into the line above
+        f.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+        if (pics[i]) pics[i].style.setProperty('--pan', (t * -6).toFixed(2) + '%');
+      });
     };
     const ask = () => { if (on && !raf) raf = requestAnimationFrame(drift); };
     new IntersectionObserver(([e]) => { on = e.isIntersecting; ask(); }).observe(col);
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('shown'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    figs.forEach(f => { f.classList.add('reveal'); seen.observe(f); });
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', ask);
     drift();

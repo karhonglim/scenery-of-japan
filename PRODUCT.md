@@ -186,3 +186,7 @@ Each section of the home page looked at on its own, then improved:
 - **Colour and mood:** shows 9 photos on phones and 18 on laptops, then "See all 141 photos".
 - **Wallpapers:** the "Want a different photo?" box is folded behind a button on phones and tablets (open beside the phones on wide screens).
 - **About:** a line of numbers worked out from the photos ("141 photos · 73 places · 2024–2026") and "Join 4,700+ people following". The follower number is typed in `app/components/About.tsx`; update it now and then.
+
+## Moving collage photos (21 Dec 2026)
+
+As the page scrolls, each collage photo pans slowly inside its frame and settles from a slight zoom the first time it comes into view. On phones the two columns drift at two speeds (only downwards, so nothing runs into the line above). Still for visitors who ask for less motion.
