@@ -50,12 +50,13 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - Custom domain
 - Whether to add an about or contact section
 
-## Photos so far (20 Dec 2026)
-- Spring (4): Skytree in early sakura · Sakura at the level crossing · Tulips by the windmill · Tateyama across Toyama Bay
-- Summer (3): Doctor Yellow in the rain, Tokyo · Torii in the waves · Fireworks over the lake
-- Autumn (1): Moon over Tokyo Tower
-- Winter (5): Enoden at dusk, Kamakura · Winter dusk on a Tokyo corner · Tokyo Tower through the glass · Snowfall at the shrine gate · Hill of the Buddha, Sapporo
-- Autumn is thinnest (1 photo); more autumn photos are the priority.
+## Photos so far (21 Dec 2026)
+The cover set chosen by the owner (folder "cover page"), four per season:
+- Spring: Sakura at Sakitama Kofun, Saitama · A white-eye in the blossom, Atami · Sakura at the level crossing, Nakano · Blossom at Meigetsu-in, Kamakura
+- Summer: Hydrangeas at Tsurugaoka Hachiman-gu, Kamakura · Over the Yuragawa railway bridge · Fireworks over Lake Suwa · Kamiiso-no-torii in the waves
+- Autumn: Autumn in Narai-juku · Autumn light-up at Kiyomizu-dera, Kyoto · Maple through the windows of Yusai-tei · Maple over the Ukimido pavilion, Nara
+- Winter: Hill of the Buddha, Sapporo · Snowfall in Ainokura · Snow day at Kanazawa Castle · Shirahige Falls in the snow, Biei
+- The earlier cover photos stay in public/photos/ because other parts of the site still use them.
 - Each photo has a one-line caption naming the place or moment.
 
 ## Out of scope (for now)

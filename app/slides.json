@@ -1,96 +1,94 @@
 [
  {
   "season": "spring",
-  "file": "1-skytree-sakura",
-  "color": "#6e565a",
-  "alt": "Tokyo Skytree framed by pink cherry blossom",
-  "caption": "Skytree in early sakura",
-  "place": "tokyo"
+  "file": "1-sakura-hill",
+  "color": "#81845b",
+  "alt": "A lone cherry tree in bloom on a grassy hill, with steps climbing past yellow rapeseed flowers",
+  "caption": "Sakura at Sakitama Kofun, Saitama",
+  "place": "saitama"
+ },
+ {
+  "season": "spring",
+  "file": "2-white-eye-sakura",
+  "color": "#a1847d",
+  "alt": "A small green white-eye bird perched among pink cherry blossom",
+  "caption": "A white-eye in the blossom, Atami"
  },
  {
   "season": "spring",
   "file": "2-yellow-train-sakura",
   "color": "#958c85",
   "alt": "A yellow train passing a level crossing lined with cherry blossom",
-  "caption": "Sakura at the level crossing"
- },
- {
-  "season": "spring",
-  "file": "3-tulips-windmill",
-  "color": "#815f55",
-  "alt": "A windmill behind a field of red, pink and yellow tulips",
-  "caption": "Tulips by the windmill"
- },
- {
-  "season": "spring",
-  "file": "4-tateyama-train",
-  "color": "#676a69",
-  "alt": "A red train on the coast with the snowy Tateyama range across the bay",
-  "caption": "Tateyama across Toyama Bay",
-  "position": "62% center",
-  "place": "toyama"
- },
- {
-  "season": "summer",
-  "file": "1-doctor-yellow-rain",
-  "color": "#5e5c5a",
-  "alt": "The yellow Doctor Yellow shinkansen crossing a viaduct in the rain",
-  "caption": "Doctor Yellow in the rain, Tokyo",
+  "caption": "Sakura at the level crossing, Nakano",
   "place": "tokyo"
  },
  {
+  "season": "spring",
+  "file": "4-sakura-temple-gate",
+  "color": "#845758",
+  "alt": "Deep pink cherry trees arching over the path to a temple gate",
+  "caption": "Blossom at Meigetsu-in, Kamakura",
+  "place": "kamakura"
+ },
+ {
   "season": "summer",
-  "file": "2-torii-in-the-waves",
-  "color": "#9fadb1",
-  "alt": "A stone torii standing on rocks in rough, misty sea",
-  "caption": "Torii in the waves"
+  "file": "1-hydrangea-basin",
+  "color": "#756e74",
+  "alt": "A bamboo spout over a water basin filled with floating hydrangeas in blue, pink and purple",
+  "caption": "Hydrangeas at Tsurugaoka Hachiman-gu, Kamakura",
+  "place": "kamakura"
+ },
+ {
+  "season": "summer",
+  "file": "3-train-red-bridge",
+  "color": "#6f92a8",
+  "alt": "A small blue train crossing a long red bridge over calm blue water",
+  "caption": "Over the Yuragawa railway bridge"
  },
  {
   "season": "summer",
   "file": "3-fireworks-lake",
   "color": "#62443e",
   "alt": "A huge golden firework bursting over a lake and lakeside hotels at night",
-  "caption": "Fireworks over the lake"
+  "caption": "Fireworks over Lake Suwa",
+  "place": "nagano"
+ },
+ {
+  "season": "summer",
+  "file": "2-torii-in-the-waves",
+  "color": "#9fadb1",
+  "alt": "A stone torii standing on rocks in rough, misty sea",
+  "caption": "Kamiiso-no-torii in the waves",
+  "place": "ibaraki"
  },
  {
   "season": "autumn",
-  "file": "1-moon-tokyo-tower",
-  "color": "#1b242a",
-  "alt": "A full moon resting on the tip of Tokyo Tower at night",
-  "caption": "Moon over Tokyo Tower",
-  "place": "tokyo"
+  "file": "1-post-town-autumn",
+  "color": "#645548",
+  "alt": "An old post town street of dark wooden houses below a hillside of autumn colour",
+  "caption": "Autumn in Narai-juku",
+  "place": "nagano"
  },
  {
-  "season": "winter",
-  "file": "1-enoden-dusk",
-  "color": "#7b573b",
-  "alt": "The Enoden train at golden dusk with Mount Fuji behind",
-  "caption": "Enoden at dusk, Kamakura",
-  "position": "68% center",
-  "place": "kamakura"
+  "season": "autumn",
+  "file": "2-kiyomizu-light-up",
+  "color": "#573d29",
+  "alt": "A wooden temple hall above glowing autumn trees at night, with a blue searchlight across the sky",
+  "caption": "Autumn light-up at Kiyomizu-dera, Kyoto"
  },
  {
-  "season": "winter",
-  "file": "2-neon-corner-dusk",
-  "color": "#5a4d51",
-  "alt": "A lit izakaya on a Tokyo street corner under a violet winter sky",
-  "caption": "Winter dusk on a Tokyo corner",
-  "place": "tokyo"
+  "season": "autumn",
+  "file": "3-maple-round-windows",
+  "color": "#3c1e21",
+  "alt": "Red maple leaves seen through round lattice windows in a dark temple room",
+  "caption": "Maple through the windows of Yusai-tei"
  },
  {
-  "season": "winter",
-  "file": "3-tokyo-tower-through-glass",
-  "color": "#252121",
-  "alt": "Tokyo Tower glowing orange over the night city, with a reflection on the window glass",
-  "caption": "Tokyo Tower through the glass",
-  "place": "tokyo"
- },
- {
-  "season": "winter",
-  "file": "4-torii-snowfall",
-  "color": "#998d91",
-  "alt": "A red torii gate in heavy snowfall",
-  "caption": "Snowfall at the shrine gate"
+  "season": "autumn",
+  "file": "4-maple-lake-pavilion",
+  "color": "#925b48",
+  "alt": "Red maple branches framing a pavilion on a still lake",
+  "caption": "Maple over the Ukimido pavilion, Nara"
  },
  {
   "season": "winter",
@@ -98,6 +96,30 @@
   "color": "#474648",
   "alt": "A snow-covered stone Buddha inside a concrete dome open to the sky",
   "caption": "Hill of the Buddha, Sapporo",
+  "place": "hokkaido"
+ },
+ {
+  "season": "winter",
+  "file": "2-thatched-house-snowfall",
+  "color": "#73747c",
+  "alt": "A thatched farmhouse in heavy falling snow",
+  "caption": "Snowfall in Ainokura",
+  "place": "toyama"
+ },
+ {
+  "season": "winter",
+  "file": "3-castle-snow-day",
+  "color": "#9fa0a0",
+  "alt": "A white castle turret above snow-covered trees, with people under umbrellas in the snow",
+  "caption": "Snow day at Kanazawa Castle",
+  "place": "kanazawa"
+ },
+ {
+  "season": "winter",
+  "file": "4-shirahige-falls",
+  "color": "#6d7375",
+  "alt": "Thin waterfalls pouring from a snowy cliff into a turquoise river",
+  "caption": "Shirahige Falls in the snow, Biei",
   "place": "hokkaido"
  }
 ]
