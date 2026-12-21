@@ -344,11 +344,20 @@ footer.endfoot .fmap{margin-top:0}
 /* ---------- smaller pictures (press and hold one to see it big) ---------- */
 #chapters .chlead{--mh:min(50vh,440px);max-height:var(--mh);max-width:calc(var(--mh) * var(--ar,1.5))}
 @media (max-width:860px){#chapters .chlead{--mh:min(38vh,320px)}}
-/* laptop: a portrait lead photo keeps the rest of its chapter beside it, not in an empty strip below */
-@media (min-width:861px){#chapters .ch.port>div:last-child{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
-  #chapters .ch.port figure{flex:0 0 auto}
-  #chapters .ch.port .chr{flex:1 1 200px;margin-top:0;--rh:clamp(96px,11vw,150px)}
-  #chapters .ch.port .chall{flex-basis:100%}}
+/* laptop: chapters alternate sides, like a magazine spread. A portrait lead photo gets a narrower,
+   taller column of its own (it used to fill under half its column), with the rest of its photos below
+   it and the words centred beside it. */
+@media (min-width:861px){
+  #chapters .ch{align-items:center}
+  #chapters .ch:nth-child(even){grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+  #chapters .ch:nth-child(even)>.cht{order:2}
+  #chapters .ch:nth-child(even) .chlead{margin-left:auto}
+  #chapters .ch.port{grid-template-columns:minmax(0,1fr) clamp(340px,32vw,460px)}
+  #chapters .ch.port:nth-child(even){grid-template-columns:clamp(340px,32vw,460px) minmax(0,1fr)}
+  #chapters .ch.port .chlead{width:100%;max-width:none;max-height:min(76vh,600px)}
+  #chapters .ch.port .chr{--rh:clamp(120px,11vw,160px);margin-top:10px}
+  #chapters .ch.port .cht{justify-self:center;max-width:46ch}
+}
 #chapters .chr{--rh:clamp(72px,9vw,120px)}
 @media (max-width:600px){#chapters .chr{--rh:72px}}
 #atlas .shot{max-height:min(48vh,460px)}
