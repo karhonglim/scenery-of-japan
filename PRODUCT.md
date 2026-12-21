@@ -190,3 +190,7 @@ Each section of the home page looked at on its own, then improved:
 ## Moving collage photos (21 Dec 2026)
 
 As the page scrolls, each collage photo pans slowly inside its frame and settles from a slight zoom the first time it comes into view. On phones the two columns drift at two speeds (only downwards, so nothing runs into the line above). Still for visitors who ask for less motion.
+
+## Collage loads sooner (21 Dec 2026)
+
+The collage photos used to wait until the whole page had finished loading, and the page was also fetching about 1.7 MB of Explore and trip-chapter photos from far below before anyone scrolled. Now the collage photos start as soon as the cover photo has arrived, and the Explore and chapter photos wait until their section is close. On a phone with a 4G-like connection, the collage photos appear about 0.03 s after you reach them (was about 1.7 s).

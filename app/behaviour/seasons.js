@@ -11,20 +11,23 @@ const track = name => window.track?.(name);
 const col = $('collage');
 if (col) {
   const figs = [...col.querySelectorAll('.cl-ph')];
-  // photos load when the section is about a screen away, and only after the page (and so the
-  // cover photo) has loaded, so they never hold up the cover
+  // photos load as soon as the cover's opening photo has arrived (so they never hold it up) and the
+  // collage is within a screen of view, which on a fresh visit is straight away: it sits right under the cover
   const near = new IntersectionObserver(es => {
     if (!es.some(e => e.isIntersecting)) return;
     near.disconnect();
     col.querySelectorAll('source[data-srcset]').forEach(s => { s.srcset = s.dataset.srcset; s.removeAttribute('data-srcset'); });
-    col.querySelectorAll('img[data-src]').forEach(im => {
+    col.querySelectorAll('img[data-src]').forEach((im, i) => {
+      if (i < 4) im.fetchPriority = 'high';   // the first four are the ones seen first
       im.addEventListener('load', () => im.classList.add('in'), { once: true });
       im.src = im.dataset.src; im.removeAttribute('data-src');
       if (im.complete && im.naturalWidth) im.classList.add('in');
     });
-  }, { rootMargin: '-80px 0px -1px 0px' });   // once it starts to show; not when jumping past it to the map
-  if (document.readyState === 'complete') near.observe(col);
-  else addEventListener('load', () => near.observe(col), { once: true });
+  }, { rootMargin: '0px 0px 100% 0px' });
+  let go = () => { go = () => {}; near.observe(col); };
+  const cover = document.querySelector('#year .slide[data-loaded] img');
+  if (document.readyState === 'complete' || !cover || (cover.complete && cover.naturalWidth)) go();
+  else { cover.addEventListener('load', () => go(), { once: true }); addEventListener('load', () => go(), { once: true }); setTimeout(() => go(), 2500); }
 
   if (!reduce) {
     let on = false, raf = 0;

@@ -707,7 +707,12 @@ let chs=[],chShown=0,chNames={};let CHPAGE=8;
 const chSrc=()=>pub?photos:photos.some(p=>p.fav&&!p.sample)?photos.filter(p=>p.fav&&!p.sample):photos.every(p=>p.sample)?photos:[];
 function imgTag(p,big){const s=p.sample?p.url:big&&p.full?p.full:p.turl;
   const ss=p.murl?(big&&p.full?` srcset="${esc(p.murl)} 800w, ${esc(p.full)} 1600w" sizes="(min-width:861px) 600px, 60vw"`:` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 33vw, 200px"`):'';
+  /* published: the address waits in data-src until the chapters are near (chLoad), so they never hold up the photos above them */
+  if(pub)return`<img data-src="${esc(s)}"${ss.replace(' srcset=',' data-srcset=')} alt="${esc(label(p))}" decoding="async">`;
   return`<img src="${esc(big&&!pub&&!p.sample?p.turl:s)}"${ss} alt="${esc(label(p))}" loading="lazy" decoding="async"${big&&!pub&&!p.sample?` data-full="${esc(p.id)}"`:''}>`}
+let chNear=false;
+function chLoad(){if(!chNear)return;for(const im of $('chlist').querySelectorAll('img[data-src]')){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src')}}
+new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){chNear=true;chLoad()}},{rootMargin:'900px 0px'}).observe($('chapters'));
 /* spot card: when, settings, a tip and where it was taken, for anyone who wants the same shot */
 const JST=t=>new Date(t+9*3600e3);
 function spotHtml(c,p){if(!p||(!c.tip&&!Number.isFinite(p.time)))return'';
@@ -742,7 +747,7 @@ function drawChapters(){
   chShown=Math.min(Math.max(chShown,CHPAGE),chs.length);
   $('chlist').innerHTML=chs.slice(0,chShown).map(chHtml).join('');
   for(const im of $('chlist').querySelectorAll('img[data-full]'))ioLead.observe(im);
-  $('chmore').hidden=chShown>=chs.length;$('chmore').textContent=`Show ${nf(Math.min(CHPAGE,chs.length-chShown))} more chapters`}
+  $('chmore').hidden=chShown>=chs.length;$('chmore').textContent=`Show ${nf(Math.min(CHPAGE,chs.length-chShown))} more chapters`;chLoad()}
 $('chmore').onclick=()=>{chShown+=CHPAGE;drawChapters()};
 $('chlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.closest('.ch'),c=chs[+a?.dataset.c];if(!c)return;
   const id=b.dataset.id||c.ps[0].id;openLb(id,c.ps)});

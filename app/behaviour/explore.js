@@ -8,9 +8,26 @@
 let started = false;
 export function start() {
   if (started) return; started = true;
+  nearLoad();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   glide();
   drift();
+}
+
+// The place cards' photos (data-src, see Pic in app/components/sub/Tiles.tsx) load when the section is
+// about a screen and a half away, all at once, copies included, so the gliding row never shows a gap.
+function nearLoad() {
+  const sec = document.getElementById('explore');
+  if (!sec) return;
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    sec.querySelectorAll('img[data-src]').forEach(im => {
+      if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+      im.src = im.dataset.src; im.removeAttribute('data-src');
+    });
+  }, { rootMargin: '150% 0px' });
+  io.observe(sec);
 }
 
 function glide() {

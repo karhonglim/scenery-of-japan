@@ -11,11 +11,11 @@ export const placeVt = (slug: string) => `pl-${slug}`;
 export const seasonVt = (s: string) => `se-${s}`;
 export const placeHero = (a: A) => heroOf(a.photos, a.hero ? [a.hero] : []);
 
-export function PlaceCard({ a }: { a: A }) {
+export function PlaceCard({ a, defer }: { a: A; defer?: boolean }) {
   const h: Photo = placeHero(a);
   return (
     <a className="pg-card" href={`${B}/places/${a.slug}/`} style={{ '--c': h.sw } as React.CSSProperties}>
-      <Pic p={h} size="card" alt="" vt={placeVt(a.slug)} />
+      <Pic p={h} size="card" alt="" vt={placeVt(a.slug)} defer={defer} />
       <span><b className={a.name.length > 16 ? 'long' : undefined}>{a.name}</b><small>{a.photos.length} photos</small></span>
     </a>
   );

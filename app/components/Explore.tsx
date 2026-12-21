@@ -12,7 +12,7 @@ export function Explore() {
         {' '}
         <p className="lead">Every place I photographed, when to go, and what each season looks like.</p>
         <div className="ex-rail" role="list" aria-label="Places">
-          {areas().map(a => <div role="listitem" key={a.slug}><PlaceCard a={a} /></div>)}
+          {areas().map(a => <div role="listitem" key={a.slug}><PlaceCard a={a} defer /></div>)}
         </div>
         <div className="ex-low">
           <div className="ex-seasons">{SEASONS.map(s => <SeasonCard key={s.key} s={s} />)}</div>

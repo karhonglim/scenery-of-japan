@@ -7,10 +7,15 @@ export const when = (p: Photo) => `${MONTHS_LONG[p.month - 1]} ${p.year}`;
 const src = (p: Photo, size: 'mid' | 'full') => `${B}/${p[size]}`;
 
 // <picture> with the AVIF copy first; the JPEG for browsers without AVIF
-export function Pic({ p, size = 'mid', sizes, alt = '', eager, vt }: { p: Photo; size?: 'mid' | 'full' | 'hero' | 'card'; sizes?: string; alt?: string; eager?: boolean; vt?: string }) {
+export function Pic({ p, size = 'mid', sizes, alt = '', eager, vt, defer }: { p: Photo; size?: 'mid' | 'full' | 'hero' | 'card'; sizes?: string; alt?: string; eager?: boolean; vt?: string; defer?: boolean }) {
   const style = vt ? { viewTransitionName: vt } as React.CSSProperties : undefined;
   // cards: the 400 px thumbnail is enough for most screens, the 800 px copy for wide or sharp ones
-  if (size === 'card') return (
+  // defer: the home page's Explore row, far down the page; its script (app/behaviour/explore.js) sets the
+  // addresses when the row comes near, so these never hold up the photos above it
+  if (size === 'card') return defer ? (
+    <img data-src={`${B}/${p.thumb}`} data-srcset={`${B}/${p.thumb} 400w, ${src(p, 'mid')}.jpg 800w`} sizes={sizes || '(max-width: 640px) 46vw, 240px'}
+      alt={alt} decoding="async" style={style} />
+  ) : (
     <img src={`${B}/${p.thumb}`} srcSet={`${B}/${p.thumb} 400w, ${src(p, 'mid')}.jpg 800w`} sizes={sizes || '(max-width: 640px) 46vw, 240px'}
       alt={alt} loading="lazy" decoding="async" style={style} />
   );
