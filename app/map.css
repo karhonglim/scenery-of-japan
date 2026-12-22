@@ -37,6 +37,7 @@
 
 /* the map; on phones it stops short of the tab bar and the cards pinned above it */
 .pm-map{position:relative;overflow:hidden;flex:1;min-height:max(129vw,calc(100svh - 290px))}
+@media(max-width:899.9px){.pmap.searching .pm-map{min-height:max(116vw,calc(100svh - 345px))}}   /* the search box takes some height: keep the caption clear of the Trip list button */
 #pmsvg{position:absolute;inset:0;width:100%;height:100%}
 #pmsvg .land{fill:var(--land);transition:fill .6s}
 #pmsvg .pref{fill:none;stroke:var(--sea);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.2;transition:stroke .6s,opacity .4s}
