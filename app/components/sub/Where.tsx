@@ -20,11 +20,11 @@ const track = (n: string) => (window as any).track?.(n);
 const fits = (picks: Pick[], m: number, mood: Mood | '') => picks.filter(p => p.months.includes(m) && (!mood || p.moods.includes(mood)));
 
 // The whole answer in order, three at a time: the most seasonal scenes first (those that last the fewest
-// months; one in its last month has passed its best), each three from three different places and, with no mood chosen, of three different moods.
+// months; one in its last month has passed its best; photos not in moods.ts come last), each three from three different places and, with no mood chosen, of three different moods.
 // With no mood chosen the month's own photo, the one tapped on the home page, leads.
 function order(list: Pick[], month: number, mood: Mood | '') {
-  const rank = (p: Pick) => { const n = p.months.length; return n + (n > 1 && n < 12 && p.months[n - 1] === month ? 2 : 0); };
-  const left = list.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || (b.p.moods.length ? 1 : 0) - (a.p.moods.length ? 1 : 0) || a.i - b.i).map(x => x.p);
+  const rank = (p: Pick) => { const n = p.months.length; return (p.moods.length ? 0 : 20) + n + (n > 1 && n < 12 && p.months[n - 1] === month ? 2 : 0); };
+  const left = list.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i).map(x => x.p);
   const out: Pick[] = [], own = mood ? -1 : left.findIndex(p => p.lead.includes(month));
   if (own >= 0) out.push(...left.splice(own, 1));
   while (left.length) {
