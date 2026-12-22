@@ -393,12 +393,13 @@
   "ok": true
  },
  "Lake Kawaguchi and Mount Fuji, Fuji Five Lakes": {
-  "when": "November to February has the clearest skies. The lights come on just after sunset.",
+  "when": "Mid November for red maples by the water. November to February for the clearest skies, with the town lights just after sunset.",
   "how": "Kawaguchiko Station, then the Red Line bus to the north shore, which faces Fuji.",
   "know": "Take a tripod for the stars. It is very cold here on winter nights.",
   "src": [
    "https://www.japan-guide.com/e/e6906.html",
-   "https://isfujivisible.com/blog/best-time-to-see-mount-fuji"
+   "https://isfujivisible.com/blog/best-time-to-see-mount-fuji",
+   "https://en.hoshinoresorts.com/guide/area/chubu/yamanashi/fuji/kawaguchiko-koyo"
   ],
   "checked": "2026-12",
   "ok": true
@@ -670,11 +671,12 @@
   "ok": true
  },
  "Togakushi, Nagano": {
-  "when": "January to early March for deep snow between the cedars.",
+  "when": "January to early March for deep snow between the cedars. Mid October to early November for autumn colour.",
   "how": "Bus from Nagano Station, about an hour. The express bus stops at Okusha in winter, the local one doesn’t.",
   "know": "Wear snow boots. Past the cedars, the path to the upper shrine is closed in winter.",
   "src": [
-   "https://www.go-nagano.net/en/trip-idea/togakushi-travel-guide"
+   "https://www.go-nagano.net/en/trip-idea/togakushi-travel-guide",
+   "https://www.go-nagano.net/en/trip-idea/id16802"
   ],
   "checked": "2026-12",
   "ok": true
@@ -761,6 +763,95 @@
   "src": [
    "https://japandeluxetours.com/experiences/kyoto-yusai-tei",
    "https://koyo.walkerplus.com/detail/ar0726e520595/data.html"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Lake Ashi, Hakone": {
+  "when": "November, for red leaves with snow on Fuji. Early morning is often the clearest.",
+  "how": "Bus line H from Hakone-Yumoto Station to Moto-Hakone, about 35 minutes. The shrine by the red gate is 5 to 10 minutes on foot.",
+  "know": "Fuji often hides in cloud, so keep this for a clear day.",
+  "src": [
+   "https://www.japan-guide.com/e/e5204.html",
+   "https://www.hakonenavi.jp/international/en/article/2734",
+   "https://hakone-japan.com/plan-your-trip/stories/lake-ashi/discover-the-best-views-of-fuji/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Togetsukyo Bridge, Arashiyama, Kyoto": {
+  "when": "Mid November to early December, for colour on the hill behind the bridge.",
+  "how": "On foot: 2 minutes from Keifuku Arashiyama Station, 8 from Hankyu Arashiyama or 15 from JR Saga-Arashiyama.",
+  "know": "This was just after 8:30 in the morning, with mist still on the hill.",
+  "src": [
+   "https://www.gltjp.com/en/article/item/20457/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Daigo-ji, Kyoto": {
+  "when": "Late November to early December, on the evenings it opens after dark. In 2026 that was 20 November to 6 December.",
+  "how": "Subway Tozai Line to Daigo Station, then about 12 minutes on foot.",
+  "know": "Evenings run from 6 pm, last entry 8:10 pm. Day and night visits are separate, and the dates change every year.",
+  "src": [
+   "https://koyo.walkerplus.com/detail/ar0726e13144/data.html",
+   "https://ja.kyoto.travel/event/single.php?event_id=15436"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Lake Chuzenji, Nikko, Tochigi": {
+  "when": "Mid to late October is the usual peak. This was 31 October.",
+  "how": "Bus from Nikko Station to Chuzenji Onsen, about 50 minutes.",
+  "know": "Go on a weekday if you can. On October weekends the buses can be badly delayed.",
+  "src": [
+   "https://japan-guide.com/e/e3806.html"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "To-ji, Kyoto": {
+  "when": "Late November, after dark. In 2026 the evening openings ran from 31 October to 13 December.",
+  "how": "5 to 10 minutes on foot from Kintetsu Toji Station, or 15 from the Hachijo side of Kyoto Station.",
+  "know": "Evenings run from 6 pm, last entry 9 pm. The dates change every year.",
+  "src": [
+   "https://www.iwafu.com/jp/events/1034274",
+   "https://tabi-mag.jp/toji-autumn/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Ine, Kyoto": {
+  "when": "Any season. This was a morning in early November, and in winter there can be snow on the roofs.",
+  "how": "Bus from Amanohashidate Station, about an hour. They run about once an hour.",
+  "know": "Most boathouses are private homes, so keep to the street and be quiet. Boat tours of the bay take 25 minutes.",
+  "src": [
+   "https://www.japan-guide.com/e/e3996.html",
+   "https://www.kyototourism.org/en/sightseeing/530/",
+   "https://www.japan.travel/en/japans-local-treasures/funaya-boathouses-ine"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Shirakawa-go, Gifu": {
+  "when": "Mid October to mid November for autumn colour. This was 3 November.",
+  "how": "Express bus from Takayama, about 50 minutes, or from Kanazawa, about 1 hour 20 minutes.",
+  "know": "The view over the village is 15 to 20 minutes uphill on foot. When it is running, a shuttle bus goes there too.",
+  "src": [
+   "https://shirakawa-go.gr.jp/en/access",
+   "https://www.gltjp.com/en/article/item/20486/",
+   "https://www.snowmonkeyresorts.com/activities/shirakawa-go-observation-deck/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Hiroshima Castle, Hiroshima": {
+  "when": "Early morning, for the first sun on the castle. This was about 6:30 am in September.",
+  "how": "Tram from Hiroshima Station to Kamiya-cho-higashi, then about 15 minutes on foot.",
+  "know": "The main tower has been closed inside since 22 March 2026. You can still see it from outside.",
+  "src": [
+   "https://dive-hiroshima.com/explore/1173/",
+   "https://www.city.hiroshima.lg.jp/tourism-culture/history/1026883/1026891/1044406.html"
   ],
   "checked": "2026-12",
   "ok": true
