@@ -46,6 +46,13 @@ const out = [], ok = (n, c, i = '') => out.push([c ? 'PASS' : 'FAIL', n, i]);
     await p.locator('.wh-plan').click(); await p.waitForSelector('.plan-head h2');
     ok(`${tag}: the planner opens on that month`, /Jan/.test(await p.locator('.plan-head h2').textContent()));
     await p.goto(SITE); await p.waitForTimeout(1500);
+    // every month's photo on the home page loads, and is the first place of its answer
+    await p.evaluate(() => document.getElementById('where').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(900);
+    const pics = await p.evaluate(() => [...document.querySelectorAll('#where nav a')].map(a => ({ m: a.href.split('m=')[1], id: a.querySelector('img').src.split('/').pop().slice(0, -5), ok: a.querySelector('img').naturalWidth > 0 })));
+    const q = await c.newPage(), off = []; await q.goto(SITE + 'where/'); await q.waitForSelector('.wh-three h2');
+    for (const x of pics) { await q.locator('.wh-months button').nth(x.m - 1).click(); await q.waitForTimeout(40); const id = await q.locator('.wh-print').first().getAttribute('data-ph'); if (!x.ok || id !== x.id) off.push(`${x.m} ${x.id} ${id} ${x.ok}`); }
+    ok(`${tag}: the 12 month photos load and lead their answers`, pics.length === 12 && !off.length, off.join(' | '));
+    ok(`${tag}: the six mood photos load`, await q.evaluate(() => [...document.querySelectorAll('.wh-moods img')].filter(i => i.naturalWidth).length === 6)); await q.close();
     await p.locator('#where nav a').nth(1).click(); await ready();
     ok(`${tag}: a month on the home page opens it`, /m=4/.test(p.url()) && await p.locator('.wh-months [aria-pressed=true]').textContent() === 'Apr');
     ok(`${tag}: no errors`, !errs.length, errs.join(' | '));

@@ -1,8 +1,10 @@
 // The ways from the home page into the photos.
 // Explore: right under the cover, one row of place cards to swipe. The cards' photos grow into the page they open.
 // Months: under the map, the year as four pages, one season each on its own paper. The season's character opens the
-// season's page, a month opens "Where should I go?" (/where/). Plain links, so it works before any script runs.
-import { areas, MONTHS, MONTHS_LONG, SEASONS } from '../data/photos';
+// season's page, a month's photo opens "Where should I go?" (/where/), where it is the first of the three places.
+// The photos are chosen in app/data/pictures.json and load when near (data-near, extras.js). Plain links, so it works before any script runs.
+import { areas, byId, MONTHS, MONTHS_LONG, SEASONS } from '../data/photos';
+import pictures from '../data/pictures.json';
 import { KANJI, PlaceCard } from './sub/Cards';
 import { B } from './sub/Shell';
 
@@ -36,11 +38,16 @@ export function Months() {
               <span>{s.name}</span>
             </a>
             <nav aria-label={`Months of ${s.name.toLowerCase()}`}>
-              {s.months.map(m => <a key={m} href={`${B}/where/?m=${m}`} aria-label={MONTHS_LONG[m - 1]}>{MONTHS[m - 1]}</a>)}
+              {s.months.map(m => <a key={m} href={`${B}/where/?m=${m}`} aria-label={MONTHS_LONG[m - 1]}><MonthPic m={m} /><span>{MONTHS[m - 1]}</span></a>)}
             </nav>
           </div>
         ))}
       </div>
     </section>
   );
+}
+
+function MonthPic({ m }: { m: number }) {
+  const id = (pictures.months as Record<string, string>)[m];
+  return <img data-near={`${B}/gallery/print/${id}.webp`} alt="" width={180} height={225} decoding="async" style={{ background: byId(id)?.sw }} />;
 }

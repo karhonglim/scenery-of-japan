@@ -11,24 +11,25 @@
 @media (min-width:900px){.yr-year{grid-template-columns:var(--side) repeat(4,1fr) var(--side)}.yr-s:first-child{grid-column:1/3;padding-left:var(--side)}.yr-s:last-child{grid-column:5/7;padding-right:var(--side)}}
 .yr-s{background:var(--bg);color:var(--ink);padding:clamp(28px,3vw,48px) clamp(16px,2vw,32px)}
 .yr-s a{color:inherit;text-decoration:none}
-.yr-k{display:flex;align-items:flex-end;gap:14px;width:max-content;max-width:100%}
-.yr-k b{font:500 clamp(84px,9vw,136px)/1 var(--book)}
+.yr-k{display:flex;align-items:flex-end;gap:12px;width:max-content;max-width:100%}
+.yr-k b{font:500 clamp(60px,5.6vw,84px)/1 var(--book)}
 .yr-k span{margin-bottom:.5em;font:500 20px/1 var(--book);border-bottom:1px solid;padding-bottom:4px}
-.yr-s nav{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px}
-.yr-s nav a{display:flex;align-items:center;min-height:52px;font:500 26px/1 var(--book)}
-@media (hover:hover){.yr-s nav a:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}}
+.yr-s nav{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,.9vw,14px);margin-top:20px}
+.yr-s nav a{display:block;font:500 22px/1 var(--book)}
+.yr-s nav img{display:block;width:100%;height:clamp(84px,7.4vw,108px);object-fit:cover;object-position:50% 20%;border-radius:2px;margin-bottom:10px}
+@media (hover:hover){.yr-s nav a:hover span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}}
 .yr-s a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media (max-width:899px){
   .yr-year{grid-template-columns:1fr}
-  .yr-s{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:8px;padding:16px max(5vw,16px)}
-  .yr-k{gap:10px;align-items:center}
+  .yr-s{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:start;gap:12px;padding:16px max(5vw,16px)}
+  .yr-k{display:grid;gap:10px;justify-items:start;min-height:100%;align-content:start}
   .yr-k b{font-size:52px}
   .yr-k span{margin:0;font-size:15px}
-  .yr-s nav{margin:0}
-  .yr-s nav a{justify-content:center;min-height:60px;font-size:24px}
+  .yr-s nav{margin:0;gap:8px}
+  .yr-s nav a{font-size:18px}
+  .yr-s nav img{height:auto;aspect-ratio:1;margin-bottom:8px}
 }
 
-@media (max-width:359px){.yr-s{grid-template-columns:118px minmax(0,1fr);padding-inline:12px}.yr-k{gap:6px}.yr-k b{font-size:46px}.yr-s nav a{font-size:20px}}
 
 /* the menu's button, like the links beside it */
 #menuopen{min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--mute);font:inherit;gap:0}

@@ -1,8 +1,8 @@
-"""Make the small prints shown on the photo map (public/gallery/print/<id>.webp).
+"""Make the small prints shown on the photo map and in "Where should I go?" (public/gallery/print/<id>.webp).
 
     python3 tools/map_prints.py
 
-Run it after changing a photo in app/data/map-areas.json. Prints are 180 x 225, about three times the size
+Run it after changing a photo in app/data/map-areas.json or app/data/pictures.json. Prints are 180 x 225, about three times the size
 they show at on a phone, and weigh a few KB. Prints no longer used are removed. An area whose own photo is
 filtered out (by a mood, say) shows the thumbnail of another photo instead, so it needs no print.
 Needs Pillow.
@@ -15,6 +15,9 @@ OUT = os.path.join(ROOT, 'public/gallery/print')
 
 with open(os.path.join(ROOT, 'app/data/map-areas.json')) as f:
     ids = {i for a in json.load(f).values() for i in a['photo'].values()}
+with open(os.path.join(ROOT, 'app/data/pictures.json')) as f:
+    j = json.load(f)
+    ids |= {*j['months'].values(), *j['moods'].values()}
 os.makedirs(OUT, exist_ok=True)
 total = 0
 for i in sorted(ids):

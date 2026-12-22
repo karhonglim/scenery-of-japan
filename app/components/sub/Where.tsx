@@ -4,10 +4,11 @@
 // (?m=4&mood=quiet), so an answer can be shared or linked to. The page takes the paper of the month's season.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MOOD_NAMES, type Mood } from '../../data/moods';
+import pictures from '../../data/pictures.json';
 import { seasonOfMonth } from '../../data/moments';
 
 export type Pick = {
-  id: string; l: string; place: string; region: string; a?: string; an?: string; moods: string[]; months: number[]; why: string;
+  id: string; l: string; place: string; region: string; a?: string; an?: string; moods: string[]; months: number[]; lead: number[]; why: string;
   ar: number; sw: string; thumb: string; mid: string; full: string; avif: boolean; when: string; set: string;
 };
 const B = '/scenery-of-japan', IG = 'https://www.instagram.com/lim.karhong/';
@@ -20,10 +21,12 @@ const fits = (picks: Pick[], m: number, mood: Mood | '') => picks.filter(p => p.
 
 // The whole answer in order, three at a time: the most seasonal scenes first (those that last the fewest
 // months; one in its last month has passed its best), each three from three different places and, with no mood chosen, of three different moods.
+// With no mood chosen the month's own photo, the one tapped on the home page, leads.
 function order(list: Pick[], month: number, mood: Mood | '') {
   const rank = (p: Pick) => { const n = p.months.length; return n + (n > 1 && n < 12 && p.months[n - 1] === month ? 2 : 0); };
   const left = list.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || (b.p.moods.length ? 1 : 0) - (a.p.moods.length ? 1 : 0) || a.i - b.i).map(x => x.p);
-  const out: Pick[] = [];
+  const out: Pick[] = [], own = mood ? -1 : left.findIndex(p => p.lead.includes(month));
+  if (own >= 0) out.push(...left.splice(own, 1));
   while (left.length) {
     const three = out.slice(out.length - out.length % 3);
     const areaNew = (p: Pick) => !three.some(x => (x.a || x.l) === (p.a || p.l));
@@ -43,7 +46,7 @@ function planDates(m: number) {
 
 export function Where({ picks }: { picks: Pick[] }) {
   const [month, setMonth] = useState(0), [mood, setMood] = useState<Mood | ''>(''), [page, setPage] = useState(0);
-  const strip = useRef<HTMLUListElement>(null);
+  const strip = useRef<HTMLUListElement>(null), row = useRef<HTMLDivElement>(null);
 
   // the choice in the address, else the month it is now in Japan
   useEffect(() => {
@@ -71,6 +74,14 @@ export function Where({ picks }: { picks: Pick[] }) {
     strip.current?.scrollTo({ left: 0, behavior: 'instant' });
   }, [month, mood, page]);
 
+  // phones: a mood that came with the address may be past the edge of its row
+  useEffect(() => {
+    const el = row.current, b = el?.querySelector('[aria-pressed=true]');
+    if (!el || !b) return;
+    const r = b.getBoundingClientRect(), e = el.getBoundingClientRect();
+    if (r.left < e.left || r.right > e.right) el.scrollLeft += r.left - e.left - (e.width - r.width) / 2;
+  }, [month, mood]);
+
   function choose(m: number, d: Mood | '') {
     setMonth(m); setMood(d); setPage(0);
     try { history.replaceState(history.state, '', `${location.pathname}?m=${m}${d ? `&mood=${d}` : ''}`); } catch (e) {}
@@ -84,9 +95,9 @@ export function Where({ picks }: { picks: Pick[] }) {
         <div className="wh-months" role="group" aria-label="Month">
           {MON.map((n, i) => <button type="button" key={n} aria-label={LONG[i]} aria-pressed={month === i + 1} onClick={() => choose(i + 1, mood)}><span>{n}</span></button>)}
         </div>
-        <div className="wh-moods" role="group" aria-label="Mood">
+        <div className="wh-moods" ref={row} role="group" aria-label="Mood">
           {MOODS.map(([k, n]) => <button type="button" key={k} aria-pressed={mood === k} disabled={month > 0 && !fits(picks, month, k).length}
-            onClick={() => choose(month, mood === k ? '' : k)}><span>{n}</span></button>)}
+            onClick={() => choose(month, mood === k ? '' : k)}><img src={`${B}/gallery/print/${pictures.moods[k]}.webp`} alt="" width={180} height={225} decoding="async" /><span>{n}</span></button>)}
         </div>
       </div>
 
