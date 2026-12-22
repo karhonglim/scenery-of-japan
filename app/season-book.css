@@ -37,6 +37,11 @@
 .bk-cap .bk-follow{color:var(--bg)}
 .bk-all{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14px;text-underline-offset:5px;text-decoration-thickness:1px;white-space:nowrap}
 
+/* arriving: the page before, usually the cover or the last page of the season before, turns on its left edge like the
+   cover of a book. Going back to a book with the browser's Back button keeps the plain fade ('back', page.tsx). */
+:root:not(:active-view-transition-type(back))::view-transition-old(root){z-index:1;animation:bk-turn .7s cubic-bezier(.5,.05,.35,1) both;transform-origin:0 50%;mix-blend-mode:normal}
+:root:not(:active-view-transition-type(back))::view-transition-new(root){animation:bk-under .7s both;mix-blend-mode:normal}
+
 /* with a mouse: arrows on both sides of the count, off the photos */
 .bk-nav{position:absolute;z-index:2;top:20px;width:44px;height:44px;display:none;place-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .bk-prev{right:140px}.bk-next{right:25px}

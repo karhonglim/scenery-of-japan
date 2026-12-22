@@ -3,6 +3,7 @@
 import { makeMap } from './map.js';
 import { prefectureWords } from '../data/prefecture';
 import { ask, closeAsk, placeHtml } from './ask';
+import { follow } from './swipe';
 import { B } from './root';
 import SIMILAR from '../data/similar.json';   // hidden photo id -> the similar photo shown instead
 export function start() {
@@ -241,7 +242,7 @@ function showSel(){
   if(lb.open)drawLb();
   dispatchEvent(new Event('atlas-select'));
 }
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(lb.open){if(e.key==='ArrowLeft')lbStep(-1);if(e.key==='ArrowRight')lbStep(1);if((e.key==='f'||e.key==='F')&&!pub&&!e.metaKey&&!e.ctrlKey)toggleFav();return}if((e.key==='f'||e.key==='F')&&!pub&&!e.metaKey&&!e.ctrlKey)toggleFav();if(e.key==='Escape'&&placing)closePlacer()});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(lb.open){if(e.key==='ArrowLeft')lbSwipe.step(-1);if(e.key==='ArrowRight')lbSwipe.step(1);if((e.key==='f'||e.key==='F')&&!pub&&!e.metaKey&&!e.ctrlKey)toggleFav();return}if((e.key==='f'||e.key==='F')&&!pub&&!e.metaKey&&!e.ctrlKey)toggleFav();if(e.key==='Escape'&&placing)closePlacer()});
 /* placing a photo: type a place, paste coordinates, or click the map */
 function sameDay(ph){if(ph?.time==null)return[];const k=dkey(ph.time);return photos.filter(p=>p!==ph&&p.lat==null&&p.time!=null&&dkey(p.time)===k)}
 function openPlacer(){const ph=cur();if(!ph)return;placing=true;$('pm').classList.add('placing');
@@ -401,7 +402,7 @@ for(const k of['load','error'])$('grid').addEventListener(k,e=>{if(e.target.tagN
 const shownOk=()=>requestAnimationFrame(()=>{for(const im of $('grid').querySelectorAll('img:not(.ok)'))if(im.complete&&im.naturalWidth)im.classList.add('ok')});
 
 /* ---------- full-screen photo ---------- */
-const lb=$('lb');let lbL=[],lbX=null,lbSwiped=false;
+const lb=$('lb');let lbL=[];
 /* the photo tapped grows into the full-screen view, and shrinks back into its tile on close (view transitions;
    browsers without them, and visitors who ask for less motion, get the plain open and close) */
 const vtOK=!!document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -453,16 +454,14 @@ function drawLb(){const p=cur();if(!p)return lb.close();const i=lbL.indexOf(p.id
 }
 $('lbimg').addEventListener('load',e=>e.target.classList.add('ok'));
 $('lbx').onclick=()=>lb.close();
-$('lbp').onclick=()=>lbStep(-1);$('lbq').onclick=()=>lbStep(1);
+$('lbp').onclick=()=>lbSwipe.step(-1);$('lbq').onclick=()=>lbSwipe.step(1);
 $('lbfav').onclick=toggleFav;
 lb.addEventListener('close',()=>{closeAsk();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 $('lbcopy').onclick=async()=>{const b=$('lbcopy');const url=new URL(B+'/p/'+sel+'/',location.href).href;window.track?.('share-photo');if(navigator.share){try{await navigator.share({title:$('lbt').textContent+' · Lim Kar Hong',url})}catch(e){}return}try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>{b.textContent='Copy link'},2000)};
-/* swipe sideways for the next photo; tap the dark mat to close */
-$('lbs').addEventListener('pointerdown',e=>{lbX={x:e.clientX,y:e.clientY};lbSwiped=false});
-$('lbs').addEventListener('pointerup',e=>{if(!lbX)return;const dx=e.clientX-lbX.x,dy=e.clientY-lbX.y;lbX=null;
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){lbSwiped=true;lbStep(dx<0?1:-1)}else if(dy>90&&dy>Math.abs(dx)*1.5&&e.pointerType!=='mouse'){lbSwiped=true;lb.close()}});
-$('lbs').addEventListener('pointercancel',()=>{lbX=null});
-lb.addEventListener('click',e=>{if(lbSwiped){lbSwiped=false;return}if(e.target===lb||e.target===$('lbs'))lb.close()});
+/* swipe sideways for the next photo, down to close (swipe.js); tap the dark mat to close */
+const lbNear=d=>{const p=photos.find(q=>q.id===lbL[lbL.indexOf(sel)+d]);return lbL.indexOf(sel)>=0&&p?{src:[p.murl,p.turl||p.url].filter(Boolean),ar:p.ar||1.5,color:p.sw}:null};
+const lbSwipe=follow({dialog:lb,stage:$('lbs'),frame:$('lbf'),peek:lbNear,go:lbStep,close:()=>lb.close()});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===$('lbs'))lb.close()});
 /* a link ending in #photo-ID opens that photo */
 function fromHash(){const m=/^#photo-([a-z0-9_-]+)$/i.exec(location.hash),id=m&&(pub&&SIMILAR[m[1]]||m[1]);if(id&&photos.some(p=>p.id===id))openLb(id,byTime());
   /* #place-Tokyo (from a place page's map): search that place and show the map */

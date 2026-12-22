@@ -3,6 +3,7 @@
 // Started by app/components/sub/SubBehaviour.tsx.
 import { ask, closeAsk, placeHtml } from './ask';
 import { B } from './root';
+import { follow } from './swipe';
 
 let started = false;
 export function start() {
@@ -88,16 +89,11 @@ document.addEventListener('click', e => {
   if (t && !dlg.contains(t)) { e.preventDefault(); open(t); }
 });
 q('.pg-vx').onclick = () => close();
-q('.pg-vprev').onclick = () => show(i - 1);
-q('.pg-vnext').onclick = () => show(i + 1);
+const photo = d => { const t = list.length > 1 && list[(i + d + list.length) % list.length]; return t ? { src: [t.dataset.mid + ext], ar: +t.dataset.ar, color: t.dataset.c } : null; };
+const { step } = follow({ dialog: dlg, stage: q('.pg-vstage'), frame, peek: photo, go: d => show(i + d), close: () => close() });
+q('.pg-vprev').onclick = () => step(-1);
+q('.pg-vnext').onclick = () => step(1);
 dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
-dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); });
+dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
 dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('pg-vstage')) close(); });
-let x0 = null, y0 = 0;
-frame.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
-frame.addEventListener('pointerup', e => {
-  if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1));
-  else if (dy > 90 && e.pointerType !== 'mouse') close();
-});
 }
