@@ -4,7 +4,6 @@
 import type { Metadata } from 'next';
 import { areaOf, byId, MOMENTS, MONTHS_LONG, photos, short, type Photo } from '../data/photos';
 import { SCENES } from '../data/moods';
-import pictures from '../data/pictures.json';
 import { Page } from '../components/sub/Shell';
 import { Where, type Pick } from '../components/sub/Where';
 import { when } from '../components/sub/Tiles';
@@ -27,14 +26,10 @@ function monthsOf(w: string) {
 }
 const span = (m: number[]) => m.length === 1 ? MONTHS_LONG[m[0] - 1] : `${MONTHS_LONG[m[0] - 1]} to ${MONTHS_LONG[m[m.length - 1] - 1]}`;
 
-// the photo that stands for a month on the home page comes first in that month's answer
-const MONTH_PICS = Object.entries(pictures.months);
-const isPic = (id: string) => MONTH_PICS.some(([, x]) => x === id);
-
 function pick(p: Photo, moods: string[], months: number[]): Pick {
   const a = areaOf(p), [place, ...rest] = p.label.split(', '), moment = MOMENTS.find(m => m.ids.includes(p.id));
   return {
-    id: p.id, l: p.label, place, region: rest.join(', '), a: a?.slug, an: a?.name, moods, months, lead: MONTH_PICS.filter(([, x]) => x === p.id).map(([m]) => +m),
+    id: p.id, l: p.label, place, region: rest.join(', '), a: a?.slug, an: a?.name, moods, months,
     // what there is to see, when it is something with a season; else how long the scene holds
     why: moment && months.length < 12 ? `${moment.name}, ${span(months)}`
       : `Looks like this ${months.length === 12 ? 'all year' : months.length === 1 ? `in ${span(months)}` : `from ${span(months)}`}`,
@@ -46,7 +41,7 @@ function pick(p: Photo, moods: string[], months: number[]): Pick {
 export default function WherePage() {
   const listed = new Set(SCENES.flatMap(s => s[2].split(' ')));
   const scenes = SCENES.flatMap(([moods, months, ids]) => {
-    const list = ids.split(' '), p = [...list.filter(isPic), ...list].map(byId).find(x => x?.placed);
+    const p = ids.split(' ').map(byId).find(x => x?.placed);
     return p ? [pick(p, moods.split(' '), monthsOf(months))] : [];
   });
   // photos added since, not given a mood yet
