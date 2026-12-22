@@ -1,13 +1,15 @@
-// The cover slideshow. Its photos are listed in app/slides.json, grouped by season in the order of the year.
+// The cover slideshow: one photo per season, listed in app/slides.json in the order of the year. It plays from the
+// season it is now in Japan, then the ones that follow (BOOT puts them in that order), then the end card.
 // To add a photo: add an entry there (season, file name without .jpg, the colour shown while it loads,
 // alt text, caption, optionally the colours of the type (text) and the shade behind it (shade), an extra patch of shade behind the caption where the photo is busy (pool, 0 to 1), and where to keep the photo centred on narrow screens), and put the
 // photo files in public/photos/<season>/ (the .jpg, the -1080.jpg phone copy and both .avif copies).
 // Most phones (sharp screens) get the full-size copy; the -1080 copy is for older, lower-density screens.
 // Wide screens show the four seasons side by side (PANELS below and app/behaviour/panels.js): the season
-// on show is the slideshow, the other three show the first photo of their season from slides.json.
+// on show is the slideshow, the other three show their own season's photo.
 // Behaviour: app/behaviour/year.js.
 import type React from 'react';
 import slidesData from '../slides.json';
+import former from '../former-slides.json';
 import { SMALL_COVER, SMALL_PANEL } from '../cover-media';
 
 type Slide = { season: string; file: string; color: string; text?: string; shade?: string; pool?: number; alt: string; caption: string; position?: string; place?: string };
@@ -33,12 +35,14 @@ const SeasonMark = ({ season }: { season: string }) => (
 // Shows the opening photo as soon as the page arrives, without waiting for the page's scripts
 // (app/behaviour/year.js picks up from here). Same choice of photo as year.js: the one a shared
 // link names (#s-<season>-<file>), otherwise the first photo of the season it is now in Japan.
-// It only sets image addresses, classes and the scroll position, so React can take over the page
+// A link to a photo that used to be on the cover (app/former-slides.json) opens it full screen from the atlas instead.
+// It only sets image addresses, classes, the slides' order and the scroll position, so React can take over the page
 // afterwards without redrawing it.
-const BOOT = `(()=>{const y=document.getElementById('year'),sl=[...y.querySelectorAll('.slide')],
-m=/^#s-([a-z0-9-]+)$/.exec(location.hash),slug=s=>(s.querySelector('img')?.dataset.src||'').replace(/^photos\\//,'').replace(/\\.jpg$/,'').replace('/','-'),
+const BOOT = `(()=>{const y=document.getElementById('year'),m=/^#s-([a-z0-9-]+)$/.exec(location.hash),slug=s=>(s.querySelector('img')?.dataset.src||'').replace(/^photos\\//,'').replace(/\\.jpg$/,'').replace('/','-'),
 now=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()];
-let i=m?sl.findIndex(s=>slug(s)===m[1]):-1;if(i<0)i=Math.max(0,sl.findIndex(s=>s.dataset.season===now));
+const f=m&&${JSON.stringify(former)}[m[1]];if(f)history.replaceState(history.state,'','#photo-'+f);
+const O=['spring','summer','autumn','winter'];[...y.children].forEach(s=>{s.style.order=s.dataset.season?(O.indexOf(s.dataset.season)-O.indexOf(now)+4)%4:4});
+const sl=window.__pnl.S();let i=m?sl.findIndex(s=>slug(s)===m[1]):-1;if(i<0)i=Math.max(0,sl.findIndex(s=>s.dataset.season===now));
 const s=sl[i],im=s&&s.querySelector('img');if(!im)return;
 s.dataset.loaded='1';im.fetchPriority='high';
 s.querySelectorAll('source').forEach(x=>{x.srcset=x.dataset.srcset});
@@ -53,14 +57,16 @@ const PANELS = `(()=>{const h=document.getElementById('hero'),y=document.getElem
 const load=()=>{if(!mq.matches)return;h.querySelectorAll('.pn source[data-srcset]').forEach(x=>{x.srcset=x.dataset.srcset;x.removeAttribute('data-srcset')});h.querySelectorAll('.pn img[data-src]').forEach(x=>{x.addEventListener('load',()=>x.classList.add('in'),{once:true});x.src=x.dataset.src;x.removeAttribute('data-src')})};
 // the name, season, menu and Follow take the colours of the photo on show; on wide screens the name sits on the first panel
 const tint=(n,e)=>{for(const v of ['ct','cs']){const c=e&&e.style.getPropertyValue('--'+v);c?h.style.setProperty('--'+n+v,c):h.style.removeProperty('--'+n+v)}};
-let at=0;const L=k=>{const on=mq.matches,was=h.classList.contains('pnl'),sl=[...y.children],i=k!=null?k:on!==was?at:Math.round(y.scrollLeft/(y.clientWidth||1));at=i;
+// the slides in the order they play (BOOT sets it)
+const S=()=>[...y.children].sort((a,b)=>(a.style.order||0)-(b.style.order||0));
+let at=0;const L=k=>{const on=mq.matches,was=h.classList.contains('pnl'),sl=S(),i=k!=null?k:on!==was?at:Math.round(y.scrollLeft/(y.clientWidth||1));at=i;
 const s0=sl[i];if(s0&&s0.dataset.season){h.dataset.season=s0.dataset.season;tint('now-',s0);const p0=h.querySelector('.pn');tint('name-',on&&p0&&p0.dataset.season!==s0.dataset.season?p0:s0)}
 h.classList.toggle('pnl',on);
 if(on){const ps=[...h.querySelectorAll('.pn')];if(!ps.length)return;const s=(sl[i]&&sl[i].dataset.season)||last||ps[0].dataset.season;last=s;const n=ps.length,o=n>1?60/(n-1):0;let x=0;
 for(const p of ps){const a=p.dataset.season===s,w=a?(n>1?40:100):o;p.style.left=x+'%';p.style.width=w+'%';p.classList.toggle('on',a);if(a){y.style.left=x+'%';y.style.width=w+'%';h.style.setProperty('--al',x+'%');h.style.setProperty('--aw',w+'%')}x+=w}}
 else{y.style.left='';y.style.width=''}
 if(on!==was&&k==null){y.style.scrollSnapType='none';y.scrollLeft=i*y.clientWidth;y.style.scrollSnapType=''}};
-window.__pnl={L,load,mq}})()`;
+window.__pnl={L,S,load,mq}})()`;
 
 export function Slideshow() {
   return (
@@ -106,7 +112,7 @@ export function Slideshow() {
               <span aria-hidden="true">↓</span>
             </a>
             {' '}
-            <button className="again" type="button">Start from spring</button>
+            <button className="again" type="button">See the seasons again</button>
           </div>
         </section>
       </main>

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     url: SITE,
     title: 'Lim Kar Hong · Japan, season by season',
     description: 'Sakura, summer fireworks, autumn moons and winter snow. Follow @lim.karhong for each season as it arrives.',
-    images: [{ url: `${SITE}og.jpg?v=2`, width: 1200, height: 630, alt: 'Four photos of Japan: a cherry tree on a hill, floating hydrangeas, an autumn street in Narai-juku and a stone Buddha in snow' }],
+    images: [{ url: `${SITE}og.jpg?v=3`, width: 1200, height: 630, alt: 'Four photos of Japan: a cherry tree on a hill, floating hydrangeas, an autumn street in Narai-juku and thatched houses in falling snow' }],
   },
   twitter: { card: 'summary_large_image' },
   other: { goatcounter: 'karhong', 'claude:search': SEARCH },

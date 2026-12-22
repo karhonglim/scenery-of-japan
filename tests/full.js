@@ -8,7 +8,7 @@ const open=async(opts,init=true)=>{const ctx=await b.newContext(opts);await ctx.
  if(init)await p.addInitScript(()=>{localStorage.setItem('seen-hint','1');navigator.vibrate=()=>true});
  await p.goto(U,{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500);return p};
 const idx=p=>p.evaluate(()=>{const y=document.getElementById('year');return Math.round(y.scrollLeft/y.clientWidth)});
-const cap=p=>p.evaluate(()=>{const y=document.getElementById('year');return y.children[Math.round(y.scrollLeft/y.clientWidth)].querySelector('.cap')?.textContent||'END'});
+const cap=p=>p.evaluate(()=>{const y=document.getElementById('year');return window.__pnl.S()[Math.round(y.scrollLeft/y.clientWidth)].querySelector('.cap')?.textContent||'END'});
 
 // ---------- iPhone ----------
 let p=await open({...devices['iPhone 13']});
@@ -34,7 +34,7 @@ ok('phone: share tap did not move photo',await cap(p)==='Hydrangeas at Tsurugaok
 await menu();await p.tap('.seasons a[data-season="winter"]');await p.waitForTimeout(1200);for(let k=0;k<4;k++)await turn(1);
 ok('phone: end card reached',await cap(p)==='END');
 ok('phone: end card hides share/follow',await p.evaluate(()=>getComputedStyle(document.querySelector('#hero .acts')).opacity==='0'&&getComputedStyle(document.querySelector('#hero .follow')).opacity==='0'));
-await p.tap('.again');await p.waitForTimeout(1000);ok('phone: start from spring',await cap(p)==='Sakura at Sakitama Kofun, Saitama');
+await p.tap('.again');await p.waitForTimeout(1000);ok('phone: again goes back to the first photo',await cap(p)===c0,await cap(p));
 // overlap check top controls
 const ov=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();const rg=document.createRange();rg.selectNodeContents(document.querySelector('#hero .name'));const a=rg.getBoundingClientRect(),m=r('#hero .spine'),s=r('#hero .share'),pl=r('#hero .play');return a.right<m.left&&a.bottom<s.top&&s.right<=pl.left});ok('phone: name/share/play do not overlap',ov);
 // broken slideshow images
@@ -87,7 +87,7 @@ p=await open({...devices['iPhone 13']},false);await p.waitForSelector('#hero .hi
 p=await open({viewport:{width:1440,height:900}});
 ok('laptop: bar hidden on cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='hidden');
 await p.tap?.call; i=await idx(p);await p.keyboard.press('ArrowRight');await p.waitForTimeout(800);ok('laptop: arrow key next',await idx(p)===i+1);
-i=await idx(p);await p.mouse.click(1100,450);await p.waitForTimeout(800);ok('laptop: click next (no delay)',await idx(p)===i+1);
+i=await idx(p);{const r=await p.evaluate(()=>{const r=document.getElementById('year').getBoundingClientRect();return [r.left,r.width]});await p.mouse.click(r[0]+r[1]/2,450)}await p.waitForTimeout(800);ok('laptop: click next (no delay)',await idx(p)===i+1);
 await p.mouse.move(700,450);await p.mouse.wheel(0,600);await p.waitForTimeout(900);ok('laptop: wheel scrolls page',await p.evaluate(()=>scrollY)>100,await p.evaluate(()=>scrollY));
 await p.evaluate(()=>scrollTo(0,innerHeight*1.5));await p.waitForTimeout(800);ok('laptop: bar visible after cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='visible');
 ok('laptop: bar shows name + links',await p.evaluate(()=>document.querySelector('.bar-name').offsetWidth>0&&document.querySelector('.bar-links').offsetWidth>0));
@@ -100,6 +100,7 @@ ok('laptop: no JS errors',p.errs.length===0,p.errs.join('|'));ok('laptop: no fai
 // ---------- deep link, 404, old address ----------
 p=await open({viewport:{width:1440,height:900}});await p.goto(''+(process.env.SITE||'https://karhonglim.github.io/scenery-of-japan/')+'#photo-pmxuhjhfrsyrg7',{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(2000);
 ok('photo link opens that photo',await p.evaluate(()=>document.getElementById('lb').open&&/Lake Kawaguchi|Kawaguchi/.test(document.getElementById('lbt').textContent)),await p.evaluate(()=>document.getElementById('lbt').textContent));
+for(const [n,h] of [['shared page of a former cover photo','p/summer-3-fireworks-lake/'],['old link to a former cover photo','#s-summer-3-fireworks-lake']]){await p.goto('about:blank');await p.goto(''+(process.env.SITE||'https://karhonglim.github.io/scenery-of-japan/')+h,{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(2000);ok(n+' opens it',await p.evaluate(()=>document.getElementById('lb')?.open&&/Lake Suwa/.test(document.getElementById('lbt').textContent)),p.url())}
 const r404=await p.goto(''+(process.env.SITE||'https://karhonglim.github.io/scenery-of-japan/')+'nothing-here');await p.waitForTimeout(800);ok('404 page is the custom one',r404.status()===404&&/lost in the snow/.test(await p.content()));
 ok('404 background photo loads',await p.evaluate(async()=>{const u=getComputedStyle(document.body).backgroundImage.slice(5,-2);const r=await fetch(u);return r.ok}));
 await p.goto('https://karhonglim.github.io/ichigo-ichie/',{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500);ok('old address forwards',p.url().startsWith(''+(process.env.SITE||'https://karhonglim.github.io/scenery-of-japan/')+''),p.url());

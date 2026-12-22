@@ -1,7 +1,7 @@
 // The big moments of Japan's year, used by the trip planner and the season pages.
 // Dates are typical windows (month-day, inclusive); the real dates move a week or two from year to year
 // and further north or higher up they come later. Each moment lists atlas photo ids (from
-// gallery/photos.json) of it, checked by eye, and optionally slideshow photos (season/file from slides.json).
+// gallery/photos.json) of it, checked by eye, and optionally cover photos, past or present (season/file in public/photos).
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 
 export type Moment = {
