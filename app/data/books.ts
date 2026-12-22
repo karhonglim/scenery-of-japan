@@ -1,0 +1,14 @@
+// The season books (/book/winter/ ...): a short set of photos for each season, one to a page, in the order the
+// season unfolds. The season's cover photo is left out: visitors have just come from it. Ids are from public/gallery/photos.json.
+import type { Season } from './moments';
+
+export const BOOKS: Record<Season, string[]> = {
+  spring: ['pmxuhjbewvw5vh', 'pmxuhk08ikhg6x', 'pmxuhkmyg7ob3w', 'pmxuhkv7iesqmh', 'pmxuhi2aqz27yz', 'pmxuhicdk192bp',
+    'pmxuhirqb2gjvh', 'pmxuhja39lzdst', 'pmxuhjhcnyoick', 'pmxuhk8ueytg03', 'pmxuhm04w44q6q', 'pmxuhighjhehl4'],
+  summer: ['pmxuhipca902lu', 'pmxuhl8yig8a7w', 'coveryuragawa', 'pmxuhlew48w4w7', 'pmxuhlqlseeqsk',
+    'pmxuhi76uikw5g', 'pmxuhmcur3ysky'],
+  autumn: ['pmxuhk5zzow94z', 'pmxuhm70dpe21o', 'pmxuhlwc6u6o5p', 'pmxuhlzx7xr5bl', 'pmxuhjtls3qnvk',
+    'pmxuhkzt9rxr66', 'pmxuhhyven6qvi', 'pmxuhid4if8p5u', 'coverkiyomizu', 'coveryusaitei', 'coverukimido', 'pmxuhikev2qxf3'],
+  winter: ['pmxuhjbah515da', 'pmxuhju22px9zo', 'pmxuhkow7z52qq', 'pmxuhjsbx4kohg', 'pmxuhkmblx57qp', 'pmxuhlb228sdfn',
+    'pmxuhma50bnp0m', 'pmxuhjg55uvy6v', 'pmxuhjoafvk23c', 'pmxuhhwpa2vxiy', 'pmxuhkxz3t7vuv', 'pmxuhl5ehp4vs0'],
+};

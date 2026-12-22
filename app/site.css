@@ -536,6 +536,11 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 #hero .follow{position:absolute;z-index:3;left:var(--in);bottom:var(--foot);display:inline-flex;align-items:center;min-height:44px;padding:0 20px;
   border-radius:999px;background:var(--now-ct,var(--ct));color:var(--now-cs,var(--cs));font:700 14px/1 var(--font);text-decoration:none;white-space:nowrap}
 #hero .follow:active{transform:scale(.97)}
+/* opens the season's book */
+#hero .into{--s:var(--cs);position:absolute;z-index:2;right:var(--in);bottom:var(--foot);display:flex;align-items:center;min-height:44px;color:var(--ct);
+  font:600 15px/1 var(--font);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;white-space:nowrap;text-shadow:0 0 3px var(--s),0 0 10px var(--s),0 0 22px var(--s);transition:opacity .25s}
+@media (max-width:379px){#hero .into{font-size:14px}#hero .follow{padding:0 14px;font-size:13px}}
+@media (max-width:340px){#hero{--in:16px}#hero .into{font-size:13px}#hero .follow{padding:0 12px}}
 
 /* the season's character down the right edge */
 #hero .mark{display:flex;flex-direction:column;align-items:flex-end}
@@ -565,7 +570,7 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 #hero .story.busy{opacity:.5}
 
 /* nothing but the photo while it is held; the end card has its own Follow */
-body.clean #hero :is(.top,.cap,.spine,.mark,.seasons,.acts,.follow,.hint,.pn-go),
+body.clean #hero :is(.top,.cap,.into,.spine,.mark,.seasons,.acts,.follow,.hint,.pn-go),
 body.at-end #hero :is(.spine,.seasons,.acts,.follow){opacity:0;pointer-events:none}
 
 @media (min-width:800px){

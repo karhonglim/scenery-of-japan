@@ -39,6 +39,17 @@ The site opens on the season it currently is in Japan and goes on through the se
 Photos advance on their own (2 s each; the end card 7 s, then back to the first photo). On phones, double-tap likes a photo and the share button opens the share sheet.
 To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behaviour/year.js`.
 
+## Season books (`/book/winter/` …)
+A short set of photos for each season, one to a page, swiped sideways like a photo book. The link beside Follow on the
+cover ("12 winter photos") opens the book of the season on show; its last page turns to the next season's paper and
+leads into the next book.
+- **Photos:** `app/data/books.ts`, a list of atlas photo ids per season, in the order the season unfolds. Leave the season's cover
+  photo out (visitors have just seen it). 7 to 12 photos works well; the counts on the page and the cover follow the list.
+- **When and where:** the usual dates come from `app/data/moments.ts`, the place links from `app/data/areas.ts`.
+- **Files:** `app/book/[season]/page.tsx`, `app/season-book.css`, `app/behaviour/book.js`.
+- The page being looked at is kept in the address (`#p5`), so Back returns to the same photo.
+- GoatCounter counts `book-<season>` (opened), `book-end-<season>` (reached the last page), `book-details` and `follow-book-<season>`.
+
 ## Changing a cover photo
 The cover shows one photo per season. When you replace one, add the old one to `app/former-slides.json` (its share page's name in
 `public/p/`, then its id in the atlas) and run `python3 tools/share_pages.py`, so links people shared still open it. Keep its files in

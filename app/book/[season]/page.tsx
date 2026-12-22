@@ -1,0 +1,114 @@
+// A season's book (/book/spring/ ...): one photo to a page, swiped sideways, ending on the next season.
+// The photos are in app/data/books.ts, the look in app/season-book.css, what it does in app/behaviour/book.js.
+import type { Metadata } from 'next';
+import { BOOKS } from '../../data/books';
+import { areaOf, byId, momentsFor, seasonPhotos, SEASONS, type Photo } from '../../data/photos';
+import type { Season } from '../../data/moments';
+import { B } from '../../components/sub/Shell';
+import { when } from '../../components/sub/Tiles';
+import { seasonSlide, SlidePic } from '../../components/sub/Cards';
+import { BookBehaviour } from '../../components/sub/BookBehaviour';
+import { ogImage, SITE } from '../../components/sub/meta';
+import '../../season-book.css';
+
+const KANJI: Record<Season, string> = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
+const IG = 'https://www.instagram.com/lim.karhong/';
+
+export const dynamicParams = false;
+export const generateStaticParams = () => SEASONS.map(s => ({ season: s.key }));
+const pagesOf = (s: Season) => BOOKS[s].map(byId).filter((p): p is Photo => !!p);
+
+export async function generateMetadata({ params }: { params: Promise<{ season: string }> }): Promise<Metadata> {
+  const { season } = await params, s = SEASONS.find(x => x.key === season)!, n = pagesOf(s.key).length;
+  const url = `${SITE}book/${s.key}/`, title = `${s.name} in Japan, in ${n} photos`;
+  return {
+    title: `${title} · Lim Kar Hong`, description: s.line, alternates: { canonical: url },
+    openGraph: { type: 'article', url, title, description: s.line, images: [ogImage(`seasons-${s.key}`)] },
+    twitter: { card: 'summary_large_image' },
+  };
+}
+
+// "Ainokura, Gokayama, Toyama" -> the place, and where that is
+function names(p: Photo) {
+  const [place, ...rest] = p.placed ? p.label.split(', ') : ['Japan'];
+  return { place, region: rest.join(', ') };
+}
+
+function BookPage({ p, n, season }: { p: Photo; n: number; season: Season }) {
+  const { place, region } = names(p), area = areaOf(p), moment = momentsFor(p)[0];
+  // the same place in the other seasons it was photographed in
+  const others = area ? SEASONS.filter(s => s.key !== season && area.photos.some(x => x.month && x.season === s.key)) : [];
+  const mid = `${B}/${p.mid}`, full = `${B}/${p.full}`, sizes = p.ar > 1 ? '62vw' : '40vw';
+  return (
+    <li className="bk-page" aria-label={`Photo ${n}`}>
+      <div className="bk-print" style={{ '--ar': p.ar.toFixed(4), '--c': p.sw } as React.CSSProperties}>
+        <picture>
+          {p.avif && <source media="(max-width:640px)" type="image/avif" srcSet={`${mid}.avif`} />}
+          {p.avif && <source type="image/avif" srcSet={`${mid}.avif 800w, ${full}.avif 1600w`} sizes={sizes} />}
+          <source media="(max-width:640px)" srcSet={`${mid}.jpg`} />
+          <img src={`${full}.jpg`} srcSet={`${mid}.jpg 800w, ${full}.jpg 1600w`} sizes={sizes} alt={`${place}${region ? `, ${region}` : ''}`}
+            loading={n < 3 ? 'eager' : 'lazy'} fetchPriority={n === 1 ? 'high' : undefined} decoding="async" draggable={false} />
+        </picture>
+      </div>
+      <div className="bk-cap">
+        <h2>{place}</h2>
+        <p>{region && <span>{region}</span>}<span>{when(p)}</span></p>
+        <button type="button" className="bk-more" aria-haspopup="dialog">When and where</button>
+      </div>
+      {/* shown in the sheet by "When and where" */}
+      <div className="bk-info" hidden>
+        <h2>{place}</h2>
+        {moment && <p><b>{moment.name}</b><br />Usually {moment.when}</p>}
+        <p><b>This photo</b><br />{when(p)}{p.set ? <><br />{p.set}</> : null}</p>
+        <nav aria-label={place}>
+          {(p.lat != null || area) && <a href={`${B}/#photo-${p.id}`}>See it on the map</a>}
+          {area && <a href={`${B}/places/${area.slug}/`}>{area.photos.length} photos of {area.name}</a>}
+          {area && others.length > 0 && others.map(s => <a key={s.key} href={`${B}/places/${area.slug}/#${s.key}`}>{area.name} in {s.name.toLowerCase()}</a>)}
+        </nav>
+      </div>
+    </li>
+  );
+}
+
+export default async function Book({ params }: { params: Promise<{ season: string }> }) {
+  const { season } = await params, at = SEASONS.findIndex(s => s.key === season), s = SEASONS[at], next = SEASONS[(at + 1) % 4];
+  const list = pagesOf(s.key), sl = seasonSlide(next.key), here = seasonSlide(s.key);
+  return (
+    <div className="bk" data-now={s.key} data-count={list.length} data-season={s.key}>
+      {/* the next season's paper, which comes through as its page is turned to */}
+      <div className="bk-paper" data-now={next.key} aria-hidden="true" />
+      <header className="bk-head">
+        <a className="bk-x" href={`${B}/#s-${s.key}-${here.file}`} aria-label="Close the book, back to the cover">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>
+        </a>
+        <h1><span lang="ja" aria-hidden="true">{KANJI[s.key]}</span> {s.name}</h1>
+        <p className="bk-n"><b>1</b> of {list.length}</p>
+      </header>
+      <main>
+        <ol className="bk-strip" tabIndex={0} aria-label={`${s.name} in Japan, ${list.length} photos. Swipe or use the arrow keys.`}>
+          {list.map((p, i) => <BookPage key={p.id} p={p} n={i + 1} season={s.key} />)}
+          <li className="bk-page bk-end" data-now={next.key} aria-label="The next season">
+            <a className="bk-print" href={`${B}/book/${next.key}/`} style={{ '--ar': '.75', '--c': sl.color, '--ct': sl.text, '--cs': sl.shade } as React.CSSProperties}>
+              <SlidePic s={next.key} file={sl.file} sizes="(max-width: 640px) 84vw, 40vw" />
+              <span lang="ja" aria-hidden="true">{KANJI[next.key]}</span>
+            </a>
+            <div className="bk-cap">
+              <h2><a href={`${B}/book/${next.key}/`}>Turn to {next.name.toLowerCase()}</a></h2>
+              <div className="bk-row">
+                <a className="bk-follow" data-where={`book-${s.key}`} href={IG}>Follow @lim.karhong</a>
+                <a className="bk-all" href={`${B}/seasons/${s.key}/`}>All {seasonPhotos(s.key).length} photos</a>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </main>
+      <button type="button" className="bk-nav bk-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7" /></svg></button>
+      <button type="button" className="bk-nav bk-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7" /></svg></button>
+      <dialog className="bk-sheet" aria-label="When and where">
+        <button type="button" className="bk-shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg></button>
+        <div tabIndex={-1} />
+      </dialog>
+      <BookBehaviour />
+    </div>
+  );
+}
