@@ -1,4 +1,6 @@
 // One page per season (/seasons/spring/ ...): what's in season and when, where to go, and the photos by month.
+import { Hero } from '../../components/sub/Hero';
+import { FIRST } from '../../cover-media';
 import type { Metadata } from 'next';
 import { areas, byId, inArea, MONTHS_LONG, momentsOf, seasonPhotos, SEASONS, type Photo } from '../../data/photos';
 import type { Season } from '../../data/moments';
@@ -32,7 +34,7 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
   const others = SEASONS.filter(x => x.key !== key);
   return (
     <Page here="seasons" season={s.key}>
-      <section className="pg-hero" style={{ '--hero-c': sl.color } as React.CSSProperties}>
+      <Hero first={`photos/${key}/${sl.file}${FIRST}`} color={sl.color}>
         <SlidePic s={key} file={sl.file} eager vt={seasonVt(key)} sizes="100vw" alt={sl.alt} />
         <div className="pg-in">
           <div className="pg-kick">Season · {list.length} photos · {moments.length} moments</div>
@@ -40,7 +42,7 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
           <p>{s.line}</p>
         </div>
         <div className="pg-cred">{sl.caption}</div>
-      </section>
+      </Hero>
 
       <div className="pg-in" data-group="season">
         <section className="pg-sec" style={{ borderTop: 0 }}>

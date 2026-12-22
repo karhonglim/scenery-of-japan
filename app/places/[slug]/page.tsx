@@ -1,5 +1,6 @@
 // One page per place (/places/tokyo/ ...), made at build time from the atlas photos: the cover, when the
 // photos were taken, a small map, the places within it, the photos by season, spot tips and a follow band.
+import { Hero } from '../../components/sub/Hero';
 import type { Metadata } from 'next';
 import { areas, MOMENTS, MONTHS, MONTHS_LONG, SEASONS, spots, tips, type Photo } from '../../data/photos';
 import { Page, FollowBand, B } from '../../components/sub/Shell';
@@ -46,7 +47,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const few = list.filter(p => bySeason(p.season).length < 3);
   return (
     <Page here="places">
-      <section className="pg-hero" style={{ '--hero-c': hero.sw } as React.CSSProperties}>
+      <Hero first={`gallery/first/${hero.id}.avif`} color={hero.sw} pos={a.heroPos}>
         <Pic p={hero} size="hero" eager alt={`${hero.label}, ${when(hero)}`} vt={placeVt(a.slug)} pos={a.heroPos} />
         <div className="pg-in">
           <div className="pg-kick">Place · {list.length} photos · {years[0]}{years.length > 1 ? `–${years.at(-1)}` : ''}</div>
@@ -54,7 +55,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           <p>{a.lead}</p>
         </div>
         <div className="pg-cred">{hero.label.split(',')[0]}<br />{when(hero)}</div>
-      </section>
+      </Hero>
 
       <div className="pg-in" data-group="place">
         <div className="pg-facts">

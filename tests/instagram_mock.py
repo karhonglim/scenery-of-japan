@@ -127,9 +127,10 @@ for kind, tok in (('Instagram login', GOOD), ('Unified login', FB_GOOD)):
     ok(f'{kind}: video uses its thumbnail and is marked', any(p['id'] == '1790000001' and p['video'] for p in posts), posts[:2])
     ok(f'{kind}: alt text has no hashtags or mentions', all('#' not in p['alt'] and '@' not in p['alt'] for p in posts), [p['alt'] for p in posts][:2])
     from PIL import Image  # noqa: E402
-    sizes = {Image.open(OUT / f'{i}.jpg').size for i in ids}
+    sizes = {Image.open(OUT / f'{i}.{ext}').size for i in ids for ext in ('jpg', 'avif')}
+    ok(f'{kind}: every post names its AVIF', all(p.get('avif') == f"ig/{p['id']}.avif" for p in posts), posts[:2])
     ok(f'{kind}: images are 480x600', sizes == {(480, 600)}, sizes)
-    ok(f'{kind}: only the strip files in public/ig', sorted(f.name for f in OUT.iterdir()) == sorted([f'{i}.jpg' for i in ids] + ['latest.json']))
+    ok(f'{kind}: only the strip files in public/ig', sorted(f.name for f in OUT.iterdir()) == sorted([f'{i}.{e}' for i in ids for e in ('avif', 'jpg')] + ['latest.json']))
 print('total', sum(f.stat().st_size for f in OUT.iterdir()) // 1024, 'KB')
 
 srv.shutdown()
