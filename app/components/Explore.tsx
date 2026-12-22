@@ -3,6 +3,7 @@
 // Go: the season cards and the planner form, after Japan by month (extras.js keeps that order).
 import { areas, SEASONS } from '../data/photos';
 import { PlaceCard, SeasonCard } from './sub/Cards';
+import { B } from './sub/Shell';
 import { PlanForm } from './sub/PlanForm';
 
 export function Explore() {
@@ -15,6 +16,7 @@ export function Explore() {
         <div className="ex-rail" role="list" aria-label="Places">
           {areas().map(a => <div role="listitem" key={a.slug}><PlaceCard a={a} defer /></div>)}
         </div>
+        <a className="ex-ask" href={`${B}/where/`}>Where should I go?</a>
       </div>
     </section>
   );
