@@ -3,6 +3,7 @@
 import { makeMap } from './map.js';
 import { prefectureWords } from '../data/prefecture';
 import { ask } from './ask';
+import SIMILAR from '../data/similar.json';   // hidden photo id -> the similar photo shown instead
 export function start() {
 {
 const $=id=>document.getElementById(id);
@@ -458,7 +459,7 @@ $('lbs').addEventListener('pointerup',e=>{if(!lbX)return;const dx=e.clientX-lbX.
 $('lbs').addEventListener('pointercancel',()=>{lbX=null});
 lb.addEventListener('click',e=>{if(lbSwiped){lbSwiped=false;return}if(e.target===lb||e.target===$('lbs'))lb.close()});
 /* a link ending in #photo-ID opens that photo */
-function fromHash(){const m=/^#photo-([a-z0-9_-]+)$/i.exec(location.hash);if(m&&photos.some(p=>p.id===m[1]))openLb(m[1],byTime());
+function fromHash(){const m=/^#photo-([a-z0-9_-]+)$/i.exec(location.hash),id=m&&(pub&&SIMILAR[m[1]]||m[1]);if(id&&photos.some(p=>p.id===id))openLb(id,byTime());
   /* #place-Tokyo (from a place page's map): search that place and show the map */
   const pl=/^#place-([\w%-]+)$/.exec(location.hash);
   if(pl){const w=decodeURIComponent(pl[1]).replace(/-/g,' ');setPlace(w);$('atlas').scrollIntoView({behavior:'instant'});history.replaceState(history.state,'',location.pathname+location.search)}}
@@ -665,7 +666,7 @@ async function upgrade(p){
     $('intro').textContent=pub.intro||'';
     const mids=Array.isArray(pub.sizes)&&pub.sizes.includes('mid');
     const ext=pub.avif===true&&await window.avifOk.catch(()=>false)?'.avif':'.jpg';  /* tools/avif.py makes the copies and sets pub.avif; thumbnails stay JPEG */
-    photos=pub.photos.filter(p=>/^[a-z0-9]+$/i.test(p.id)&&Number.isFinite(p.h)).map(p=>({...p,fav:false,turl:'gallery/thumb/'+p.id+'.jpg',murl:mids?'gallery/mid/'+p.id+ext:null,full:'gallery/full/'+p.id+ext}));
+    photos=pub.photos.filter(p=>!(p.id in SIMILAR)&&/^[a-z0-9]+$/i.test(p.id)&&Number.isFinite(p.h)).map(p=>({...p,fav:false,turl:'gallery/thumb/'+p.id+'.jpg',murl:mids?'gallery/mid/'+p.id+ext:null,full:'gallery/full/'+p.id+ext}));
     if(typeof pub.cover==='string')coverId=pub.cover;
     {const placed=photos.filter(p=>p.lat!=null).sort((a,b)=>(a.time??9e15)-(b.time??9e15)),fuji=placed.filter(p=>/fujifilm/i.test(p.cam||''));const c=fuji.find(p=>p.id===coverId)||fuji[0]||placed.find(p=>p.id===coverId)||placed[0];if(c)sel=c.id}
     notes=pub.notes&&typeof pub.notes==='object'?pub.notes:{};

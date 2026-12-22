@@ -9,7 +9,7 @@
    "https://www.japan-guide.com/bus/gokayama.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Akashi Kaikyo Bridge, Kobe": {
   "when": "Sunset. These photos were taken around 7 pm in August.",
@@ -18,7 +18,7 @@
    "https://www.japan-experience.com/all-about-japan/kobe/parks-gardens/maiko-park"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Akihabara, Tokyo": {
   "when": "Sunday afternoon, when the main street closes to cars: from 1 pm to 5 pm, or to 6 pm from April to September.",
@@ -28,7 +28,7 @@
    "https://akiba.or.jp/wp_en/pedestrianzone"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Amaharashi coast and Tateyama, Toyama": {
   "when": "Clear days from mid November to March are best for seeing the Tateyama mountains across the bay.",
@@ -39,7 +39,7 @@
    "https://www.gltjp.com/en/directory/item/15868/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Amaharashi coast, Toyama": {
   "when": "Clear days from mid November to March are best for seeing the Tateyama mountains across the bay.",
@@ -50,7 +50,7 @@
    "https://www.gltjp.com/en/directory/item/15868/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Arakurayama Sengen Park and Mount Fuji, Fujiyoshida": {
   "when": "Mid November for red maples. This photo was taken around 8:20 am.",
@@ -61,7 +61,7 @@
    "https://fujiyoshida.net/en/highlight/sakuraseason_info2"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Arakurayama Sengen Shrine and Mount Fuji, Fujiyoshida": {
   "when": "Mid November for red maples. This photo was taken around 8:20 am.",
@@ -72,7 +72,7 @@
    "https://fujiyoshida.net/en/highlight/sakuraseason_info2"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Asahi tulips and Tateyama, Toyama": {
   "when": "Early to mid April, when cherry blossom, tulips and rapeseed can bloom together under the snowy mountains.",
@@ -82,7 +82,7 @@
    "https://en.japantravel.com/toyama/asahi-funagawa-spring-quartet/69685"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Ashikaga Flower Park, Tochigi": {
   "when": "Late April to early May. The wisteria is lit after dark.",
@@ -92,7 +92,7 @@
    "https://www.japan-guide.com/e/e3850.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Atami cherry blossom, Shizuoka": {
   "when": "January to early February, weeks before the main cherry season.",
@@ -101,7 +101,7 @@
    "https://en.japantravel.com/shizuoka/itokawa-promenade-sakura-festival/69459"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Chureito Pagoda and Mount Fuji, Fujiyoshida": {
   "when": "November to February for the clearest Fuji, April for cherry blossom.",
@@ -113,7 +113,7 @@
    "https://isfujivisible.com/blog/best-time-to-see-mount-fuji"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Enoden and Mount Fuji, Kamakura": {
   "when": "A clear winter afternoon. This was 4:40 pm at the end of January.",
@@ -123,7 +123,7 @@
    "https://isfujivisible.com/blog/best-time-to-see-mount-fuji"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Enoshima and Mount Fuji, Kanagawa": {
   "when": "Clear mornings from November to February.",
@@ -133,7 +133,7 @@
    "https://isfujivisible.com/blog/best-time-to-see-mount-fuji"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Enoshima coast, Kanagawa": {
   "when": "Sunrise. This was 6:40 am at the end of November.",
@@ -142,7 +142,7 @@
    "https://www.japan-guide.com/e/e3117.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Fireworks over Odaiba, Tokyo": {
   "when": "December evenings. In 2026 the Rainbow Fireworks are on Saturdays, 5 to 26 December.",
@@ -152,7 +152,7 @@
    "https://www.gotokyo.org/en/spot/ev278/index.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Ginzan Onsen, Yamagata": {
   "when": "January and February for deep snow, at dusk when the lamps come on.",
@@ -162,7 +162,7 @@
    "https://japancheapo.com/travel/ginzan-onsen-winter/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Hayama coast, Kanagawa": {
   "when": "A clear winter day. This was late morning in January.",
@@ -171,7 +171,7 @@
    "https://tokyocheapo.com/entertainment/outdoors/going-coastal-beaches-in-hayama/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Hill of the Buddha, Sapporo": {
   "when": "Winter, when snow settles on the Buddha’s head.",
@@ -181,7 +181,7 @@
    "https://www.takinoreien.com/pages/108/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Himeji Castle, Hyogo": {
   "when": "Early April for cherry blossom, though that is also when it is busiest.",
@@ -191,7 +191,7 @@
    "https://www.japan-guide.com/e/e3501.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Hiroshima Peace Memorial Park, Hiroshima": {
   "when": "Early morning, when the park is quiet. This was just before 7 am.",
@@ -200,7 +200,7 @@
    "https://dive-hiroshima.com/en/information/access-peacememorialpark"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Hitachi Seaside Park, Ibaraki": {
   "when": "Mid April to early May for blue nemophila, mid October for red kochia.",
@@ -211,7 +211,7 @@
    "https://weathernews.jp/koyo/spot/24018/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Itsukushima Shrine, Miyajima": {
   "when": "Sunset close to high tide, when the torii stands in the water.",
@@ -222,7 +222,7 @@
    "https://www.japan-guide.com/e/e3454.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Jigokudani snow monkeys, Nagano": {
   "when": "December to March, when snow falls and the monkeys sit in the hot spring.",
@@ -232,7 +232,7 @@
    "https://www.snowmonkeyresorts.com/smr/snowmonkeypark/how-to-get-to-the-jigokudani-monkey-park/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Jingu Gaien ginkgo avenue, Tokyo": {
   "when": "Mid November to early December. This was 22 November.",
@@ -241,7 +241,7 @@
    "https://todolist-japan.com/en/meiji-jingu-gaien-ginkgo-2/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Jufuku-ji, Meguro, Tokyo": {
   "when": "Early March. Its cherry tree is an early kind that flowers before most of Tokyo.",
@@ -251,7 +251,7 @@
    "https://4travel.jp/dm_shisetsu/11601226"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kabukicho, Shinjuku, Tokyo": {
   "when": "After dark, and best in the rain, when the signs shine on the street.",
@@ -261,7 +261,7 @@
    "https://www.japan.travel/en/spot/1668"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kamishikimi Kumanoimasu Shrine, Kumamoto": {
   "when": "Early in the morning, before the tour groups arrive.",
@@ -271,7 +271,7 @@
    "https://www.gltjp.com/en/directory/item/12863/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kanazawa Castle Park, Ishikawa": {
   "when": "January and February for snow.",
@@ -280,7 +280,7 @@
    "https://www.japan-guide.com/e/e4200.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kanazawa, Ishikawa": {
   "when": "January and February for snow. This was the afternoon of 2 January.",
@@ -289,7 +289,7 @@
    "https://www.japan-guide.com/e/e4200.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kanmangafuchi Jizo, Nikko, Tochigi": {
   "when": "Any season, in the middle of the day, when the light under the trees is soft.",
@@ -298,7 +298,7 @@
    "https://www.japan-guide.com/e/e3810.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kawachi Wisteria Garden, Kitakyushu": {
   "when": "Late April to early May.",
@@ -308,7 +308,7 @@
    "https://www.japan-guide.com/e/e4881.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kegon Falls, Nikko, Tochigi": {
   "when": "Mid October to early November for autumn colour, January and February for ice and snow.",
@@ -319,7 +319,7 @@
    "https://www.japan-guide.com/e/e3819.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kenroku-en, Kanazawa, Ishikawa": {
   "when": "January and February for snow on the pines.",
@@ -329,7 +329,7 @@
    "https://www.japan-guide.com/e/e4200.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kifune Shrine, Kyoto": {
   "when": "Summer evenings, when the lanterns are lit. A bamboo light-up usually runs from 1 July to 15 August.",
@@ -338,7 +338,7 @@
    "https://www.discoverkyoto.com/places-go/kifune-shrine/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kinchakuda, Saitama": {
   "when": "The second half of September. The peak lasts only about a week.",
@@ -348,7 +348,7 @@
    "https://hiddenjapan-gems.com/kinchakuda-red-spider-lilies-2026/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kintaikyo Bridge, Iwakuni": {
   "when": "Sunset, when the arches reflect in the river. This was 5:50 pm in late September.",
@@ -357,7 +357,7 @@
    "https://www.japan-guide.com/e/e6176.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kiyomizu-dera, Kyoto": {
   "when": "Late November, on the evenings it opens after dark. In 2026 that was 21 to 30 November.",
@@ -368,7 +368,7 @@
    "https://todolist-japan.com/en/kiyomizudera-autumn-night-viewing/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Kiyosu Castle, Aichi": {
   "when": "Sunrise, for the red bridge without people. This was 7:20 am in December.",
@@ -378,7 +378,7 @@
    "https://aichinow.pref.aichi.jp/en/spots/detail/28/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Lake Kawaguchi and Mount Fuji, Fuji Five Lakes": {
   "when": "November to February has the clearest skies. The lights come on just after sunset.",
@@ -389,7 +389,7 @@
    "https://isfujivisible.com/blog/best-time-to-see-mount-fuji"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Lake Suwa, Nagano": {
   "when": "Summer. The big festival is 15 August, and in 2026 there was a short show almost every night from 24 July to 23 August.",
@@ -400,7 +400,7 @@
    "https://tabi-mag.jp/suwako-summernight/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Lake Tanuki and Mount Fuji, Fujinomiya": {
   "when": "A clear, still morning from November to February.",
@@ -411,7 +411,7 @@
    "https://isfujivisible.com/blog/best-time-to-see-mount-fuji"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Matsumoto Castle, Nagano": {
   "when": "Winter mornings, for the dark walls against snow and cold light.",
@@ -421,7 +421,7 @@
    "https://www.japan-guide.com/e/e6051.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Meigetsu-in, Kamakura": {
   "when": "June, as close to opening time as you can.",
@@ -431,7 +431,7 @@
    "https://www.japan-guide.com/e/e3118.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Meoto Iwa, Ise": {
   "when": "Summer mornings, when the sun can rise between the rocks. This was just after sunset in August.",
@@ -441,7 +441,7 @@
    "https://www.japan-guide.com/e/e4303.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Morito Shrine and Mount Fuji, Hayama": {
   "when": "Sunset on a clear winter day. These were taken around 4:20 pm.",
@@ -451,7 +451,7 @@
    "https://visitkanagawa.jp/destination/morito-daimyojin/164"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Mount Omuro, Ito, Shizuoka": {
   "when": "A clear day. The grass was still green in mid October.",
@@ -461,7 +461,7 @@
    "https://www.japan-guide.com/e/e6315.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Narai-juku, Nagano": {
   "when": "Autumn, when the hills behind the street turn gold.",
@@ -471,7 +471,7 @@
    "https://www.go-nagano.net/en/theme/id=20932"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Nikko, Tochigi": {
   "when": "January and February for snow.",
@@ -480,7 +480,7 @@
    "https://www.japan-guide.com/e/e3814.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Nishihirabatake Park and Mount Fuji, Matsuda": {
   "when": "Mid February to early March, on a clear morning.",
@@ -489,7 +489,7 @@
    "https://en.japantravel.com/kanagawa/matsuda-cherry-blossom-festival/69525"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Oarai Isosaki Shrine, Ibaraki": {
   "when": "Sunrise, or any day with big waves. Around the winter solstice the sun lines up with the torii.",
@@ -499,7 +499,7 @@
    "https://www.gltjp.com/en/directory/item/15728"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Ofuna Kannon, Kamakura": {
   "when": "Late autumn. The maples were still red on 21 December.",
@@ -508,7 +508,7 @@
    "https://oofuna-kannon.or.jp/en-access/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Oishi Park and Mount Fuji, Fujikawaguchiko": {
   "when": "Mid May for nemophila, late June to mid July for lavender, October for red kochia.",
@@ -519,7 +519,7 @@
    "https://www.japan-guide.com/e/e6906.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Rainbow Bridge, Odaiba, Tokyo": {
   "when": "Dusk, as the lights come on across the bay.",
@@ -529,7 +529,7 @@
    "https://www.japan.travel/en/spot/371/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Roppongi Keyakizaka, Tokyo": {
   "when": "Early November to 25 December, from 5 pm to 10 pm.",
@@ -539,7 +539,7 @@
    "https://www.gotokyo.org/en/spot/ev129/index.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Sakitama Kofun Park, Gyoda, Saitama": {
   "when": "Late March to early April, when cherry blossom and rapeseed flower together.",
@@ -548,7 +548,7 @@
    "https://sp.jorudan.co.jp/hanami/spot_1665.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Sakura Furusato Square, Sakura, Chiba": {
   "when": "April, but not for now: the park is being rebuilt and the tulip festival is on hold.",
@@ -559,7 +559,7 @@
    "https://www.visitchiba.jp/things/sakura-furusato-square/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Sapporo, Hokkaido": {
   "when": "February for deep snow. Street trees are lit from late November, some until mid March.",
@@ -568,7 +568,7 @@
    "https://watabi.org/en/articles/sapporo-white-illumination-guide"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Sendai Daikannon, Miyagi": {
   "when": "A clear day. The white statue shows from far away along the road.",
@@ -578,7 +578,7 @@
    "https://www.gltjp.com/en/directory/item/12600/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Senso-ji, Asakusa, Tokyo": {
   "when": "Late March for cherry blossom. Early morning is quietest, and the grounds are always open.",
@@ -587,7 +587,7 @@
    "https://www.japan-guide.com/e/e3001.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Shichirigahama and Mount Fuji, Kamakura": {
   "when": "Sunset on a clear winter day. This was 5 pm at the end of January.",
@@ -597,7 +597,7 @@
    "https://isfujivisible.com/blog/best-time-to-see-mount-fuji"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Shingashi River, Kawagoe": {
   "when": "Late March to early April. When the petals fall, they cover the water.",
@@ -607,7 +607,7 @@
    "https://www.tobu.co.jp/sightseeing/news/1305.html?version=en"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Shirahige Falls, Biei, Hokkaido": {
   "when": "Winter, when ice hangs beside the blue water. It is usually lit at night from November to April.",
@@ -616,7 +616,7 @@
    "https://www.japan.travel/en/sports/snow/snow-travel/shirahige-falls/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Shiraito Falls and Mount Fuji, Fujinomiya": {
   "when": "Mid to late November for autumn colour, on a clear morning.",
@@ -625,7 +625,7 @@
    "https://fujinomiya.gr.jp/en/guide/170/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Shiraito Falls, Fujinomiya": {
   "when": "Mid to late November for autumn colour.",
@@ -635,7 +635,7 @@
    "https://fujinomiya.gr.jp/en/guide/170/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Takachiho Gorge, Miyazaki": {
   "when": "May for fresh green. Autumn weekends are the busiest.",
@@ -645,7 +645,7 @@
    "https://japancheapo.com/travel/takachiho-gorge/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Toden Arakawa Line, Tokyo": {
   "when": "May for the roses, and again in October.",
@@ -655,7 +655,7 @@
    "https://livejapan.com/en/in-tokyo/in-pref-tokyo/in-tokyo_suburbs/article-a0002324/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Togakushi, Nagano": {
   "when": "January to early March for deep snow between the cedars.",
@@ -665,7 +665,7 @@
    "https://www.go-nagano.net/en/trip-idea/togakushi-travel-guide"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Tokyo Skytree, Tokyo": {
   "when": "March for the first cherry trees, late May and June for hydrangeas along the river.",
@@ -674,7 +674,7 @@
    "https://www.gotokyo.org/en/destinations/eastern-tokyo/skytree-and-around"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Tokyo Station, Marunouchi, Tokyo": {
   "when": "After dark, when the red-brick front is lit.",
@@ -683,7 +683,7 @@
    "https://www.gov-online.go.jp/hlj/en/february_2025/february_2025-03.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Tokyo Tower from Ebisu, Tokyo": {
   "when": "Just after sunset, or any clear night.",
@@ -693,7 +693,7 @@
    "https://bring-you.info/en/top-of-yebisu"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Tokyo Tower, Tokyo": {
   "when": "A clear winter evening, after sunset.",
@@ -702,7 +702,7 @@
    "https://www.gltjp.com/en/directory/item/tokyotower/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Tsurugaoka Hachiman-gu, Kamakura": {
   "when": "June for hydrangeas.",
@@ -711,7 +711,7 @@
    "https://www.japan-guide.com/e/e3102.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Ukimido pavilion, Nara": {
   "when": "November for red maples, early in the morning.",
@@ -720,7 +720,7 @@
    "https://narashikanko.or.jp/en/spot/structure/ukimido"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Yasaka Pagoda, Kyoto": {
   "when": "Sunrise, before the street fills. This was 5:30 am in August.",
@@ -730,7 +730,7 @@
    "https://www.gltjp.com/en/directory/item/17413/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Yuragawa railway bridge, Kyoto": {
   "when": "A clear summer day, for blue sea and sky.",
@@ -740,7 +740,7 @@
    "https://www.gltjp.com/en/directory/item/19021/"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  },
  "Yusai-tei, Arashiyama, Kyoto": {
   "when": "Mid November to early December for red maples in the round windows.",
@@ -751,6 +751,6 @@
    "https://koyo.walkerplus.com/detail/ar0726e520595/data.html"
   ],
   "checked": "2026-12",
-  "ok": false
+  "ok": true
  }
 }

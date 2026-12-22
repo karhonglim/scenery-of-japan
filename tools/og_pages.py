@@ -33,20 +33,20 @@ def prefecture(label):   # the same rule as app/data/prefecture.js
 
 def areas():
     src = (ROOT / 'app/data/areas.ts').read_text()
-    for m in re.finditer(r"\{ slug: '([^']+)', name: '([^']+)', kanji: '[^']+',(?: hero: '([^']+)',)? prefs: \[([^\]]*)\]", src):
-        yield {'slug': m[1], 'name': m[2], 'hero': m[3], 'prefs': re.findall(r"'([^']+)'", m[4])}
+    for m in re.finditer(r"\{ slug: '([^']+)', name: '([^']+)', kanji: '[^']+',(?: hero: '([^']+)',)?(?: heroPos: '\S+ (\d+)%',)? prefs: \[([^\]]*)\]", src):
+        yield {'slug': m[1], 'name': m[2], 'hero': m[3], 'pos': int(m[4] or 50) / 100, 'prefs': re.findall(r"'([^']+)'", m[5])}
 
 
-def cover(img, w, h):
+def cover(img, w, h, pos=.5):
     s = max(w / img.width, h / img.height)
     img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
-    x, y = (img.width - w) // 2, (img.height - h) // 2
+    x, y = (img.width - w) // 2, round((img.height - h) * pos)
     return img.crop((x, y, x + w, y + h))
 
 
-def card(photo_paths, kicker, title, sub, out):
+def card(photo_paths, kicker, title, sub, out, pos=.5):
     if len(photo_paths) == 1:
-        base = cover(Image.open(photo_paths[0]).convert('RGB'), W, H)
+        base = cover(Image.open(photo_paths[0]).convert('RGB'), W, H, pos)
     else:  # a strip of photos
         base = Image.new('RGB', (W, H))
         n = len(photo_paths); cw = W // n
@@ -84,7 +84,8 @@ def main():
     OUT.mkdir(exist_ok=True)
     g = json.loads((PUB / 'gallery/photos.json').read_text())
     pl = json.loads((PUB / 'places.json').read_text())
-    photos = g['photos']
+    similar = json.loads((ROOT / 'app/data/similar.json').read_text())   # kept off the site
+    photos = [p for p in g['photos'] if p['id'] not in similar]
     label = lambda p: pl[p['id']] if isinstance(pl.get(p['id']), str) else p['place']
     full = lambda p: PUB / 'gallery/full' / (p['id'] + '.jpg')
 
@@ -98,7 +99,7 @@ def main():
         if len(mine) < 3:
             continue
         h = next((p for p in mine if p['id'] == a['hero']), None) or max(mine, key=score)
-        card([full(h)], f'Places in Japan · {len(mine)} photos', a['name'], 'Season by season: when to go and what you will see', OUT / f"places-{a['slug']}.jpg")
+        card([full(h)], f'Places in Japan · {len(mine)} photos', a['name'], 'Season by season: when to go and what you will see', OUT / f"places-{a['slug']}.jpg", a['pos'])
         made += 1
     slides = json.loads((ROOT / 'app/slides.json').read_text())
     first = {s: next(x for x in slides if x['season'] == s) for s in ['spring', 'summer', 'autumn', 'winter']}
@@ -114,7 +115,8 @@ def main():
     four = [PUB / f"photos/{s}/{x['file']}-1080.jpg" for s, x in first.items()]
     card(four, 'Japan, place by place', 'Places in Japan', 'Photographed season by season', OUT / 'places.jpg')
     card(four, 'Trip planner', 'What will be in season?', 'Put in your dates: moments, places and a route', OUT / 'plan.jpg')
-    print(f'{made + 2} share images in {OUT.relative_to(ROOT)}')
+    card(four, 'Pick a month and a mood', 'Where should I go?', 'Three places in Japan that fit', OUT / 'where.jpg')
+    print(f'{made + 3} share images in {OUT.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':

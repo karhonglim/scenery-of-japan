@@ -86,6 +86,32 @@ In the photo atlas on claude.ai, star favourites, click **Publish favourites**, 
 Unzip it into `public/` so the new `gallery/` folder replaces the old one (keep the zip's `index.html` out), run `python3 tools/avif.py`, then commit and push. Until that script has run, the atlas simply uses the JPEGs.
 The atlas's own cover photo isn't shown on this page; the slideshow takes its place.
 
+## Captions for new photos
+
+The caption shows under a photo opened full screen from the map, the grid or the trip. Claude drafts it when new photos are added, and nothing goes
+on the site until the owner has approved it. The drafting happens in the claude.ai project, so the site and the deploy run no AI and need no key.
+After the new photos are in `gallery/` (either way above):
+
+1. `python3 tools/new_photos.py draft FOLDER` lists every photo that is new, with what is known about it (date, GPS, place name), and makes numbered
+   pictures of them. Keep `FOLDER` outside the repository, which is public.
+2. Look at each photo and write its `caption` in `FOLDER/drafts.json`: one plain line, at most 90 characters, about what can be seen. Leave out the place name, which
+   is shown above it. **Never guess a place.** If `place` is empty, ask the owner, showing the numbered picture; photos taken around the same time are only a clue for the question.
+3. Where a photo has a `note`, it is the first one of a place without an entry in `app/data/visit.json`: look up when to go and how to get there on official pages, and put
+   those pages in `src` and the month in `checked` (`2026-12`). No prices. Delete `note` if nothing reliable turns up.
+   When the owner names a new place, add its position to `_pins` in `places.json`.
+4. `python3 tools/new_photos.py check FOLDER` finds captions that are too long or name a place the photo isn't known to be from. Then show the owner the pictures and the numbered list.
+5. `python3 tools/new_photos.py apply FOLDER 1 3 4` puts only the approved numbers on the site.
+
+Approved captions are kept in `tools/captions.json`. A new atlas export replaces `gallery/photos.json` and drops them: `python3 tools/new_photos.py restore` puts them back.
+Photos that were on the site before 22 December 2026 count as dealt with; to draft captions for some of them, give their ids: `draft FOLDER id id`.
+
+## Hiding similar photos
+
+`app/data/similar.json` lists photos kept off the site because a very similar one is shown: the hidden photo's id, then the id of the one that stays.
+The hidden photos' files stay in `gallery/`, so deleting a line brings a photo back. Links and saved trips that point to a hidden photo open the one that stays.
+Where a scene has a wide and an upright version, the upright one stays (owner's choice, December 2026). Don't list a photo used in
+`books.ts`, `map-areas.json`, a `hero` in `areas.ts` or `chapters.json`, and keep at least 3 photos for each place page. After a change run `python3 tools/og_pages.py`.
+
 ## Chapter names
 
 The trip chapters take their names from `chapters.json`, keyed by the id of any photo in the chapter (ids are in `gallery/photos.json`). It sits outside `gallery/`, so exporting the atlas again doesn't replace it. A chapter with no entry falls back to its place name. Under each name, the place and photo count are shown.
@@ -207,7 +233,14 @@ shows up on its place's page, its season's page and in the planner by itself.
 - **Planner** (`/plan/`, `app/components/sub/Planner.tsx`): a visitor picks dates (or taps "Plan a trip for
   sakura" on a season page, `?m=sakura`) and sees what is in season, the places photographed within 10 days of
   those dates in any year, a route starting from Tokyo, and buttons to open it as a trip list on the map, to get
-  Google Maps directions (first 10 stops) and to share the plan. The home page has the date form after Japan by month.
+  Google Maps directions (first 10 stops) and to share the plan. The home page has the date form after Japan by month, under the months that open the picker below.
+- **Where should I go?** (`/where/`, `app/where/page.tsx`, `app/components/sub/Where.tsx`): a visitor taps a month and a mood
+  and gets three photos with their places, then others. There is no AI in it: `app/data/moods.ts` lists each scene with its moods
+  and the months it looks like that. After adding a photo, add its id there (to the line of the same scene, or a new line); until
+  then it only comes up for its own month with no mood chosen. A mood with fewer than three places in a month shows what there is
+  and names the next month that has three. The choice is in the address (`/where/?m=4&mood=quiet`), so it can be linked from a
+  story. The home page opens it from under the Explore row and from the months above the date form.
+  GoatCounter counts `where`, `where-month`, `where-<mood>`, `where-more` and `follow-where`.
 - **Share images**: each page has its own preview picture in `public/og/`. After changing `areas.ts` or a
   cover photo, run `python3 tools/og_pages.py` (needs Pillow) and commit `public/og/`.
 - **Morphs**: a tapped photo grows into full screen and shrinks back to its place when closed, on the home page

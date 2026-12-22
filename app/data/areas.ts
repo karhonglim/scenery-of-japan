@@ -3,23 +3,24 @@
 // 3 photos. The slugs of the first pages stay as they were (fuji, kamakura, nikko, kanazawa, kobe), so old links work.
 // prefs: the prefectures it covers (Kyushu is a region of seven). q: searches that offer the page
 // hero: optionally, the id of the photo for the page's cover (otherwise the most colourful wide photo)
+// heroPos: optionally, which part of that photo stays in view where the cover is wide (CSS object-position)
 // kanji: the name in Japanese. A new one also needs its characters added to app/fonts/shippori-mincho-b1.woff2
-export type Area = { slug: string; name: string; kanji: string; prefs: string[]; q: string[]; lead: string; hero?: string };
+export type Area = { slug: string; name: string; kanji: string; prefs: string[]; q: string[]; lead: string; hero?: string; heroPos?: string };
 
 export const AREAS: Area[] = [
   { slug: 'tokyo', name: 'Tokyo', kanji: '東京', hero: 'pmxuhk08ikhg6x', prefs: ['Tokyo'], q: ['Tokyo'],
     lead: 'Skytree in cherry blossom, Senso-ji, Tokyo Tower and the bay at blue hour: the city through the year.' },
   { slug: 'fuji', name: 'Yamanashi', kanji: '山梨', hero: 'pmxuhj4z68dv0d', prefs: ['Yamanashi'], q: ['Yamanashi', 'Fuji'],
     lead: 'Mount Fuji from Chureito Pagoda, across Lake Kawaguchi and over fields of flowers, by day and under the stars.' },
-  { slug: 'kamakura', name: 'Kanagawa', kanji: '神奈川', hero: 'pmxuhimx2im0bc', prefs: ['Kanagawa'], q: ['Kanagawa', 'Kamakura', 'Enoshima', 'Hayama'],
+  { slug: 'kamakura', name: 'Kanagawa', kanji: '神奈川', hero: 'pmxuhipca902lu', prefs: ['Kanagawa'], q: ['Kanagawa', 'Kamakura', 'Enoshima', 'Hayama'],
     lead: 'Hydrangeas at Meigetsu-in, the Enoden by the sea, and Fuji across the water from Enoshima and Hayama.' },
-  { slug: 'shizuoka', name: 'Shizuoka', kanji: '静岡', hero: 'pmxuhmb3boistr', prefs: ['Shizuoka'], q: ['Shizuoka', 'Fujinomiya', 'Atami'],
+  { slug: 'shizuoka', name: 'Shizuoka', kanji: '静岡', hero: 'pmxuhhyven6qvi', prefs: ['Shizuoka'], q: ['Shizuoka', 'Fujinomiya', 'Atami'],
     lead: 'Shiraito Falls and Lake Tanuki on the western side of Mount Fuji, the grassy crater of Mount Omuro, and the early cherry blossom of Atami.' },
   { slug: 'nikko', name: 'Tochigi', kanji: '栃木', hero: 'pmxuhjtls3qnvk', prefs: ['Tochigi'], q: ['Tochigi', 'Nikko'],
     lead: 'Kegon Falls in autumn colour and in snow, the red-capped Jizo statues of Nikko, and Ashikaga’s wisteria at night.' },
-  { slug: 'saitama', name: 'Saitama', kanji: '埼玉', prefs: ['Saitama'], q: ['Saitama', 'Kawagoe'],
+  { slug: 'saitama', name: 'Saitama', kanji: '埼玉', hero: 'pmxuhln6yb20t4', heroPos: '50% 22%', prefs: ['Saitama'], q: ['Saitama', 'Kawagoe'],
     lead: 'Cherry blossom along the Shingashi River, the burial mounds of Sakitama and the red fields of Kinchakuda.' },
-  { slug: 'toyama', name: 'Toyama', kanji: '富山', prefs: ['Toyama'], q: ['Toyama'],
+  { slug: 'toyama', name: 'Toyama', kanji: '富山', hero: 'pmxuhicdk192bp', heroPos: '50% 20%', prefs: ['Toyama'], q: ['Toyama'],
     lead: 'Tulips and cherry blossom under the snowy Tateyama range, and the Amaharashi coast across Toyama Bay.' },
   { slug: 'kyushu', name: 'Kyushu', kanji: '九州', prefs: ['Fukuoka', 'Saga', 'Nagasaki', 'Kumamoto', 'Oita', 'Miyazaki', 'Kagoshima'], q: ['Kyushu', 'Kumamoto', 'Miyazaki', 'Kitakyushu'],
     lead: 'Kumamoto’s lantern-lined shrine steps, the Amakusa coast, Takachiho Gorge and the tunnel at Kawachi Wisteria Garden.' },

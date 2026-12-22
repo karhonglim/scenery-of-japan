@@ -8,7 +8,7 @@ To run them all at once:
 
 One at a time:
 
-    SITE=http://localhost:8822/scenery-of-japan/ node tests/full.js     # 55 checks: slideshow, bar, map, share, 404 …
+    SITE=http://localhost:8822/scenery-of-japan/ node tests/full.js     # 57 checks: slideshow, bar, map, share, 404 …
     node tests/peek.js  <url>     # press and hold to enlarge
     node tests/shift.js <url>     # sections don't jump while photos load
     node tests/story.js <url>     # Story images, ask for wallpaper, countdown
@@ -20,6 +20,7 @@ One at a time:
     node tests/seasons.js <url>   # seasons collage, next-season card, page colour
     node tests/pages.js <url>     # place, season and planner pages, morphs, Explore section
     node tests/ask.js   <url>     # Ask about this photo: the link, the sheet, keys, Back, no answer
+    node tests/where.js <url>     # Where should I go?: every month and mood, others, shared address, links
     python3 tests/instagram_mock.py # the Instagram strip script, against a pretend API
     node tests/audit.js <url>     # screenshots, tap sizes, text sizes, speed
 
