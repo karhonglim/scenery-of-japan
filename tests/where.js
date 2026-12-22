@@ -46,6 +46,15 @@ const out = [], ok = (n, c, i = '') => out.push([c ? 'PASS' : 'FAIL', n, i]);
     await p.locator('.wh-plan').click(); await p.waitForSelector('.plan-head h2');
     ok(`${tag}: the planner opens on that month`, /Jan/.test(await p.locator('.plan-head h2').textContent()));
     await p.goto(SITE); await p.waitForTimeout(1500);
+    // one photo for each season on the home page: they wait until near, then load
+    const pics = () => p.evaluate(() => [...document.querySelectorAll('#where .yr-k img')].map(i => i.hasAttribute('src') ? i.naturalWidth : -1));
+    const far = await pics();
+    await p.evaluate(() => document.getElementById('where').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(600);
+    await p.evaluate(() => document.querySelector('.yr-s:last-child').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(900);
+    const near = await pics();
+    ok(`${tag}: four season photos load when near`, far.length === 4 && far.every(w => w === -1) && near.every(w => w > 400), `${far} / ${near}`);
+    const q = await c.newPage(); await q.goto(SITE + 'where/'); await q.waitForSelector('.wh-three h2');
+    ok(`${tag}: the six mood photos load`, await q.evaluate(() => [...document.querySelectorAll('.wh-moods img')].filter(i => i.naturalWidth).length === 6)); await q.close();
     await p.locator('#where nav a').nth(1).click(); await ready();
     ok(`${tag}: a month on the home page opens it`, /m=4/.test(p.url()) && await p.locator('.wh-months [aria-pressed=true]').textContent() === 'Apr');
     ok(`${tag}: no errors`, !errs.length, errs.join(' | '));

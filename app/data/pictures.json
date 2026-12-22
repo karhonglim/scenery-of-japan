@@ -1,0 +1,17 @@
+{
+ "_about": "The photos of \"Where should I go?\". seasons: the one photo of each season on the home page, shown upright (4:5). moods: the small photo of each mood on /where/; after changing one run python3 tools/map_prints.py, which makes the small copies.",
+ "seasons": {
+  "spring": "pmxuhkv7iesqmh",
+  "summer": "pmxuhipca902lu",
+  "autumn": "pmxuhkzt9rxr66",
+  "winter": "pmxuhjoafvk23c"
+ },
+ "moods": {
+  "quiet": "pmxuhk8ueytg03",
+  "colour": "pmxuhkrva77dpz",
+  "night": "pmxuhi4ujaigya",
+  "water": "pmxuhi76uikw5g",
+  "old": "pmxuhlew48w4w7",
+  "views": "pmxuhkikzyxy6h"
+ }
+}
