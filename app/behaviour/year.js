@@ -23,6 +23,7 @@ function load(slide) {
   if (!slide || slide.dataset.loaded) return;
   slide.dataset.loaded = '1';
   if (slide.dataset.bg) { slide.style.backgroundImage = `url("${slide.dataset.bg}")`; return; }
+  window.__pnl.F(slide);
   const img = slide.querySelector('img');
   slide.querySelectorAll('source').forEach(s => { s.srcset = s.dataset.srcset; });
   img.addEventListener('load', () => {
@@ -54,14 +55,16 @@ function go(i, smooth = !reduce) {
 }
 
 // Loads photos one after the other, so the next one is never held up by the ones after it. The rest of the
-// page's photos wait for the first two (seasons.js listens for 'cover-next').
+// page's photos wait: the first Explore cards for the first two (explore.js listens for 'cover-next'), the
+// others for all of them ('cover-done', also in seasons.js).
 let turn = 0;
 function loadInTurn(list) {
   const mine = ++turn;
+  const tell = (flag, name) => { if (!window[flag]) { window[flag] = true; dispatchEvent(new Event(name)); } };
   const step = k => {
     if (mine !== turn) return;            // moved on to another photo meanwhile
-    if (k === 2 && !window.coverNext) { window.coverNext = true; dispatchEvent(new Event('cover-next')); }
-    if (k >= list.length) return;
+    if (k === 2) tell('coverNext', 'cover-next');
+    if (k >= list.length) { tell('coverDone', 'cover-done'); return; }
     const s = list[k], im = s?.querySelector('img');
     load(s);
     if (!im || im.complete) { step(k + 1); return; }
