@@ -11,7 +11,7 @@
   "Saitama": {"box": [35.7, 36.3, 138.7, 139.95], "towns": ["Kawagoe", "Gyoda"]},
   "Chiba": {"box": [34.9, 36.2, 139.7, 140.9], "towns": ["Sakura"]},
   "Tokyo": {"box": [35.5, 35.9, 138.9, 139.95]},
-  "Kanagawa": {"box": [35.1, 35.7, 138.9, 139.85], "towns": ["Kamakura", "Hayama", "Matsuda"]},
+  "Kanagawa": {"box": [35.1, 35.7, 138.9, 139.85], "towns": ["Kamakura", "Hayama", "Matsuda", "Hakone"]},
   "Niigata": {},
   "Toyama": {"box": [36.2, 37.0, 136.7, 137.8]},
   "Ishikawa": {"box": [36.0, 37.6, 136.2, 137.4], "towns": ["Kanazawa"]},
