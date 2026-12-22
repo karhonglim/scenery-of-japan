@@ -2,6 +2,7 @@
 // Started by app/components/Behaviour.tsx once React has taken over the page.
 import { makeMap } from './map.js';
 import { prefectureWords } from '../data/prefecture';
+import { ask } from './ask';
 export function start() {
 {
 const $=id=>document.getElementById(id);
@@ -437,6 +438,7 @@ function drawLb(){const p=cur();if(!p)return lb.close();const i=lbL.indexOf(p.id
   const m=MOOD[p.mood],set=[p.f&&'f/'+(+p.f).toFixed(1).replace(/\.0$/,''),p.exp&&fmtExp(p.exp),p.iso&&'ISO '+p.iso,flOf(p)&&flOf(p)+' mm'].filter(Boolean).join(', ');
   $('lbm').innerHTML=[p.time!=null&&!p.timeGuess&&esc(fmtTime(p.time)),p.cam&&esc(p.cam),set&&esc(set),m&&`<span><span class="dot" style="background:${m.c}"></span>${esc(m.n)}</span>`].filter(Boolean).map(x=>x.startsWith('<span')?x:`<span>${x}</span>`).join('');
   const a=$('lbmap');a.hidden=p.lat==null;if(p.lat!=null)a.href=gmap(p);
+  ask($('lbask'),p.where||p.place||'',p.time!=null?{month:new Date(p.time+9*36e5).getUTCMonth()+1}:{season:p.season});
   capUI(p,'lbcap','lbcapin');
   $('lbcopy').hidden=!pub||!(navigator.share||navigator.clipboard);if(navigator.share)$('lbcopy').textContent='Share';
   const fv=$('lbfav');fv.hidden=!!p.sample;fv.setAttribute('aria-pressed',String(!!p.fav));fv.textContent=p.fav?'★ Favourite':'☆ Favourite';

@@ -38,6 +38,8 @@ def main():
             s, n, w, e = PREF[pref]['box']
             if not (s <= at[0] <= n and w <= at[1] <= e):
                 wrong.append(f"{p['id']}: \"{name}\" should be in {pref}, but its position is {at[0]}, {at[1]}")
+    names = {pl.get(p['id']) for p in photos}
+    notes += [f'app/data/visit.json: no photo is named "{n}", so its answer never shows' for n in read('app/data/visit.json') if n != '_about' and n not in names]
     print(f'{len(photos)} photos, {len(wrong)} in the wrong prefecture')
     for line in wrong + notes:
         print(' ', line)

@@ -103,6 +103,16 @@ The trip chapters take their names from `chapters.json`, keyed by the id of any 
 
 Each named chapter shows a small card: when the photo was taken (Japan time), the camera settings, a tip, and a "Where I stood" link to Google Maps. The tip is the `tip` in `chapters.json`, next to the chapter's `name`; a chapter without one still shows the time and settings.
 
+## Ask about this photo (`app/data/visit.json`)
+
+Every full-screen photo whose place has an answer shows "Ask about this photo" under its name. It opens a sheet, on the paper of the photo's season, with when to go, how to get there and sometimes one thing worth knowing. The season books show the same answers under "When and where". Nothing is asked of an AI while someone visits: the answers are written in advance and checked by hand.
+
+- **An answer** is keyed by the exact place name in `places.json`: `when` and `how` (up to 160 characters each), `know` (optional, up to 140), `src` (the pages the facts came from), `checked` (year and month) and `ok`. Only answers with `"ok": true` are on the site; the rest are drafts. Leave prices out, and leave out a place whose exact spot isn't known.
+- **To see drafts too**, build with `ASK_DRAFTS=1 npm run build`.
+- **After renaming a place**, rename its answer as well; `python3 tools/check_places.py` lists answers that no photo uses.
+- Look the answers up again about once a year, and set `checked` to the new month. The Nikko (ropeway), Ginzan Onsen (winter dates) and Sakura (building work) ones will go out of date first.
+- Files: `app/behaviour/ask.js`, `app/ask.css`; `app/visit.json/route.ts` makes the small file the page reads when a photo is first opened. GoatCounter counts `ask`.
+
 ## Links from Instagram
 
 Use `https://karhonglim.github.io/scenery-of-japan/?ref=instagram` as the link in your bio. Any `?ref=` word works for other places, for example `?ref=ig-story` for a story link. In GoatCounter these visits show as a referrer and as a `from-instagram` (or `from-ig-story`) event; the page view itself is counted on the main page. The tag is removed from the address bar after counting, so it isn't passed on when someone copies the link.

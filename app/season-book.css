@@ -47,7 +47,7 @@
 .bk-shut{position:absolute;right:calc(var(--in) - 11px);top:18px}
 .bk-sheet>div{outline:0}
 .bk-sheet h2{margin:0 48px 14px 0;font:500 24px/1.25 var(--book)}
-.bk-sheet p{margin:0 0 12px}
+.bk-sheet p{margin:0 0 12px}.bk-sheet .bk-chk{font-size:13px;color:var(--mute)}
 .bk-sheet nav{display:grid;justify-items:start;margin-top:8px}
 .bk-sheet nav a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
 .bk-sheet[open]{animation:bk-up .28s cubic-bezier(.2,.8,.2,1)}

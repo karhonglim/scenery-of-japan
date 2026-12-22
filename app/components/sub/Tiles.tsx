@@ -38,7 +38,7 @@ export function Pic({ p, size = 'mid', sizes, alt = '', eager, vt, defer }: { p:
 export function tileData(p: Photo) {
   const a = areaOf(p);
   return {
-    'data-ph': p.id, 'data-label': p.placed ? p.label : 'Japan', 'data-when': when(p),
+    'data-ph': p.id, 'data-label': p.placed ? p.label : 'Japan', 'data-when': when(p), 'data-season': p.season,
     'data-set': [p.cam, p.set].filter(Boolean).join(' · '), 'data-ar': p.ar.toFixed(3), 'data-c': p.sw,
     'data-mid': src(p, 'mid'), 'data-full': src(p, 'full'), 'data-avif': p.avif ? '1' : undefined,
     'data-area': a ? `${B}/places/${a.slug}/` : undefined, 'data-area-name': a?.name,
