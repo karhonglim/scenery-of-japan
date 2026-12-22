@@ -682,10 +682,11 @@
   "ok": true
  },
  "Tokyo Skytree, Tokyo": {
-  "when": "March for the first cherry trees, late May and June for hydrangeas along the river.",
+  "when": "March for the first cherry trees, June for hydrangeas along the river, and late July for the Sumida River fireworks (25 July in 2026).",
   "how": "Oshiage or Tokyo Skytree Station. You can also walk from Asakusa, across the river.",
   "src": [
-   "https://www.gotokyo.org/en/destinations/eastern-tokyo/skytree-and-around"
+   "https://www.gotokyo.org/en/destinations/eastern-tokyo/skytree-and-around",
+   "https://hanabi.walkerplus.com/detail/ar0313e00858/data.html"
   ],
   "checked": "2026-12",
   "ok": true
@@ -852,6 +853,142 @@
   "src": [
    "https://dive-hiroshima.com/explore/1173/",
    "https://www.city.hiroshima.lg.jp/tourism-culture/history/1026883/1026891/1044406.html"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Higashi Chaya District, Kanazawa, Ishikawa": {
+  "when": "Early morning, before the shops open at about 10 am. These were just after 7 am on 3 January.",
+  "how": "Bus from Kanazawa Station to Hashiba-cho, about 7 minutes, then about 5 minutes on foot.",
+  "know": "Eating while walking is not allowed here.",
+  "src": [
+   "https://visitkanazawa.jp/en/higashi",
+   "https://www.gltjp.com/en/article/item/20551/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Zao Onsen, Yamagata": {
+  "when": "January and February for deep snow. This was 11 January.",
+  "how": "Bus from Yamagata Station to Zao Onsen, about 40 minutes, once an hour. The shrine is about 10 minutes on foot from the bus terminal.",
+  "know": "The shrine is up more than 200 steep steps, and they can be slippery in snow.",
+  "src": [
+   "https://www.japan-guide.com/e/e7926.html",
+   "https://4travel.jp/dm_shisetsu/11361453"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Inari-koji, Sendai, Miyagi": {
+  "when": "Early morning for an empty street. This was just before 7 am in January.",
+  "how": "Subway to Hirose-dori Station, then about 4 minutes on foot.",
+  "src": [
+   "https://ekitan.com/local-info/gourmet/spot/spid-6d9a3e39518309137ea26ccc1a260276"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Otaru, Hokkaido": {
+  "when": "February for deep snow. The Snow Light Path, with candles along the canal, is planned for 6 to 13 February 2027.",
+  "how": "Train from Sapporo, about 45 minutes. This shop is about 10 minutes on foot from Otaru Station.",
+  "know": "The shop in the photo is Taisho Glass Shukigura, open 10 am to 7 pm.",
+  "src": [
+   "https://otaru.gr.jp/shop/taishoglass-shukigura",
+   "https://www.japan-guide.com/e/e6706.html",
+   "https://en.jal.japantravel.com/hokkaido/otaru-snow-light-path-festival/60780"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Hokkaido Shrine, Sapporo, Hokkaido": {
+  "when": "A clear morning after snow. This was just after 8 am in February.",
+  "how": "Subway Tozai Line to Maruyama Koen Station, then about 15 minutes on foot.",
+  "src": [
+   "https://visit.sapporo.travel/discover/art-culture/hokkaido-shrine/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Funakawa cherry trees, Asahi, Toyama": {
+  "when": "Early to mid April. These were 12 April.",
+  "how": "Tomari Station, then about 10 minutes by taxi. A temporary bus runs during the flower event.",
+  "know": "Parking has to be booked online in advance during the event.",
+  "src": [
+   "https://rurubu.jp/andmore/spot/20004235"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Toyama city and Tateyama, Toyama": {
+  "when": "A clear day from December to April, best in the afternoon, when the sun is on the mountains.",
+  "how": "The trams start at Toyama Station. The city hall tower, near the station, has a free view of the whole range.",
+  "know": "Cloud often hides the mountains in winter, so keep a day spare.",
+  "src": [
+   "https://www.toyamashi-kankoukyoukai.jp/en/model-course/toyama-tram-tateyama-viewpoints/",
+   "https://www.toyamashi-kankoukyoukai.jp/en/tateyama/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Kurume Daikannon, Fukuoka": {
+  "when": "Any season, on a clear day. This was the end of April.",
+  "how": "Nishitetsu bus to Kamitsu-machi, then about 5 minutes on foot.",
+  "know": "You can climb inside the 62 m statue. Open from 9 am, last entry 3:30 pm on weekdays and 4 pm at weekends.",
+  "src": [
+   "https://www.crossroadfukuoka.jp/spot/12724"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Enoden and hydrangeas, Kamakura": {
+  "when": "June for hydrangeas. This was 13 June.",
+  "how": "The Enoden runs between Kamakura and Fujisawa. Hase, Gokurakuji and Inamuragasaki stations are close to hydrangea spots.",
+  "know": "It gets very busy in June, so go early on a weekday, and stay well back from the track.",
+  "src": [
+   "https://travel.rakuten.com/contents/usa/en-us/guide/ajisai-kamakura/",
+   "https://www.travel.co.jp/guide/article/17645/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Amabiki Kannon, Sakuragawa, Ibaraki": {
+  "when": "Late June to early July, when the pond is filled with flowers. In 2026 that was 20 June to 12 July.",
+  "how": "Bus from Iwase Station, right to the temple at weekends. On weekdays take a taxi.",
+  "know": "In those weeks it stays open until 8 pm with lights, and until 9 pm on Fridays and Saturdays.",
+  "src": [
+   "https://summer.walkerplus.com/odekake/detail_e/ar0308e408283/data.html",
+   "https://co-trip.jp/post/622456"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Katsuo-ji, Minoh, Osaka": {
+  "when": "Any season. There are cherry trees in spring, hydrangeas in early summer and red maples in autumn.",
+  "how": "Bus from Minoh-Kayano Station to Katsuoji-mae, about 20 minutes.",
+  "know": "Open 8 am to 5 pm, and until 6 pm on Saturdays.",
+  "src": [
+   "https://osaka-info.jp/en/spot/katsuoji/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Namba Yasaka Shrine, Osaka": {
+  "when": "Early morning, before it gets busy. The gates open at 6 am.",
+  "how": "About 6 minutes on foot from Namba Station.",
+  "know": "The gates close at 5 pm.",
+  "src": [
+   "https://osaka-info.jp/en/spot/nanbayasakajinja/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "PL Peace Tower, Tondabayashi, Osaka": {
+  "when": "Any clear day. The tower is 180 m tall and shows from far away.",
+  "how": "Kintetsu line to Tondabayashi Station. The tower shows above the streets of the town.",
+  "know": "It belongs to a religious group and opening to visitors has changed over the years, so check before you go up to it.",
+  "src": [
+   "https://newt.net/jpn/osaka/mag-309210179282",
+   "https://yattbi.com/pl-tower/"
   ],
   "checked": "2026-12",
   "ok": true

@@ -33,7 +33,7 @@ export const AREAS: Area[] = [
     lead: 'Kiyomizu-dera and Yusai-tei in autumn colour, Yasaka Pagoda, Kifune Shrine and the long red railway bridge over the Yura River.' },
   { slug: 'hiroshima', name: 'Hiroshima', title: 'Miyajima and Hiroshima', kanji: '広島', prefs: ['Hiroshima'], q: ['Hiroshima', 'Miyajima'],
     lead: 'The floating torii of Itsukushima Shrine and the Peace Memorial Park.' },
-  { slug: 'kanazawa', name: 'Ishikawa', title: 'Kanazawa and Ishikawa', kanji: '石川', prefs: ['Ishikawa'], q: ['Ishikawa', 'Kanazawa'],
+  { slug: 'kanazawa', name: 'Ishikawa', title: 'Kanazawa and Ishikawa', kanji: '石川', hero: 'pmxuhlb228sdfn', prefs: ['Ishikawa'], q: ['Ishikawa', 'Kanazawa'],
     lead: 'Kenroku-en and Kanazawa Castle Park under January snow.' },
   { slug: 'hokkaido', name: 'Hokkaido', kanji: '北海道', prefs: ['Hokkaido'], q: ['Hokkaido', 'Sapporo'],
     lead: 'Sapporo, the Hill of the Buddha and the blue water of Shirahige Falls in deep winter.' },
