@@ -64,9 +64,9 @@ fingers zoom. Both viewers (`atlas.js` on the home page and `/album/`, `viewer.j
 
 ## Prints and Work with me (`/prints/`, `/work/`)
 Two pages reached from the menu and the foot, not from the home page's four parts. The photos, the print details and where people write are in `app/data/prints.ts`.
-- **Ordering:** people ask in the Instagram chat, to see whether anyone wants prints before a print shop, sizes and prices are chosen. `EMAIL` adds an address to `/work/`; `null` leaves it out.
+- **Ordering:** people ask in the Instagram chat, pay through a BASE link, and the lab PHOTOPRI prints and posts it. Sizes and prices are `SIZES`; the message people copy names the sizes too (`OTHER` in `app/prints/page.tsx`, `printDo` in `app/behaviour/viewer.js`). `EMAIL` adds an address to `/work/`; `null` leaves it out.
 - **No selling on the site:** [GitHub Pages doesn't allow it](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). "Ask for this print" copies a message and opens the Instagram chat; an order would be paid for in an outside shop.
-- **Before adding a photo:** check that the place allows photos to be sold (parks, shrines and gardens often want to be asked), and that nobody in it can be recognised. A print needs the full-size export from Lightroom; the 1600 px copies here are too small.
+- **Before adding a photo:** check that the place allows photos to be sold (parks, shrines and gardens often want to be asked), and that nobody in it can be recognised. A print needs the full-size export from Lightroom; the 1600 px copies here are too small. `python3 tools/print_file.py FOLDER export.jpg` puts it uncropped on a white A3 and A2 sheet for the lab.
 - **Files:** `app/prints/page.tsx`, `app/work/page.tsx`, `app/prints.css`, `app/components/sub/Message.tsx`. The button under a print opened full screen is set in `app/behaviour/viewer.js`.
 - GoatCounter counts `print-ask`, `print-other` and `work-message`. Check: `tests/prints.js`.
 

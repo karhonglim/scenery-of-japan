@@ -36,7 +36,12 @@
 .pr-terms .msg p{margin:0}
 
 /* the print's own sheet, over the full-screen photo */
-#print-do>:first-child{margin:18px 0 0}
+/* sizes and prices */
+.pr-sizes{margin:18px 0 0;padding:0;list-style:none;max-width:460px}
+.pr-sizes li{display:grid;grid-template-columns:3em 1fr auto;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.pr-sizes li:last-child{border-bottom:1px solid var(--line)}
+.pr-sizes b{font:500 20px/1.3 var(--book)}
+#print-do .pr-sizes{max-width:none;margin-bottom:6px}
 #print-do [role=status]{margin:10px 0 0;font-size:14px;color:var(--mute);text-align:center}
 
 /* work with me */
