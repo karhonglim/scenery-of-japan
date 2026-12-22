@@ -101,7 +101,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             <h2 className="pg-h2">{few.length === list.length ? `Photos of ${a.name}` : `More of ${a.name}`}</h2><span>{few.length} photo{few.length === 1 ? '' : 's'}</span>
             {few.every(p => p.month) && <p>Taken in {monthList(few)}.</p>}
           </div>
-          <Tiles list={few} big />
+          <Tiles list={few} />
         </section>}
 
         {tipList.length > 0 && <section className="pg-sec">

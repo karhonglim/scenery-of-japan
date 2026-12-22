@@ -41,7 +41,7 @@ function show(n) {
   img.src = d.full + ext;
   const here = d.area && location.pathname.startsWith(d.area);
   q('h2').innerHTML = d.area && !here ? `<a href="${esc(d.area)}">${esc(d.label)}</a>` : esc(d.label);
-  q('p').innerHTML = `<time>${esc(d.when)}</time>${d.set ? ' · ' + esc(d.set) : ''}`;
+  q('p').innerHTML = [d.when, ...(d.set || '').split(' · ')].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
   ask(q('.askb'), d.label, { season: d.season });
   q('.pg-vmap').href = `${B}/#photo-${d.ph}`;
   q('.pg-vcount').textContent = list.length > 1 ? `${i + 1} / ${list.length}` : '';

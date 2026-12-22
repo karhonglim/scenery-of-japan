@@ -45,17 +45,44 @@ export function tileData(p: Photo) {
   };
 }
 
-export function Tile({ p }: { p: Photo }) {
-  const ar = Math.min(Math.max(p.ar, .6), 2.2);
+// rounded as it is written into the page, so that a row never adds up to a hair more than its width
+const shape = (p: Photo) => +Math.min(Math.max(p.ar, .6), 2.2).toFixed(3);
+
+// Splits the photos, in order, into rows that each fill the page's width: a row of photos of one height is as
+// wide as their shapes (width / height) added up. `ideal` is the total that gives a good height; of all ways to
+// split, this picks the one whose rows come closest. A row that adds up to less than `least` stays narrower
+// than the page rather than growing too tall, and no row has more than `most` photos. Returns, for each photo, its row's total and its gaps.
+function rows(list: Photo[], ideal: number, least: number, most: number) {
+  const ars = list.map(shape), best = [{ cost: 0, from: 0 }];
+  for (let end = 1; end <= ars.length; end++) {
+    best[end] = { cost: Infinity, from: 0 };
+    for (let from = end - 1, sum = 0; from >= 0 && end - from <= most; from--) {
+      sum += ars[from];
+      const cost = best[from].cost + (Math.log(sum / ideal)) ** 2;
+      if (cost < best[end].cost) best[end] = { cost, from };
+    }
+  }
+  const out: { sum: number; gaps: number }[] = [];
+  for (let end = ars.length; end > 0; end = best[end].from) {
+    const { from } = best[end], sum = Math.max(least, ars.slice(from, end).reduce((a, b) => a + b, 0));
+    for (let i = from; i < end; i++) out[i] = { sum, gaps: end - from - 1 };
+  }
+  return out;
+}
+
+type Row = ReturnType<typeof rows>[number];
+export function Tile({ p, phone, wide }: { p: Photo; phone: Row; wide: Row }) {
+  const ar = shape(p);
   return (
-    <button type="button" className="pg-tile" {...tileData(p)} aria-label={`Open ${p.placed ? p.label : 'photo'}, ${when(p)}`}
-      style={{ '--ar': ar.toFixed(3), '--c': p.sw } as React.CSSProperties}>
+    <button type="button" className={phone.gaps > 1 ? 'pg-tile pg-slim' : 'pg-tile'} {...tileData(p)} aria-label={`Open ${p.placed ? p.label : 'photo'}, ${when(p)}`}
+      style={{ '--ar': ar.toFixed(3), '--c': p.sw, '--ps': phone.sum.toFixed(3), '--pg': phone.gaps, '--ws': wide.sum.toFixed(3), '--wg': wide.gaps } as React.CSSProperties}>
       <Pic p={p} />
       <span>{p.placed ? p.label.split(',')[0] : 'Japan'}<time>{when(p)}</time></span>
     </button>
   );
 }
 
-export function Tiles({ list, group, big }: { list: Photo[]; group?: string; big?: boolean }) {
-  return <div className={big ? 'pg-tiles pg-big' : 'pg-tiles'} data-group={group}>{list.map(p => <Tile key={p.id} p={p} />)}</div>;
+export function Tiles({ list, group }: { list: Photo[]; group?: string }) {
+  const phone = rows(list, 2, 1.3, 3), wide = rows(list, 4.6, 3.2, 6);
+  return <div className="pg-tiles" data-group={group}>{list.map((p, i) => <Tile key={p.id} p={p} phone={phone[i]} wide={wide[i]} />)}</div>;
 }
