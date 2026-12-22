@@ -188,10 +188,10 @@ export function Atlas() {
           </div>
           {' '}
           <div className="placer own" id="placer" hidden>
-            <label htmlFor="pq">Where was this taken?</label>
+            <label htmlFor="plq">Where was this taken?</label>
             {' '}
             <div className="pr">
-              <input id="pq" type="text" autoComplete="off" spellCheck="false" placeholder="Type a place, like Fushimi Inari or Otaru" />
+              <input id="plq" type="text" autoComplete="off" spellCheck="false" placeholder="Type a place, like Fushimi Inari or Otaru" />
               <button id="pcancel" type="button">Cancel</button>
             </div>
             {' '}

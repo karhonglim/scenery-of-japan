@@ -32,9 +32,9 @@ export function Foot() {
   return (
     <footer className="pg-foot">
       <div className="pg-in">
-        <h3>Places</h3>
+        <h2>Places</h2>
         <nav aria-label="Places">{areas().map(a => <a key={a.slug} href={`${B}/places/${a.slug}/`}>{a.name}</a>)}</nav>
-        <h3>Seasons</h3>
+        <h2>Seasons</h2>
         <nav aria-label="Seasons">
           {SEASONS.map(s => <a key={s.key} href={`${B}/seasons/${s.key}/`}>{s.name} in Japan</a>)}
           <a href={`${B}/plan/`}>Plan a trip by date</a>

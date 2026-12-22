@@ -6,14 +6,17 @@ const open=async(opts,init=true)=>{const ctx=await b.newContext(opts);await ctx.
  p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/jsdelivr|ERR_TUNNEL|net::ERR/.test(m.text()))p.errs.push(m.text())});
  p.on('response',r=>{if(r.status()>=400&&!/jsdelivr/.test(r.url()))p.bad.push(r.status()+' '+r.url())});
  if(init)await p.addInitScript(()=>{localStorage.setItem('seen-hint','1');navigator.vibrate=()=>true});
- await p.goto(U,{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500);return p};
+ await p.goto(U,{waitUntil:'domcontentloaded'}).catch(()=>{});
+ // where it opens, noted at once: each photo is up for only 2 seconds
+ p.first=await p.evaluate(()=>{const y=document.getElementById('year'),s=y&&window.__pnl.S()[Math.round(y.scrollLeft/y.clientWidth)];return s?{season:s.dataset.season,cap:s.querySelector('.cap')?.textContent}:{}}).catch(()=>({}));
+ await p.waitForLoadState('networkidle').catch(()=>{});await p.waitForTimeout(1500);return p};
 const idx=p=>p.evaluate(()=>{const y=document.getElementById('year');return Math.round(y.scrollLeft/y.clientWidth)});
 const cap=p=>p.evaluate(()=>{const y=document.getElementById('year');return window.__pnl.S()[Math.round(y.scrollLeft/y.clientWidth)].querySelector('.cap')?.textContent||'END'});
 
 // ---------- iPhone ----------
 let p=await open({...devices['iPhone 13']});
 ok('phone: hero fills screen',await p.evaluate(()=>document.getElementById('hero').offsetHeight===innerHeight),await p.evaluate(()=>document.getElementById('hero').offsetHeight+' vs '+innerHeight));
-ok('phone: opens on current season (winter)',await p.evaluate(()=>document.querySelector('.seasons a[aria-current]')?.dataset.season)==='winter');
+ok('phone: opens on current season (winter)',p.first.season==='winter',p.first.season);
 const c0=await cap(p);await p.waitForTimeout(5000);const c1=await cap(p);ok('phone: auto-advances within ~4s',c0!==c1,c0+' -> '+c1);
 const menu=async()=>{if(!await p.evaluate(()=>document.getElementById('hero').classList.contains('open'))){await p.tap('#year',{position:{x:120,y:330}});await p.waitForTimeout(800)}};   // a tap on the photo opens the menu
 const turn=async d=>{await p.evaluate(d=>{const y=document.getElementById('year');y.scrollBy({left:d*y.clientWidth,behavior:'instant'})},d);await p.waitForTimeout(700)};
@@ -34,7 +37,7 @@ ok('phone: share tap did not move photo',await cap(p)==='Hydrangeas at Tsurugaok
 await menu();await p.tap('.seasons a[data-season="winter"]');await p.waitForTimeout(1200);for(let k=0;k<4;k++)await turn(1);
 ok('phone: end card reached',await cap(p)==='END');
 ok('phone: end card hides share/follow',await p.evaluate(()=>getComputedStyle(document.querySelector('#hero .acts')).opacity==='0'&&getComputedStyle(document.querySelector('#hero .follow')).opacity==='0'));
-await p.tap('.again');await p.waitForTimeout(1000);ok('phone: again goes back to the first photo',await cap(p)===c0,await cap(p));
+await p.tap('.again');await p.waitForTimeout(1000);ok('phone: again goes back to the first photo',await cap(p)===p.first.cap,await cap(p));
 // overlap check top controls
 const ov=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();const rg=document.createRange();rg.selectNodeContents(document.querySelector('#hero .name'));const a=rg.getBoundingClientRect(),m=r('#hero .spine'),s=r('#hero .share'),pl=r('#hero .play');return a.right<m.left&&a.bottom<s.top&&s.right<=pl.left});ok('phone: name/share/play do not overlap',ov);
 // broken slideshow images
@@ -86,6 +89,10 @@ p=await open({...devices['iPhone 13']},false);await p.waitForSelector('#hero .hi
 
 // ---------- laptop ----------
 p=await open({viewport:{width:1440,height:900}});
+// another season's panel opens on its own photo (never blank), and nothing is laid out again meanwhile
+{const d=await p.evaluate(async()=>{let cls=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>cls+=e.value)).observe({type:'layout-shift'});const w=ms=>new Promise(r=>setTimeout(r,ms)),on=()=>document.querySelector('#hero .pn.on').dataset.season,to=on()==='summer'?'autumn':'summer';
+ document.querySelector(`.pn[data-season=${to}]`).click();await w(200);const op=+getComputedStyle(document.querySelector('.pn.on picture')).opacity,s=on();await w(1000);return{to,s,op,cls}});
+ok('desktop: a season opens on its photo, not on black',d.s===d.to&&d.op>.9,JSON.stringify(d));ok('desktop: no layout shift when the season changes',d.cls<.05,String(d.cls))}
 ok('laptop: bar hidden on cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='hidden');
 await p.tap?.call; i=await idx(p);await p.keyboard.press('ArrowRight');await p.waitForTimeout(800);ok('laptop: arrow key next',await idx(p)===i+1);
 i=await idx(p);{const r=await p.evaluate(()=>{const r=document.getElementById('year').getBoundingClientRect();return [r.left,r.width]});await p.mouse.click(r[0]+r[1]/2,450)}await p.waitForTimeout(800);ok('laptop: click next (no delay)',await idx(p)===i+1);

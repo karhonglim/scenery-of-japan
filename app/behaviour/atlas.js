@@ -397,14 +397,14 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(l
 /* placing a photo: type a place, paste coordinates, or click the map */
 function sameDay(ph){if(ph?.time==null)return[];const k=dkey(ph.time);return photos.filter(p=>p!==ph&&p.lat==null&&p.time!=null&&dkey(p.time)===k)}
 function openPlacer(){const ph=cur();if(!ph)return;placing=true;svg.classList.add('placing');$('tip').textContent='Click the map where this photo was taken (Esc to cancel)';
-  $('placer').hidden=false;$('pq').value='';$('psug').innerHTML='';$('pguess').hidden=!(ai&&imgOK);const n=sameDay(ph).length;$('psamew').hidden=!n;
-  $('psamel').textContent=`Also place the other ${nf(n)} unplaced photo${n===1?'':'s'} from ${ph.time!=null?fmtDay(dkey(ph.time)):'that day'}`;$('pq').focus()}
+  $('placer').hidden=false;$('plq').value='';$('psug').innerHTML='';$('pguess').hidden=!(ai&&imgOK);const n=sameDay(ph).length;$('psamew').hidden=!n;
+  $('psamel').textContent=`Also place the other ${nf(n)} unplaced photo${n===1?'':'s'} from ${ph.time!=null?fmtDay(dkey(ph.time)):'that day'}`;$('plq').focus()}
 function closePlacer(){if(webCtl){webCtl.abort();webCtl=null}placing=false;svg.classList.remove('placing');$('placer').hidden=true;$('tip').textContent='Drag to move, scroll or pinch to zoom, click a pin'}
 let sugs=[],ai=null,webOK=false,imgOK=false,webCtl=null;const webCache=new Map();
 /* web search goes through Claude: only the typed text is sent, never the photo */
 (async()=>{try{ai=await window.claude?.use?.('sample');if(ai){const l=await ai.limits();webOK=!!l?.webSearch;imgOK=!!l?.images}}catch(e){ai=null}})();
 const sugHtml=x=>`${esc(x.n)}<small>${x.conf?esc([x.area,x.conf+' confidence'].filter(Boolean).join(' · ')):x.web?esc(x.area||'from the web'):x.coord?'coordinates':x.sight?'place to visit':'city or area'}</small>`;
-function suggest(){if(webCtl){webCtl.abort();webCtl=null}const q=$('pq').value.trim();sugs=findPlaces(q);
+function suggest(){if(webCtl){webCtl.abort();webCtl=null}const q=$('plq').value.trim();sugs=findPlaces(q);
   const web=ai&&q.length>2&&!sugs[0]?.coord?`<button type="button" class="web" data-web="1">Search the web for “${esc(q)}”<small>${webOK?'finds smaller places':'asks Claude'}</small></button>`:'';
   $('psug').innerHTML=(sugs.length?sugs.map((x,i)=>`<button type="button" role="option" data-i="${i}">${sugHtml(x)}</button>`).join('')
    :q.length>1?`<p>No match in the built-in list.${ai?' Search the web below,':' Try a nearby town or sight,'} paste coordinates, or click the map.</p>`:'')+web}
@@ -464,9 +464,9 @@ async function applyPlace(lat,lon,where){const ph=cur();if(!ph)return closePlace
   vb.x=X(lon)-vb.w/2;vb.y=Y(lat)-vb.h/2;setVB()}
 $('place').onclick=()=>$('placer').hidden?openPlacer():closePlacer();
 $('pcancel').onclick=closePlacer;
-$('pq').addEventListener('input',suggest);
-$('pq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=$('pq').value.trim();if(sugs[0]){const x=sugs[0];applyPlace(x.la,x.lo,x.coord?null:x.n)}else if(ai&&q.length>2&&!webCtl)webFind(q)}if(e.key==='Escape')closePlacer()});
-$('psug').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.web)return webFind($('pq').value.trim());const x=sugs[+b.dataset.i];if(x)applyPlace(x.la,x.lo,x.coord?null:x.n)});
+$('plq').addEventListener('input',suggest);
+$('plq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=$('plq').value.trim();if(sugs[0]){const x=sugs[0];applyPlace(x.la,x.lo,x.coord?null:x.n)}else if(ai&&q.length>2&&!webCtl)webFind(q)}if(e.key==='Escape')closePlacer()});
+$('psug').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.web)return webFind($('plq').value.trim());const x=sugs[+b.dataset.i];if(x)applyPlace(x.la,x.lo,x.coord?null:x.n)});
 async function removeIds(ids){
   const set=new Set(ids),l=byTime(),i=l.findIndex(p=>p.id===sel);
   for(const p of photos)if(set.has(p.id)){if(p.turl)URL.revokeObjectURL(p.turl);const u=fullCache.get(p.id);if(u){URL.revokeObjectURL(u);fullCache.delete(p.id)}}

@@ -47,6 +47,9 @@ function slug(s) { return (s.querySelector('img')?.dataset.src || '').replace(/^
 const index = () => Math.min(slides.length - 1, Math.max(0, Math.round(year.scrollLeft / year.clientWidth)));
 function go(i, smooth = !reduce) {
   i = Math.max(0, Math.min(slides.length - 1, i));
+  // wide screens: the other season's panel opens on its own photo, so the slideshow underneath is put in place at once
+  const season = slides[i].dataset.season;
+  if (hero.classList.contains('pnl') && season && season !== hero.querySelector('.pn.on')?.dataset.season) { window.__pnl.L(i); smooth = false; }
   year.scrollTo({ left: i * year.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
 }
 
