@@ -33,6 +33,13 @@ document.body.appendChild(dlg);
 // on the sheet that More opens (ask.js)
 const acts = document.createElement('div'); acts.className = 'one';
 acts.innerHTML = `<a class="pg-vmap" href="#">See on the map</a><a class="pg-follow" data-where="photo-page" href="${IG}">Follow @lim.karhong</a>`;
+// a print's own sheet (app/prints/page.tsx): its button copies a message that names the photo and opens the chat
+const printDo = document.getElementById('print-do');
+printDo?.querySelector('a').addEventListener('click', () => {
+  const say = printDo.querySelector('[role=status]');
+  window.track?.('print-ask');
+  navigator.clipboard?.writeText(`Hi! I’d like a print of this photo: ${list[i].dataset.label}.\nSize (A3 or A2): \nMy country: `).then(() => { say.textContent = 'Message copied. Paste it in the chat.'; }, () => {});
+});
 const frame = dlg.querySelector('.pg-vframe'), img = frame.querySelector('img'), q = s => dlg.querySelector(s);
 let list = [], i = 0, pushed = false;
 
@@ -47,7 +54,10 @@ function show(n) {
   const here = d.area && location.pathname.startsWith(d.area);
   q('h2').innerHTML = d.area && !here ? `<a href="${esc(d.area)}">${placeHtml(d.label, esc)}</a>` : placeHtml(d.label, esc);
   q('p').textContent = d.cap || ''; q('p').hidden = !d.cap;
-  ask(q('.askb'), { place: d.label, taken: [d.when, (d.set || '').replace(' · ', ', ')].filter(Boolean).join('. '), season: d.season, actions: acts });
+  const print = printDo && 'print' in d;
+  q('.askb').textContent = print ? 'Get this print' : 'More';
+  if (print) ask(q('.askb'), { place: d.label, season: d.season, actions: printDo, print });
+  else ask(q('.askb'), { place: d.label, taken: [d.when, (d.set || '').replace(' · ', ', ')].filter(Boolean).join('. '), season: d.season, actions: acts });
   acts.querySelector('.pg-vmap').href = `${B}/#photo-${d.ph}`;
   dlg.querySelectorAll('.pg-vnav').forEach(b => { b.hidden = list.length < 2; });
 }

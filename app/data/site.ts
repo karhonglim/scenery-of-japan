@@ -12,4 +12,6 @@ export const MORE: [string, string][] = [
   ['All places', 'places/'],
   ['Plan a trip by date', 'plan/'],
   ['About me', 'album/#about'],
+  ['Prints', 'prints/'],
+  ['Work with me', 'work/'],
 ];

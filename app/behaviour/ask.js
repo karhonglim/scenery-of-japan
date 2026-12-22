@@ -22,7 +22,7 @@ function make() {
   sheet.addEventListener('keydown', e => e.stopPropagation());
 }
 
-function open({ place, name, taken, month, season, actions }) {
+function open({ place, name, taken, month, season, actions, print }) {
   if (!sheet) make();
   const [title, ...rest] = (name || place).split(', '), q = s => sheet.querySelector(s), id = ++on;
   const now = season || SEASON[month - 1];
@@ -40,14 +40,15 @@ function open({ place, name, taken, month, season, actions }) {
   };
   fill();
   q('.ask-do').replaceChildren(actions);
-  load().then(all => { if (id === on && Object.hasOwn(all, place)) { fill(all[place]); window.track?.('ask'); } });
+  if (!print) load().then(all => { if (id === on && Object.hasOwn(all, place)) { fill(all[place]); window.track?.('ask'); } });
   sheet.showModal(); q('div').focus({ preventScroll: true }); sheet.scrollTop = 0;
 }
 
 // Sets what the button opens. place: the photo's exact place name; name: what to call it when the place isn't known;
-// taken: date, camera and settings in one line; month (1 to 12) or season: the sheet's paper; actions: an element
+// taken: date, camera and settings in one line; month (1 to 12) or season: the sheet's paper; actions: an element;
+// print: a photo on the Prints page, whose sheet is about the print and has no travel answers
 export function ask(button, photo) {
-  load();
+  if (!photo.print) load();
   button.onclick = () => open(photo);
 }
 // "Ginzan Onsen, Yamagata": the place, then where it is, which goes on a smaller line of its own on phones (ask.css)

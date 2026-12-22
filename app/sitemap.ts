@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}album/`, changeFrequency: 'monthly', priority: .7 },
     { url: `${SITE}where/`, changeFrequency: 'monthly', priority: .8 },
     { url: `${SITE}plan/`, changeFrequency: 'monthly', priority: .8 },
+    { url: `${SITE}prints/`, changeFrequency: 'monthly', priority: .7 },
+    { url: `${SITE}work/`, changeFrequency: 'monthly', priority: .7 },
     ...areas().map(a => ({ url: `${SITE}places/${a.slug}/`, images: mid(a.photos), changeFrequency: 'monthly' as const, priority: .7 })),
     ...SEASONS.map(s => ({ url: `${SITE}seasons/${s.key}/`, images: mid(seasonPhotos(s.key)), changeFrequency: 'monthly' as const, priority: .7 })),
     ...SEASONS.map(s => ({ url: `${SITE}book/${s.key}/`, images: BOOKS[s.key].map(id => `${SITE}gallery/full/${id}.jpg`), changeFrequency: 'monthly' as const, priority: .7 })),

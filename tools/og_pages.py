@@ -116,7 +116,10 @@ def main():
     card(four, 'Japan, place by place', 'Places in Japan', 'Photographed season by season', OUT / 'places.jpg')
     card(four, 'Trip planner', 'What will be in season?', 'Put in your dates: moments, places and a route', OUT / 'plan.jpg')
     card(four, 'Pick a month and a mood', 'Where should I go?', 'Three places in Japan that fit', OUT / 'where.jpg')
-    print(f'{made + 3} share images in {OUT.relative_to(ROOT)}')
+    one = lambda i: [full({'id': i})]
+    card(one('pmxuhid4if8p5u'), 'Photos of Japan', 'Prints', 'Twelve photos to hang at home', OUT / 'prints.jpg')
+    card(one('pmxuhma50bnp0m'), 'Lim Kar Hong', 'Work with me', 'Photos of Japan for hotels, towns and magazines', OUT / 'work.jpg')
+    print(f'{made + 5} share images in {OUT.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':
