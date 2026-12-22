@@ -15,7 +15,6 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 PICKS = {  # section id: photo
-    'atlas': 'photos/summer/2-torii-in-the-waves-1080.jpg',
     'chapters': 'photos/winter/1-enoden-dusk-1080.jpg',
     'months': 'photos/spring/1-skytree-sakura-1080.jpg',
     'mood': 'photos/spring/3-tulips-windmill-1080.jpg',
