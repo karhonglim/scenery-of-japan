@@ -93,7 +93,7 @@ The trip chapters take their names from `chapters.json`, keyed by the id of any 
 ## Extras (below the map)
 
 - **Japan by month** is built from the atlas photos' dates (Japan time). Nothing to maintain.
-- **Phone wallpapers** live in `wallpapers/`. To change them, edit `PICKS` in `tools/wallpapers.py` and run `python3 tools/wallpapers.py`. Under them, a "Want a different photo?" box lets visitors ask for another one: it copies their message and opens an Instagram chat with you (`ig.me/m/lim.karhong`), since the site has no server to receive messages. To change the account, search `ig.me` in `app/behaviour/extras.js`.
+- **Phone wallpapers** are switched off since 22 December 2026: set `WALLPAPERS` to `true` in `app/data/site.ts` to bring back the section, its links and the "Ask for wallpaper" button. They live in `wallpapers/`. To change them, edit `PICKS` in `tools/wallpapers.py` and run `python3 tools/wallpapers.py`. Under them, a "Want a different photo?" box lets visitors ask for another one: it copies their message and opens an Instagram chat with you (`ig.me/m/lim.karhong`), since the site has no server to receive messages. To change the account, search `ig.me` in `app/behaviour/extras.js`.
 - **Before and after** appears once `edits.json` lists a pair; see `edits/README.md`.
 - **About**: the text is in `app/components/About.tsx`. To add a portrait, save it as `public/me.jpg` and follow the comment there.
 - **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. After adding slideshow photos or a new atlas export, run `python3 tools/share_pages.py`.

@@ -10,6 +10,7 @@ const U = process.argv[2] || 'http://localhost:8811/';
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(() => { window.__ev = []; window.goatcounter = { count: o => window.__ev.push(o.path) }; });
     await p.goto(U, { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+    if (!await p.$('#wreqd')) { console.log(n, 'wallpapers are switched off (app/data/site.ts)', 'errors', errs); await ctx.close(); continue; }
     await p.evaluate(() => { window.track = x => window.__ev.push(x); const d = document.getElementById('wreqd'); d.scrollIntoView({ block: 'center', behavior: 'instant' }); window.__folded = !d.open; });
     const folded = await p.evaluate(() => window.__folded); console.log(n, 'request box folded at first:', folded);
     if (folded) await p.click('#wreqd summary');

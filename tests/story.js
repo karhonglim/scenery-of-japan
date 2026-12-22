@@ -39,11 +39,13 @@ const U = process.argv[2] || 'http://localhost:8811/';
     await p.click('#lbstory'); await p.waitForTimeout(2500);
     console.log('photo story', id, await saveShared('photo' + k));
   }
-  const [pop] = await Promise.all([ctx.waitForEvent('page', { timeout: 4000 }).catch(() => null), p.click('#lbwall')]);
-  await p.waitForTimeout(400);
-  console.log('wallpaper ask:', pop && pop.url(), '|', await p.evaluate(() => navigator.clipboard.readText()));
-  console.log('toast inside open photo:', await p.evaluate(() => { const t = document.getElementById('toast'); return t.parentElement.id + ' ' + t.classList.contains('show') + ' "' + t.textContent + '"'; }));
-  await p.screenshot({ path: S + 'st-lb-toast.png' });
+  if (await p.$('#lbwall')) {   // not there while wallpapers are switched off (app/data/site.ts)
+    const [pop] = await Promise.all([ctx.waitForEvent('page', { timeout: 4000 }).catch(() => null), p.click('#lbwall')]);
+    await p.waitForTimeout(400);
+    console.log('wallpaper ask:', pop && pop.url(), '|', await p.evaluate(() => navigator.clipboard.readText()));
+    console.log('toast inside open photo:', await p.evaluate(() => { const t = document.getElementById('toast'); return t.parentElement.id + ' ' + t.classList.contains('show') + ' "' + t.textContent + '"'; }));
+    await p.screenshot({ path: S + 'st-lb-toast.png' });
+  } else console.log('wallpapers are switched off');
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   console.log('toast back on page:', await p.evaluate(() => document.getElementById('toast').parentElement.tagName));
   console.log('events:', await p.evaluate(() => window.__ev));
