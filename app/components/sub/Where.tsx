@@ -5,36 +5,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MOOD_NAMES, type Mood } from '../../data/moods';
 import pictures from '../../data/pictures.json';
+import { fits, order, type Pick } from '../../data/where';
 import { seasonOfMonth } from '../../data/moments';
 
-export type Pick = {
-  id: string; l: string; place: string; region: string; a?: string; an?: string; moods: string[]; months: number[]; why: string;
-  ar: number; sw: string; thumb: string; mid: string; full: string; avif: boolean; when: string; set: string;
-};
 const B = '/scenery-of-japan', IG = 'https://www.instagram.com/lim.karhong/';
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MOODS = Object.entries(MOOD_NAMES) as [Mood, string][];
 const track = (n: string) => (window as any).track?.(n);
-
-const fits = (picks: Pick[], m: number, mood: Mood | '') => picks.filter(p => p.months.includes(m) && (!mood || p.moods.includes(mood)));
-
-// The whole answer in order, three at a time: the most seasonal scenes first (those that last the fewest
-// months; one in its last month has passed its best; photos not in moods.ts come last), each three from three different places and, with no mood chosen, of three different moods.
-function order(list: Pick[], month: number, mood: Mood | '') {
-  const rank = (p: Pick) => { const n = p.months.length; return (p.moods.length ? 0 : 20) + n + (n > 1 && n < 12 && p.months[n - 1] === month ? 2 : 0); };
-  const left = list.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i).map(x => x.p);
-  const out: Pick[] = [];
-  while (left.length) {
-    const three = out.slice(out.length - out.length % 3);
-    const areaNew = (p: Pick) => !three.some(x => (x.a || x.l) === (p.a || p.l));
-    const moodNew = (p: Pick) => !!mood || !three.some(x => x.moods[0] === p.moods[0]);
-    let i = left.findIndex(p => areaNew(p) && moodNew(p));
-    if (i < 0) i = left.findIndex(areaNew);
-    out.push(...left.splice(Math.max(i, 0), 1));
-  }
-  return out;
-}
 
 // ten days in the middle of that month, the next time it comes round, for the trip planner
 function planDates(m: number) {
@@ -44,6 +22,7 @@ function planDates(m: number) {
 
 export function Where({ picks }: { picks: Pick[] }) {
   const [month, setMonth] = useState(0), [mood, setMood] = useState<Mood | ''>(''), [page, setPage] = useState(0);
+  const [still, setStill] = useState(true);   // the opening photos are already there (OPENING, app/where/page.tsx), so they don't slide in
   const strip = useRef<HTMLUListElement>(null), row = useRef<HTMLDivElement>(null);
 
   // the choice in the address, else the month it is now in Japan
@@ -81,7 +60,7 @@ export function Where({ picks }: { picks: Pick[] }) {
   }, [month, mood]);
 
   function choose(m: number, d: Mood | '') {
-    setMonth(m); setMood(d); setPage(0);
+    setMonth(m); setMood(d); setPage(0); setStill(false);
     try { history.replaceState(history.state, '', `${location.pathname}?m=${m}${d ? `&mood=${d}` : ''}`); } catch (e) {}
     track(d ? `where-${d}` : 'where-month');
   }
@@ -100,14 +79,14 @@ export function Where({ picks }: { picks: Pick[] }) {
       </div>
 
       <p className="wh-say" role="status">{month ? `${LONG[month - 1]}${mood ? `, ${MOOD_NAMES[mood].toLowerCase().replace('japan', 'Japan')}` : ''}: ${three.map(p => p.place).join(', ')}` : ''}</p>
-      <ul className="wh-three" data-group="where" ref={strip} key={`${month}${mood}${page}`}>
+      <ul className={still ? 'wh-three wh-still' : 'wh-three'} data-group="where" ref={strip} key={`${month}${mood}${page}`}>
         {month ? three.map((p, i) => <Answer key={p.id} p={p} first={i < 2} />)
-          : [0, 1, 2].map(i => <li key={i} style={{ '--ar': .75 } as React.CSSProperties}><div className="wh-print" /></li>)}
+          : [0, 1, 2].map(i => <li key={i} style={{ '--ar': `var(--wa${i},.75)` } as React.CSSProperties}><div className="wh-print" style={{ backgroundImage: `var(--wp${i},none)` }} /></li>)}
       </ul>
 
       <div className="wh-next">
         {better > 0 && <p>That’s everything I have for this mood in {LONG[month - 1]}. <button type="button" onClick={() => choose(better, mood)}>Try {LONG[better - 1]}</button></p>}
-        {pages > 1 && <button type="button" className="plan-btn" onClick={() => { setPage((page + 1) % pages); track('where-more'); }}>{page + 1 < pages ? 'Show me others' : 'Back to the first three'}</button>}
+        {pages > 1 && <button type="button" className="plan-btn" onClick={() => { setPage((page + 1) % pages); setStill(false); track('where-more'); }}>{page + 1 < pages ? 'Show me others' : 'Back to the first three'}</button>}
         {month > 0 && <a className="wh-plan" href={`${B}/plan/?${planDates(month)}`}>Plan a trip in {LONG[month - 1]}</a>}
       </div>
 
@@ -119,12 +98,15 @@ export function Where({ picks }: { picks: Pick[] }) {
   );
 }
 
+// the same address and form as the opening photos, so the browser shows the copy it already has
+const photoCss = (p: Pick) => (p.avif ? `image-set(url("${B}/${p.mid}.avif") type("image/avif"),url("${B}/${p.mid}.jpg") type("image/jpeg"))` : `url("${B}/${p.mid}.jpg")`) + `,url("${B}/${p.mid.replace('/mid/', '/first/')}.avif")`;
+
 function Answer({ p, first }: { p: Pick; first: boolean }) {
   const set = (ext: string) => `${B}/${p.mid}${ext} 800w, ${B}/${p.full}${ext} 1600w`, sizes = '(max-width: 799px) 66vw, 30vw';
   return (
     <li style={{ '--ar': Math.min(Math.max(p.ar, .66), 1.5) } as React.CSSProperties}>
-      <button type="button" className="wh-print" style={{ '--c': p.sw } as React.CSSProperties} aria-label={`Open ${p.l}, ${p.when}`}
-        data-ph={p.id} data-label={p.l} data-when={p.when} data-set={p.set} data-ar={p.ar} data-c={p.sw}
+      <button type="button" className="wh-print" style={{ '--c': p.sw, ...(first ? { backgroundImage: photoCss(p) } : {}) } as React.CSSProperties} aria-label={`Open ${p.l}, ${p.when}`}
+        data-ph={p.id} data-label={p.l} data-when={p.when} data-set={p.set} data-gm={p.gm} data-ar={p.ar} data-c={p.sw}
         data-mid={`${B}/${p.mid}`} data-full={`${B}/${p.full}`} data-area={p.a ? `${B}/places/${p.a}/` : undefined}>
         <picture>
           {p.avif && <source media="(max-width:799px)" type="image/avif" srcSet={`${B}/${p.mid}.avif`} />}

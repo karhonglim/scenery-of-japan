@@ -60,10 +60,35 @@ const page = async (c, errs) => {
       await t.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(300); }
     const c2 = await p.evaluate(() => document.querySelector('dialog.pg-view img')?.src);
     ok(`${tag}: next photo`, c2 !== v.src, c2);
+    // More: save to the trip list, Google Maps, link, Story, as on the home page
+    await p.locator('.pg-vbar .askb').click(); await p.waitForTimeout(500);
+    await p.locator('.ask .vsave').click();
+    const ac = await p.evaluate(() => ({ save: document.querySelector('.vsave').textContent, kept: JSON.parse(localStorage.getItem('trip-list') || '[]').length, maps: document.querySelector('.vmaps').href,
+      rows: ['.vcopy', '.vstory', '.vtrip'].every(s => document.querySelector(s).offsetHeight >= 44) }));
+    ok(`${tag}: More saves, maps, shares and makes a Story`, /In your trip/.test(ac.save) && ac.kept === 1 && /google\.com\/maps/.test(ac.maps) && ac.rows, JSON.stringify(ac));
+    await p.locator('.ask .vsave').click();
+    ok(`${tag}: a second tap takes it out again`, await p.evaluate(() => localStorage.getItem('trip-list') === '[]' && document.querySelector('.vtrip').hidden));
+    await p.locator('.ask .ask-x').click();
     await p.keyboard.press('Escape'); await p.waitForTimeout(800);
     const closed = await p.evaluate(() => ({ open: document.querySelector('dialog.pg-view')?.open, vt: window.__vt }));
     ok(`${tag}: Esc closes the viewer (morphs back)`, closed.open === false && closed.vt > v.vt, JSON.stringify(closed));
     await p.screenshot({ path: `${OUT}/pages-tokyo-${tag}.png` });
+
+    // when to go and how to get there, on the page
+    const gd = await p.evaluate(() => { const d = document.querySelector('.pg-guide details'); d.querySelector('summary').click(); return { rows: document.querySelectorAll('.pg-guide li').length, open: d.open && d.querySelector('p').offsetHeight > 0 }; });
+    ok(`${tag}: places with when to go and how to get there`, gd.rows >= 10 && gd.open, JSON.stringify(gd));
+    // the bar: blurred, on one line and nothing over anything else, down to the narrowest phones
+    if (phone) {
+      const was = p.viewportSize(), bad = [];
+      for (const width of [320, 344, 360, 375, 390]) {
+        await p.setViewportSize({ width, height: 700 });
+        const r = await p.evaluate(() => { const k = [document.querySelector('.pg-home b'), ...[...document.querySelectorAll('.pg-nav a')].filter(e => e.offsetWidth), document.querySelector('.pg-bar .pg-follow')].map(e => e.getBoundingClientRect());
+          return k.every((x, i) => !i || x.left >= k[i - 1].right) && k[0].height < 26 && k.at(-1).right <= innerWidth && /blur/.test(getComputedStyle(document.querySelector('.pg-bar')).backdropFilter); });
+        if (!r) bad.push(width);
+      }
+      ok('phone: the top bar fits', !bad.length, bad.join());
+      await p.setViewportSize(was);
+    }
 
     // every place and season page and the index answer with a title and photos
     const links = await p.evaluate(() => [...document.querySelectorAll('.pg-foot a')].map(a => a.href).filter(h => /\/(places|seasons)\//.test(h)));

@@ -204,7 +204,7 @@ Trip chapters use only GPS photos, so their hand-written names and tips stay wit
 
 ## Trip list (`app/behaviour/trip.js`)
 
-Visitors tap "+ Save to trip" on the map (once an area is open) or under More on a full-screen photo (shown only for photos with a place). A "Trip list" button then appears at the bottom right: it opens their saved places in route order (nearest next stop from the first one saved), each with its thumbnail, the month it was photographed, a Google Maps link and Remove, plus "Route in Google Maps" (the first 10 places), "Share list" and "Clear list". The list is kept in the visitor's own browser (`localStorage` key `trip-list`, photo ids). A shared link ends in `#trip-ID.ID.ID`; it opens that list for the friend with "Save these to my list". GoatCounter counts `trip-save`, `trip-remove`, `trip-open`, `trip-route`, `trip-maps`, `trip-share`, `trip-shared-open`, `trip-shared-save`, `trip-clear` and `follow-trip`.
+Visitors tap "+ Save to trip" on the map (once an area is open) or under More on a full-screen photo (shown only for photos with a place). A "Trip list" button then appears at the bottom right: it opens their saved places in route order (nearest next stop from the first one saved), each with its thumbnail, the month it was photographed, a Google Maps link and Remove, plus "Route in Google Maps" (the first 10 places), "Share list" and "Clear list". The place, season, planner and "Where should I go?" pages save to the same list (`app/behaviour/trip-store.js`); their "See your trip list" opens it on the home page (`#trip`). The list is kept in the visitor's own browser (`localStorage` key `trip-list`, photo ids). A shared link ends in `#trip-ID.ID.ID`; it opens that list for the friend with "Save these to my list". GoatCounter counts `trip-save`, `trip-remove`, `trip-open`, `trip-route`, `trip-maps`, `trip-share`, `trip-shared-open`, `trip-shared-save`, `trip-clear` and `follow-trip`.
 
 ## Slideshow motion
 
@@ -240,7 +240,8 @@ shows up on its place's page, its season's page and in the planner by itself.
   (otherwise the most colourful wide photo is picked). A place needs at least 3 photos to get a page.
   Photos stand in rows of one height that fill the width; `rows` in `app/components/sub/Tiles.tsx` picks
   which share a row, once for phones and once for wider screens.
-  Each page has: when to go (photos per month), what's in season there, a small map, the photos by season
+  Each page has: when to go (photos per month), what's in season there, a small map, its places with when to go and how to get
+  there (`app/data/visit.json`, four and a button for the rest), the photos by season
   (tap for full screen), the spot tips from `chapters.json`, a Follow band and other places.
 - **Seasons** (`app/seasons/[season]/page.tsx`): the season's slideshow photo, its moments, where I went and
   the photos month by month.
@@ -284,6 +285,7 @@ once: [Google Search Console](https://search.google.com/search-console), add the
 At the bottom of the home page, above "I'm Kar Hong.", are the 8 newest Instagram posts (6 on wider screens), each linking to the post. Trial reels (shown only to people who don't follow you, and not on your profile grid) are left out.
 `tools/instagram.py` fetches them during the GitHub Actions build (every push to `main` and every night at
 03:23 in Japan, with a second try at 05:47 because GitHub sometimes skips a scheduled run) into `public/ig/` (not committed). Without the token below, the strip is simply left out.
+The same run reads the number of followers for "Join 4,700+ people following" on `/album/`, rounded down to the hundred; without it the number typed in `app/data/instagram.ts` is shown.
 GoatCounter counts taps on a post as `ig-post` and the "See all" link as `follow-ig-strip`.
 
 To turn it on (once, about 10 minutes):

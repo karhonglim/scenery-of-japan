@@ -19,12 +19,14 @@ ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 GLOBS = ['photos/*/*.jpg', 'gallery/mid/*.jpg', 'gallery/full/*.jpg']
 QUALITY = 55
 # Photos with their own quality. The falling snow makes this one far heavier than the rest, and it opens the site in winter.
-QUALITY_FOR = {'photos/winter/2-thatched-house-snowfall.jpg': 45}
+QUALITY_FOR = {'photos/winter/2-thatched-house-snowfall.jpg': 45, 'photos/winter/2-thatched-house-snowfall-600.jpg': 45}
 FALLBACK = (50, 45)   # used only if quality 55 is no smaller than the JPEG
 # The cover's photos (app/slides.json) also get a tiny copy, <name>-first.avif, that shows until the full one has
 # arrived (app/cover-media.ts). So do the atlas photos, in gallery/first/, for the big photo at the top of the place
 # pages (app/components/sub/Hero.tsx). The end card's blurred, darkened background is the tiny copy of og.jpg.
 FIRST = dict(width=300, quality=35)
+# They also get a 600 px copy, <name>-600.jpg and .avif, for the season cards (app/components/sub/Cards.tsx).
+CARD = 600
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'avif-sources.json')
 
 
@@ -65,8 +67,23 @@ def first_copies():
             print(f'{name}  {buf.tell() / 1024:.0f} KB')
 
 
+def card_copies():
+    with open(os.path.join(os.path.dirname(ROOT), 'app', 'slides.json'), encoding='utf-8') as f:
+        names = [f"photos/{s['season']}/{s['file']}" for s in json.load(f)]
+    for n in names:
+        im = Image.open(os.path.join(ROOT, n + '.jpg')).convert('RGB')
+        buf, out = io.BytesIO(), os.path.join(ROOT, n + '-600.jpg')
+        im.resize((CARD, round(im.height * CARD / im.width)), Image.LANCZOS).save(buf, 'JPEG', quality=80, optimize=True, progressive=True)
+        old = open(out, 'rb').read() if os.path.exists(out) else b''
+        if old != buf.getvalue():
+            with open(out, 'wb') as f:
+                f.write(buf.getvalue())
+            print(f'{n}-600.jpg  {buf.tell() / 1024:.0f} KB')
+
+
 def main():
     first_copies()
+    card_copies()
     redo = '--all' in sys.argv
     # tools/avif-sources.json remembers which version of each JPEG its AVIF was made from
     # (by content, so a fresh copy of the project doesn't redo everything)

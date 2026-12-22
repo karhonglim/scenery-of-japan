@@ -188,7 +188,7 @@ Each section of the home page looked at on its own, then improved:
 - **Explore:** cards and place pages go by prefecture (Kyushu stays one region). A photo belongs to the prefecture at the end of its place name (`app/data/prefectures.json`).
 - **Colour and mood:** shows 9 photos on phones and 18 on laptops, then a button for the rest. Since 22 Dec 2026 it has only vertical photos (owner's choice); the map keeps every photo until a mood is picked.
 - **Wallpapers:** the "Want a different photo?" box is folded behind a button on phones and tablets (open beside the phones on wide screens).
-- **About:** a line of numbers worked out from the photos ("141 photos · 73 places · 2024–2026") and "Join 4,700+ people following". The follower number is typed in `app/components/About.tsx`; update it now and then.
+- **About:** a line of numbers worked out from the photos ("141 photos · 73 places · 2024–2026") and "Join 4,700+ people following". Since 23 Dec 2026 the follower number comes from Instagram each night.
 
 ## Moving collage photos (21 Dec 2026)
 
@@ -217,3 +217,11 @@ The owner asked for a better map design, saw a preview and chose to have it buil
 - **Home page:** four parts only: cover, Explore Japan, map, "Where should I go?". It is under half as long as before. The trip, Japan by month, Colour and mood and About moved to their own page, `/album/`, reached from the new Menu and the foot of the page. Old shared links still work.
 - **Full-screen photo:** the photo, its place, its caption and one More button. "Ask about this photo" is the first thing under More; saving, maps, sharing, Story, Follow and the camera details follow it.
 - The date form is only on the planner page, and the "Next in Japan" card is gone (the countdown stays on the cover's last card).
+
+## Ten small improvements (23 Dec 2026)
+Kar Hong asked for any improvement "no matter how small" and chose all ten.
+- **Fixed:** the top bar of the place pages blurs what is behind it in every browser and stays on one line on narrow phones; the date in a season book no longer runs into "When and where" on a phone held sideways.
+- **Faster:** season cards use a 600 px copy of the photo; the "not found" photo is AVIF; the opening photos of "Where should I go?" start with the page, not after its scripts.
+- **Place pages:** each place shows when to go, with how to get there one tap away. A full-screen photo has Save to trip, Google Maps, Share and Story there too.
+- **No photo twice on one page:** summer on the home page is the Enoden with hydrangeas, Saitama's cover is the red spider lilies of Kinchakuda.
+- **Follower count** from Instagram, each night.

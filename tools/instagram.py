@@ -68,6 +68,16 @@ def media_api(path, base=None, **params):
         return api(path, base, fields=BASE_FIELDS, **params)
 
 
+def followers(path, base, token):
+    """The number of followers, for "Join 4,700+ people following" (app/components/About.tsx). None if Instagram won't say."""
+    try:
+        n = api(path, base, fields='followers_count', access_token=token).get('followers_count')
+    except Exception as e:  # noqa: BLE001 (never print the URL: it holds the token)
+        note(f'no follower count ({type(e).__name__}); the page keeps the number typed in About.tsx', warn=True)
+        return None
+    return n if isinstance(n, int) and n > 0 else None
+
+
 def is_trial_reel(m):
     return m.get('media_product_type') == 'REELS' and m.get('is_shared_to_feed') is False
 
@@ -79,7 +89,7 @@ def media_instagram_login(token):
         api('refresh_access_token', grant_type='ig_refresh_token', access_token=token)
     except Exception as e:  # noqa: BLE001
         note(f'token refresh skipped ({type(e).__name__})')
-    return media_api('me/media', limit=COUNT * 2, access_token=token).get('data', [])
+    return media_api('me/media', limit=COUNT * 2, access_token=token).get('data', []), followers('me', None, token)
 
 
 def media_unified_login(token):
@@ -93,7 +103,7 @@ def media_unified_login(token):
     data = media_api(f"{acct['id']}/media", base=FB_API, limit=COUNT * 2, access_token=token).get('data', [])
     # if the list came back with ids only, read each post
     return [m if m.get('permalink') else media_api(m['id'], base=FB_API, access_token=token)
-            for m in data if re.fullmatch(r'\d{1,30}', str(m.get('id', '')))]
+            for m in data if re.fullmatch(r'\d{1,30}', str(m.get('id', '')))], followers(acct['id'], FB_API, token)
 
 
 def alt_text(caption):
@@ -112,7 +122,7 @@ def main():
         note('no IG_TOKEN, so the strip is left out')
         return
     try:
-        data = (media_instagram_login if token.startswith('IG') else media_unified_login)(token)
+        data, count = (media_instagram_login if token.startswith('IG') else media_unified_login)(token)
     except Exception as e:  # noqa: BLE001 (never print the URL: it holds the token)
         note(f'could not read the posts ({type(e).__name__}); is IG_TOKEN still valid? The strip is left out.', warn=True)
         return
@@ -161,9 +171,10 @@ def main():
             note(f'no AVIF for post {pid} ({type(e).__name__})')
     (OUT / 'latest.json').write_text(json.dumps({
         'updated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        **({'followers': count} if count else {}),
         'posts': [p for _, _, p in posts],
     }, ensure_ascii=False, indent=1))
-    note(f'{len(posts)} posts written to public/ig/')
+    note(f'{len(posts)} posts written to public/ig/' + (f', {count} followers' if count else ''))
 
 
 if __name__ == '__main__':

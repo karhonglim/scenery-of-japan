@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { inWindow, type Moment } from '../../data/moments';
 import { LAND, X, Y } from '../../data/land';
 
-export type PPhoto = { id: string; l: string; a?: string; an?: string; md: string; lat: number | null; lon: number | null; sw: string; ar: number; mid: string; avif: boolean; when: string; set: string; full: string };
+export type PPhoto = { id: string; l: string; a?: string; an?: string; md: string; lat: number | null; lon: number | null; sw: string; ar: number; mid: string; avif: boolean; when: string; set: string; gm?: string; full: string };
 const B = '/scenery-of-japan', IG = 'https://www.instagram.com/lim.karhong/';
 const DAY = 864e5, PAD = 10;   // photos taken up to 10 days either side of the dates (in any year) count
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -171,7 +171,7 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
 
 function Thumb({ p, small }: { p: PPhoto; small?: boolean }) {
   return (
-    <button type="button" className={small ? 'pg-tile plan-th' : 'pg-tile'} data-ph={p.id} data-label={p.l} data-when={p.when} data-set={p.set} data-ar={p.ar.toFixed(3)} data-c={p.sw}
+    <button type="button" className={small ? 'pg-tile plan-th' : 'pg-tile'} data-ph={p.id} data-label={p.l} data-when={p.when} data-set={p.set} data-gm={p.gm} data-ar={p.ar.toFixed(3)} data-c={p.sw}
       data-mid={`${B}/${p.mid}`} data-full={`${B}/${p.full}`} data-area={p.a ? `${B}/places/${p.a}/` : undefined} aria-label={`Open ${p.l}`} style={{ '--c': p.sw } as React.CSSProperties}>
       <picture>{p.avif && <source type="image/avif" srcSet={`${B}/${p.mid}.avif`} />}<img src={`${B}/${p.mid}.jpg`} alt="" loading="lazy" decoding="async" /></picture>
     </button>
