@@ -11,22 +11,21 @@ const track = name => window.track?.(name);
 const col = $('collage');
 if (col) {
   const figs = [...col.querySelectorAll('.cl-ph')];
-  // photos load once the cover's first two photos have arrived (so they never hold them up) or the visitor
-  // scrolls, and the collage is within a screen of view
+  // photos load once the cover's photos have arrived (so they never hold them up) or the visitor scrolls,
+  // and the collage is within a screen of view
   const near = new IntersectionObserver(es => {
     if (!es.some(e => e.isIntersecting)) return;
     near.disconnect();
     col.querySelectorAll('source[data-srcset]').forEach(s => { s.srcset = s.dataset.srcset; s.removeAttribute('data-srcset'); });
-    col.querySelectorAll('img[data-src]').forEach((im, i) => {
-      if (i < 4) im.fetchPriority = 'high';   // the first four are the ones seen first
+    col.querySelectorAll('img[data-src]').forEach(im => {
       im.addEventListener('load', () => im.classList.add('in'), { once: true });
       im.src = im.dataset.src; im.removeAttribute('data-src');
       if (im.complete && im.naturalWidth) im.classList.add('in');
     });
   }, { rootMargin: '0px 0px 100% 0px' });
   let go = () => { go = () => {}; near.observe(col); };
-  if (window.coverNext || scrollY > 0) go();
-  else ['cover-next', 'scroll'].forEach(ev => addEventListener(ev, () => go(), { once: true, passive: true }));
+  if (window.coverDone || scrollY > 0) go();
+  else ['cover-done', 'scroll'].forEach(ev => addEventListener(ev, () => go(), { once: true, passive: true }));
 
   if (!reduce) {
     let on = false, raf = 0;

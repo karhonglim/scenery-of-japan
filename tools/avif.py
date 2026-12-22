@@ -21,6 +21,9 @@ QUALITY = 55
 # Photos with their own quality. The falling snow makes this one far heavier than the rest, and it opens the site in winter.
 QUALITY_FOR = {'photos/winter/2-thatched-house-snowfall.jpg': 45}
 FALLBACK = (50, 45)   # used only if quality 55 is no smaller than the JPEG
+# The cover's photos (app/slides.json) also get a tiny copy, <name>-first.avif, that shows until the full one has
+# arrived (app/cover-media.ts). The end card's blurred, darkened background is the tiny copy of og.jpg.
+FIRST = dict(width=300, quality=35)
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'avif-sources.json')
 
 
@@ -42,7 +45,24 @@ def convert(path):
     return os.path.relpath(path, ROOT), q, os.path.getsize(path), buf.tell()
 
 
+def first_copies():
+    with open(os.path.join(os.path.dirname(ROOT), 'app', 'slides.json'), encoding='utf-8') as f:
+        names = [f"photos/{s['season']}/{s['file']}" for s in json.load(f)] + ['og']
+    for name in names:
+        im = Image.open(os.path.join(ROOT, name + '.jpg')).convert('RGB')
+        w = FIRST['width']
+        buf = io.BytesIO()
+        im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(buf, 'AVIF', quality=FIRST['quality'], speed=6)
+        out = os.path.join(ROOT, name + '-first.avif')
+        old = open(out, 'rb').read() if os.path.exists(out) else b''
+        if old != buf.getvalue():
+            with open(out, 'wb') as f:
+                f.write(buf.getvalue())
+            print(f'{name}-first.avif  {buf.tell() / 1024:.0f} KB')
+
+
 def main():
+    first_copies()
     redo = '--all' in sys.argv
     # tools/avif-sources.json remembers which version of each JPEG its AVIF was made from
     # (by content, so a fresh copy of the project doesn't redo everything)
