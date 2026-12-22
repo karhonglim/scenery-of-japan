@@ -53,8 +53,14 @@ leads into the next book.
   photo out (visitors have just seen it). 7 to 12 photos works well; the counts on the page and the cover follow the list.
 - **When and where:** the usual dates come from `app/data/moments.ts`, the place links from `app/data/areas.ts`.
 - **Files:** `app/book/[season]/page.tsx`, `app/season-book.css`, `app/behaviour/book.js`.
+- **Opening and closing:** the cover turns on its left edge to show the first page, and the last page of a season turns to the next book the same way
+  (page transitions in `app/season-book.css`; closing is in `app/pages.css`). Back, older browsers and visitors who ask for less motion get a plain change.
 - The page being looked at is kept in the address (`#p5`), so Back returns to the same photo.
 - GoatCounter counts `book-<season>` (opened), `book-end-<season>` (reached the last page), `book-details` and `follow-book-<season>`.
+
+## Full-screen photos
+A full-screen photo follows the finger: sideways the next one comes in beside it, downwards it closes and shrinks back into its place, and two
+fingers zoom. Both viewers (`atlas.js` on the home page and `/album/`, `viewer.js` on the other pages) share `app/behaviour/swipe.js`. Check: `tests/swipe.js`.
 
 ## Changing a cover photo
 The cover shows one photo per season. When you replace one, add the old one to `app/former-slides.json` (its share page's name in
