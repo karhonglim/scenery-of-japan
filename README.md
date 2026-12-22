@@ -223,6 +223,8 @@ shows up on its place's page, its season's page and in the planner by itself.
   prefecture (Kyushu is a region) with a `slug` (its address), a `name`, its `kanji`, `prefs` (the prefectures it
   covers), `q` (searches on the map that offer the page), a one-line `lead`, and optionally `hero`, the id of the cover photo
   (otherwise the most colourful wide photo is picked). A place needs at least 3 photos to get a page.
+  Photos stand in rows of one height that fill the width; `rows` in `app/components/sub/Tiles.tsx` picks
+  which share a row, once for phones and once for wider screens.
   Each page has: when to go (photos per month), what's in season there, a small map, the photos by season
   (tap for full screen), the spot tips from `chapters.json`, a Follow band and other places.
 - **Seasons** (`app/seasons/[season]/page.tsx`): the season's slideshow photo, its moments, where I went and

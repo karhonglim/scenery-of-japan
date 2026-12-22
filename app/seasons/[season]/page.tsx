@@ -81,14 +81,14 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
           return (
             <section className="pg-sec" key={m} id={MONTHS_LONG[m - 1].toLowerCase()}>
               <div className="pg-sechead"><h2 className="pg-h2">{MONTHS_LONG[m - 1]}</h2><span>{l.length} photo{l.length === 1 ? '' : 's'}</span></div>
-              <Tiles list={l} big={l.length < 3} />
+              <Tiles list={l} />
             </section>
           );
         })}
 
         {undated.length > 0 && <section className="pg-sec">
           <div className="pg-sechead"><h2 className="pg-h2">More of {s.name.toLowerCase()}</h2><span>{undated.length} photo{undated.length === 1 ? '' : 's'}</span></div>
-          <Tiles list={undated} big={undated.length < 3} />
+          <Tiles list={undated} />
         </section>}
 
         <FollowBand title={`See ${s.name.toLowerCase()} in Japan as it arrives`} line="Follow along for sakura, fireworks, autumn leaves and snow as each one arrives." where={`season-${key}`} />
