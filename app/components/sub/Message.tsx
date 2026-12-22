@@ -17,6 +17,3 @@ export function Message({ text, event, children }: { text: string; event: string
     </div>
   );
 }
-
-// A detail that isn't decided yet
-export const Todo = ({ children }: { children: React.ReactNode }) => <span className="todo">{children}</span>;

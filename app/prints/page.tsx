@@ -1,10 +1,10 @@
 // /prints/: twelve photos to hang at home. A tap opens the photo full screen (app/behaviour/viewer.js), where the
 // button under it opens the print's own sheet (#print-do below) instead of "More".
-// Nothing is sold on this site: GitHub Pages doesn't allow it. Orders go through the chat, or an outside shop.
+// Nothing is sold on this site: GitHub Pages doesn't allow it. People ask in the Instagram chat.
 import type { Metadata } from 'next';
 import { altOf, byId, short } from '../data/photos';
-import { BIG, CHAT, TERMS, WALL } from '../data/prints';
-import { Message, Todo } from '../components/sub/Message';
+import { BIG, CHAT, WALL } from '../data/prints';
+import { Message } from '../components/sub/Message';
 import { B, Page } from '../components/sub/Shell';
 import { ogImage, SITE } from '../components/sub/meta';
 import { Pic, tileData } from '../components/sub/Tiles';
@@ -32,6 +32,11 @@ function Print({ id, eager }: { id: string; eager: boolean }) {
   );
 }
 
+const OTHER = `Hi! I’d like a print of another photo on your site.
+The photo:
+The size I’d like:
+My country: `;
+
 export default function Prints() {
   return (
     <Page>
@@ -44,24 +49,19 @@ export default function Prints() {
           {WALL.map((row, r) => <div className="pr-row" key={r}>{row.map((id, i) => <Print key={id} id={id} eager={!r && !i} />)}</div>)}
         </div>
         <section className="pr-terms" aria-labelledby="prh">
-          <h2 id="prh">Before you order</h2>
-          <dl>
-            <div><dt>Sizes and prices</dt><dd>{TERMS.size ?? <Todo>To be decided</Todo>}</dd></div>
-            <div><dt>Paper</dt><dd>{TERMS.paper ?? <Todo>To be decided</Todo>}</dd></div>
-            <div><dt>Delivery</dt><dd>{TERMS.delivery ?? <Todo>To be decided</Todo>}</dd></div>
-            <div>
-              <dt>A different photo</dt>
-              <dd>Tell me which one, and I’ll check whether it can be printed. <Message event="print-other" text="Hi! I’d like a print of another photo on your site: ">Ask for another photo</Message></dd>
-            </div>
-          </dl>
+          <h2 id="prh">How to get one</h2>
+          <p>Tap a photo, then “Get this print”. In our Instagram chat, tell me the size you’d like and your country, and I’ll write back.</p>
+          <div className="pr-more">
+            <h3>A different photo?</h3>
+            <p>Tell me which one, and I’ll check whether it can be printed.</p>
+            <Message event="print-other" text={OTHER}>Ask for another photo</Message>
+          </div>
           <p>Need a photo for a hotel, a magazine or a campaign? <a href={`${B}/work/`}>Work with me</a></p>
         </section>
         {/* moved onto the sheet by viewer.js, which fills in the photo's name */}
         <div hidden>
           <div id="print-do" className="one">
-            <dl>
-              <dt>Size and price</dt><dd>{TERMS.size ?? <Todo>To be decided</Todo>}</dd>
-            </dl>
+            <p>Tell me the size you’d like and your country, and I’ll write back.</p>
             <a className="pg-follow" href={CHAT} target="_blank" rel="noopener">Ask for this print</a>
             <p role="status">Copies a message for you to paste in our Instagram chat.</p>
           </div>

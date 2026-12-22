@@ -38,7 +38,7 @@ const printDo = document.getElementById('print-do');
 printDo?.querySelector('a').addEventListener('click', () => {
   const say = printDo.querySelector('[role=status]');
   window.track?.('print-ask');
-  navigator.clipboard?.writeText(`Hi! I’d like a print of this photo: ${list[i].dataset.label}.`).then(() => { say.textContent = 'Message copied. Paste it in the chat.'; }, () => {});
+  navigator.clipboard?.writeText(`Hi! I’d like a print of this photo: ${list[i].dataset.label}.\nThe size I’d like: \nMy country: `).then(() => { say.textContent = 'Message copied. Paste it in the chat.'; }, () => {});
 });
 const frame = dlg.querySelector('.pg-vframe'), img = frame.querySelector('img'), q = s => dlg.querySelector(s);
 let list = [], i = 0, pushed = false;

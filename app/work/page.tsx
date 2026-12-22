@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { altOf, areas, byId, photos, short, type Photo } from '../data/photos';
 import { EMAIL, WORK } from '../data/prints';
 import { Hero } from '../components/sub/Hero';
-import { Message, Todo } from '../components/sub/Message';
+import { Message } from '../components/sub/Message';
 import { B, Page } from '../components/sub/Shell';
 import { ogImage, SITE } from '../components/sub/meta';
 import { Pic, tileData } from '../components/sub/Tiles';
@@ -74,7 +74,7 @@ export default function Work() {
           </ul>
           <div>
             <Message event="work-message" text={START}>Message me on Instagram</Message>
-            <p>{EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : <Todo>Email address, if you want one here</Todo>}</p>
+            {EMAIL && <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>}
           </div>
         </div>
       </section>
