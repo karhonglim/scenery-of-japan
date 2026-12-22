@@ -51,7 +51,9 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - Whether to add an about or contact section
 
 ## Photos so far (21 Dec 2026)
-The cover set chosen by the owner (folder "cover page"), four per season:
+Since 22 Dec 2026 the cover shows one photo per season, chosen by the owner because few visitors wait for all of them: Sakitama Kofun, Tsurugaoka Hachiman-gu, Narai-juku and Ainokura. It opens on the current season and goes on through the ones that follow. The other photos stay in the atlas, and links to them open there (`app/former-slides.json`).
+
+The full cover set chosen by the owner (folder "cover page"), four per season:
 - Spring: Sakura at Sakitama Kofun, Saitama · White-eyes in the blossom, Atami · Sakura at the level crossing, Nakano · Blossom at Jufuku-ji, Meguro
 - Summer: Hydrangeas at Tsurugaoka Hachiman-gu, Kamakura · Over the Yuragawa railway bridge · Fireworks over Lake Suwa · Kamiiso-no-torii in the waves
 - Autumn: Autumn in Narai-juku · Autumn light-up at Kiyomizu-dera, Kyoto · Maple through the windows of Yusai-tei · Maple over the Ukimido pavilion, Nara

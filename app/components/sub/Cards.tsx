@@ -21,7 +21,7 @@ export function PlaceCard({ a, defer }: { a: A; defer?: boolean }) {
   );
 }
 
-// a season's cover is the first photo of that season in the slideshow
+// a season's cover is the photo of that season in the slideshow
 export const seasonSlide = (s: Season) => slides.find(x => x.season === s)!;
 export function SlidePic({ s, file, eager, vt, sizes = '(max-width: 799px) 100vw, 50vw', alt = '' }: { s: string; file: string; eager?: boolean; vt?: string; sizes?: string; alt?: string }) {
   const base = `${B}/photos/${s}/${file}`;

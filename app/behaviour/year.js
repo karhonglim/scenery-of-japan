@@ -4,11 +4,11 @@
 export function start() {
 (() => {
 const hero = document.getElementById('hero');
-// Swipe through every photo. A tap brings up the menu: the other seasons, Story, Share, Play and Map.
+// Swipe through the seasons. A tap brings up the menu: the other seasons, Story, Share, Play and Map.
 // Photos load on demand: the one on screen first, then its neighbours.
 const year = document.getElementById('year');
 const tabs = [...hero.querySelectorAll('.seasons a')];
-const slides = [...year.querySelectorAll('.slide')];
+const slides = window.__pnl.S();   // in the order they play, from the season it is now (Slideshow.tsx)
 const photos = slides.filter(s => !s.classList.contains('end'));
 const endCard = year.querySelector('.slide.end');
 const live = document.getElementById('live');
@@ -84,7 +84,7 @@ function update() {
     t.style.order = (tabs.indexOf(t) - tabs.findIndex(x => x.dataset.season === s.dataset.season) + tabs.length) % tabs.length;
   });
   if (i !== lastIndex) {
-    if (lastIndex !== -1) live.textContent = `${s.dataset.season[0].toUpperCase() + s.dataset.season.slice(1)}, ${k + 1} of ${group.length}: ${s.querySelector('.cap').textContent}`;
+    if (lastIndex !== -1) live.textContent = `${s.dataset.season[0].toUpperCase() + s.dataset.season.slice(1)}${group.length > 1 ? `, ${k + 1} of ${group.length}` : ''}: ${s.querySelector('.cap').textContent}`;
     lastIndex = i;
   }
 }
@@ -134,14 +134,14 @@ year.addEventListener('scroll', () => clearTimeout(holdTimer), { passive: true }
 hero.addEventListener('contextmenu', e => { if (held || document.body.classList.contains('clean')) e.preventDefault(); });
 
 // Touch: a tap opens or closes the menu; a quick second tap is a like, so a single tap waits a moment.
-// Mouse: a click on the left third goes back, anywhere else goes forward.
+// Mouse: a click on the left third of the photo goes back, anywhere else goes forward.
 const touchUI = matchMedia('(hover: none)').matches;
 let tapTimer = 0, lastTap = 0, liked = false;
 year.addEventListener('click', e => {
   if (held || e.target.closest('a, button')) return;
   // some Android phones say they have a mouse, so ask the click itself first
   const touch = e.pointerType ? e.pointerType !== 'mouse' : touchUI;
-  const now = performance.now(), dir = e.clientX < innerWidth / 3 ? -1 : 1;
+  const box = year.getBoundingClientRect(), now = performance.now(), dir = e.clientX - box.left < box.width / 3 ? -1 : 1;
   if (touch && now - lastTap < 320) { clearTimeout(tapTimer); lastTap = 0; like(e); return; }
   lastTap = now;
   clearTimeout(tapTimer);
@@ -274,7 +274,7 @@ function tick(now) {
   const running = !paused && !open && inView && !document.hidden && !document.body.classList.contains('clean') && ready(s);
   if (running) elapsed += dt;
   const limit = s === endCard ? END_MS : PHOTO_MS;
-  if (elapsed >= limit) { elapsed = 0; i + 1 < slides.length ? go(i + 1) : go(0, false); }   // after the end card, jump back to spring
+  if (elapsed >= limit) { elapsed = 0; i + 1 < slides.length ? go(i + 1) : go(0, false); }   // after the end card, jump back to the first photo
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);

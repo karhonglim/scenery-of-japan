@@ -75,6 +75,11 @@ def main():
         (out / slug).mkdir(parents=True, exist_ok=True)
         (out / slug / 'index.html').write_text(page(slug, cap, desc, image, f'#s-{slug}'))
         n += 1
+    # photos that used to be in the slideshow: their pages keep their words and picture, and open the photo in the atlas
+    for slug, pid in json.loads((root.parent / 'app' / 'former-slides.json').read_text()).items():
+        f = out / slug / 'index.html'
+        f.write_text(f.read_text().replace(f'#s-{slug}', f'#photo-{pid}'))
+        n += 1
     # atlas photos
     gal = root / 'gallery' / 'photos.json'
     if gal.exists():

@@ -1,7 +1,7 @@
 # lim.karhong — site
 
 A home page in two parts:
-1. **Slideshow** (top, full screen): a few favourite photos per season, playing on their own.
+1. **Slideshow** (top, full screen): one photo per season, playing on their own.
 2. **Photo atlas** (scroll down): every photo pinned on a map of Japan, with trip replay,
    the trip in chapters, and colour and mood. Its photos live in `gallery/`.
 
@@ -27,22 +27,25 @@ appears at `/scenery-of-japan/`, as on GitHub Pages (or use `npm run dev` while 
 Pushing to `main` builds and publishes it (`.github/workflows/pages.yml`).
 
 ## How it's organised
-Photos are grouped into four seasons: Spring, Summer, Autumn, Winter.
-Visitors swipe through every photo. The cover is set like a photo book: only the name, the season's character
+The cover has one photo for each season: Spring, Summer, Autumn, Winter. Every other photo is in the atlas.
+It is set like a photo book: only the name, the season's character
 (春 夏 秋 冬), the caption and Follow sit on the photo. A tap brings up the other seasons, Story, Share, Play and
 Map, and pauses the slideshow until the next tap. With a mouse those buttons show while it moves, and a click goes
 to the next photo (left third: back).
-The site opens on the season it currently is in Japan.
+The site opens on the season it currently is in Japan and goes on through the seasons that follow.
 
 ## Slideshow
-Photos advance on their own (4 s each; the end card 7 s, then back to spring). On phones, double-tap likes a photo and the share button opens the share sheet.
+Photos advance on their own (4 s each; the end card 7 s, then back to the first photo). On phones, double-tap likes a photo and the share button opens the share sheet.
 To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behaviour/year.js`.
 
-## Adding a photo
+## Changing a cover photo
+The cover shows one photo per season. When you replace one, add the old one to `app/former-slides.json` (its share page's name in
+`public/p/`, then its id in the atlas) and run `python3 tools/share_pages.py`, so links people shared still open it. Keep its files in
+`public/photos/`.
+
 1. Put the photo in the season's folder, e.g. `public/photos/summer/4-fireworks.jpg`, and make a
    1080 px wide copy for phones next to it named `4-fireworks-1080.jpg` (JPEG quality ~74).
-2. In `app/slides.json`, copy one entry from the same season,
-   paste it where it belongs in that season's order, and change:
+2. In `app/slides.json`, change that season's entry:
    - `file`: the name without `.jpg` (the phone copy is found by adding `-1080`)
    - `color`, the colour shown while the photo loads (any colour from the photo)
    - `text` and `shade`, the photo's own two colours on the cover: `text` for the name, season, caption and Follow
@@ -54,12 +57,10 @@ To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behav
    - optionally `place`, the place page the caption links to (a slug from `app/data/areas.ts`, e.g. `"tokyo"`); without it the caption links to the season's page
 3. Run `python3 tools/avif.py` to make the smaller AVIF copies (needs Pillow and NumPy). If you skip it,
    the slideshow falls back to the JPEG for that photo, so nothing breaks; it just loads a little slower.
-4. Seasons with no photos are hidden automatically.
-5. Sharp phone screens (most phones) show the full-size `.avif`/`.jpg`; the `-1080` copies are for older,
+4. Sharp phone screens (most phones) show the full-size `.avif`/`.jpg`; the `-1080` copies are for older,
    lower-density screens, including laptops whose screen is at most 1440 device pixels tall (the rule is in
    `app/cover-media.ts`). On laptops the cover shows the four seasons side by side: the season on show is
-   the slideshow, and each other panel shows the **first** photo of its season in `app/slides.json`, so put
-   the photo you want there first.
+   the slideshow, and each other panel shows its season's photo.
 
 After the last photo there is an end card asking visitors to follow; it names the next season automatically.
 It is part of `app/components/Slideshow.tsx`.
