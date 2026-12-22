@@ -1,7 +1,7 @@
 // The photo atlas: the site bar, the atlas tool's own cover (hidden on the published site), colour and mood, the trip chapters, the publish panel,
 // the drop zone, the full-screen viewer and the toast. Behaviour: app/behaviour/atlas.js.
 // The map between the cover and these is PhotoMap.tsx.
-import { WALLPAPERS } from '../data/site';
+import { MORE, WALLPAPERS } from '../data/site';
 
 export function SiteBar() {
   return (
@@ -23,36 +23,38 @@ export function SiteBar() {
           </svg>
           <span>Map</span>
         </a>
-        <a href="#chapters">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3.5" y="5" width="17" height="14" rx="2" />
-            <path d="M3.5 15l5-4.5 4 3.5 3-2.5 5 4" />
-          </svg>
-          <span>Trip</span>
-        </a>
-        <a href="#months">
+        <a href="#where">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3.5" y="5" width="17" height="15" rx="2" />
             <path d="M3.5 10h17M8 3v4M16 3v4" />
           </svg>
-          <span>Months</span>
+          <span>When to go</span>
         </a>
-        <a className="wide" href="#mood">
-          <span>Colour</span>
-        </a>
-        {WALLPAPERS && <a className="wide" href="#wallpapers">
-          <span>Wallpapers</span>
-        </a>}
-        <a className="wide" href="plan/">
-          <span>Plan a trip</span>
-        </a>
-        <a className="wide" href="#about">
-          <span>About</span>
-        </a>
+        {/* the rest of the site, on a sheet: SiteMenu, app/behaviour/menu.js */}
+        <button id="menuopen" type="button" aria-haspopup="dialog" aria-controls="menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 8h16M4 16h16" />
+          </svg>
+          <span>Menu</span>
+        </button>
       </div>
       {' '}
       <a className="bar-follow" data-where="bar" href="https://www.instagram.com/lim.karhong/">Follow</a>
     </nav>
+  );
+}
+
+export function SiteMenu() {
+  return (
+    <dialog className="ask menu" id="menu" aria-labelledby="menuh">
+      <button className="ask-x" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>
+      </button>
+      <div tabIndex={-1}>
+        <h2 id="menuh">Menu</h2>
+        <nav aria-label="More">{MORE.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav>
+      </div>
+    </dialog>
   );
 }
 
@@ -100,7 +102,7 @@ export function Mood() {
         <h2>Colour and mood</h2>
         {' '}
         <p className="lead">
-          Each dot is a vertical photo, placed by its main colour. Pick a mood to filter the wheel, the map and the grid.
+          Each dot is a vertical photo, placed by its main colour. Pick a mood to filter the wheel and the grid.
         </p>
         {' '}
         <div className="mgrid">
@@ -197,14 +199,12 @@ export function Viewer() {
   return (
     <dialog id="lb" aria-label="Photo">
       <div className="lbtop">
-        <span id="lbn" />
         <button id="lbx" type="button" aria-label="Close">×</button>
       </div>
       {' '}
       <div className="lbs" id="lbs">
         <figure className="lbf" id="lbf">
           <img id="lbimg" alt="" />
-          <span className="stamp" id="lbstamp" aria-hidden="true" hidden />
         </figure>
         {' '}
         <button className="lbnav" id="lbp" type="button" aria-label="Previous photo">‹</button>
@@ -214,21 +214,24 @@ export function Viewer() {
       <div className="lbc">
         <div>
           <h2 id="lbt" />
-          <p className="lbm" id="lbm" />
-          <button id="lbask" className="askb" type="button" aria-haspopup="dialog" hidden>Ask about this photo</button>
           <p id="lbcap" hidden />
           <textarea className="capin own" id="lbcapin" rows={2} maxLength={280} aria-label="Caption" placeholder="Write a caption (optional)" hidden />
         </div>
         {' '}
-        <div className="lba">
+        <button id="lbask" className="askb" type="button" aria-haspopup="dialog">More</button>
+      </div>
+      {/* what the More sheet offers under its answers; ask.js moves it there */}
+      <div hidden>
+        <div className="lba" id="lba">
           <button id="lbtrip" className="tripsave" type="button" aria-pressed="false" hidden>+ Save to trip</button>
-          <a id="lbmap" target="_blank" rel="noopener">Open in Google Maps</a>
+          <a id="lbmap" target="_blank" rel="noopener">Google Maps</a>
           <button id="lbcopy" type="button" hidden>Copy link</button>
           <button id="lbstory" type="button" aria-label="Make an Instagram Story image of this photo" hidden>Story</button>
           {WALLPAPERS && <button id="lbwall" type="button" aria-label="Ask for this photo as a phone wallpaper" hidden>
             Ask for wallpaper
           </button>}
           <button id="lbfav" className="own" type="button" aria-pressed="false">☆ Favourite</button>
+          <a className="pg-follow" data-where="photo" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
         </div>
       </div>
     </dialog>

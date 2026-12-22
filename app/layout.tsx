@@ -22,7 +22,8 @@ const mincho = localFont({ src: './fonts/shippori-mincho-b1.woff2', weight: '500
 // its tiny copy, which shows at once, and the full one.
 import { SMALL_COVER, FIRST } from './cover-media';
 import './ask.css';
-import './book.css';   // last, so it sets the look over the others
+import './book.css';   // after the others, so it sets the look over them
+import './home.css';   // what only the home page has: the year, its menu button and its foot
 
 const first = Object.fromEntries(['spring', 'summer', 'autumn', 'winter'].flatMap(season => {
   const s = slides.find(x => x.season === season);

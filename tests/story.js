@@ -31,12 +31,11 @@ const U = process.argv[2] || 'http://localhost:8811/';
   // end card countdown
   console.log('end card:', await p.evaluate(() => document.getElementById('end-kicker').textContent));
   // full-screen photo: a landscape one and a portrait one
-  await p.evaluate(() => document.getElementById('grid').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(600);
   const ids = await p.evaluate(() => { const ph = window.atlasData.photos; return [ph.find(x => x.ar > 1.4 && x.time && x.lat != null).id, ph.find(x => x.ar < 0.9 && x.time && x.lat != null).id]; });
   for (const [k, id] of ids.entries()) {
     await p.evaluate(id => window.atlasData.openLb(id, window.atlasData.photos.map(x => x.id)), id); await p.waitForTimeout(1500);
     if (k === 0) await p.screenshot({ path: S + 'st-lb.png' });
-    await p.click('#lbstory'); await p.waitForTimeout(2500);
+    await p.click('#lbask'); await p.waitForTimeout(400); await p.click('#lbstory'); await p.waitForTimeout(2500); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     console.log('photo story', id, await saveShared('photo' + k));
   }
   if (await p.$('#lbwall')) {   // not there while wallpapers are switched off (app/data/site.ts)

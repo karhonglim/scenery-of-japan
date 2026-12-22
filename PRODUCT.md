@@ -212,3 +212,8 @@ The owner asked for a better map design, saw a preview and chose to have it buil
 - An area's photo is always from the place it names.
 - **Phone wallpapers:** taken off the site on 22 December 2026 at Kar Hong's request, for now. `WALLPAPERS` in `app/data/site.ts` brings them back.
 - **Similar photos:** since 22 December 2026, where two photos show the same scene only one is shown, the vertical one if there is one (Kar Hong's choice). The list is `app/data/similar.json`.
+
+## Simpler home page and photo view (22 Dec 2026)
+- **Home page:** four parts only: cover, Explore Japan, map, "Where should I go?". It is under half as long as before. The trip, Japan by month, Colour and mood and About moved to their own page, `/album/`, reached from the new Menu and the foot of the page. Old shared links still work.
+- **Full-screen photo:** the photo, its place, its caption and one More button. "Ask about this photo" is the first thing under More; saving, maps, sharing, Story, Follow and the camera details follow it.
+- The date form is only on the planner page, and the "Next in Japan" card is gone (the countdown stays on the cover's last card).

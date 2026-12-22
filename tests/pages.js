@@ -48,13 +48,15 @@ const page = async (c, errs) => {
     const vt0 = await p.evaluate(() => window.__vt);
     await p.locator('.pg-tiles [data-ph]').first().click();
     await p.waitForTimeout(900);
-    const v = await p.evaluate(() => { const d = document.querySelector('dialog.pg-view'); return { open: !!d?.open, img: (i => i ? Math.max(i.naturalWidth, i.naturalHeight) : 0)(d?.querySelector('img')), count: d?.querySelector('.pg-vcount')?.textContent, title: d?.querySelector('h2')?.textContent, map: d?.querySelector('.pg-vmap')?.getAttribute('href'), vt: window.__vt }; });
-    ok(`${tag}: viewer opens with the full photo`, v.open && v.img >= 1200 && /^1 \/ \d+/.test(v.count || '') && /#photo-/.test(v.map || ''), JSON.stringify(v));
+    const v = await p.evaluate(() => { const d = document.querySelector('dialog.pg-view'); return { open: !!d?.open, img: (i => i ? Math.max(i.naturalWidth, i.naturalHeight) : 0)(d?.querySelector('img')), title: d?.querySelector('h2')?.textContent, src: d?.querySelector('img')?.src, more: d?.querySelector('.askb')?.offsetHeight, vt: window.__vt }; });
+    ok(`${tag}: viewer opens with the full photo`, v.open && v.img >= 1200 && v.more >= 40, JSON.stringify(v));
     ok(`${tag}: viewer opening morphs`, v.vt > vt0, `${vt0} -> ${v.vt}`);
     if (!phone) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(300); }
-    else { const bx = await p.locator('.pg-vframe').boundingBox(); await p.mouse.move(bx.x + bx.width * .8, bx.y + bx.height / 2); await p.mouse.down(); await p.mouse.move(bx.x + bx.width * .1, bx.y + bx.height / 2, { steps: 4 }); await p.mouse.up(); await p.waitForTimeout(300); }
-    const c2 = await p.evaluate(() => document.querySelector('.pg-vcount')?.textContent);
-    ok(`${tag}: next photo`, /^2 \//.test(c2 || '') || phone, c2);
+    else { const bx = await p.locator('.pg-vframe').boundingBox(), t = await p.context().newCDPSession(p), y = bx.y + bx.height / 2, at = k => [{ x: bx.x + bx.width * k, y }];   // a real touch, as a finger does it
+      await t.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(.8) }); for (const k of [.6, .4, .2]) await t.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(k) });
+      await t.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(300); }
+    const c2 = await p.evaluate(() => document.querySelector('dialog.pg-view img')?.src);
+    ok(`${tag}: next photo`, c2 !== v.src, c2);
     await p.keyboard.press('Escape'); await p.waitForTimeout(800);
     const closed = await p.evaluate(() => ({ open: document.querySelector('dialog.pg-view')?.open, vt: window.__vt }));
     ok(`${tag}: Esc closes the viewer (morphs back)`, closed.open === false && closed.vt > v.vt, JSON.stringify(closed));
@@ -94,18 +96,25 @@ const page = async (c, errs) => {
 
     // home page: Explore links, the plan form, #place- links, and the full-screen morph
     await p.goto(SITE, { waitUntil: 'load' }); await p.waitForTimeout(2500);
-    const ex = await p.evaluate(() => ({ cards: document.querySelectorAll('#explore .pg-card, #go .pg-card').length, before: document.getElementById('explore')?.nextElementSibling?.id, after: document.getElementById('months')?.nextElementSibling?.id, form: document.querySelector('#go form')?.getAttribute('action') }));
-    ok(`${tag}: Explore under the cover, seasons and planner after Japan by month`, ex.cards >= 17 && ex.before === 'collage' && ex.after === 'go' && ex.form === '/scenery-of-japan/plan/', JSON.stringify(ex));
-    await p.locator('#go input[name=from]').fill('2027-11-10');
-    await p.locator('#go input[name=to]').fill('2027-11-20');
-    await p.locator('#go form button').click();
-    await p.waitForURL(/plan\/\?from=2027-11-10&to=2027-11-20/, { timeout: 10000 }).catch(() => {});
-    await p.waitForTimeout(600);
-    const pf = await p.evaluate(() => ({ url: location.pathname + location.search, head: document.querySelector('.plan-head h2')?.textContent }));
-    ok(`${tag}: home plan form opens the planner`, /10 Nov/.test(pf.head || ''), JSON.stringify(pf));
+    const ex = await p.evaluate(() => ({ cards: document.querySelectorAll('#explore .pg-card').length, parts: [...document.querySelectorAll('#site > :is(#hero, section, footer)')].filter(e => e.offsetHeight).map(e => e.id).join(), months: document.querySelectorAll('#where nav a').length, seasons: document.querySelectorAll('#where .yr-k').length }));
+    ok(`${tag}: home page has four parts and its foot`, ex.cards >= 13 && ex.parts === 'hero,explore,atlas,where,end' && ex.months === 12 && ex.seasons === 4, JSON.stringify(ex));
+    // links to sections that have moved
+    for (const [h, id, at] of [['chapters', 'chapters', 'album/'], ['months', 'months', 'album/'], ['mood', 'mood', 'album/'], ['about', 'about', 'album/'], ['collage', 'collage', 'album/'], ['go', 'where', '']]) {
+      await p.goto('about:blank'); await p.goto(SITE + '#' + h, { waitUntil: 'load' }); await p.waitForTimeout(2500);
+      const m = await p.evaluate(id => ({ path: location.pathname, top: Math.round(document.getElementById(id)?.getBoundingClientRect().top ?? 1e4) }), id);
+      ok(`${tag}: old link #${h} still lands on its section`, m.path === '/scenery-of-japan/' + at && Math.abs(m.top) < 90, JSON.stringify(m));
+    }
+    // the menu: opens, closes on a tap outside, and its links work
+    await p.goto(SITE, { waitUntil: 'load' }); await p.waitForTimeout(1500);
+    await p.evaluate(() => document.getElementById('where').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(800);
+    await p.locator('#menuopen').click(); await p.waitForTimeout(400);
+    const mn = await p.evaluate(async () => ({ open: document.getElementById('menu').open, bad: (await Promise.all([...document.querySelectorAll('#menu nav a')].map(async a => (await fetch(a.href)).ok ? '' : a.href))).filter(Boolean) }));
+    await p.mouse.click(5, 5); await p.waitForTimeout(200);
+    ok(`${tag}: the menu opens and closes, and its links work`, mn.open && !mn.bad.length && !await p.evaluate(() => document.getElementById('menu').open), JSON.stringify(mn));
     await p.goto(SITE + '#place-Tokyo', { waitUntil: 'load' }); await p.waitForTimeout(3500);
     const ph = await p.evaluate(() => ({ q: document.getElementById('pq')?.value, link: document.querySelector('#pres a.parea')?.getAttribute('href'), hash: location.hash, y: Math.round(document.getElementById('atlas').getBoundingClientRect().top) }));
-    ok(`${tag}: #place-Tokyo searches the map and links the Tokyo page`, ph.q === 'Tokyo' && ph.link === 'places/tokyo/' && ph.hash === '' && Math.abs(ph.y) < 200, JSON.stringify(ph));
+    ok(`${tag}: #place-Tokyo searches the map and links the Tokyo page`, ph.q === 'Tokyo' && ph.link === '/scenery-of-japan/places/tokyo/' && ph.hash === '' && Math.abs(ph.y) < 200, JSON.stringify(ph));
+    await p.goto(SITE + 'album/#mood', { waitUntil: 'load' }); await p.waitForTimeout(2000);
     await p.evaluate(() => document.getElementById('grid').scrollIntoView({ behavior: 'instant', block: 'center' }));
     await p.waitForTimeout(600);
     const h0 = await p.evaluate(() => window.__vt);
@@ -139,9 +148,9 @@ const page = async (c, errs) => {
   // a photo's date and time are Japan's, whatever the visitor's time zone (taken 31 Dec 2025, 12:54 in Japan)
   {
     const c = await b.newContext({ ...devices['iPhone 13'], timezoneId: 'America/Los_Angeles', locale: 'en-GB' }), errs = [], p = await page(c, errs);
-    await p.goto(SITE + '#photo-pmxuhkow7z52qq'); await p.waitForSelector('#lb[open]'); await p.waitForTimeout(500);
-    const got = await p.evaluate(() => document.getElementById('lbstamp').textContent + ' ' + document.getElementById('lbm').textContent);
-    ok('photo times are in Japan time', /^'25 12 31 /.test(got) && got.includes('12:54'), got);
+    await p.goto(SITE + '#photo-pmxuhkow7z52qq'); await p.waitForSelector('#lb[open]'); await p.locator('#lbask').click(); await p.waitForTimeout(500);
+    const got = await p.evaluate(() => document.querySelector('.ask-c').textContent);
+    ok('photo times are in Japan time', /31 Dec(ember)? 2025/.test(got) && got.includes('12:54'), got);
     await p.goto(SITE + 'places/shizuoka/#winter'); await p.waitForTimeout(800);
     const top = await p.evaluate(() => document.getElementById('winter').getBoundingClientRect().top);
     ok('a link to a season of a place lands below the bar', top > 60 && top < 200, top);

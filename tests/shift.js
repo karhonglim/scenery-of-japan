@@ -2,7 +2,7 @@ const {chromium,devices}=require('playwright');
 (async()=>{
   const b=await chromium.launch();const ctx=await b.newContext({...devices['iPhone 13']});await ctx.route(/gc\.zgo\.at|cdn\.jsdelivr\.net/,r=>r.abort());const p=await ctx.newPage();
   await p.addInitScript(()=>localStorage.setItem('seen-hint','1'));
-  await p.goto(process.argv[2]||'http://localhost:8811/',{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500);
+  await p.goto((process.argv[2]||'http://localhost:8811/')+'album/',{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500);
   const tops=()=>p.evaluate(()=>Object.fromEntries(['atlas','chapters','months','mood','wallpapers','about'].filter(id=>document.getElementById(id)).map(id=>[id,Math.round(document.getElementById(id).getBoundingClientRect().top+scrollY)])));
   const before=await tops();
   // scroll slowly to the bottom so every lazy image loads

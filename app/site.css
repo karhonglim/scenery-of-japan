@@ -102,12 +102,6 @@ body.at-end #hero .nav.next{opacity:0;pointer-events:none}
 #hero .again{margin-top:8px}
 
 /* polish: one type family top to bottom, and the page ends on the follow */
-footer.endfoot{border-top:0;padding-block:clamp(48px,8vw,96px)}
-footer.endfoot #foot{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:none}
-footer.endfoot .fby{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
-footer.endfoot .ffollow{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
-footer.endfoot .ffollow:hover{opacity:.88}
-footer.endfoot .fmap{font-size:13px;color:var(--mute);margin-top:18px}
 
 /* slim bar once the slideshow is scrolled away: name, sections, follow */
 .bar{position:fixed;z-index:50;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:28px;padding:0 max(5vw,16px,calc((100% - 1240px) / 2));
@@ -122,7 +116,7 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 .bar-follow{font-weight:700;font-size:14px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg)!important}
 .bar-follow:hover{opacity:.88}
 @media (prefers-reduced-motion:reduce){.bar,body.past-hero .bar{transition:none}}
-#atlas,#chapters,#mood{scroll-margin-top:56px}
+#atlas,#chapters,#months,#mood,#about{scroll-margin-top:56px}
 
 /* phone-first interactions */
 #hero .year{touch-action:manipulation}            /* no double-tap zoom: double-tap likes */
@@ -149,8 +143,7 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
   .bar-links a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;min-height:48px;justify-content:center;padding:4px 0;font-size:12.5px;font-weight:600;-webkit-tap-highlight-color:transparent}
   .bar-links svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
   .bar-follow{padding:15px 10px 18px}
-  footer.endfoot{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-  #atlas,#chapters,#mood{scroll-margin-top:0}
+  #atlas{scroll-margin-top:0}
 }
 
 /* ---------- Japan by month ---------- */
@@ -240,9 +233,6 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 .ig-rail time{position:absolute;z-index:1;left:8px;bottom:6px;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 .ig-play{position:absolute;right:8px;top:6px;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 @media (prefers-reduced-motion:reduce){.ig-rail img{transition:none}}
-footer.endfoot{padding-block:24px 32px}
-footer.endfoot .fmap{margin-top:0}
-@media (max-width:640px){footer.endfoot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 
 /* site bar: Wallpapers and About only on wide screens */
 .bar-links a.wide{display:none}
@@ -322,12 +312,11 @@ body.peeking{overflow:hidden}
 .trippill:hover:not(:disabled){border-color:transparent}
 .trippill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .trippill b{min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--stamp);color:#1b1b1b;display:grid;place-items:center;font-size:14px}
-body:not(.past-hero) .trippill{opacity:0;transform:translateY(12px);pointer-events:none}
+body:has(#hero):not(.past-hero) .trippill{opacity:0;transform:translateY(12px);pointer-events:none}
 .trippill.pop b{animation:trippop .45s ease-out}
 @keyframes trippop{40%{transform:scale(1.35)}}
 @media (max-width:640px){.trippill{bottom:calc(78px + env(safe-area-inset-bottom))}}
 .tripsave[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#lb .tripsave[aria-pressed=true]{background:#e9ece8;color:#101416;border-color:#e9ece8}
 .trip{border:0;padding:20px max(20px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));width:min(560px,100%);max-height:min(86vh,760px);
   border-radius:14px;background:var(--sheet);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:auto;overscroll-behavior:contain}
 .trip::backdrop{background:rgba(10,14,16,.55)}
@@ -366,7 +355,7 @@ body:not(.past-hero) .trippill{opacity:0;transform:translateY(12px);pointer-even
 .cl-say{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,58vw,940px);text-align:center}
 .cl-k{margin:0 0 18px;font:14px/1.4 var(--dot);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .cl-k span[lang]{font-family:var(--font);font-weight:700;letter-spacing:.3em;margin-right:.6em;color:var(--ink)}
-.cl-say h2{margin:0;font-size:clamp(30px,4.3vw,66px);line-height:1.12;font-weight:800;letter-spacing:-.03em;text-wrap:balance;color:var(--ink)}
+.cl-say h1{margin:0;font-size:clamp(30px,4.3vw,66px);line-height:1.12;font-weight:800;letter-spacing:-.03em;text-wrap:balance;color:var(--ink)}
 .cl-say em{font:normal 400 1.04em/1 var(--dot);letter-spacing:-.02em;text-transform:uppercase;padding-inline:.04em}
 .s-spring{--sc:light-dark(#d23f78,#ff8fbb)}
 .s-summer{--sc:light-dark(#2f5ecb,#8eaaff)}
@@ -393,32 +382,23 @@ body:not(.past-hero) .trippill{opacity:0;transform:translateY(12px);pointer-even
   /* phones: the statement comes first, then the photos in two loose columns, so nothing overlaps */
   .cl-stage{height:auto;max-height:none;columns:2;column-gap:12px}
   .cl-say{position:static;transform:none;width:auto;column-span:all;margin:0 4px 28px}
-  .cl-say h2{font-size:clamp(28px,8.4vw,38px)}
+  .cl-say h1{font-size:clamp(28px,8.4vw,38px)}
   .cl-by{font-size:15px}
   .cl-ph{position:relative;left:auto;top:auto;width:auto;break-inside:avoid;margin-bottom:20px}
   .cl-ph figcaption{font-size:12.5px;margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){.cl-ph{will-change:auto}.cl-ph button{transition:none}}
 
-/* ---------- Page colour follows the section on screen (seasons.js sets body[data-tone]) ----------
+/* ---------- Section backgrounds ----------
    Each section's blurred photo now sits on a layer behind it that fades out at the top and
    bottom, so one section melts into the next through this colour instead of a hard edge.
    Colours are each photo's average, from tools/section_backgrounds.py. */
-body{--tint:light-dark(#f2eee6,#1a1f21);background-color:var(--tint);transition:background-color .9s ease}
-body[data-tone=atlas]{--tint:light-dark(rgb(239 251 255),rgb(65 71 73))}
-body[data-tone=chapters]{--tint:light-dark(rgb(255 205 170),rgb(76 52 35))}
-body[data-tone=mood]{--tint:light-dark(rgb(255 213 198),rgb(75 53 46))}
-body[data-tone=months]{--tint:light-dark(rgb(255 220 227),rgb(76 59 62))}
-body[data-tone=wallpapers]{--tint:light-dark(rgb(253 239 243),rgb(73 67 68))}
-body[data-tone=edits]{--tint:light-dark(rgb(255 207 201),rgb(76 53 50))}
-body[data-tone=about]{--tint:light-dark(rgb(251 226 227),rgb(74 62 63))}
-body[data-tone=foot]{--tint:var(--bg)}
+body{--tint:light-dark(#f2eee6,#1a1f21);background-color:var(--tint)}
 #chapters,#months,#mood,#wallpapers,#edits,#about{position:relative;background:none;--fade:clamp(56px,9vw,140px)}
 :is(#chapters,#months,#mood,#wallpapers,#edits,#about)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:var(--bg) var(--sbg) center/100% 100% no-repeat;
   -webkit-mask-image:linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
           mask-image:linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
-@media (prefers-reduced-motion:reduce){body{transition:none}}
 
 /* ---------- Contour lines: a faint survey-map texture behind the whole page ----------
    bg/contours.svg is made by tools/contours.py. It shows wherever a section's photo fades out,
@@ -428,42 +408,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.svg) 0 0/960px 960px repeat;mask:url(/scenery-of-japan/bg/contours.svg) 0 0/960px 960px repeat}
 @media (max-width:640px){body.ready::before{-webkit-mask-size:640px 640px;mask-size:640px 640px}}
 
-/* ---------- "Next in Japan" card, pinned bottom left (seasons.js) ---------- */
-.nextcard{position:fixed;z-index:44;left:max(16px,env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));
-  display:flex;align-items:center;max-width:min(330px,calc(100vw - 32px));border-radius:16px;background:var(--sheet);color:var(--ink);
-  box-shadow:0 12px 34px -14px rgba(20,26,30,.5),0 1px 3px rgba(20,26,30,.12);
-  opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
-.nextcard.on{opacity:1;transform:none;visibility:visible;transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
-.nc-go{display:flex;align-items:center;gap:12px;min-height:0;padding:8px 4px 8px 8px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:16px}
-.nc-go img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--line);flex:0 0 auto}
-.nc-t{display:flex;flex-direction:column;line-height:1.25}
-.nc-k{font:11px/1.3 var(--dot);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.nc-t b{font-size:16px;font-weight:800;letter-spacing:-.01em}
-.nc-d{font-size:13px;color:var(--mute)}
-.nc-d .cd{font:15px/1 var(--dot);color:var(--stamp-ink)}
-.nc-x{flex:0 0 auto;width:36px;height:36px;min-height:0;margin-right:6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}
-.nc-x:hover{background:var(--line);color:var(--ink)}
-.nc-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-@media (max-width:640px){
-  .nextcard{bottom:calc(78px + env(safe-area-inset-bottom));border-radius:999px;max-width:calc(100vw - 180px)}
-  .nc-go{gap:8px;padding:5px 2px 5px 5px;border-radius:999px}
-  .nc-go img{width:38px;height:38px;border-radius:50%}
-  .nc-k{display:none}
-  .nc-t b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .nc-d{font-size:12px;white-space:nowrap}
-  .nc-x{width:32px;height:32px;margin-right:4px}
-}
-@media (prefers-reduced-motion:reduce){.nextcard,.nextcard.on{transition:none}}
-
-/* the home page's last word: links to the place, season and planner pages */
-.endnav{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px clamp(24px,4vw,56px);padding-block:clamp(28px,4vw,44px) 8px;margin-bottom:18px;border-bottom:1px solid var(--line);font-size:15px}
-.endnav h3{margin:0 0 10px;font:12px var(--dot);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.endnav nav{display:flex;flex-wrap:wrap;gap:4px 18px}
-.endnav div:not(:first-child) nav{flex-direction:column}
-.endnav a{color:var(--ink);text-decoration:none;padding-block:6px}
-.endnav a:hover{text-decoration:underline;text-underline-offset:3px}
-@media (max-width:760px){.endnav{grid-template-columns:1fr 1fr}.endnav div:first-child{grid-column:1/-1}}
-@media (pointer:coarse){.endnav nav{gap:0 18px}.endnav a{padding-block:12px}}
 
 /* phones: the trip is a sideways row of chapters, one screen each, photo first (swipe for the next) */
 @media (max-width:640px){

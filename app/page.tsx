@@ -1,43 +1,38 @@
-import { SiteBar, AtlasCover, Mood, Chapters, Publish, Drop, Viewer, Toast } from './components/Atlas';
+import { SiteBar, SiteMenu, AtlasCover, Publish, Drop, Viewer, Toast } from './components/Atlas';
 import { PhotoMap } from './components/PhotoMap';
 import { Slideshow } from './components/Slideshow';
-import { Collage, NextCard } from './components/Seasons';
-import { Months, Edits } from './components/Extras';
-import { Wallpapers } from './components/Wallpapers';
-import { WALLPAPERS } from './data/site';
-import { About, Footer } from './components/About';
+import { Footer } from './components/About';
 import { TripPill, TripList } from './components/Trip';
 import { Behaviour } from './components/Behaviour';
-import { Explore, Go } from './components/Explore';
+import { Explore, Months } from './components/Explore';
 
-// The home page, top to bottom. The scripts that bring each part to life are loaded after it.
+// Sections that used to be on this page: links to them, from before 23 December 2026, go where they live now.
+const MOVED = `(()=>{const h=location.hash.slice(1);if(/^(collage|chapters|months|mood|wallpapers|edits|about)$/.test(h))location.replace('album/'+location.search+(h==='collage'?'':'#'+h));else if(h==='go')location.replace('#where')})()`;
+
+// The home page, in four parts: the cover, Explore Japan, the map and "Where should I go?". Everything else is on
+// /album/ (app/album/page.tsx) and the other pages, one tap away in the menu. The scripts that bring each part to
+// life are loaded after it.
 export default function Home() {
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: MOVED }} />
       <div id="site" style={{ display: 'contents' }}>
         <SiteBar />
         <Slideshow />
         <AtlasCover />
         <Explore />
-        <Collage />
         <PhotoMap />
-        <Mood />
-        <Chapters />
         <Months />
-        <Go />
-        {WALLPAPERS && <Wallpapers />}
-        <Edits />
-        <About />
         <Publish />
         <Footer />
         <Drop />
         <Viewer />
         <Toast />
-        <NextCard />
+        <SiteMenu />
         <TripPill />
         <TripList />
       </div>
-      <Behaviour />
+      <Behaviour page="home" />
     </>
   );
 }

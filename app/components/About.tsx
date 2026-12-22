@@ -1,8 +1,7 @@
-// About Kar Hong, and the footer.
+// About Kar Hong (on /album/), and the foot of the home page.
 import { Instagram } from './Instagram';
-import { areas, photos } from '../data/photos';
-import { SEASONS } from '../data/moments';
-import { WALLPAPERS } from '../data/site';
+import { photos } from '../data/photos';
+import { MORE } from '../data/site';
 
 export function About() {
   // worked out from the photos at build time, so it stays right as photos are added
@@ -35,33 +34,18 @@ export function About() {
   );
 }
 
+// The last page of the home page: who took the photos, Follow, and the way to everything the home page leaves out.
 export function Footer() {
   return (
-    <footer className="band">
-      <div className="wrap">
-        {/* where to go next: the place and season pages, the planner and Instagram */}
-        <div className="endnav">
-          <div>
-            <h3>Places</h3>
-            <nav aria-label="Places">{areas().map(a => <a key={a.slug} href={`places/${a.slug}/`}>{a.name}</a>)}</nav>
-          </div>
-          <div>
-            <h3>Seasons</h3>
-            <nav aria-label="Seasons">{SEASONS.map(s => <a key={s.key} href={`seasons/${s.key}/`}>{s.name} in Japan</a>)}</nav>
-          </div>
-          <div>
-            <h3>More</h3>
-            <nav aria-label="More">
-              <a href="where/">Where should I go?</a>
-              <a href="plan/">Plan a trip by date</a>
-              {WALLPAPERS && <a href="#wallpapers">Phone wallpapers</a>}
-              <a data-where="footer" href="https://www.instagram.com/lim.karhong/">@lim.karhong on Instagram</a>
-            </nav>
-          </div>
+    <footer className="band endfoot" id="end">
+      <div className="end-page">
+        <div>
+          <h2>I’m Kar Hong.</h2>
+          <p>I photograph Japan through its seasons, from the first sakura to the deepest snow.</p>
+          <a className="ffollow" data-where="footer" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
         </div>
-        <p id="foot">
-          Photos are read in your browser and never uploaded. They're kept on this device only, resized to 1600 px, so they're still here next time you open the page. Repeat copies are skipped when you add them, and lookalikes can be reviewed under Duplicates. The location, date and camera details come from each photo's own data; a photo without GPS can be placed by typing the place name, pasting coordinates or clicking the map. Base map: Natural Earth.
-        </p>
+        <nav aria-label="More">{MORE.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav>
+        <small>© {new Date().getFullYear()} Lim Kar Hong. Map: Natural Earth and Geospatial Information Authority of Japan.</small>
       </div>
     </footer>
   );

@@ -13,6 +13,7 @@ const open=async(opts,init=true)=>{const ctx=await b.newContext(opts);await ctx.
 const idx=p=>p.evaluate(()=>{const y=document.getElementById('year');return Math.round(y.scrollLeft/y.clientWidth)});
 const cap=p=>p.evaluate(()=>{const y=document.getElementById('year');return window.__pnl.S()[Math.round(y.scrollLeft/y.clientWidth)].querySelector('.cap')?.textContent||'END'});
 
+const foot=async n=>{await p.evaluate(()=>scrollTo({top:1e7,behavior:'instant'}));await p.waitForTimeout(800);ok(n+': footer Follow not hidden behind tab bar',await p.evaluate(()=>{const f=document.querySelector('#end .pg-follow, .ffollow').getBoundingClientRect(),b=document.getElementById('bar').getBoundingClientRect();return f.height>0&&(b.top<50||f.bottom<=b.top)}))};
 // ---------- iPhone ----------
 let p=await open({...devices['iPhone 13']});
 ok('phone: hero fills screen',await p.evaluate(()=>document.getElementById('hero').offsetHeight===innerHeight),await p.evaluate(()=>document.getElementById('hero').offsetHeight+' vs '+innerHeight));
@@ -48,7 +49,12 @@ ok('phone: Map tab marked',await p.evaluate(()=>document.querySelector('.bar-lin
 ok('phone: slideshow paused while away',await (async()=>{const a=await cap(p);await p.waitForTimeout(2500);return a===await cap(p)})());
 ok('phone: map has a print per area, all loaded',await p.evaluate(()=>{const i=[...document.querySelectorAll('.pm-print img')];return i.length>=4&&i.every(x=>x.naturalWidth>0)}));
 ok('phone: photo shown has a place',!/Unplaced/.test(await p.evaluate(()=>document.getElementById('viewer')?.innerText||'')),await p.evaluate(()=>(document.getElementById('viewer')?.innerText||'').split('\n')[0]));
-await p.tap('.bar-links a[href="#chapters"]');await p.waitForTimeout(1500);ok('phone: Trip tab scrolls to chapters',Math.abs(await p.evaluate(()=>document.getElementById('chapters').getBoundingClientRect().top))<5);
+await p.tap('.bar-links a[href="#explore"]');await p.waitForTimeout(1500);ok('phone: Explore tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Explore');
+await p.tap('.bar-links a[href="#where"]');await p.waitForTimeout(1500);ok('phone: When to go tab scrolls there',Math.abs(await p.evaluate(()=>document.getElementById('where').getBoundingClientRect().top))<30,await p.evaluate(()=>document.getElementById('where').getBoundingClientRect().top));
+await foot('phone');
+// the trip, months and colours are on their own page
+const album=async()=>{await p.goto(U.replace('?v=','album/?v='),{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500)};
+await album();await p.evaluate(()=>document.getElementById('chapters').scrollIntoView({behavior:'instant'}));await p.waitForTimeout(800);
 ok('phone: chapter names',(await p.evaluate(()=>[...document.querySelectorAll('#chlist h3')].slice(0,4).map(h=>h.textContent).join('|')))==='Tokyo Station after dark|Fuji under the stars|Red-capped Jizo, Nikko|Tokyo Tower through the glass');
 {const c=await p.evaluate(()=>{const l=document.getElementById('chlist');return {n:l.querySelectorAll('.ch').length,side:l.scrollWidth>l.clientWidth+50,pos:document.getElementById('chpos').textContent}});ok('phone: chapters swipe sideways',c.n>=8&&c.side&&/^1 \/ \d+/.test(c.pos),JSON.stringify(c))}
 // lightbox
@@ -56,14 +62,11 @@ await p.tap('#chlist .chlead');await p.waitForTimeout(1200);ok('phone: photo ope
 ok('phone: full-screen image loaded',await p.evaluate(()=>document.getElementById('lbimg').naturalWidth>0));
 await p.evaluate(()=>{const t=document.getElementById('lbs'),r=t.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/3,o={pointerId:1,pointerType:'touch',bubbles:true,clientX:x,clientY:y};t.dispatchEvent(new PointerEvent('pointerdown',o));t.dispatchEvent(new PointerEvent('pointerup',{...o,clientY:y+150}));t.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 await p.waitForTimeout(400);ok('phone: swipe down closes',!(await p.evaluate(()=>document.getElementById('lb').open)));
-await p.tap('.bar-links a[href="#explore"]');await p.waitForTimeout(1500);ok('phone: Explore tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Explore');
 const gc=()=>p.evaluate(()=>parseInt(document.getElementById('gcount').textContent.replace(/,/g,'')));   // the grid shows a first few, so count what it lists
 const n0=await gc();
 await p.evaluate(()=>[...document.querySelectorAll('button')].find(b=>/^Sakura pink/.test(b.textContent))?.click());await p.waitForTimeout(800);
 const n1=await gc();ok('phone: Colour and mood has only vertical photos',await p.evaluate(()=>{const v=window.atlasData.photos.filter(x=>x.ar<1).length,c=+document.querySelector('#chips [data-m=all] b').textContent,ids=[...document.querySelectorAll('#grid [data-id]')].map(b=>window.atlasData.photos.find(x=>x.id===b.dataset.id).ar);return c===v&&document.querySelectorAll('#wheel .d').length===v&&ids.length>0&&ids.every(a=>a<1)}));
 ok('phone: mood filter narrows grid',n1>0&&n1<n0,n0+' -> '+n1);
-await p.evaluate(()=>scrollTo(0,1e7));await p.waitForTimeout(800);
-const fb=await p.evaluate(()=>{const f=document.querySelector('.ffollow').getBoundingClientRect(),b=document.getElementById('bar').getBoundingClientRect();return f.bottom<=b.top});ok('phone: footer Follow not hidden behind tab bar',fb);
 // images
 await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,60))}});await p.waitForTimeout(1500);
 const broken=await p.evaluate(()=>[...document.images].filter(im=>im.complete&&im.currentSrc&&im.naturalWidth===0).map(im=>im.currentSrc));ok('phone: no broken images',broken.length===0,broken.slice(0,3).join(' '));
@@ -100,9 +103,8 @@ await p.mouse.move(700,450);await p.mouse.wheel(0,600);await p.waitForTimeout(90
 await p.evaluate(()=>scrollTo(0,innerHeight*1.5));await p.waitForTimeout(800);ok('laptop: bar visible after cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='visible');
 ok('laptop: bar shows name + links',await p.evaluate(()=>document.querySelector('.bar-name').offsetWidth>0&&document.querySelector('.bar-links').offsetWidth>0));
 await p.evaluate(()=>{const b=document.querySelector('#hero .play');if(!b.classList.contains('paused'))b.click()});i=await idx(p);await p.keyboard.press('ArrowRight');await p.waitForTimeout(600);await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(800);ok('laptop: arrow keys ignored below cover',await idx(p)===i);
-await p.click('.bar-links a[href="#chapters"]').catch(()=>{});
-await p.evaluate(()=>scrollTo(0,document.getElementById('chapters').offsetTop+200));await p.waitForTimeout(800);
-await p.click('.bar-links a[href="#mood"]');await p.waitForTimeout(1500);ok('laptop: Colour link lands under bar',Math.abs(await p.evaluate(()=>document.getElementById('mood').getBoundingClientRect().top)-56)<3,await p.evaluate(()=>document.getElementById('mood').getBoundingClientRect().top));
+await p.evaluate(()=>scrollTo(0,document.getElementById('where').offsetTop));await p.waitForTimeout(800);
+await p.click('.bar-links a[href="#atlas"]');await p.waitForTimeout(1500);ok('laptop: Map link lands under bar',Math.abs(await p.evaluate(()=>document.getElementById('atlas').getBoundingClientRect().top)-56)<3,await p.evaluate(()=>document.getElementById('atlas').getBoundingClientRect().top));
 ok('laptop: no JS errors',p.errs.length===0,p.errs.join('|'));ok('laptop: no failed requests',p.bad.length===0,p.bad.join('|'));await p.context().close();
 
 // ---------- deep link, 404, old address ----------

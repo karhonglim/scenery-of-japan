@@ -255,7 +255,6 @@ document.getElementById('next-season').textContent = next[0].toUpperCase() + nex
     const days = Math.round((new Date(y, m, d) - today) / 864e5);
     if (days >= 0 && (!best || days < best.days)) best = { name, days, m };
   }
-  window.nextMoment = best;   // also shown on the "Next in Japan" card (seasons.js)
   const k = document.getElementById('end-kicker');
   if (!best || !k) return;
   k.innerHTML = best.days === 0 ? best.name + ' starts about now' : best.days === 1 ? best.name + ' starts tomorrow'
