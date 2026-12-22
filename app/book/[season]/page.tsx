@@ -2,7 +2,7 @@
 // The photos are in app/data/books.ts, the look in app/season-book.css, what it does in app/behaviour/book.js.
 import type { Metadata } from 'next';
 import { BOOKS } from '../../data/books';
-import { areaOf, byId, momentsFor, MONTHS_LONG, seasonPhotos, SEASONS, type Photo } from '../../data/photos';
+import { altOf, areaOf, byId, momentsFor, MONTHS_LONG, seasonPhotos, SEASONS, type Photo } from '../../data/photos';
 import type { Season } from '../../data/moments';
 import { answerFor } from '../../data/visit';
 import { B } from '../../components/sub/Shell';
@@ -50,7 +50,7 @@ function BookPage({ p, n, season }: { p: Photo; n: number; season: Season }) {
           {p.avif && <source media="(max-width:640px)" type="image/avif" srcSet={`${mid}.avif`} />}
           {p.avif && <source type="image/avif" srcSet={`${mid}.avif 800w, ${full}.avif 1600w`} sizes={sizes} />}
           <source media="(max-width:640px)" srcSet={`${mid}.jpg`} />
-          <img src={`${full}.jpg`} srcSet={`${mid}.jpg 800w, ${full}.jpg 1600w`} sizes={sizes} alt={`${place}${region ? `, ${region}` : ''}`}
+          <img src={`${full}.jpg`} srcSet={`${mid}.jpg 800w, ${full}.jpg 1600w`} sizes={sizes} alt={altOf(p)}
             loading={n < 3 ? 'eager' : 'lazy'} fetchPriority={n === 1 ? 'high' : undefined} decoding="async" draggable={false} />
         </picture>
       </div>

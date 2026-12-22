@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { SITE } from './components/sub/meta';
 import { SiteBar, SiteMenu, AtlasCover, Publish, Drop, Viewer, Toast } from './components/Atlas';
 import { PhotoMap } from './components/PhotoMap';
 import { Slideshow } from './components/Slideshow';
@@ -12,6 +14,13 @@ const MOVED = `(()=>{const h=location.hash.slice(1);if(/^(collage|chapters|month
 
 // Closing a season's book: the cover swings shut over it (pages.css). Only when the cover is what the visitor comes back to.
 const SHUT = `addEventListener('pagereveal',e=>{if(e.viewTransition&&/\\/book\\//.test(window.navigation?.activation?.from?.url||'')&&!/^#(photo|place)-/.test(location.hash))e.viewTransition.types?.add('shut')})`;
+
+// The canonical address: links from Instagram arrive with ?fbclid=... and the like, and search engines should count them as this page
+export const metadata: Metadata = {
+  title: 'Scenery of Japan, season by season · Photos by Lim Kar Hong',
+  description: 'Photos of Japan by Lim Kar Hong (@lim.karhong): sakura, summer hydrangeas, autumn leaves and winter snow, with when to go and how to get there.',
+  alternates: { canonical: SITE },
+};
 
 // The home page, in four parts: the cover, Explore Japan, the map and "Where should I go?", then the latest Instagram posts and the foot. Everything else is on
 // /album/ (app/album/page.tsx) and the other pages, one tap away in the menu. The scripts that bring each part to
