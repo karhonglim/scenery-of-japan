@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { AREAS, type Area } from './areas';
+import { prefectureOf } from './prefecture';
 import { MOMENTS, SEASONS, inWindow, seasonOfMonth, type Season } from './moments';
 
 const PUB = path.join(process.cwd(), 'public');
@@ -17,7 +18,6 @@ export type Photo = {
   thumb: string; mid: string; full: string; avif: boolean;
 };
 
-const words = (t: string) => ' ' + t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const fmtExp = (e: number) => e >= 1 ? `${+e.toFixed(1)} s` : `1/${Math.round(1 / e)} s`;
 
 let cache: Photo[] | null = null;
@@ -49,7 +49,7 @@ export function photos(): Photo[] {
 
 export const byId = (id: string) => photos().find(p => p.id === id);
 
-export const inArea = (p: Photo, a: Area) => p.placed && a.q.some(w => words(p.label).includes(words(w)));
+export const inArea = (p: Photo, a: Area) => { const pref = p.placed && prefectureOf(p.label); return !!pref && a.prefs.includes(pref); };
 export const areaPhotos = (a: Area) => photos().filter(p => inArea(p, a));
 export const areas = () => AREAS.map(a => ({ ...a, photos: areaPhotos(a) })).filter(a => a.photos.length >= 3);
 export const areaOf = (p: Photo) => areas().find(a => inArea(p, a));

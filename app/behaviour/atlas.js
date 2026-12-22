@@ -1,6 +1,7 @@
 // The photo atlas (map, trip, colour), moved from the old index.html as it was.
 // Started by app/components/Behaviour.tsx once React has taken over the page.
 import { makeMap } from './map.js';
+import { prefectureWords } from '../data/prefecture';
 export function start() {
 {
 const $=id=>document.getElementById(id);
@@ -109,7 +110,7 @@ const st=(()=>{try{return localStorage}catch(e){return null}})();
 /* search by place: the typed words must start a word of the photo's place name, so "kyoto" finds Kyoto and not "Tokyo Tower" */
 let pq='',pqRaw='';
 const words=t=>' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const hay=p=>p._hay??(p._hay=label(p)==='Unplaced photo'?'':words(label(p)));
+const hay=p=>p._hay??(p._hay=label(p)==='Unplaced photo'?'':words(label(p)+' '+prefectureWords(label(p))));
 const has=(p,q)=>hay(p).includes(q);
 const hit=p=>!pq||has(p,pq);
 /* Colour and mood on the published page is vertical photos only (the owner's choice); the map keeps every photo until a mood is picked */

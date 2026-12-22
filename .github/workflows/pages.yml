@@ -40,6 +40,9 @@ jobs:
         run: python tools/instagram.py
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      # Warns when a photo's place name and position disagree; never stops the site from being published.
+      - name: Check photo locations
+        run: python tools/check_places.py || echo "::warning::A photo's place name and position disagree, see this step"
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

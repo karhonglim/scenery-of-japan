@@ -27,7 +27,7 @@ export const MOMENTS: Moment[] = [
     line: 'Hills of sky-blue flowers at Hitachi Seaside Park, and fields of them under Fuji at Lake Yamanaka.',
     ids: ['pmxuhja39lzdst', 'pmxuhmdm2l3wmu', 'pmxuhhzokncd86'] },
   { key: 'wisteria', name: 'Wisteria', season: 'spring', from: '04-20', to: '05-10', when: 'late April to early May',
-    line: 'The great wisteria of Ashikaga Flower Park, lit up at night, and the wisteria tunnel at Kawachi Fujien.',
+    line: 'The great wisteria of Ashikaga Flower Park, lit up at night, and the wisteria tunnel at Kawachi Wisteria Garden.',
     ids: ['pmxuhjl31i499c', 'pmxuhjgjkcz53l', 'pmxuhjhcnyoick', 'pmxuhkr715opkx', 'pmxuhkrva77dpz'] },
   { key: 'roses', name: 'Roses along the tram', season: 'spring', from: '05-05', to: '05-31', when: 'May',
     line: 'Roses line the stops of the Toden Arakawa Line, Tokyo’s last streetcar.',

@@ -135,6 +135,8 @@ The magnifying glass beside the map's title opens a search box. A search filters
 
 Most atlas photos have no GPS, so `places.json` names their place by hand, keyed by photo id (`"id": "Kifune Shrine, Kyoto"`). The ids listed in `_check` are guesses worth confirming. A named photo is searchable and shows its place name. `_pins` in the same file gives each place name an approximate position (latitude, longitude), so the photo also gets a map pin at that landmark. Its Google Maps link searches the landmark by name. Guesses in `_check` get no pin until you confirm them (take the id out of `_check`). To change a name, edit `places.json`; if the new name is not in `_pins`, add its position there too. A photo's real GPS always wins.
 
+End each place name with its prefecture or a town listed in `app/data/prefectures.json` ("Chureito Pagoda and Mount Fuji, Fujiyoshida"). That ending alone decides which prefecture card and page the photo goes on, so "Fujien" can't end up under Fuji. After adding or renaming photos, run `python3 tools/check_places.py`: it lists photos with no place, names without a known prefecture, and photos whose position is outside the prefecture they are named after. The deploy runs it too and shows a warning, without stopping. A photo it can't place stays off the cards until it has a name.
+
 Trip chapters use only GPS photos, so their hand-written names and tips stay with the right photos. The trip line on the map breaks wherever more than 2 days pass between photos, so each trip has its own route.
 
 ## The photo map (`app/behaviour/map.js`, `app/components/PhotoMap.tsx`, `app/map.css`)
@@ -179,9 +181,9 @@ Photo loading, in order of what the visitor sees:
 Built when the site is built, from `gallery/photos.json`, `places.json` and `chapters.json`, so a new photo
 shows up on its place's page, its season's page and in the planner by itself.
 
-- **Places** (`app/places/[slug]/page.tsx`): the list of places is `app/data/areas.ts`. Each has a `slug`
-  (its address), a `name`, `q` (the place words that count as this place, matched like the map's search:
-  "Fuji" matches "Mount Fuji" and "Fujiyoshida"), a one-line `lead`, and optionally `hero`, the id of the cover photo
+- **Places** (`app/places/[slug]/page.tsx`): the list of places is `app/data/areas.ts`. Each is a
+  prefecture (Kyushu is a region) with a `slug` (its address), a `name`, its `kanji`, `prefs` (the prefectures it
+  covers), `q` (searches on the map that offer the page), a one-line `lead`, and optionally `hero`, the id of the cover photo
   (otherwise the most colourful wide photo is picked). A place needs at least 3 photos to get a page.
   Each page has: when to go (photos per month), what's in season there, a small map, the photos by season
   (tap for full screen), the spot tips from `chapters.json`, a Follow band and other places.
