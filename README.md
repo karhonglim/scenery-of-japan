@@ -273,7 +273,7 @@ never shown on the page; add a line there for a new photo. Place pages carry the
 `karhonglim.github.io/scenery-of-japan/` can't have its own `robots.txt` pointing to it, so add it by hand
 once: [Google Search Console](https://search.google.com/search-console), add the property
 `https://karhonglim.github.io/scenery-of-japan/`, verify it (the HTML file method: put the file Google gives you in
-`public/` and push), then Sitemaps > `sitemap.xml`.
+`public/` and push), then Sitemaps > `sitemap.xml`. The file is `public/googleaecf0abdb5a1effe.html`: keep it, Google checks it again from time to time.
 
 ## Latest on Instagram
 
