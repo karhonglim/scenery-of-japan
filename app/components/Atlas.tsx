@@ -8,6 +8,13 @@ export function SiteBar() {
       <a className="bar-name" href="#hero">Lim Kar Hong</a>
       {' '}
       <div className="bar-links">
+        <a href="#explore">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M15.5 8.5l-2 5-5 2 2-5z" />
+          </svg>
+          <span>Explore</span>
+        </a>
         <a href="#atlas">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z" />
@@ -28,13 +35,6 @@ export function SiteBar() {
             <path d="M3.5 10h17M8 3v4M16 3v4" />
           </svg>
           <span>Months</span>
-        </a>
-        <a href="#explore">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="8.5" />
-            <path d="M15.5 8.5l-2 5-5 2 2-5z" />
-          </svg>
-          <span>Explore</span>
         </a>
         <a className="wide" href="#mood">
           <span>Colour</span>

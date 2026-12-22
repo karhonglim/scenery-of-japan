@@ -8,14 +8,15 @@
 let started = false;
 export function start() {
   if (started) return; started = true;
-  nearLoad();
+  if (document.readyState === 'complete') nearLoad(); else addEventListener('load', nearLoad, { once: true });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   glide();
   drift();
 }
 
-// The place cards' photos (data-src, see Pic in app/components/sub/Tiles.tsx) load when the section is
-// about a screen and a half away, all at once, copies included, so the gliding row never shows a gap.
+// The place cards' photos (data-src, see Pic in app/components/sub/Tiles.tsx) load all at once, copies
+// included, so the gliding row never shows a gap. The row sits right under the cover, so it first lets the
+// page finish loading: the cover's photo comes first.
 function nearLoad() {
   const sec = document.getElementById('explore');
   if (!sec) return;
@@ -80,9 +81,9 @@ function glide() {
 }
 
 function drift() {
-  const cards = [...document.querySelectorAll('#explore .ex-seasons .pg-card')];
+  const cards = [...document.querySelectorAll('#go .ex-seasons .pg-card')];
   if (!cards.length) return;
-  document.querySelector('#explore .ex-seasons').classList.add('drifting');
+  document.querySelector('#go .ex-seasons').classList.add('drifting');
   let queued = false;
   const update = () => {
     queued = false;

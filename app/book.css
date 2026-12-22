@@ -18,7 +18,7 @@ body,body[data-tone]{--tint:var(--bg);background-color:var(--bg);transition:none
 body.ready::before{display:none}
 :is(#chapters,#months,#mood,#wallpapers,#edits,#about){--mute:color-mix(in srgb,var(--ink) 76%,var(--bg))}
 :is(#chapters,#months,#mood,#wallpapers,#edits,#about)::before{display:none}
-:is(#chapters,#months,#mood,#wallpapers,#edits,#explore){padding-block:clamp(44px,6vw,88px)}
+:is(#chapters,#months,#mood,#wallpapers,#edits,#explore,#go){padding-block:clamp(44px,6vw,88px)}
 
 /* type */
 :is(#site,.pg) :is(h2,h3):not(.endnav h3,.pg-foot h2,.pmap h2),.pg h1,.plan-q b,.bar-name,.pg-home b,.nc-t b,.pg-card b,.wname,.trip h2{
@@ -69,6 +69,11 @@ body.ready::before{display:none}
 .ex-seasons .pg-card b{font-size:20px}
 .pg-card small,.pg-tile span time{color:inherit;font-size:13px;opacity:.9}
 .pg-card .sc-char{position:absolute;left:auto;right:12px;top:12px;bottom:auto;font:500 clamp(40px,4.4vw,60px)/1 var(--book);color:var(--ct);text-shadow:0 0 10px var(--cs),0 0 22px var(--cs)}
+
+/* a place carries its prefecture's name, written downwards like the cover's season */
+.pg-card .pc-char{position:absolute;left:auto;right:12px;top:14px;bottom:auto;width:1em;word-break:break-all;text-align:center;font:500 28px/1.12 var(--book);color:#fff;text-shadow:0 0 8px rgb(0 0 0/.5),0 1px 20px rgb(0 0 0/.55)}
+#go{padding-top:0}
+@media (min-width:821px){#go .ex-seasons .pg-card{aspect-ratio:auto;height:100%}}
 
 /* wide screens: the row of places starts under the heading */
 @media (min-width:1379px){.ex-rail{margin-inline:0;padding-inline:0;scroll-padding-inline:0}}

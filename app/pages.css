@@ -157,14 +157,14 @@
 .pg picture{display:contents}
 
 /* the home page's Explore section (app/components/Explore.tsx) */
-#explore{position:relative;padding-block:clamp(40px,6vw,80px)}
-#explore .ex-in{max-width:1240px;margin:0 auto}
+#explore,#go{position:relative;padding-block:clamp(40px,6vw,80px)}
+#site .ex-in{max-width:1240px;margin:0 auto}
 #explore h2{margin:0}
 #explore .lead{margin:8px 0 20px;color:var(--mute)}
 .ex-rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(160px,19%,240px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
   padding-bottom:10px;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);scrollbar-width:thin}
 .ex-rail>div{scroll-snap-align:start}
-.ex-low{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:stretch}
+.ex-low{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .ex-seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .ex-seasons .pg-card{aspect-ratio:3/4}
 .ex-seasons .pg-card b{font-size:17px}
@@ -220,6 +220,6 @@
 #explore .ex-rail.gliding{scroll-snap-type:none;scrollbar-width:none}
 #explore .ex-rail.gliding::-webkit-scrollbar{display:none}
 /* season cards drift with the page: the photo pans inside its frame */
-#explore .ex-seasons.drifting .pg-card{will-change:transform}
-#explore .ex-seasons.drifting .pg-card img{inset:-10% 0;height:120%;transform:translate3d(0,var(--pan,0),0);transition:none}
-#explore .ex-seasons.drifting .pg-card:hover img{transform:translate3d(0,var(--pan,0),0) scale(1.04)}
+#go .ex-seasons.drifting .pg-card{will-change:transform}
+#go .ex-seasons.drifting .pg-card img{inset:-10% 0;height:120%;transform:translate3d(0,var(--pan,0),0);transition:none}
+#go .ex-seasons.drifting .pg-card:hover img{transform:translate3d(0,var(--pan,0),0) scale(1.04)}

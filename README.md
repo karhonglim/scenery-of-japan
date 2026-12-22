@@ -193,7 +193,7 @@ shows up on its place's page, its season's page and in the planner by itself.
 - **Planner** (`/plan/`, `app/components/sub/Planner.tsx`): a visitor picks dates (or taps "Plan a trip for
   sakura" on a season page, `?m=sakura`) and sees what is in season, the places photographed within 10 days of
   those dates in any year, a route starting from Tokyo, and buttons to open it as a trip list on the map, to get
-  Google Maps directions (first 10 stops) and to share the plan. The home page's Explore section has the date form.
+  Google Maps directions (first 10 stops) and to share the plan. The home page has the date form after Japan by month.
 - **Share images**: each page has its own preview picture in `public/og/`. After changing `areas.ts` or a
   cover photo, run `python3 tools/og_pages.py` (needs Pillow) and commit `public/og/`.
 - **Morphs**: a tapped photo grows into full screen and shrinks back to its place when closed, on the home page

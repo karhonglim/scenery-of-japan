@@ -116,7 +116,7 @@ else addEventListener('load', () => document.body.classList.add('ready'), { once
     const below = new Set();
     const bio = new IntersectionObserver(es => { for (const e of es) below[e.isIntersecting ? 'add' : 'delete'](e.target); update(); },
       { rootMargin: '-75% 0px 0px 0px' });
-    [...['atlas', 'chapters', 'months', 'explore', 'mood', 'wallpapers', 'edits'].map($), document.querySelector('.endnav')]
+    [...['atlas', 'chapters', 'months', 'go', 'mood', 'wallpapers', 'edits'].map($), document.querySelector('.endnav')]
       .filter(Boolean).forEach(el => bio.observe(el));
     // on phones the card is as wide as the collage's headline, so it also waits for that to pass
     if (matchMedia('(max-width:640px)').matches) { const say = document.querySelector('.cl-say'); if (say) bio.observe(say); }
