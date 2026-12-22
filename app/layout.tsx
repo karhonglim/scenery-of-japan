@@ -31,13 +31,13 @@ const COVER = `(()=>{if(/^#s-/.test(location.hash)||!['${BASE}','${BASE}/'].incl
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: 'Lim Kar Hong · Japan, season by season',
-  description: 'Japan, season by season: sakura, summer fireworks, autumn moons and winter snow. Photography by @lim.karhong.',
+  description: 'Japan, season by season: sakura, summer hydrangeas, autumn leaves and winter snow. Photography by @lim.karhong.',
   icons: { icon: { url: `${BASE}/favicon.png`, type: 'image/png' }, apple: `${BASE}/apple-touch-icon.png` },
   openGraph: {
     type: 'website',
     url: SITE,
     title: 'Lim Kar Hong · Japan, season by season',
-    description: 'Sakura, summer fireworks, autumn moons and winter snow. Follow @lim.karhong for each season as it arrives.',
+    description: 'Sakura, summer hydrangeas, autumn leaves and winter snow. Follow @lim.karhong for each season as it arrives.',
     images: [{ url: `${SITE}og.jpg?v=3`, width: 1200, height: 630, alt: 'Four photos of Japan: a cherry tree on a hill, floating hydrangeas, an autumn street in Narai-juku and thatched houses in falling snow' }],
   },
   twitter: { card: 'summary_large_image' },

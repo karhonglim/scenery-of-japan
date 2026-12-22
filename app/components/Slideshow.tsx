@@ -52,6 +52,8 @@ im.src=im.dataset.src;window.__pnl&&window.__pnl.L(i);y.scrollLeft=i*y.clientWid
 
 // Wide screens (1000 px and wider, landscape): the four seasons side by side. The season on show gets
 // 40% of the width and is the slideshow itself (#year moves to its place); the others share the rest.
+// Every panel is as wide as the open one: --at moves it (in panel widths) and --cut trims both sides of the
+// closed ones, so nothing is laid out again while they open and close.
 // Runs before BOOT so the opening photo is laid out right first time; app/behaviour/panels.js keeps it up to date.
 const PANELS = `(()=>{const h=document.getElementById('hero'),y=document.getElementById('year'),mq=matchMedia('(min-width:1000px) and (min-aspect-ratio:5/4)');let last='';
 const load=()=>{if(!mq.matches)return;h.querySelectorAll('.pn source[data-srcset]').forEach(x=>{x.srcset=x.dataset.srcset;x.removeAttribute('data-srcset')});h.querySelectorAll('.pn img[data-src]').forEach(x=>{x.addEventListener('load',()=>x.classList.add('in'),{once:true});x.src=x.dataset.src;x.removeAttribute('data-src')})};
@@ -62,9 +64,9 @@ const S=()=>[...y.children].sort((a,b)=>(a.style.order||0)-(b.style.order||0));
 let at=0;const L=k=>{const on=mq.matches,was=h.classList.contains('pnl'),sl=S(),i=k!=null?k:on!==was?at:Math.round(y.scrollLeft/(y.clientWidth||1));at=i;
 const s0=sl[i];if(s0&&s0.dataset.season){h.dataset.season=s0.dataset.season;tint('now-',s0);const p0=h.querySelector('.pn');tint('name-',on&&p0&&p0.dataset.season!==s0.dataset.season?p0:s0)}
 h.classList.toggle('pnl',on);
-if(on){const ps=[...h.querySelectorAll('.pn')];if(!ps.length)return;const s=(sl[i]&&sl[i].dataset.season)||last||ps[0].dataset.season;last=s;const n=ps.length,o=n>1?60/(n-1):0;let x=0;
-for(const p of ps){const a=p.dataset.season===s,w=a?(n>1?40:100):o;p.style.left=x+'%';p.style.width=w+'%';p.classList.toggle('on',a);if(a){y.style.left=x+'%';y.style.width=w+'%';h.style.setProperty('--al',x+'%');h.style.setProperty('--aw',w+'%')}x+=w}}
-else{y.style.left='';y.style.width=''}
+if(on){const ps=[...h.querySelectorAll('.pn')];if(!ps.length)return;const s=(sl[i]&&sl[i].dataset.season)||last||ps[0].dataset.season;if(last&&s!==last&&h.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)h.querySelectorAll('.follow,.acts,.pn .mark').forEach(e=>{if(!e.closest('.pn')||e.closest('.on')||e.dataset.season===s)e.animate([{opacity:0},{opacity:0,offset:.55},{}],700)});
+last=s;const n=ps.length,W=n>1?40:100,o=n>1?60/(n-1):0;h.style.setProperty('--aw',W+'%');h.style.setProperty('--cut',(1-o/W)*50+'%');let x=0;
+for(const p of ps){const a=p.dataset.season===s;p.style.setProperty('--at',(a?x:x-(W-o)/2)/W);p.classList.toggle('on',a);if(a){h.style.setProperty('--at',x/W);h.style.setProperty('--al',x+'%')}x+=a?W:o}}
 if(on!==was&&k==null){y.style.scrollSnapType='none';y.scrollLeft=i*y.clientWidth;y.style.scrollSnapType=''}};
 window.__pnl={L,S,load,mq}})()`;
 
@@ -144,7 +146,7 @@ export function Slideshow() {
       <p className="hint" aria-hidden="true">Swipe for more, tap for the menu</p>
       {' '}
       {/* out of the way until the photo is tapped (or the mouse moves, or they get keyboard focus): year.js */}
-      <nav className="seasons" aria-label="Seasons">
+      <nav className="seasons" aria-label="Choose a season">
         {SEASON_ORDER.map(season => (
           <a key={season} href="#" data-season={season}>
             {NAMES[season][0]}
