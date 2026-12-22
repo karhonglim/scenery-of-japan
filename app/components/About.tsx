@@ -1,5 +1,4 @@
 // About Kar Hong (on /album/), and the foot of the home page.
-import { Instagram } from './Instagram';
 import { photos } from '../data/photos';
 import { MORE } from '../data/site';
 
@@ -26,9 +25,6 @@ export function About() {
           {' '}
           <a className="ffollow" data-where="about" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
         </div>
-      </div>
-      <div className="wrap">
-        <Instagram />
       </div>
     </section>
   );

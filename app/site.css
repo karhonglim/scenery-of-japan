@@ -220,19 +220,6 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 .about .ab-stats{font:14px var(--dot);letter-spacing:.08em;color:var(--stamp-ink);margin-bottom:14px}
 @media (max-width:640px){.about-in{flex-direction:column;align-items:flex-start}}
 /* Latest on Instagram (only there when the build fetched the posts) */
-.ig{margin-top:clamp(32px,5vw,56px)}
-.ig-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.ig-head h3{margin:0;font-size:clamp(18px,2.2vw,22px)}
-.ig-all{font-weight:700;color:inherit;display:inline-block;padding:12px 0 12px 12px;margin:-12px 0}
-.ig-rail{list-style:none;margin:0;padding:0 0 6px;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(132px,18vw,200px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin}
-.ig-rail li{scroll-snap-align:start}
-.ig-rail a{position:relative;display:block;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,transparent);color:#fff;text-decoration:none}
-.ig-rail img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .4s ease}
-.ig-rail a:hover img{transform:scale(1.04)}
-.ig-rail a::after{content:'';position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
-.ig-rail time{position:absolute;z-index:1;left:8px;bottom:6px;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7)}
-.ig-play{position:absolute;right:8px;top:6px;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
-@media (prefers-reduced-motion:reduce){.ig-rail img{transition:none}}
 
 /* site bar: Wallpapers and About only on wide screens */
 .bar-links a.wide{display:none}
