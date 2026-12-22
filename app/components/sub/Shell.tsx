@@ -46,9 +46,9 @@ export function Foot() {
   );
 }
 
-export function Page({ here, children }: { here?: 'places' | 'plan' | 'seasons'; children: React.ReactNode }) {
+export function Page({ here, season, children }: { here?: 'places' | 'plan' | 'seasons'; season?: string; children: React.ReactNode }) {
   return (
-    <div className="pg">
+    <div className="pg" data-now={season}>
       <Bar here={here} />
       <main>{children}</main>
       <Foot />

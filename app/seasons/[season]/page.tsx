@@ -31,7 +31,7 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
   const where = areas().map(a => ({ a, n: list.filter(p => inArea(p, a)).length })).filter(x => x.n).sort((x, y) => y.n - x.n);
   const others = SEASONS.filter(x => x.key !== key);
   return (
-    <Page here="seasons">
+    <Page here="seasons" season={s.key}>
       <section className="pg-hero" style={{ '--hero-c': sl.color } as React.CSSProperties}>
         <SlidePic s={key} file={sl.file} eager vt={seasonVt(key)} sizes="100vw" alt={sl.alt} />
         <div className="pg-in">
