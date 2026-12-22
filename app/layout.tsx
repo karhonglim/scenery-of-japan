@@ -5,6 +5,7 @@ import slides from './slides.json';
 import './atlas.css';
 import './site.css';
 import './pages.css';
+import './map.css';
 
 const SITE = 'https://karhonglim.github.io/scenery-of-japan/';
 const BASE = '/scenery-of-japan';
