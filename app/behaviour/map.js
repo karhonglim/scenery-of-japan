@@ -75,7 +75,7 @@ export function makeMap(A) {
     else {
       const xs = ps.map(q => X(q.lon)), ys = ps.map(q => Y(q.lat));
       const span = Math.max((Math.max(...xs) - Math.min(...xs)) / w, (Math.max(...ys) - Math.min(...ys)) / f);
-      k = Math.min(Math.max(1 / Math.max(span * 1.5, 1e-6), w / 200), w / 86, 8);   // never so far out that one distant photo shrinks the rest
+      k = Math.min(Math.max(1 / Math.max(span * 1.5, 1e-6), w / 200), w / 125, f / 62);   // not so far out that one distant photo shrinks the rest, nor so close that no coast shows
     }
     const [x, y] = xy(p);
     return { x, y: y + (h / 2 - (f / 2 + 16)) / k, k };
