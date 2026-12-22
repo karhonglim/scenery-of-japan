@@ -11,7 +11,7 @@
 .pg{--pad:max(5vw,16px);--max:1240px;background:var(--bg);color:var(--ink);min-height:100vh}
 .pg a{color:inherit}
 .pg-in{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
-.pg-kick{font:13px/1.2 var(--dot);letter-spacing:.08em;text-transform:uppercase;color:var(--stamp)}
+.pg-kick{font:13px/1.2 var(--dot);letter-spacing:.08em;text-transform:uppercase;color:var(--stamp-ink)}
 
 /* top bar */
 .pg-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:10px var(--pad);

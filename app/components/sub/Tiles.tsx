@@ -3,7 +3,7 @@
 import { areaOf, MONTHS_LONG, type Photo } from '../../data/photos';
 import { B } from './Shell';
 
-export const when = (p: Photo) => `${MONTHS_LONG[p.month - 1]} ${p.year}`;
+export const when = (p: Photo) => p.month ? `${MONTHS_LONG[p.month - 1]} ${p.year}` : p.season[0].toUpperCase() + p.season.slice(1);
 const src = (p: Photo, size: 'mid' | 'full') => `${B}/${p[size]}`;
 
 // <picture> with the AVIF copy first; the JPEG for browsers without AVIF

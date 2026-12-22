@@ -9,5 +9,5 @@ export function ogImage(name: string) {
   const f = `og/${name}.jpg`;
   return fs.existsSync(path.join(process.cwd(), 'public', f))
     ? { url: SITE + f, width: 1200, height: 630 }
-    : { url: SITE + 'og.jpg', width: 1200, height: 630 };
+    : { url: SITE + 'og.jpg?v=2', width: 1200, height: 630 };
 }

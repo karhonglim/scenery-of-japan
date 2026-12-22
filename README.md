@@ -35,7 +35,7 @@ to the next photo (left third: back).
 The site opens on the season it currently is in Japan.
 
 ## Slideshow
-Photos advance on their own (2 s each; the end card 7 s, then back to spring). On phones, double-tap likes a photo and the share button opens the share sheet.
+Photos advance on their own (4 s each; the end card 7 s, then back to spring). On phones, double-tap likes a photo and the share button opens the share sheet.
 To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behaviour/year.js`.
 
 ## Adding a photo
@@ -65,6 +65,8 @@ After the last photo there is an end card asking visitors to follow; it names th
 It is part of `app/components/Slideshow.tsx`.
 
 Portrait (3:4 or taller) looks best on phones. Export at about 2000–2400 px on the long edge, JPEG quality ~80.
+
+If the photo isn't in the atlas (its place finds nothing in the search), add it to `COVERS` in `tools/cover_to_atlas.py`, give it a place name and a position in `public/places.json`, and run that script, then `tools/avif.py`, `tools/share_pages.py` and `tools/og_pages.py`. Run the script again after a new atlas export. A photo without a known date shows only its season. If a caption is hard to read on a busy photo, set `pool` (0 to 1) in `app/slides.json` for a stronger shade behind it.
 
 ## Updating the atlas photos
 In the photo atlas on claude.ai, star favourites, click **Publish favourites**, then **Export zip**.
@@ -191,7 +193,7 @@ once: [Google Search Console](https://search.google.com/search-console), add the
 
 Under "I'm Kar Hong." the home page shows the 8 newest Instagram posts, each linking to the post. Trial reels (shown only to people who don't follow you, and not on your profile grid) are left out.
 `tools/instagram.py` fetches them during the GitHub Actions build (every push to `main` and every night at
-03:23 in Japan) into `public/ig/` (not committed). Without the token below, the strip is simply left out.
+03:23 in Japan, with a second try at 05:47 because GitHub sometimes skips a scheduled run) into `public/ig/` (not committed). Without the token below, the strip is simply left out.
 GoatCounter counts taps on a post as `ig-post` and the "See all" link as `follow-ig-strip`.
 
 To turn it on (once, about 10 minutes):

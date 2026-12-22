@@ -15,8 +15,8 @@
   "color": "#a1847d",
   "text": "#5a1f2a",
   "shade": "#fbe6e2",
-  "alt": "A small green white-eye bird perched among pink cherry blossom",
-  "caption": "A white-eye in the blossom, Atami"
+  "alt": "Two small green white-eye birds huddled on a branch of pink cherry blossom",
+  "caption": "White-eyes in the blossom, Atami"
  },
  {
   "season": "spring",
@@ -24,6 +24,7 @@
   "color": "#958c85",
   "text": "#ffe28a",
   "shade": "#2b2a2e",
+  "pool": 0.8,
   "alt": "A yellow train passing a level crossing lined with cherry blossom",
   "caption": "Sakura at the level crossing, Nakano",
   "place": "tokyo"
@@ -55,7 +56,8 @@
   "text": "#6e1a1f",
   "shade": "#d6ecf6",
   "alt": "A small blue train crossing a long red bridge over calm blue water",
-  "caption": "Over the Yuragawa railway bridge"
+  "caption": "Over the Yuragawa railway bridge",
+  "place": "kyoto"
  },
  {
   "season": "summer",
@@ -93,8 +95,10 @@
   "color": "#573d29",
   "text": "#ffcf7d",
   "shade": "#1a0d08",
+  "pool": 0.75,
   "alt": "A wooden temple hall above glowing autumn trees at night, with a blue searchlight across the sky",
-  "caption": "Autumn light-up at Kiyomizu-dera, Kyoto"
+  "caption": "Autumn light-up at Kiyomizu-dera, Kyoto",
+  "place": "kyoto"
  },
  {
   "season": "autumn",
@@ -103,7 +107,8 @@
   "text": "#ffc9cf",
   "shade": "#160a0d",
   "alt": "Red maple leaves seen through round lattice windows in a dark temple room",
-  "caption": "Maple through the windows of Yusai-tei"
+  "caption": "Maple through the windows of Yusai-tei",
+  "place": "kyoto"
  },
  {
   "season": "autumn",
@@ -111,6 +116,7 @@
   "color": "#925b48",
   "text": "#fff0e2",
   "shade": "#4a160a",
+  "pool": 0.75,
   "alt": "Red maple branches framing a pavilion on a still lake",
   "caption": "Maple over the Ukimido pavilion, Nara"
  },
@@ -150,6 +156,7 @@
   "color": "#6d7375",
   "text": "#dcf3f1",
   "shade": "#123036",
+  "pool": 0.75,
   "alt": "Thin waterfalls pouring from a snowy cliff into a turquoise river",
   "caption": "Shirahige Falls in the snow, Biei",
   "place": "hokkaido"

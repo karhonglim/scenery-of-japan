@@ -8,6 +8,7 @@ on:
     branches: [main]
   schedule:
     - cron: '23 18 * * *'   # 03:23 in Japan, every night
+    - cron: '47 20 * * *'   # 05:47, a second try: GitHub sometimes delays or drops a scheduled run
   workflow_dispatch:
 
 permissions:

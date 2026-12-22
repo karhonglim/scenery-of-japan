@@ -2,6 +2,15 @@
  "_about": "Place names for the photos, keyed by photo id. For a photo with GPS the name is only a label: its pin stays where the GPS says (see gallery/photos.json). Shown as the photo's place and used by place search. Ids in _check are best guesses: please confirm or correct them, then remove them from _check. _pins gives each place name an approximate map position (latitude, longitude): a photo whose name is in _pins, and not in _check, is pinned there and marked as approximate. Change or add a position here to move a pin.",
  "_check": [],
  "_pins": {
+  "Level crossing, Nakano, Tokyo": [35.7165, 139.665],
+  "Jufuku-ji, Meguro, Tokyo": [35.6385, 139.689],
+  "Yuragawa railway bridge, Kyoto": [35.5115, 135.287],
+  "Lake Suwa, Nagano": [36.049, 138.085],
+  "Narai-juku, Nagano": [35.963, 137.812],
+  "Kiyomizu-dera, Kyoto": [34.9949, 135.785],
+  "Yusai-tei, Arashiyama, Kyoto": [35.0141, 135.671],
+  "Ukimido pavilion, Nara": [34.679, 135.8405],
+  "Ainokura, Gokayama, Toyama": [36.4258, 136.9356],
   "Akashi Kaikyo Bridge, Kobe": [34.6166, 135.0213],
   "Akihabara, Tokyo": [35.6984, 139.7731],
   "Amaharashi coast and Tateyama, Toyama": [36.8175, 137.0381],
@@ -195,5 +204,14 @@
  "pmxuhlf0lbxeyy": "Tokyo Skytree, Tokyo",
  "pmxuhljgvr4jyl": "Shingashi River, Kawagoe",
  "pmxuhlwf74xfg9": "Shingashi River, Kawagoe",
- "pmxuhhwpa2vxiy": "Hill of the Buddha, Sapporo"
+ "pmxuhhwpa2vxiy": "Hill of the Buddha, Sapporo",
+ "covernakano": "Level crossing, Nakano, Tokyo",
+ "coverjufukuji": "Jufuku-ji, Meguro, Tokyo",
+ "coveryuragawa": "Yuragawa railway bridge, Kyoto",
+ "coversuwa": "Lake Suwa, Nagano",
+ "covernarai": "Narai-juku, Nagano",
+ "coverkiyomizu": "Kiyomizu-dera, Kyoto",
+ "coveryusaitei": "Yusai-tei, Arashiyama, Kyoto",
+ "coverukimido": "Ukimido pavilion, Nara",
+ "coverainokura": "Ainokura, Gokayama, Toyama"
 }

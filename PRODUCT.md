@@ -34,7 +34,7 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - Slimmer Follow button; after the last photo, an end card: "<next season> is coming — See each season in Japan as it arrives" with a big Follow button and "Start from spring".
 
 ## Slideshow (20 Dec 2026)
-- Photos advance on their own every 2 s, like Instagram Stories; the current season's bar fills as each photo plays.
+- Photos advance on their own every 4 s, like Instagram Stories; the current season's bar fills as each photo plays.
 - The end card stays 7 s, then the show starts again from spring.
 - Pauses while held, while the browser tab is hidden, and with the pause button (top right). Tapping or swiping skips ahead and restarts the timer.
 - Visitors who ask their device for reduced motion start paused.
@@ -52,7 +52,7 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 
 ## Photos so far (21 Dec 2026)
 The cover set chosen by the owner (folder "cover page"), four per season:
-- Spring: Sakura at Sakitama Kofun, Saitama · A white-eye in the blossom, Atami · Sakura at the level crossing, Nakano · Blossom at Jufuku-ji, Meguro
+- Spring: Sakura at Sakitama Kofun, Saitama · White-eyes in the blossom, Atami · Sakura at the level crossing, Nakano · Blossom at Jufuku-ji, Meguro
 - Summer: Hydrangeas at Tsurugaoka Hachiman-gu, Kamakura · Over the Yuragawa railway bridge · Fireworks over Lake Suwa · Kamiiso-no-torii in the waves
 - Autumn: Autumn in Narai-juku · Autumn light-up at Kiyomizu-dera, Kyoto · Maple through the windows of Yusai-tei · Maple over the Ukimido pavilion, Nara
 - Winter: Hill of the Buddha, Sapporo · Snowfall in Ainokura · Snow day at Kanazawa Castle · Shirahige Falls in the snow, Biei

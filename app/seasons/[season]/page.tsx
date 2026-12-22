@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ season: s
 export default async function SeasonPage({ params }: { params: Promise<{ season: string }> }) {
   const s = find((await params).season), key = s.key as Season;
   const list = seasonPhotos(key), sl = seasonSlide(key);
+  const undated = list.filter(p => !p.month);   // cover photos whose date isn't known
   const moments = momentsOf(key);
   const where = areas().map(a => ({ a, n: list.filter(p => inArea(p, a)).length })).filter(x => x.n).sort((x, y) => y.n - x.n);
   const others = SEASONS.filter(x => x.key !== key);
@@ -84,6 +85,11 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
             </section>
           );
         })}
+
+        {undated.length > 0 && <section className="pg-sec">
+          <div className="pg-sechead"><h2 className="pg-h2">More of {s.name.toLowerCase()}</h2><span>{undated.length} photo{undated.length === 1 ? '' : 's'}</span></div>
+          <Tiles list={undated} big={undated.length < 3} />
+        </section>}
 
         <FollowBand title={`See ${s.name.toLowerCase()} in Japan as it arrives`} line="Follow along for sakura, fireworks, autumn leaves and snow as each one arrives." where={`season-${key}`} />
 

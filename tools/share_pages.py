@@ -6,7 +6,7 @@ Run from the repository folder after adding slideshow photos or a new atlas expo
 Each page shows the photo in link previews (WhatsApp, Messages, X, Facebook...) and
 then sends the visitor on to the photo on the main page.
 """
-import html, json, re, shutil, struct
+import html, json, re, struct
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -61,8 +61,7 @@ def page(slug, title, desc, image, target):
 
 
 def main():
-    if out.exists():
-        shutil.rmtree(out)
+    # pages of photos no longer in the slideshow stay, so links people shared earlier keep working
     n = 0
     desc = f'Photo by {NAME} ({HANDLE}). Japan, season by season.'
     # slideshow photos
@@ -73,7 +72,7 @@ def main():
         slug = f'{season}-{stem}'
         phone = f'{path}-1080.jpg'
         image = phone if (root / phone).exists() else path + '.jpg'
-        (out / slug).mkdir(parents=True)
+        (out / slug).mkdir(parents=True, exist_ok=True)
         (out / slug / 'index.html').write_text(page(slug, cap, desc, image, f'#s-{slug}'))
         n += 1
     # atlas photos
@@ -96,7 +95,7 @@ def main():
             if p.get('time') and not p.get('timeGuess'):
                 when = datetime.fromtimestamp(p['time'] / 1000, JST).strftime('%-d %b %Y')
             title = names.get(pid) or ', '.join(x for x in (place or 'Japan', when) if x)
-            (out / pid).mkdir(parents=True)
+            (out / pid).mkdir(parents=True, exist_ok=True)
             (out / pid / 'index.html').write_text(page(pid, title, desc, image, f'#photo-{pid}'))
             n += 1
     print(f'{n} share pages written to p/')

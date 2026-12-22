@@ -21,10 +21,11 @@ const U = process.argv[2] || 'http://localhost:8811/';
     for (const f of sh) { fs.writeFileSync(S + 'story-' + tag + '.jpg', Buffer.from(f.b64, 'base64')); console.log('  shared', f.name, f.type, Math.round(f.b64.length * 0.75 / 1024) + ' KB'); }
     return sh.length;
   };
-  await p.goto(U + '#s-winter-4-torii-snowfall', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+  await p.goto(U + '#s-winter-2-thatched-house-snowfall', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
   await p.evaluate(() => { window.track = x => window.__ev.push(x); });
   await p.screenshot({ path: S + 'st-hero.png' });
   console.log('hero buttons:', await p.evaluate(() => ['.story', '.share', '.play'].map(s => { const r = document.querySelector('#hero ' + s).getBoundingClientRect(); return s + '@' + Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width); }).join(' | ')));
+  await p.tap('#year', { position: { x: 120, y: 330 } }); await p.waitForTimeout(800);   // a tap opens the menu
   await p.click('#hero .story'); await p.waitForTimeout(2500);
   console.log('slideshow story:', await saveShared('slide'));
   // end card countdown
@@ -51,6 +52,7 @@ const U = process.argv[2] || 'http://localhost:8811/';
   const q = await c2.newPage(); q.on('pageerror', e => errs.push(e.message));
   await q.goto(U, { waitUntil: 'networkidle' }); await q.waitForTimeout(1200);
   await q.screenshot({ path: S + 'st-hero-dt.png' });
+  await q.mouse.move(1000, 500); await q.waitForTimeout(500);   // the buttons show while the mouse moves
   const [dl] = await Promise.all([q.waitForEvent('download', { timeout: 8000 }).catch(() => null), q.click('#hero .story')]);
   console.log('laptop download:', dl && dl.suggestedFilename());
   if (dl) await dl.saveAs(S + 'story-dt.jpg');
