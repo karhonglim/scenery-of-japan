@@ -173,7 +173,7 @@ Ideas borrowed from big personal sites and redone in this site's own style:
 Things the move to Next.js made possible:
 - **A page for every place** (Tokyo, Mount Fuji, Kamakura and the Shonan coast, Nikko, Kanazawa and 8 more) and **every season**, built from the photos: when to go, what's in season, a small map, the photos, the spot tips and a Follow band. Each has its own preview picture when the link is shared, and they are listed for Google in `sitemap.xml`. These pages are what people find when they search "when to see wisteria in Japan", and every one ends in a Follow button.
 - **Trip planner** (`/plan/`): "When are you going?" Pick dates and see what is in season, which of my places fit those dates, a route, Google Maps directions, a share link, and a one-tap way to turn it into a trip list on the map. Season pages have "Plan a trip for sakura" links.
-- **Explore** on the home page, under Japan by month: place and season cards and the date form.
+- **Explore** on the home page, right under the cover: one row of place cards to swipe. The season cards and the date form come after Japan by month.
 - **Morphs**: a tapped photo grows into full screen and shrinks back into its spot; a place card grows into its page's cover.
 - **Latest on Instagram**: the 8 newest posts under "I'm Kar Hong." (trial reels left out), refreshed every night. Off until the Instagram token is added (README, "Latest on Instagram").
 
@@ -185,7 +185,7 @@ Each section of the home page looked at on its own, then improved:
 - **Map:** the photo details show only the place, the date and one settings line; mood, camera, lens and position fold under "More details".
 - **The trip:** on phones each chapter is a card with its photo first, swiped sideways, with a "1 / 9" bar and a small nudge the first time it shows. The section went from about 2,900 px tall to under 1,000.
 - **Japan by month:** a "Plan a trip in December →" link under the summary opens the planner with that month's dates.
-- **Explore:** cards use a short place name (Kamakura, Saitama, Hiroshima); the place pages keep the full one. Set `card` in `app/data/areas.ts`.
+- **Explore:** cards are titled by prefecture (Kanagawa, Tochigi, Hyogo), except Mount Fuji and Kyushu; the place pages keep the place name. Set `card` in `app/data/areas.ts`.
 - **Colour and mood:** shows 9 photos on phones and 18 on laptops, then a button for the rest. Since 22 Dec 2026 it has only vertical photos (owner's choice); the map keeps every photo until a mood is picked.
 - **Wallpapers:** the "Want a different photo?" box is folded behind a button on phones and tablets (open beside the phones on wide screens).
 - **About:** a line of numbers worked out from the photos ("141 photos · 73 places · 2024–2026") and "Join 4,700+ people following". The follower number is typed in `app/components/About.tsx`; update it now and then.

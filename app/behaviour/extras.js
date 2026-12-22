@@ -275,7 +275,7 @@ function setup() {
   if (!A) return;
   const { photos, openLb, esc, nf, label } = A;
   // Where these sections sit: after the trip chapters, then wallpapers, edits, About.
-  const order = ['months', 'explore', 'mood', 'wallpapers', 'edits', 'about'];
+  const order = ['months', 'go', 'mood', 'wallpapers', 'edits', 'about'];
   let prev = $('chapters');
   order.forEach(id => { prev.after($(id)); prev = $(id); });
   ['months', 'wallpapers', 'about'].forEach(id => { $(id).hidden = false; });

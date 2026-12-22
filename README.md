@@ -164,7 +164,7 @@ The photo on screen slowly zooms and pans (`@keyframes drift` in `app/site.css`;
 
 ## Fonts and loading speed
 
-The three fonts (M PLUS 2, DotGothic16 and, for the cover, Shippori Mincho B1) are served from the site itself: the files are in `app/fonts/` and `app/layout.tsx` loads them with `next/font/local`. Latin letters only, except that Shippori Mincho B1 also has the four season characters 春夏秋冬 (any other Japanese text would need a new copy of the font), and one M PLUS 2 file covers every weight. Their licences are in `public/fonts/OFL-*.txt`. Next gives the fonts generated names, so the styles use `--font`/`--dot`/`--book` (set from `--mplus`/`--dotgothic`/`--mincho` in `app/atlas.css`), and the Story card reads the names from the page. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
+The three fonts (M PLUS 2, DotGothic16 and, for the cover, Shippori Mincho B1) are served from the site itself: the files are in `app/fonts/` and `app/layout.tsx` loads them with `next/font/local`. Latin letters only, except that Shippori Mincho B1 also has the four season characters 春夏秋冬 and the characters of the place names on the Explore cards (`kanji` in `app/data/areas.ts`; any other Japanese text would need a new copy of the font), and one M PLUS 2 file covers every weight. Their licences are in `public/fonts/OFL-*.txt`. Next gives the fonts generated names, so the styles use `--font`/`--dot`/`--book` (set from `--mplus`/`--dotgothic`/`--mincho` in `app/atlas.css`), and the Story card reads the names from the page. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
 
 Other loading choices: the slideshow loads the photo on screen first and its neighbours once it arrives; chapter photos give phones the 800 px copy instead of the 1600 px one; the photo-details reader (`exifr`) loads only in the atlas tool when photos are added.
 
@@ -193,7 +193,7 @@ shows up on its place's page, its season's page and in the planner by itself.
 - **Planner** (`/plan/`, `app/components/sub/Planner.tsx`): a visitor picks dates (or taps "Plan a trip for
   sakura" on a season page, `?m=sakura`) and sees what is in season, the places photographed within 10 days of
   those dates in any year, a route starting from Tokyo, and buttons to open it as a trip list on the map, to get
-  Google Maps directions (first 10 stops) and to share the plan. The home page's Explore section has the date form.
+  Google Maps directions (first 10 stops) and to share the plan. The home page has the date form after Japan by month.
 - **Share images**: each page has its own preview picture in `public/og/`. After changing `areas.ts` or a
   cover photo, run `python3 tools/og_pages.py` (needs Pillow) and commit `public/og/`.
 - **Morphs**: a tapped photo grows into full screen and shrinks back to its place when closed, on the home page

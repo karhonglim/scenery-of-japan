@@ -7,7 +7,7 @@ import { Wallpapers } from './components/Wallpapers';
 import { About, Footer } from './components/About';
 import { TripPill, TripList } from './components/Trip';
 import { Behaviour } from './components/Behaviour';
-import { Explore } from './components/Explore';
+import { Explore, Go } from './components/Explore';
 
 // The home page, top to bottom. The scripts that bring each part to life are loaded after it.
 export default function Home() {
@@ -17,12 +17,13 @@ export default function Home() {
         <SiteBar />
         <Slideshow />
         <AtlasCover />
+        <Explore />
         <Collage />
         <PhotoMap />
         <Mood />
         <Chapters />
         <Months />
-        <Explore />
+        <Go />
         <Wallpapers />
         <Edits />
         <About />

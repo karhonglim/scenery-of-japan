@@ -94,11 +94,11 @@ const page = async (c, errs) => {
 
     // home page: Explore links, the plan form, #place- links, and the full-screen morph
     await p.goto(SITE, { waitUntil: 'load' }); await p.waitForTimeout(2500);
-    const ex = await p.evaluate(() => ({ cards: document.querySelectorAll('#explore .pg-card').length, after: document.getElementById('months')?.nextElementSibling?.id, form: document.querySelector('#explore form')?.getAttribute('action') }));
-    ok(`${tag}: Explore section after Japan by month`, ex.cards >= 17 && ex.after === 'explore' && ex.form === '/scenery-of-japan/plan/', JSON.stringify(ex));
-    await p.locator('#explore input[name=from]').fill('2027-11-10');
-    await p.locator('#explore input[name=to]').fill('2027-11-20');
-    await p.locator('#explore form button').click();
+    const ex = await p.evaluate(() => ({ cards: document.querySelectorAll('#explore .pg-card, #go .pg-card').length, before: document.getElementById('explore')?.nextElementSibling?.id, after: document.getElementById('months')?.nextElementSibling?.id, form: document.querySelector('#go form')?.getAttribute('action') }));
+    ok(`${tag}: Explore under the cover, seasons and planner after Japan by month`, ex.cards >= 17 && ex.before === 'collage' && ex.after === 'go' && ex.form === '/scenery-of-japan/plan/', JSON.stringify(ex));
+    await p.locator('#go input[name=from]').fill('2027-11-10');
+    await p.locator('#go input[name=to]').fill('2027-11-20');
+    await p.locator('#go form button').click();
     await p.waitForURL(/plan\/\?from=2027-11-10&to=2027-11-20/, { timeout: 10000 }).catch(() => {});
     await p.waitForTimeout(600);
     const pf = await p.evaluate(() => ({ url: location.pathname + location.search, head: document.querySelector('.plan-head h2')?.textContent }));

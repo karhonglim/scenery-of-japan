@@ -12,7 +12,7 @@ const BASE = '/scenery-of-japan';
 
 // The fonts are served from this site, SIL Open Font License: public/fonts/OFL-*.txt. Their family names
 // are in --mplus, --dotgothic and --mincho (see atlas.css). All are Latin only, except that the cover's
-// font (--mincho) also has the four season characters 春夏秋冬.
+// font (--mincho) also has the season characters 春夏秋冬 and the place names in data/areas.ts.
 const mplus = localFont({ src: './fonts/mplus2-latin.woff2', weight: '100 900', style: 'normal', display: 'swap', variable: '--mplus' });
 const dotgothic = localFont({ src: './fonts/dotgothic16-latin.woff2', weight: '400', style: 'normal', display: 'swap', variable: '--dotgothic', preload: false });
 const mincho = localFont({ src: './fonts/shippori-mincho-b1.woff2', weight: '500', style: 'normal', display: 'swap', variable: '--mincho' });
