@@ -68,6 +68,12 @@ body.clean #hero .slide img{animation-play-state:paused}
   #hero .slide.live img.in{animation:none}
 }
 
+/* snow, petals or leaves between the photo and the type (motion.js); gone while the photo is held */
+#hero .slide .motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .9s}
+#hero .slide .motion.in{opacity:1}
+#hero.open .slide .motion.in{opacity:.35}
+body.clean #hero .slide .motion{opacity:0;transition-duration:.25s}
+
 /* touch and hold (or hold the mouse down): hide everything but the photo */
 #hero .slide img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 body.clean #hero .slide::after{opacity:0}

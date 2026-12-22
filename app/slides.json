@@ -2,6 +2,7 @@
  {
   "season": "spring",
   "file": "1-sakura-hill",
+  "motion": "petals",
   "color": "#81845b",
   "text": "#ffe9ee",
   "shade": "#1f3340",
@@ -22,6 +23,7 @@
  {
   "season": "autumn",
   "file": "1-post-town-autumn",
+  "motion": "leaves",
   "color": "#645548",
   "text": "#ffe0ae",
   "shade": "#2a1810",
@@ -32,6 +34,7 @@
  {
   "season": "winter",
   "file": "2-thatched-house-snowfall",
+  "motion": "snow",
   "color": "#73747c",
   "text": "#e6ebf4",
   "shade": "#262b3a",
