@@ -406,9 +406,9 @@ const lb=$('lb');let lbL=[];
 /* the photo tapped grows into the full-screen view, and shrinks back into its tile on close (view transitions;
    browsers without them, and visitors who ask for less motion, get the plain open and close) */
 const vtOK=!!document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-let tapImg=null,tapAt=0,lbBusy=false;
+let tapImg=null,tapAt=0,lbBusy=null;
 /* one transition at a time; a skipped one is not an error */
-const lbMorph=fn=>{lbBusy=true;const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.finished.finally(()=>{lbBusy=false});return t};
+const lbMorph=fn=>{const t=lbBusy=document.startViewTransition(fn);t.ready.catch(()=>{});t.finished.finally(()=>{lbBusy=null});return t};
 document.addEventListener('click',e=>{const el=e.target.closest?.('button,a,figure');const im=el&&!lb.contains(el)&&el.querySelector('img');if(im){tapImg=im;tapAt=Date.now()}},true);
 const onScreen=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
 function openLb(id,list){lbL=(list&&list.some(p=>p.id===id)?list:byTime()).map(p=>p.id);if(sel!==id)select(id);
@@ -420,7 +420,8 @@ function openLb(id,list){lbL=(list&&list.some(p=>p.id===id)?list:byTime()).map(p
   drawLb()}
 {const shut=lb.close.bind(lb);
   lb.close=function(){if(!lb.open)return;
-    if(lbBusy)return;
+    /* asked to close while still opening: end that movement, then close */
+    if(lbBusy){const t=lbBusy;t.skipTransition();t.finished.finally(()=>lb.close());return}
     const to=vtOK&&!document.hidden&&[...document.querySelectorAll(`[data-id="${CSS.escape(sel||'')}"] img`)].find(im=>!lb.contains(im)&&onScreen(im));
     if(!to)return shut();
     const f=$('lbf');f.style.viewTransitionName='lbph';
