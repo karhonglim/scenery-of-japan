@@ -24,7 +24,7 @@ export const MOMENTS: Moment[] = [
     line: 'Tulip fields by the windmill in Sakura, Chiba, and under the snowy Tateyama range in Toyama.',
     ids: ['pmxuhi2aqz27yz', 'pmxuhidqxwrs51', 'pmxuhicdk192bp', 'pmxuhigtyrzel7'], slides: ['spring/3-tulips-windmill'] },
   { key: 'nemophila', name: 'Blue nemophila', season: 'spring', from: '04-15', to: '05-20', when: 'mid April to mid May',
-    line: 'Hills of sky-blue flowers at Hitachi Seaside Park, and fields of them under Fuji at Lake Yamanaka.',
+    line: 'Hills of sky-blue flowers at Hitachi Seaside Park, and fields of them under Fuji at Lake Kawaguchi.',
     ids: ['pmxuhja39lzdst', 'pmxuhmdm2l3wmu', 'pmxuhhzokncd86'] },
   { key: 'wisteria', name: 'Wisteria', season: 'spring', from: '04-20', to: '05-10', when: 'late April to early May',
     line: 'The great wisteria of Ashikaga Flower Park, lit up at night, and the wisteria tunnel at Kawachi Wisteria Garden.',
@@ -53,7 +53,7 @@ export const MOMENTS: Moment[] = [
     ids: ['pmxuhjbah515da', 'pmxuhigmtwvr91', 'pmxuhklrsx1r95', 'pmxuhjzyvfaba9', 'pmxuhma8i8xglk', 'pmxuhjmdvhv0wj'],
     slides: ['winter/3-tokyo-tower-through-glass', 'winter/2-neon-corner-dusk'] },
   { key: 'snow', name: 'Snow country', season: 'winter', from: '12-20', to: '02-28', when: 'late December to February',
-    line: 'Shirakawa-go, Ginzan Onsen, the snow monkeys of Jigokudani, Kanazawa, Nikko and Hokkaido under snow.',
+    line: 'Ainokura, Ginzan Onsen, the snow monkeys of Jigokudani, Kanazawa, Nikko and Hokkaido under snow.',
     ids: ['pmxuhkow7z52qq', 'pmxuhkp1i4baxz', 'pmxuhma50bnp0m', 'pmxuhjtw85yr4t', 'pmxuhjypxcdgh2', 'pmxuhjsbx4kohg', 'pmxuhlar174hyu', 'pmxuhlb228sdfn', 'pmxuhlbm6asqlf', 'pmxuhlerimpo8r', 'pmxuhkinhh9hye', 'pmxuhkiuzur6qq', 'pmxuhkxz3t7vuv', 'pmxuhhwpa2vxiy', 'pmxuhjoafvk23c', 'pmxuhjzpuntdqb', 'pmxuhjui42fmoe', 'pmxuhjvz643svc'],
     slides: ['winter/4-torii-snowfall', 'winter/5-hill-of-the-buddha'] },
 ];

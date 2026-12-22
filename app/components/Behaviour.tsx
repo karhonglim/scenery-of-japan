@@ -12,7 +12,7 @@ const STEPS = [
   () => import('../behaviour/extras'),  // toast, months, wallpapers, edits, press and hold
   () => import('../behaviour/trip'),    // the trip list
   () => import('../behaviour/chapters'), // phones: the trip's sideways row, its position and first nudge
-  () => import('../behaviour/explore'), // the Explore row of place cards moves on by itself
+  () => import('../behaviour/explore'), // the Explore row's photos load when near; the season cards drift
   () => import('../behaviour/seasons'), // collage, page colour, next-season card (needs the slideshow's countdown)
   () => import('../behaviour/motion'),  // snow, petals and leaves over the cover photos
 ];
