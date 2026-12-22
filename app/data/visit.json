@@ -942,7 +942,7 @@
  },
  "Enoden and hydrangeas, Kamakura": {
   "when": "June for hydrangeas. This was 13 June.",
-  "how": "The Enoden runs between Kamakura and Fujisawa. Hase, Gokurakuji and Inamuragasaki stations are close to hydrangea spots.",
+  "how": "The Enoden runs between Kamakura and Fujisawa. This was near Hase Station. Gokurakuji and Inamuragasaki are close to more hydrangeas.",
   "know": "It gets very busy in June, so go early on a weekday, and stay well back from the track.",
   "src": [
    "https://travel.rakuten.com/contents/usa/en-us/guide/ajisai-kamakura/",
@@ -989,6 +989,27 @@
   "src": [
    "https://newt.net/jpn/osaka/mag-309210179282",
    "https://yattbi.com/pl-tower/"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Biei, Hokkaido": {
+  "when": "December to early March for deep snow. This was a late afternoon in the middle of February.",
+  "how": "JR Furano Line from Asahikawa to Biei Station, about 38 minutes.",
+  "know": "The snowy hills are farmland, so take photos from the road and stay off the fields.",
+  "src": [
+   "https://hokkaido-labo.com/en/biei-winter-6497"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Hase-dera, Kamakura": {
+  "when": "Early to late June for the hydrangeas. This was 14 June.",
+  "how": "Enoden to Hase Station, then about 5 minutes on foot.",
+  "know": "The hydrangea path needs a timed ticket on top of the temple entry, so book ahead. Weekday mornings are quieter.",
+  "src": [
+   "https://tokyocheapo.com/events/hydrangea-path-kamakura/",
+   "https://jw-webmagazine.com/tips/best-temples-in-kamakura-for-hydrangea/"
   ],
   "checked": "2026-12",
   "ok": true
