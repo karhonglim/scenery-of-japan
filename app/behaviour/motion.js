@@ -162,8 +162,8 @@ function makePieces(scene, share) {
 }
 
 export function start() {
-  const hero = document.getElementById('hero'), still = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!hero || still.matches) return null;
+  const hero = document.getElementById('hero'), year = document.getElementById('year'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!year || still.matches) return null;
   let quality = 1, frame = 0, last = 0, slow = 0, counted = 0;
   const shows = [];
 
@@ -172,8 +172,7 @@ export function start() {
     if (!scene || !img) return;
     const show = { slide, img, scene, seen: false, t: 60, art: null, pieces: null, canvas: null };
     shows.push(show);
-    // (the slides next door touch the screen's edge, which already counts as intersecting: ask for a sliver)
-    new IntersectionObserver(([en]) => { show.seen = en.intersectionRatio > 0.005; wake(); }, { threshold: [0, 0.01] }).observe(slide);
+    new IntersectionObserver(es => { show.seen = es.at(-1).isIntersecting; wake(); }).observe(slide);
     if (!img.classList.contains('in')) img.addEventListener('load', wake, { once: true });
   });
 
@@ -217,7 +216,9 @@ export function start() {
       g.drawImage(art[p.art], -0.5, -0.5, 1, 1);
     }
   }
-  const ready = show => show.seen && show.img.classList.contains('in');
+  // the slides next door touch the screen's edge, which the observer counts as seen, so look at the scroll too
+  const ready = show => show.seen && show.img.classList.contains('in')
+    && abs(show.slide.offsetLeft - year.scrollLeft) < year.clientWidth - 1;
   function tick(now) {
     frame = 0;
     const on = shows.filter(ready);
@@ -237,6 +238,7 @@ export function start() {
     }
     frame = requestAnimationFrame(tick);
   }
+  year.addEventListener('scroll', wake, { passive: true });
   function wake() { if (!frame) frame = requestAnimationFrame(tick); }
   return { shows, paint, setUp };
 }
