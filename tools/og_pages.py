@@ -106,6 +106,8 @@ def main():
     for s, x in first.items():
         card([PUB / f"photos/{s}/{x['file']}.jpg"], 'Seasons in Japan', f'{s.title()} in Japan', 'What is in season, when, and where to go', OUT / f'seasons-{s}.jpg')
         made += 1
+    card([full(next(p for p in photos if p['id'] == 'pmxuhlew48w4w7'))], 'Any time of year', 'Landmarks of Japan', 'Mount Fuji, shrines, castles, towers and the coast', OUT / 'landmarks.jpg')
+    made += 1
     # the home page: the same four photos, without words
     home = Image.new('RGB', (W, H))
     for i, (s, x) in enumerate(first.items()):

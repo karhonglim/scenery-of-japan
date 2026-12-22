@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AREAS, type Area } from './areas';
 import { prefectureOf } from './prefecture';
+import { LANDMARKS, seasonNeeded } from './landmarks';
 import similar from './similar.json';   // photos kept off the site: a very similar one is shown instead
 import { MOMENTS, SEASONS, inWindow, seasonOfMonth, type Season } from './moments';
 
@@ -13,6 +14,7 @@ const json = (f: string) => JSON.parse(fs.readFileSync(path.join(PUB, f), 'utf8'
 export type Photo = {
   id: string; label: string; placed: boolean;   // placed: has a place name (not "Unplaced photo")
   time: number | null; md: string; month: number; year: number; season: Season;   // no date: md '', month and year 0
+  only: Season | null;                          // the season its scene needs; null: a landmark, any time of year (landmarks.ts)
   lat: number | null; lon: number | null; approx: boolean;
   ar: number; sw: string; mood: string;
   cam?: string; set?: string;                   // camera and settings, as the atlas viewer shows them
@@ -41,7 +43,7 @@ export function photos(): Photo[] {
     return {
       id: p.id, label, placed: label !== 'Unplaced photo', time: p.time,
       md: d ? String(month).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0') : '', month, year: d ? d.getUTCFullYear() : 0,
-      season: d ? seasonOfMonth(month) : p.season as Season, lat, lon, approx, ar: p.ar || 1.5, sw: p.sw || '#888', mood: p.mood,
+      season: d ? seasonOfMonth(month) : p.season as Season, only: seasonNeeded(p.id, d ? seasonOfMonth(month) : p.season), lat, lon, approx, ar: p.ar || 1.5, sw: p.sw || '#888', mood: p.mood,
       cam: p.cam, set: set || undefined, cap: p.cap || undefined,
       thumb: `gallery/thumb/${p.id}.jpg`, mid: `gallery/mid/${p.id}`, full: `gallery/full/${p.id}`, avif,
     } satisfies Photo;
@@ -56,7 +58,8 @@ export const areaPhotos = (a: Area) => photos().filter(p => inArea(p, a));
 export const areas = () => AREAS.map(a => ({ ...a, photos: areaPhotos(a) })).filter(a => a.photos.length >= 3);
 export const areaOf = (p: Photo) => areas().find(a => inArea(p, a));
 
-export const seasonPhotos = (s: Season) => photos().filter(p => p.season === s);
+export const seasonPhotos = (s: Season) => photos().filter(p => p.only === s);
+export const landmarks = () => LANDMARKS.map(g => ({ ...g, photos: g.ids.map(byId).filter((p): p is Photo => !!p) }));
 export const momentsOf = (s: Season) => MOMENTS.filter(m => m.season === s);
 export const momentsFor = (p: Photo) => MOMENTS.filter(m => m.ids.includes(p.id));
 export { SEASONS, MOMENTS, inWindow };

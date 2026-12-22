@@ -1,5 +1,6 @@
 // The ways from the home page into the photos.
 // Explore: right under the cover, one row of place cards to swipe. The cards' photos grow into the page they open.
+// The line under it leads to the photos that don't need a season (/landmarks/).
 // Months: under the map, the year as four pages, one season each on its own paper. The season's character opens the
 // season's page, a month opens "Where should I go?" (/where/). Plain links, so it works before any script runs.
 import { areas, MONTHS, MONTHS_LONG, SEASONS } from '../data/photos';
@@ -16,6 +17,7 @@ export function Explore() {
         <div className="ex-rail" role="list" aria-label="Places">
           {areas().map(a => <div role="listitem" key={a.slug}><PlaceCard a={a} defer /></div>)}
         </div>
+        <a className="ex-more" href={`${B}/landmarks/`}>Landmarks, any time of year</a>
       </div>
     </section>
   );

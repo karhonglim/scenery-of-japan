@@ -45,16 +45,16 @@ export function Collage() {
           </figcaption>
         </figure>
         {' '}
-        <figure className="cl-ph" data-speed="-.14" style={{ "--x": "37%", "--y": "0%", "--w": "15vw", "--px": "8%", "--py": "15.2%", "--pw": "50%", "--ar": "1.5" } as React.CSSProperties}>
-          <button type="button" data-id="pmxuhl8yig8a7w" aria-label="Open the photo: Red lanterns lining the stone steps of Kifune Shrine">
+        <figure className="cl-ph" data-speed="-.14" style={{ "--x": "40%", "--y": "0%", "--w": "9vw", "--px": "14%", "--py": "15.2%", "--pw": "32%", "--ar": "0.75" } as React.CSSProperties}>
+          <button type="button" data-id="pmxuhmcur3ysky" aria-label="Open the photo: Summer fireworks over Lake Suwa">
             <picture>
-              <source type="image/avif" media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhl8yig8a7w.avif" />
-              <source media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhl8yig8a7w.jpg" />
-              <img data-src="/scenery-of-japan/gallery/thumb/pmxuhl8yig8a7w.jpg" alt="Red lanterns lining the stone steps of Kifune Shrine" decoding="async" />
+              <source type="image/avif" media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhmcur3ysky.avif" />
+              <source media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhmcur3ysky.jpg" />
+              <img data-src="/scenery-of-japan/gallery/thumb/pmxuhmcur3ysky.jpg" alt="Summer fireworks over Lake Suwa" decoding="async" />
             </picture>
           </button>
           <figcaption>
-            Kyoto{' '}
+            Lake Suwa{' '}
             <time>Aug 2026</time>
           </figcaption>
         </figure>

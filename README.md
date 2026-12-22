@@ -6,7 +6,7 @@ A home page in two parts:
    the trip in chapters, and colour and mood. Its photos live in `gallery/`.
 
 Plus pages built from the same photos: one per place (`/places/tokyo/` …), one per season
-(`/seasons/spring/` …), a list of places (`/places/`) and a trip planner (`/plan/`). See
+(`/seasons/spring/` …), one for landmarks (`/landmarks/`), a list of places (`/places/`) and a trip planner (`/plan/`). See
 "Place, season and planner pages" below.
 
 The site is built with Next.js as plain static files (how it got there: `NEXTJS.md`).
@@ -50,7 +50,7 @@ A short set of photos for each season, one to a page, swiped sideways like a pho
 cover ("12 winter photos") opens the book of the season on show; its last page turns to the next season's paper and
 leads into the next book.
 - **Photos:** `app/data/books.ts`, a list of atlas photo ids per season, in the order the season unfolds. Leave the season's cover
-  photo out (visitors have just seen it). 7 to 12 photos works well; the counts on the page and the cover follow the list.
+  photo out (visitors have just seen it). 7 to 12 photos works well (summer has 4 until there are more); the counts on the page and the cover follow the list.
 - **When and where:** the usual dates come from `app/data/moments.ts`, the place links from `app/data/areas.ts`.
 - **Files:** `app/book/[season]/page.tsx`, `app/season-book.css`, `app/behaviour/book.js`.
 - The page being looked at is kept in the address (`#p5`), so Back returns to the same photo.
@@ -117,6 +117,16 @@ Photos that were on the site before 22 December 2026 count as dealt with; to dra
 The hidden photos' files stay in `gallery/`, so deleting a line brings a photo back. Links and saved trips that point to a hidden photo open the one that stays.
 Where a scene has a wide and an upright version, the upright one stays (owner's choice, December 2026). Don't list a photo used in
 `books.ts`, `map-areas.json`, a `hero` in `areas.ts` or `chapters.json`, and keep at least 3 photos for each place page. After a change run `python3 tools/og_pages.py`.
+
+## Seasons and landmarks (`app/data/landmarks.ts`)
+
+The season pages, the season books and the map's season buttons show only photos that need their season: blossom, flowers, autumn leaves, snow,
+fireworks, winter lights (owner's choice, December 2026). Everything else (Mount Fuji, shrines, castles, the coast, streets) is on `/landmarks/`, under
+"Any time of year" on the place pages, and under All Year on the map.
+- **After adding photos**, add the ones that could have been taken at another time of year to a group in `LANDMARKS`. A photo that isn't listed belongs to
+  the season it was taken in; `OTHER` moves the few taken just outside it, such as red maples in December.
+- `books.ts` and the season photos in `map-areas.json` should hold no landmarks. After changing the map's photos run `python3 tools/map_prints.py`.
+- Japan by month, the trip, the trip planner and "Where should I go?" go by date, so landmarks still come up there.
 
 ## Chapter names
 

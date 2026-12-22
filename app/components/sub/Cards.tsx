@@ -1,6 +1,6 @@
 // Cards that lead to a place or a season page. The card's photo carries the same view-transition-name as
 // that page's cover, so on browsers that support it the photo grows into the cover as the page changes.
-import { areas, heroOf, seasonPhotos, SEASONS, type Photo } from '../../data/photos';
+import { areas, heroOf, landmarks, seasonPhotos, SEASONS, type Photo } from '../../data/photos';
 import slides from '../../slides.json';
 import type { Season } from '../../data/moments';
 import { B } from './Shell';
@@ -33,6 +33,19 @@ export function SlidePic({ s, file, eager, vt, sizes = '(max-width: 799px) 100vw
         loading={eager ? 'eager' : 'lazy'} decoding="async" fetchPriority={eager ? 'high' : undefined}
         style={vt ? { viewTransitionName: vt } as React.CSSProperties : undefined} />
     </picture>
+  );
+}
+
+// the card and cover of /landmarks/
+export const landmarkHero = () => heroOf(landmarks().flatMap(g => g.photos), ['pmxuhlew48w4w7']);
+export function LandmarkCard() {
+  const h = landmarkHero();
+  return (
+    <a className="pg-card" href={`${B}/landmarks/`} style={{ '--c': h.sw } as React.CSSProperties}>
+      <Pic p={h} size="card" alt="" vt="landmarks" />
+      <span className="pc-char" lang="ja" aria-hidden="true">名所</span>
+      <span><b>Landmarks</b><small>{landmarks().reduce((n, g) => n + g.photos.length, 0)} photos</small></span>
+    </a>
   );
 }
 

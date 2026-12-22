@@ -9,6 +9,7 @@ export const MORE: [string, string][] = [
   ['Japan by month', 'album/#months'],
   ['Colour and mood', 'album/#mood'],
   ...(WALLPAPERS ? [['Phone wallpapers', 'album/#wallpapers'] as [string, string]] : []),
+  ['Landmarks', 'landmarks/'],
   ['All places', 'places/'],
   ['Plan a trip by date', 'plan/'],
   ['About me', 'album/#about'],
