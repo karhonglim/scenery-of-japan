@@ -86,6 +86,25 @@ In the photo atlas on claude.ai, star favourites, click **Publish favourites**, 
 Unzip it into `public/` so the new `gallery/` folder replaces the old one (keep the zip's `index.html` out), run `python3 tools/avif.py`, then commit and push. Until that script has run, the atlas simply uses the JPEGs.
 The atlas's own cover photo isn't shown on this page; the slideshow takes its place.
 
+## Captions for new photos
+
+The caption shows under a photo opened full screen from the map, the grid or the trip. Claude drafts it when new photos are added, and nothing goes
+on the site until the owner has approved it. The drafting happens in the claude.ai project, so the site and the deploy run no AI and need no key.
+After the new photos are in `gallery/` (either way above):
+
+1. `python3 tools/new_photos.py draft FOLDER` lists every photo that is new, with what is known about it (date, GPS, place name), and makes numbered
+   pictures of them. Keep `FOLDER` outside the repository, which is public.
+2. Look at each photo and write its `caption` in `FOLDER/drafts.json`: one plain line, at most 90 characters, about what can be seen. Leave out the place name, which
+   is shown above it. **Never guess a place.** If `place` is empty, ask the owner, showing the numbered picture; photos taken around the same time are only a clue for the question.
+3. Where a photo has a `note`, it is the first one of a place without an entry in `app/data/visit.json`: look up when to go and how to get there on official pages, and put
+   those pages in `src` and the month in `checked` (`2026-12`). No prices. Delete `note` if nothing reliable turns up.
+   When the owner names a new place, add its position to `_pins` in `places.json`.
+4. `python3 tools/new_photos.py check FOLDER` finds captions that are too long or name a place the photo isn't known to be from. Then show the owner the pictures and the numbered list.
+5. `python3 tools/new_photos.py apply FOLDER 1 3 4` puts only the approved numbers on the site.
+
+Approved captions are kept in `tools/captions.json`. A new atlas export replaces `gallery/photos.json` and drops them: `python3 tools/new_photos.py restore` puts them back.
+Photos that were on the site before 22 December 2026 count as dealt with; to draft captions for some of them, give their ids: `draft FOLDER id id`.
+
 ## Hiding similar photos
 
 `app/data/similar.json` lists photos kept off the site because a very similar one is shown: the hidden photo's id, then the id of the one that stays.
