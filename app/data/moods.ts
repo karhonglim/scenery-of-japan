@@ -41,9 +41,19 @@ export const SCENES: [moods: string, months: string, ids: string][] = [
   ['water views quiet', '11', 'pmxuhid4if8p5u'],                       // Lake Tanuki and Mount Fuji
   ['colour', '11', 'pmxuhllpb033wv'],                               // Jingu Gaien ginkgo avenue
   ['colour', '11-12', 'pmxuhkd13t2zj8'],                               // Akihabara
-  ['colour old quiet', '11', 'coveryusaitei'],                      // Yusai-tei
+  ['colour old quiet', '11', 'coveryusaitei p261128n2855'],         // Yusai-tei
   ['colour old night', '11', 'coverkiyomizu'],                      // Kiyomizu-dera
   ['colour water old quiet', '11', 'coverukimido'],                 // Ukimido pavilion
+  ['colour views water', '11', 'p261121n0473 p261121n0027'],           // Lake Kawaguchi and Mount Fuji, maples
+  ['views water', '11-2', 'p261123n1335'],                             // Lake Ashi, torii
+  ['colour views water', '11', 'p261123n1434'],                        // Lake Ashi, ship
+  ['colour water', '11', 'p261128n1931'],                              // Togetsukyo Bridge
+  ['colour old night water', '11', 'p261128n3536'],                    // Daigo-ji
+  ['colour old night water', '11', 'p261129n4841'],                    // To-ji
+  ['colour water views', '10-11', 'p261031n4667'],                     // Lake Chuzenji
+  ['colour old views', '10-11', 'p261103n6593'],                       // Shirakawa-go, from above
+  ['colour old quiet', '10-11', 'p261103n6812'],                       // Shirakawa-go, three roofs
+  ['colour quiet', '10-11', 'p261107n7098 p261107n7031'],              // Togakushi
   ['colour old', '11-12', 'pmxuhlrgq9djfd'],                           // Ofuna Kannon
   ['views', '10-12', 'pmxuhjdy2p3j5x'],                                // Mount Fuji
   ['quiet old', '12-2', 'pmxuhkp1i4baxz pmxuhkow7z52qq'],              // Ainokura
@@ -84,10 +94,12 @@ export const SCENES: [moods: string, months: string, ids: string][] = [
   ['water night', '1-12', 'pmxuhlqlseeqsk pmxuhlpav02n74 pmxuhlp4pb6zoy'], // Akashi Kaikyo Bridge
   ['water', '1-12', 'pmxuhl5pfjid0j'],                                 // Oita
   ['old', '1-12', 'pmxuhjkoubqixn pmxuhjkupffbbq'],                    // Senso-ji
+  ['old quiet water', '1-12', 'p261102n5432'],                         // Ine
+  ['old', '1-12', 'p260922n8895'],                                     // Hiroshima Castle
   ['old', '1-12', 'pmxuhl2tdpc03a'],                                   // Himeji Castle
   ['old', '1-12', 'pmxuhkbq9rixwr'],                                   // Kiyosu Castle
   ['quiet old', '1-12', 'pmxuhi38y1ofxe'],                             // Kanmangafuchi Jizo
-  ['quiet', '1-12', 'pmxuhltmznc4m6'],                                 // Hiroshima Peace Memorial Park
+  ['quiet', '1-12', 'pmxuhltmznc4m6 p260922n8984'],                    // Hiroshima Peace Memorial Park
   ['night', '1-12', 'pmxuhjbah515da'],                                 // Tokyo Tower
   ['night', '1-12', 'pmxuhi4ujaigya'],                                 // Kabukicho
   ['night views', '1-12', 'pmxuhlsrl6t0hk'],                           // Skytree from the Arakawa River

@@ -98,6 +98,10 @@ In the photo atlas on claude.ai, star favourites, click **Publish favourites**, 
 Unzip it into `public/` so the new `gallery/` folder replaces the old one (keep the zip's `index.html` out), run `python3 tools/avif.py`, then commit and push. Until that script has run, the atlas simply uses the JPEGs.
 The atlas's own cover photo isn't shown on this page; the slideshow takes its place.
 
+Finished photos exported from Lightroom can go in directly instead: `python3 tools/add_photos.py FILE.jpg …`, then `tools/avif.py`, then the steps below.
+Their ids look like `p261121n0027`. An atlas export doesn't contain them, so after one, bring back their files and their entries in `gallery/photos.json` from git.
+A new export of a photo that is already there replaces it and keeps its links. Give each new photo a line in `app/data/alts.json` and, for "Where should I go?", in `app/data/moods.ts`.
+
 ## Captions for new photos
 
 The caption shows under a photo opened full screen from the map, the grid or the trip. Claude drafts it when new photos are added, and nothing goes

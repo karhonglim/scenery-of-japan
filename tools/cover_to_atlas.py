@@ -23,7 +23,8 @@ COVERS = {
     'coveryuragawa': ('summer/3-train-red-bridge', None, {}),
     'covernarai': ('autumn/1-post-town-autumn', None, {}),
     'coverkiyomizu': ('autumn/2-kiyomizu-light-up', None, {}),
-    'coveryusaitei': ('autumn/3-maple-round-windows', None, {}),
+    'coveryusaitei': ('autumn/3-maple-round-windows', '2026-11-28 14:43',
+                      {'cam': 'FUJIFILM X-T5', 'lens': 'SIGMA 10-18mm F2.8 DC DN | Contemporary 023', 'f': 7.1, 'exp': 1 / 9, 'iso': 125, 'fl': 16, 'fl35': 24}),
     'coverukimido': ('autumn/4-maple-lake-pavilion', None, {}),
 }
 
