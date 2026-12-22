@@ -2,7 +2,7 @@
 
 A home page in two parts:
 1. **Slideshow** (top, full screen): one photo per season, playing on their own.
-2. **Photo atlas** (scroll down): every photo pinned on a map of Japan, with trip replay,
+2. **Photo atlas** (scroll down): a map of Japan with one photo per area, a season switch and trip replay,
    the trip in chapters, and colour and mood. Its photos live in `gallery/`.
 
 Plus pages built from the same photos: one per place (`/places/tokyo/` …), one per season
@@ -12,11 +12,11 @@ Plus pages built from the same photos: one per place (`/places/tokyo/` …), one
 The site is built with Next.js as plain static files (how it got there: `NEXTJS.md`).
 - `app/components/`: the page's markup, one file per part, put together in order in `app/page.tsx`.
   The `<head>` (title, previews, fonts, the cover photo's early start) is `app/layout.tsx`.
-- `app/behaviour/`: what the page does: `atlas.js` (map, search, colour, full screen), `year.js` (slideshow),
+- `app/behaviour/`: what the page does: `atlas.js` (search, colour, full screen), `map.js` (the photo map), `year.js` (slideshow),
   `extras.js`, `trip.js`, `seasons.js`, `count.js` (visitor counting, every page) and `viewer.js` (full-screen
   photos on the place and season pages). `app/components/Behaviour.tsx` starts them once React has taken over the
   home page; `app/components/sub/SubBehaviour.tsx` does the same on the other pages.
-- `app/site.css` and `app/atlas.css`: the styles. `app/slides.json`: the slideshow's photos.
+- `app/site.css`, `app/atlas.css` and `app/map.css` (the photo map): the styles. `app/slides.json`: the slideshow's photos.
 - `public/`: everything served as it is (photos, `gallery/`, wallpapers, `places.json`, `chapters.json`, …).
   File paths below without `app/` or `tools/` in front are inside `public/`.
 
@@ -98,7 +98,7 @@ Use `https://karhonglim.github.io/scenery-of-japan/?ref=instagram` as the link i
 
 ## Section backgrounds
 
-Each section below the slideshow sits on a soft, blurred version of one photo: a pale version for light mode and a deep one for dark mode, in `bg/`. To change which photo a section uses, edit `PICKS` in `tools/section_backgrounds.py` and run `python3 tools/section_backgrounds.py` (needs Pillow and NumPy). The script keeps every part of the background light (or dark) enough that the grey text still reads at 4.9:1 or better.
+Each section below the slideshow, except the map (it has its own colours), sits on a soft, blurred version of one photo: a pale version for light mode and a deep one for dark mode, in `bg/`. To change which photo a section uses, edit `PICKS` in `tools/section_backgrounds.py` and run `python3 tools/section_backgrounds.py` (needs Pillow and NumPy). The script keeps every part of the background light (or dark) enough that the grey text still reads at 4.9:1 or better.
 
 ## Press and hold
 
@@ -116,19 +116,24 @@ Every slideshow photo and every atlas photo (except the small thumbnails) has an
 
 ## Search by place and `places.json`
 
-A search box above the map ("Search a place: Kyoto, Fuji, Nikko…") with chips for the places with the most photos. A search filters the map, the grid, the colour wheel and Japan by month together, and shows the matches in a strip under the box. Typed words must start a word of the place name, so "kyoto" finds Kyoto but not "Tokyo Tower".
+The magnifying glass beside the map's title opens a search box. A search filters the map, the grid, the colour wheel and Japan by month together: the map moves to the photos found and shows them in the strip under it. Typed words must start a word of the place name, so "kyoto" finds Kyoto but not "Tokyo Tower".
 
-Most atlas photos have no GPS, so `places.json` names their place by hand, keyed by photo id (`"id": "Kifune Shrine, Kyoto"`). The ids listed in `_check` are guesses worth confirming. A named photo is searchable and shows its place name. `_pins` in the same file gives each place name an approximate position (latitude, longitude), so the photo also gets a map pin at that landmark. It is marked "pinned at the landmark" in the viewer, and its Google Maps link searches the landmark by name. Guesses in `_check` get no pin until you confirm them (take the id out of `_check`). To change a name, edit `places.json`; if the new name is not in `_pins`, add its position there too. A photo's real GPS always wins.
+Most atlas photos have no GPS, so `places.json` names their place by hand, keyed by photo id (`"id": "Kifune Shrine, Kyoto"`). The ids listed in `_check` are guesses worth confirming. A named photo is searchable and shows its place name. `_pins` in the same file gives each place name an approximate position (latitude, longitude), so the photo also gets a map pin at that landmark. It is marked "pinned at the landmark" in the full-screen view, and its Google Maps link searches the landmark by name. Guesses in `_check` get no pin until you confirm them (take the id out of `_check`). To change a name, edit `places.json`; if the new name is not in `_pins`, add its position there too. A photo's real GPS always wins.
 
 Trip chapters use only GPS photos, so their hand-written names and tips stay with the right photos. The trip line on the map breaks wherever more than 2 days pass between photos, so each trip has its own route.
 
-## Photo pins on the map
+## The photo map (`app/behaviour/map.js`, `app/components/PhotoMap.tsx`, `app/map.css`)
 
-When the map is zoomed in past `THS` (map units per screen pixel, in `app/behaviour/atlas.js`), `drawPins()` draws each group of photos as a small print (`print()`), using the photo's thumbnail. Prints are cached in `PR` so moving the map never reloads them. Lower `THS` to make prints appear later (more zoom needed), raise it to make them appear sooner.
+- **Areas:** `app/data/map-areas.json` lists each area: its `name`, where it is (`at`), where its print sits in the sea (`print`), both in map units, and the photo it shows for each season (`photo`, with `all` for All Year). The photo must really be from the place named. After changing a photo, run `python3 tools/map_prints.py`; it makes the small prints in `gallery/print/`.
+- **Seasons:** 春夏秋冬 and All Year choose the photos and the map's colours (in `app/map.css`). The map opens on the season it is in Japan.
+- **An area:** tapping a print moves the map there and shows the area's photos in a strip. Swiping the strip moves the marker; tapping the photo in the middle opens it full screen.
+- **Replay my trips** shows one photo per day for 1.5 seconds each, in the colours of its season. The slider goes to any day.
+- **Outline:** `app/behaviour/outline.js` holds the coast (Natural Earth, public domain) and the prefecture borders (jpn-atlas, from Geospatial Information Authority of Japan data; licence in `public/licences/jpn-atlas.txt`). It loads when the visitor gets close to the map.
+- GoatCounter counts `map-<area>`, `map-<season>` and `map-replay`.
 
 ## Trip list (`app/behaviour/trip.js`)
 
-Visitors tap "+ Save to trip" in the map viewer or on a full-screen photo (shown only for photos with a place). A "Trip list" button then appears at the bottom right: it opens their saved places in route order (nearest next stop from the first one saved), each with its thumbnail, the month it was photographed, a Google Maps link and Remove, plus "Route in Google Maps" (the first 10 places), "Share list" and "Clear list". The list is kept in the visitor's own browser (`localStorage` key `trip-list`, photo ids). A shared link ends in `#trip-ID.ID.ID`; it opens that list for the friend with "Save these to my list". GoatCounter counts `trip-save`, `trip-remove`, `trip-open`, `trip-route`, `trip-maps`, `trip-share`, `trip-shared-open`, `trip-shared-save`, `trip-clear` and `follow-trip`.
+Visitors tap "+ Save to trip" on the map (once an area is open) or on a full-screen photo (shown only for photos with a place). A "Trip list" button then appears at the bottom right: it opens their saved places in route order (nearest next stop from the first one saved), each with its thumbnail, the month it was photographed, a Google Maps link and Remove, plus "Route in Google Maps" (the first 10 places), "Share list" and "Clear list". The list is kept in the visitor's own browser (`localStorage` key `trip-list`, photo ids). A shared link ends in `#trip-ID.ID.ID`; it opens that list for the friend with "Save these to my list". GoatCounter counts `trip-save`, `trip-remove`, `trip-open`, `trip-route`, `trip-maps`, `trip-share`, `trip-shared-open`, `trip-shared-save`, `trip-clear` and `follow-trip`.
 
 ## Slideshow motion
 
@@ -146,7 +151,7 @@ The photo on screen slowly zooms and pans (`@keyframes drift` in `app/site.css`;
 
 The three fonts (M PLUS 2, DotGothic16 and, for the cover, Shippori Mincho B1) are served from the site itself: the files are in `app/fonts/` and `app/layout.tsx` loads them with `next/font/local`. Latin letters only, except that Shippori Mincho B1 also has the four season characters 春夏秋冬 (any other Japanese text would need a new copy of the font), and one M PLUS 2 file covers every weight. Their licences are in `public/fonts/OFL-*.txt`. Next gives the fonts generated names, so the styles use `--font`/`--dot`/`--book` (set from `--mplus`/`--dotgothic`/`--mincho` in `app/atlas.css`), and the Story card reads the names from the page. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
 
-Other loading choices: the slideshow loads the photo on screen first and its neighbours once it arrives; the map viewer and chapter photos give phones the 800 px copy instead of the 1600 px one; the photo-details reader (`exifr`) loads only in the atlas tool when photos are added.
+Other loading choices: the slideshow loads the photo on screen first and its neighbours once it arrives; chapter photos give phones the 800 px copy instead of the 1600 px one; the photo-details reader (`exifr`) loads only in the atlas tool when photos are added.
 
 Photo loading, in order of what the visitor sees:
 - **Cover:** a small script in `<head>` (`COVER` in `app/layout.tsx`) starts the opening cover photo before anything else. It opens on the season it is in Japan and takes the first photo of each season from `app/slides.json`, so there is nothing to keep in step. A second small script right after the slideshow (`BOOT` in `app/components/Slideshow.tsx`) shows that photo before the rest of the page's code has arrived.

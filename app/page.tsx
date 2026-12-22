@@ -1,4 +1,5 @@
-import { SiteBar, AtlasCover, Atlas, Mood, Chapters, Publish, Drop, Viewer, Toast } from './components/Atlas';
+import { SiteBar, AtlasCover, Mood, Chapters, Publish, Drop, Viewer, Toast } from './components/Atlas';
+import { PhotoMap } from './components/PhotoMap';
 import { Slideshow } from './components/Slideshow';
 import { Collage, NextCard } from './components/Seasons';
 import { Months, Edits } from './components/Extras';
@@ -17,7 +18,7 @@ export default function Home() {
         <Slideshow />
         <AtlasCover />
         <Collage />
-        <Atlas />
+        <PhotoMap />
         <Mood />
         <Chapters />
         <Months />

@@ -202,3 +202,11 @@ The collage photos used to wait until the whole page had finished loading, and t
 
 - **Phones:** the cover photo was a 1080 px copy stretched to fill a sharp phone screen (about 1.8 times), plus a 12% slow zoom, so it looked soft. Sharp phone screens now get the full-size copy and the zoom is 6%. Older, lower-density screens still get the smaller copy.
 - **Laptops:** instead of one photo with blurred sides, the cover shows the four seasons side by side. The season on show is the slideshow (40% of the width, with its caption); the other three show the first photo of their season, dimmed, and "See spring →" on hover. Clicking one goes to that season. The Follow button sits at the top in the middle. The slideshow still moves on by itself, and the panels slide along as the season changes.
+
+## New photo map (22 Dec 2026)
+
+The owner asked for a better map design, saw a preview and chose to have it built. It replaces the map with pins and + / − buttons, and the notes above about pins, zooming, place chips and the map viewer.
+- One photo per area sits in the sea around Japan with a line to its place, so the map says where to tap without zooming.
+- 春夏秋冬 and All Year change the photos and the map's colours. It opens on the current season.
+- Tap an area, then swipe its photos: the map follows. Search, Save to trip, trip replay and the mood filter work on the new map.
+- An area's photo is always from the place it names.

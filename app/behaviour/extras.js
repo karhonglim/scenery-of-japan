@@ -26,7 +26,7 @@ window.toast = toast;   // trip.js uses it too
 /* ---------- press and hold a photo to see it big ----------
    Works on the trip, months, colour grid and wallpapers. Let go and it shrinks back;
    a quick tap still does what it did before (opens full screen, or saves a wallpaper). */
-const PEEK = '#chlist button[data-id], #mstrip button[data-id], #pstrip button[data-id], #grid button[data-id], .wall';
+const PEEK = '#chlist button[data-id], #mstrip button[data-id], #pmstrip button[data-id], #grid button[data-id], .wall';
 const peekEl = document.createElement('div');
 peekEl.className = 'peek';
 peekEl.setAttribute('aria-hidden', 'true');
