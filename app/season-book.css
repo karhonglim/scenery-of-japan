@@ -73,8 +73,8 @@
 /* phones held sideways */
 @media (max-height:500px) and (orientation:landscape){
   .bk{--in:24px;--head:44px;--foot:78px;--w:64vw;--gap:40px;--box:var(--h);--top:0px}
-  .bk-page{width:auto;min-width:340px;scroll-snap-align:center}
-  .bk-strip{padding-inline:calc(50vw - 170px)}
+  .bk-page{width:auto;min-width:360px;scroll-snap-align:center}
+  .bk-strip{padding-inline:calc(50vw - 180px)}
   .bk-cap{padding-top:8px}.bk-cap h2{font-size:18px}.bk-cap p{margin:0}.bk-cap p span{display:inline-block;margin-right:10px}
   .bk-page:not(.bk-end) .bk-cap p{padding-right:120px}   /* clear of "When and where" */
   .bk-more{bottom:-13px}
