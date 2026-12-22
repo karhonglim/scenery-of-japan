@@ -185,7 +185,7 @@ Each section of the home page looked at on its own, then improved:
 - **Map:** the photo details show only the place, the date and one settings line; mood, camera, lens and position fold under "More details".
 - **The trip:** on phones each chapter is a card with its photo first, swiped sideways, with a "1 / 9" bar and a small nudge the first time it shows. The section went from about 2,900 px tall to under 1,000.
 - **Japan by month:** a "Plan a trip in December →" link under the summary opens the planner with that month's dates.
-- **Explore:** long place names (Kamakura and the Shonan coast) use smaller type so they fit in two lines.
+- **Explore:** cards use a short place name (Kamakura, Saitama, Hiroshima); the place pages keep the full one. Set `card` in `app/data/areas.ts`.
 - **Colour and mood:** shows 9 photos on phones and 18 on laptops, then a button for the rest. Since 22 Dec 2026 it has only vertical photos (owner's choice); the map keeps every photo until a mood is picked.
 - **Wallpapers:** the "Want a different photo?" box is folded behind a button on phones and tablets (open beside the phones on wide screens).
 - **About:** a line of numbers worked out from the photos ("141 photos · 73 places · 2024–2026") and "Join 4,700+ people following". The follower number is typed in `app/components/About.tsx`; update it now and then.
