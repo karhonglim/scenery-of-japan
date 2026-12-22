@@ -728,9 +728,11 @@ function spotHtml(c,p){if(!p||(!c.tip&&!Number.isFinite(p.time)))return'';
   return`<div class="spot">${rows.map(([k,v])=>`<p><span>${k}</span>${esc(v)}</p>`).join('')}`+
     (c.tip?`<p class="tip">${esc(c.tip)}</p>`:'')+
     (p.lat!=null?`<a class="spotmap" href="${esc(gmap(p))}" target="_blank" rel="noopener">${p.approx?'Find it on Google Maps':'Where I stood, on Google Maps'}</a>`:'')+`</div>`}
+/* published: where, and the month in Japan */
+function spotWhen(c,p){const t=p?.time;return esc([c.place||c.title,Number.isFinite(t)?JST(t).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}):''].filter(Boolean).join(', '))}
 function chHtml(c,i){const lead=leadOf(c),rest=c.ps.filter(p=>p!==lead).slice(0,6),k=noteKey(c),note=notes[k]||'',ar=Math.min(Math.max(lead.ar||1.5,.8),2.2);
   const n=c.ps.length,meta=c.place?c.place+(n>1?`, ${nf(n)} photos`:''):`${nf(n)} photo${n===1?'':'s'}`+(c.days>1?` over ${nf(c.days)} days`:'');
-  return`<article class="ch${ar<1.05?' port':''}" data-c="${i}"><div class="cht">${chStamp(c)?`<span class="chs" aria-hidden="true">${esc(chStamp(c))}</span>`:''}<h3>${esc(c.title)}</h3><p class="chm">${meta}</p>`+
+  return`<article class="ch${ar<1.05?' port':''}" data-c="${i}"><div class="cht">${!pub&&chStamp(c)?`<span class="chs" aria-hidden="true">${esc(chStamp(c))}</span>`:''}<h3>${esc(c.title)}</h3><p class="chm">${pub?spotWhen(c,lead):meta}</p>`+
    (pub?(note?`<p class="chn">${esc(note)}</p>`:'')+spotHtml(c,lead):`<textarea class="chn" id="chn-${i}" data-k="${esc(k)}" rows="3" maxlength="600" aria-label="A few words about ${esc(c.title)}" placeholder="A few words about ${esc(c.title)} (optional)">${esc(note)}</textarea>`)+
    `</div><div><figure><button type="button" class="chlead" data-id="${esc(lead.id)}" style="aspect-ratio:${ar.toFixed(3)};--ar:${ar.toFixed(3)};background-color:${esc(lead.sw)}" aria-label="Open ${esc(label(lead))}">${imgTag(lead,1)}</button>`+
    (lead.cap?`<figcaption>${esc(lead.cap)}</figcaption>`:'')+`</figure>`+

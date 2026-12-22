@@ -19,11 +19,14 @@ const mincho = localFont({ src: './fonts/shippori-mincho-b1.woff2', weight: '500
 // Starts the opening cover photo with the page instead of waiting for the slideshow. The slideshow
 // opens on the season it is in Japan, so this preloads that season's first photo (from slides.json).
 import { SMALL_COVER } from './cover-media';
+import './book.css';   // last, so it sets the look over the others
 
 const first = Object.fromEntries(['spring', 'summer', 'autumn', 'winter'].flatMap(season => {
   const s = slides.find(x => x.season === season);
   return s ? [[season, `${season}/${s.file}`]] : [];
 }));
+// The season it is now in Japan, for the paper and ink of the whole page (book.css).
+const NOW = `document.documentElement.dataset.now=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()]`;
 const COVER = `(()=>{if(/^#s-/.test(location.hash)||!['${BASE}','${BASE}/'].includes(location.pathname))return;const s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()],
   f=${JSON.stringify(first)}[s];if(!f)return;
   const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.href='photos/'+f+(matchMedia(${JSON.stringify(SMALL_COVER)}).matches?'-1080':'')+'.avif';l.fetchPriority='high';document.head.appendChild(l)})();`;
@@ -48,8 +51,9 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${mplus.variable} ${dotgothic.variable} ${mincho.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${mplus.variable} ${dotgothic.variable} ${mincho.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: NOW }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
         {/* AVIF photos are a little under half the size of the JPEGs; browsers that cannot show them get the JPEGs */}
         <script dangerouslySetInnerHTML={{ __html: AVIF }} />

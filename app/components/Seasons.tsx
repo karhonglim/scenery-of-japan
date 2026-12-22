@@ -7,23 +7,7 @@ export function Collage() {
     <section className="band collage" id="collage" aria-labelledby="clh">
       <div className="cl-stage">
         <div className="cl-say">
-          <p className="cl-k">
-            <span lang="ja" aria-hidden="true">日本の四季</span>
-            {' '}
-            <span>Four seasons of Japan</span>
-          </p>
-          {' '}
-          <h2 id="clh">
-            Chasing{' '}
-            <em className="s-spring">sakura</em>
-            {' '}in spring,{' '}
-            <em className="s-summer">hydrangeas</em>
-            {' '}in summer,{' '}
-            <em className="s-autumn">red leaves</em>
-            {' '}in autumn and{' '}
-            <em className="s-winter">snow</em>
-            {' '}in winter.
-          </h2>
+          <h2 id="clh">Chasing sakura in spring, hydrangeas in summer, red leaves in autumn and snow in winter.</h2>
           {' '}
           <p className="cl-by">
             Photographed across Japan by Kar Hong, 2024–2026.{' '}

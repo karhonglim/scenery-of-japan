@@ -1,0 +1,109 @@
+/* The photo book: everything below the cover, and the place, season and planner pages, printed on one paper
+   in the season's two inks. The paper changes with the season it is now in Japan (html[data-now], set by an
+   inline script in layout.tsx); a season's own page is on that season's paper. In dark mode the inks swap.
+   Loaded last, so it sets the look over atlas.css, site.css and pages.css. Headings are in the cover's
+   typeface (--book, one weight); buttons, search and small text stay in --font. */
+:root,[data-now=winter]{--paper:#e9edf4;--deep:#262b3a;--pale:#e6ebf4}
+[data-now=spring]{--paper:#fbedf0;--deep:#1f3340;--pale:#ffe9ee}
+[data-now=summer]{--paper:#efecfa;--deep:#2a2148;--pale:#ece6ff}
+[data-now=autumn]{--paper:#f8e8cd;--deep:#2a1810;--pale:#ffe0ae}
+:root,[data-now]{
+  --bg:light-dark(var(--paper),var(--deep));--ink:light-dark(var(--deep),var(--pale));
+  --sheet:light-dark(color-mix(in srgb,var(--paper) 45%,#fff),color-mix(in srgb,var(--deep) 88%,#fff));
+  --mute:color-mix(in srgb,var(--ink) 76%,var(--bg));--line:color-mix(in srgb,var(--ink) 24%,var(--bg));
+  --stamp:var(--ink);--stamp-ink:var(--mute);--tint:var(--bg);--print-shadow:0 0 #0000}
+
+/* one flat paper: no blurred colour, no texture, no change of colour from section to section */
+body,body[data-tone]{--tint:var(--bg);background-color:var(--bg);transition:none}
+body.ready::before{display:none}
+:is(#chapters,#months,#mood,#wallpapers,#edits,#about){--mute:color-mix(in srgb,var(--ink) 76%,var(--bg))}
+:is(#chapters,#months,#mood,#wallpapers,#edits,#about)::before{display:none}
+:is(#chapters,#months,#mood,#wallpapers,#edits,#explore){padding-block:clamp(44px,6vw,88px)}
+
+/* type */
+:is(#site,.pg) :is(h2,h3):not(.endnav h3,.pg-foot h2,.pmap h2),.pg h1,.plan-q b,.bar-name,.pg-home b,.nc-t b,.pg-card b,.wname,.trip h2{
+  font-family:var(--book);font-weight:500;letter-spacing:0}
+:is(#site,.pg) :is(h2,.pg-h2):not(.endnav h3,.pg-foot h2,.pg-vbar h2,.lbc h2,.triptop h2,.pmap h2){font-size:clamp(30px,3.9vw,50px);line-height:1.15}
+.cl-ph figcaption,.pg-card small,.chs,.chpos,.about .ab-stats,.nc-k,.nc-d .cd,.pg-kick,.pg-sechead span,.pg-mlab,.pg-chips b,.pg-tile span time,.plan-form label,.plan-when,.pg-hero .pg-cred{
+  font-family:var(--font)!important;letter-spacing:0;text-transform:none}
+.endnav h3,.pg-foot h2{font:500 18px/1.3 var(--book);letter-spacing:0;text-transform:none;color:var(--ink)}
+
+/* buttons: outlined like a page's margin note; the one that matters is filled, as Follow is on the cover */
+#site :is(.gtop button,#more,#chmore),.wreqd>summary{border-radius:999px;background:none;border-color:var(--line);font-weight:600;padding-inline:20px}
+.bar-name{font-size:19px}
+
+/* the line under the cover */
+.cl-say h2#clh{font-size:clamp(31px,4.5vw,64px);line-height:1.22}
+.cl-ph button{border-radius:2px;box-shadow:none}
+.cl-ph figcaption{font-size:13px;color:var(--ink)}
+.cl-ph figcaption time{color:var(--mute);margin-left:4px}
+
+/* the map with pins keeps its camera readout and route in orange */
+.mapbox,.time{--stamp:#ff8a2e}
+
+/* the trip: words straight on the paper */
+#chapters .chlead{box-shadow:none}
+#site .cht h3{font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin:8px 0 6px}
+.chs{font-size:14px;color:var(--mute)}
+#site #chlist .spot{border:0;background:none;padding:0}
+.spot p span{min-width:76px}
+.chpos i b{background:var(--ink)}
+
+/* months and moods: words with a line under the one in use, like the seasons on the map */
+.mpick{gap:4px}
+#site .mpick button{min-width:50px;padding:0 6px;justify-content:center;border:0;border-radius:0;background:none;font:500 21px/1 var(--book);color:var(--ink)}
+#site .chips{gap:0 22px}
+#site .chips button{padding:0;border:0;border-radius:0;background:none;font-weight:600;color:var(--ink)}
+#site :is(.mpick,.chips) button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:currentColor;transform:scaleX(0);transition:transform .3s}
+#site :is(.mpick,.chips) button[aria-pressed=true]::after{transform:none}
+@media (hover:hover){#site :is(.mpick,.chips) button:hover:not(:disabled)::after{transform:none;opacity:.4}#site :is(.mpick,.chips) button[aria-pressed=true]:hover::after{opacity:1}}
+/* phones: six months fit exactly, so none is cut in half */
+@media (max-width:640px){#site .mpick button{flex:0 0 calc((100% - 20px) / 6);min-width:0;scroll-snap-align:start}#site .mpick{scroll-snap-type:x mandatory}}
+.mstrip button{border-radius:2px}
+#grid button{padding:0;background:none;border-radius:2px}
+#grid i{left:0;right:0;bottom:0}
+
+/* cards: square corners like the other prints; a season carries its character, as on the cover */
+.pg-card,.ex-seasons .pg-card,.pg-moment,.pg-tile,.pg-tip,.pg-tip button,.pg-map,.plan-stops li,.plan-th,.ig-rail a{border-radius:2px}
+.pg-card b{font-size:21px;line-height:1.2}
+.ex-seasons .pg-card b{font-size:20px}
+.pg-card b.long,.ex-rail .pg-card b.long{font-size:17px}
+.pg-card small,.pg-tile span time{color:inherit;font-size:13px;opacity:.9}
+.pg-card .sc-char{position:absolute;left:auto;right:12px;top:12px;bottom:auto;font:500 clamp(40px,4.4vw,60px)/1 var(--book);color:var(--ct);text-shadow:0 0 10px var(--cs),0 0 22px var(--cs)}
+
+/* wide screens: the row of places starts under the heading */
+@media (min-width:1379px){.ex-rail{margin-inline:0;padding-inline:0;scroll-padding-inline:0}}
+
+/* when are you going: the page's one block of ink */
+.plan-form{border-radius:2px;padding:clamp(20px,2.6vw,30px)}
+.plan-q b{font-size:clamp(24px,2.6vw,32px);line-height:1.2}
+.plan-form label{font-size:14px;opacity:1}
+.plan-form input{border-radius:2px}
+.plan-form button{background:var(--bg);color:var(--ink);font-weight:700;justify-content:center}
+.plan-n{background:var(--ink);color:var(--bg)}
+.trippill b{background:var(--bg);color:var(--ink)}
+.pg-map circle{stroke:var(--bg)}
+
+/* wallpapers */
+.wname{font-size:20px}
+.wclock{font-family:var(--font);font-weight:600}
+.wreq{border:0;background:none;padding:0;border-radius:0}
+.wreq textarea{border-radius:2px;background:var(--sheet)}
+
+/* the last page, on the season's dark ink */
+#about{background:var(--deep);color:var(--pale);--ink:var(--pale);--bg:var(--deep);--mute:color-mix(in srgb,var(--pale) 80%,var(--deep));padding-block:clamp(64px,9vw,128px)}
+#about .about-in{justify-content:center;text-align:center;align-items:center}
+#about p{margin-inline:auto}
+#site #about h2{font-size:clamp(36px,5vw,64px);margin-bottom:14px}
+.about .ab-stats{font-size:15px;color:var(--mute)}
+
+.nextcard,.nc-go img{border-radius:2px}
+.nc-t b{font-size:18px}
+.pg-cta{border-radius:2px}
+.pg-hero h1{letter-spacing:0;line-height:1.05}
+
+/* photo buttons hold only a photo: as a flex box each left an 8 px strip beside it */
+.pg-tile,.pg-moment .pg-mph button,.pg-tip button,.plan-th{display:block}
+/* the small maps on the place pages, in the season's inks */
+:root,[data-now]{--sea:color-mix(in srgb,var(--ink) 26%,var(--bg));--land:var(--sheet);--coast:transparent}
+.chips b{opacity:1;color:var(--mute)}
