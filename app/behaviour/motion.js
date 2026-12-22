@@ -1,5 +1,5 @@
-// Moving snow, petals and leaves over the cover photos.
-// A slide asks for one with "motion" in app/slides.json (snow, petals or leaves); it is drawn on a canvas
+// Moving snow, petals, leaves and water over the cover photos.
+// A slide asks for one with "motion" in app/slides.json (snow, petals, leaves or water); it is drawn on a canvas
 // between the photo and the type. It starts once the photo is showing, runs only while the slide is on
 // screen, fades out while the photo is held, and never starts for people who ask for less motion.
 // Every flake's place is worked out from the clock alone, so a scene is already in full flow when it appears.
@@ -147,7 +147,110 @@ const SCENES = {
       p.art = (p.soft ? 's' : 'a') + floor(p.r(n, 5) * 3);
     },
   },
+  water: { sheet: '-water.webp', make: makeWater, paint: paintWater, layers: [] },
 };
+
+// Water: the photo's own drops, cut out by tools/summer_water.py, fall from the spout in slow motion.
+// Each piece is [x, y, width, height] on the sheet, then where it sits in the photo (1500 x 2000).
+const WATER = {
+  strip: [0, 0, 62, 626, 735, 664], pool: [70, 0, 240, 170, 640, 1150],
+  links: [[68, 176, 36, 44], [112, 176, 40, 60], [160, 176, 38, 50], [206, 176, 32, 82]],
+  drops: [[246, 176, 32, 36], [286, 176, 31, 33], [68, 262, 30, 30], [106, 262, 28, 35]],
+  beads: [[142, 262, 17, 17], [167, 262, 14, 22]],
+};
+// photo pixels and seconds: a new drop every GAP, leaving the spout at V0 and speeding up by G until it lands
+const GAP = 0.16, V0 = 225, G = 228, SPOUT = [765, 674], LAND = [763, 1240];
+const FALL = (Math.sqrt(V0 * V0 + 2 * G * (LAND[1] - SPOUT[1])) - V0) / G;
+const heavy = n => rnd(1, floor(n / 6), 31) * 6 >> 0 === ((n % 6) + 6) % 6;   // one in six lands harder
+const landsAt = n => LAND[0] + 16 * (rnd(2, n, 32) - 0.5);
+
+function feathered(sheet, [sx, sy, w, h], cx, cy, rx, ry, core) {   // an oval of the pool, soft at its edge
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  if (sheet) { g.drawImage(sheet, sx, sy, w, h, 0, 0, w, h); g.globalCompositeOperation = 'destination-in'; }
+  g.translate(cx, cy); g.scale(rx, ry);
+  const f = g.createRadialGradient(0, 0, core, 0, 0, 1);
+  f.addColorStop(0, '#000'); f.addColorStop(1, 'transparent');
+  g.fillStyle = f; g.fillRect(-9, -9, 18, 18);
+  return c;
+}
+function makeWater(sheet) {
+  const pool = document.createElement('canvas');
+  pool.width = WATER.pool[2]; pool.height = WATER.pool[3];
+  return { sheet, pool, mask: feathered(null, WATER.pool, 124, 82, 88, 64, 0.55),
+    petals: [feathered(sheet, WATER.pool, 192, 98, 44, 36, 0.55), feathered(sheet, WATER.pool, 26, 42, 34, 44, 0.5)] };
+}
+function paintWater({ g, dpr, art, t, photo }) {
+  const { sheet, pool, mask, petals } = art, [ox, oy] = photo(0, 0), k = (photo(1, 0)[0] - ox) / 1500 * dpr;
+  const base = (a = 1, x = 0, y = 0, sx = 1, sy = 1) => { g.globalAlpha = a; g.setTransform(k * sx, 0, 0, k * sy, ox * dpr + x * k, oy * dpr + y * k); };
+  const stamp = ([x, y, w, h]) => g.drawImage(sheet, x, y, w, h, -w / 2, -h / 2, w, h);
+  const newest = floor(t / GAP), [, , pw, ph, px, py] = WATER.pool;
+
+  // the photo without its frozen water
+  base(); g.drawImage(sheet, ...WATER.strip.slice(0, 4), WATER.strip[4], WATER.strip[5], WATER.strip[2], WATER.strip[3]);
+
+  // the pool trembles, and a ring spreads from each drop
+  const w = pool.getContext('2d');
+  w.globalCompositeOperation = 'source-over';
+  w.clearRect(0, 0, pw, ph);
+  for (let y = 0; y < ph; y += 2) {
+    const dx = 1.7 * sin(y * 0.2 - t * 3.4) + 0.9 * sin(y * 0.47 + t * 2.3), dy = 1.3 * sin(y * 0.16 - t * 4.1);
+    w.drawImage(sheet, WATER.pool[0], clamp(WATER.pool[1] + y + dy, 0, ph - 2), pw, 2, dx, y, pw, 2);
+  }
+  let dip = 0;
+  const splashes = [];
+  for (let n = newest; n * GAP + FALL > t - 1.6; n--) {
+    const a = t - n * GAP - FALL, big = heavy(n);
+    if (a < 0) continue;
+    if (big) dip += 2.6 * Math.exp(-3.2 * a) * sin(9 * a);
+    if (a < 0.8) splashes.push([n, a, big]);
+    if (!big && n % 2) continue;
+    const u = a / 1.5, r = 5 + (big ? 92 : 70) * u ** 0.8;
+    for (const [shift, light] of [[0, true], [2.2, false]]) {
+      w.beginPath();
+      w.ellipse(landsAt(n) - px, LAND[1] - py + shift, r, r * 0.4, 0, 0, 2 * PI);
+      w.globalAlpha = (big ? 0.6 : 0.34) * (1 - u) ** 1.6;
+      w.lineWidth = mix(2.4, 1.2, u);
+      w.strokeStyle = light ? '#eef0fa' : '#0c0a12';
+      w.stroke();
+    }
+  }
+  w.globalAlpha = 1; w.globalCompositeOperation = 'destination-in'; w.drawImage(mask, 0, 0);
+  g.drawImage(pool, px, py);
+  // the flowers at its edge dip when a heavy drop lands
+  base(1, dip * 0.25, dip); g.drawImage(petals[0], px, py);
+  base(1, -dip * 0.2, dip * 0.8); g.drawImage(petals[1], px, py);
+
+  // joined up like a chain at the spout, coming apart into drops on the way down
+  for (let n = floor((t - FALL) / GAP) + 1; n <= newest; n++) {
+    const a = t - n * GAP, v = V0 + G * a, y = SPOUT[1] + V0 * a + G * a * a / 2, down = (y - SPOUT[1]) / (LAND[1] - SPOUT[1]);
+    const x = mix(SPOUT[0], landsAt(n), down) + 1.6 * sin(y * 0.045 - t * 3) * (1 - down);
+    const apart = clamp((y - 815 - 50 * rnd(3, n, 33)) / 55), big = heavy(n) ? 1.15 : 0.92;
+    if (apart < 1) {
+      const link = WATER.links[floor(rnd(4, n, 34) * 4)], flip = rnd(5, n, 35) < 0.5 ? -1 : 1;
+      base(clamp((y - SPOUT[1] + 6) / 22) * (1 - apart), x, y, flip * mix(1, 0.72, down * 2.5), (v * GAP + 12) / (link[3] - 9));
+      stamp(link);
+    }
+    if (apart > 0) {
+      const wobble = 0.13 * sin(a * 15 + n) * (1 - down * 0.5), show = apart * clamp((LAND[1] + 4 - y) / 14);
+      base(show, x, y, big * (1 + wobble), big * (1.04 - wobble));
+      stamp(WATER.drops[floor(rnd(6, n, 36) * 4)]);
+      if (rnd(7, n, 37) < 0.6) {
+        base(show, x + 9 * (rnd(8, n, 38) - 0.5), y - v * GAP * mix(0.38, 0.6, rnd(9, n, 39)));
+        stamp(WATER.beads[n & 1]);
+      }
+    }
+  }
+  // and a few tiny ones jump back up
+  for (const [n, a, big] of splashes) for (let i = 0; i < (big ? 7 : 2); i++) {
+    const r = q => rnd(20 + i, n, q), up = mix(60, big ? 165 : 105, r(41)), y = -up * a + G * a * a / 2;
+    if (y > 4) continue;
+    const size = mix(0.28, big ? 0.62 : 0.45, r(42));
+    base(0.9 * clamp((4 - y) / 6), landsAt(n) + (r(43) - 0.5) * (big ? 150 : 90) * a, LAND[1] + y, size, size);
+    stamp(WATER.beads[0]);
+  }
+}
 
 function makePieces(scene, share) {
   const all = [];
@@ -182,10 +285,17 @@ export function start() {
     c.setAttribute('aria-hidden', 'true');
     show.slide.querySelector('picture').after(c);
     show.canvas = c; show.g = c.getContext('2d');
-    show.art = show.scene.make();
-    fit(show);
-    new ResizeObserver(() => fit(show)).observe(show.slide);
-    requestAnimationFrame(() => c.classList.add('in'));
+    const begin = sheet => {
+      show.art = show.scene.make(sheet);
+      fit(show);
+      new ResizeObserver(() => fit(show)).observe(show.slide);
+      requestAnimationFrame(() => c.classList.add('in'));
+    };
+    if (!show.scene.sheet) return begin();
+    // a scene made of pieces of the photo waits for them; without them the photo simply stays still
+    const sheet = new Image();
+    sheet.onload = () => begin(sheet);
+    sheet.src = show.img.dataset.src.replace('.jpg', show.scene.sheet);
   }
   function fit(show) {
     const w = show.slide.clientWidth, h = show.slide.clientHeight;
@@ -194,7 +304,8 @@ export function start() {
     show.canvas.width = Math.round(w * show.dpr); show.canvas.height = Math.round(h * show.dpr);
     show.w = w; show.h = h; show.unit = clamp(w / 400, 0.85, 1.7);
     show.cap = show.slide.querySelector('.cap')?.offsetTop ?? h;
-    const iw = show.img.naturalWidth || 3, ih = show.img.naturalHeight || 4, k = max(w / iw, h / ih);
+    const iw = show.img.naturalWidth || 3, ih = show.img.naturalHeight || 4;
+    const k = (getComputedStyle(show.img).objectFit === 'contain' ? min : max)(w / iw, h / ih);
     show.photo = (x, y) => [(w - iw * k) / 2 + x * iw * k, (h - ih * k) / 2 + y * ih * k];
     show.pieces = makePieces(show.scene, quality * clamp((w * h) / 340000, 0.6, 1.6));
   }
@@ -202,6 +313,7 @@ export function start() {
     const { g, art, dpr, unit } = show;
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, show.canvas.width, show.canvas.height);
+    if (show.scene.paint) return show.scene.paint(show);
     for (const p of show.pieces) {
       p.clock = show.t + p.lag;
       show.scene.draw(p, show);
@@ -233,7 +345,7 @@ export function start() {
     // a phone that cannot keep up gets fewer pieces and a coarser canvas (twice at most)
     if (gap < 250) { slow += gap; counted++; }
     if (counted === 60) {
-      if (slow / counted > 27 && quality > 0.4) { quality *= 0.6; shows.forEach(s => s.canvas && fit(s)); }
+      if (slow / counted > 27 && quality > 0.4) { quality *= 0.6; shows.forEach(s => s.art && fit(s)); }
       slow = counted = 0;
     }
     frame = requestAnimationFrame(tick);

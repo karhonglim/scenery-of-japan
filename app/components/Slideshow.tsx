@@ -1,7 +1,7 @@
 // The cover slideshow: one photo per season, listed in app/slides.json in the order of the year. It plays from the
 // season it is now in Japan, then the ones that follow (BOOT puts them in that order), then the end card.
 // To add a photo: add an entry there (season, file name without .jpg, the colour shown while it loads,
-// alt text, caption, optionally the colours of the type (text) and the shade behind it (shade), an extra patch of shade behind the caption where the photo is busy (pool, 0 to 1), where to keep the photo centred on narrow screens, and motion: snow, petals or leaves, app/behaviour/motion.js), and put the
+// alt text, caption, optionally the colours of the type (text) and the shade behind it (shade), an extra patch of shade behind the caption where the photo is busy (pool, 0 to 1), where to keep the photo centred on narrow screens, and motion: snow, petals, leaves or water, app/behaviour/motion.js), and put the
 // photo files in public/photos/<season>/ (the .jpg, the -1080.jpg phone copy and both .avif copies).
 // Most phones (sharp screens) get the full-size copy; the -1080 copy is for older, lower-density screens.
 // Wide screens show the four seasons side by side (PANELS below and app/behaviour/panels.js): the season
