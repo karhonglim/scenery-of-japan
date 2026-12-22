@@ -24,6 +24,7 @@ The atlas code comes from the ichigo-ichie atlas project.
 
 To see it: `npm install`, then `npm run build`, which writes the whole site to `out/`. Serve `out/` so that it
 appears at `/scenery-of-japan/`, as on GitHub Pages (or use `npm run dev` while working on it).
+The build ends with `tools/trim_pages.js`, which takes out two spare copies of the styles that Next.js leaves in every page.
 Pushing to `main` builds and publishes it (`.github/workflows/pages.yml`).
 
 ## How it's organised
@@ -105,7 +106,7 @@ Pressing and holding a photo in the trip, month strip or colour grid, or a wallp
 
 ## Faster photos (AVIF)
 
-Every slideshow photo and every atlas photo (except the small thumbnails) has an `.avif` copy next to its `.jpg`, a little under half the size. Browsers that can show AVIF (nearly all) load those; the rest load the JPEGs. `tools/avif.py` makes the copies, all at AVIF quality 55 (chosen in a side-by-side test in Dec 2026: no visible difference on a phone, and about a quarter lighter than the earlier near-lossless copies). Change `QUALITY` in the script and run it with `--all` to redo them. It then sets `"avif": true` in `gallery/photos.json`; without that mark, the atlas uses the JPEGs. Share previews, wallpapers and thumbnails stay JPEG.
+Every slideshow photo and every atlas photo (except the small thumbnails) has an `.avif` copy next to its `.jpg`, a little under half the size. Browsers that can show AVIF (nearly all) load those; the rest load the JPEGs. `tools/avif.py` makes the copies, all at AVIF quality 55 (chosen in a side-by-side test in Dec 2026: no visible difference on a phone, and about a quarter lighter than the earlier near-lossless copies). Change `QUALITY` in the script and run it with `--all` to redo them. The Ainokura snowfall cover photo is at 45 (`QUALITY_FOR`), because the falling snow made its file twice the size of the others. It then sets `"avif": true` in `gallery/photos.json`; without that mark, the atlas uses the JPEGs. Share previews, wallpapers and thumbnails stay JPEG.
 
 ## Story images, wallpaper requests and the countdown
 
