@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { areaOf, MOMENTS, photos } from '../data/photos';
 import { Page } from '../components/sub/Shell';
 import { Planner, type PPhoto } from '../components/sub/Planner';
-import { when } from '../components/sub/Tiles';
+import { mapsQuery, when } from '../components/sub/Tiles';
 import { ogImage, SITE } from '../components/sub/meta';
 
 const title = 'Plan a trip to Japan by date: what will be in season · Lim Kar Hong';
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function Plan() {
   const list: PPhoto[] = photos().map(p => {
     const a = areaOf(p);
-    return { id: p.id, l: p.label, a: a?.slug, an: a?.name, md: p.md, lat: p.lat, lon: p.lon, sw: p.sw, ar: +p.ar.toFixed(3), mid: p.mid, full: p.full, avif: p.avif, when: when(p), set: [p.cam, p.set].filter(Boolean).join(' · ') };
+    return { id: p.id, l: p.label, a: a?.slug, an: a?.name, md: p.md, lat: p.lat, lon: p.lon, sw: p.sw, ar: +p.ar.toFixed(3), mid: p.mid, full: p.full, avif: p.avif, when: when(p), gm: mapsQuery(p), set: [p.cam, p.set].filter(Boolean).join(' · ') };
   });
   return (
     <Page here="plan">

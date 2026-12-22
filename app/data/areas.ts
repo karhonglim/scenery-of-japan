@@ -19,7 +19,7 @@ export const AREAS: Area[] = [
     lead: 'Shiraito Falls and Lake Tanuki on the western side of Mount Fuji, the grassy crater of Mount Omuro, and the early cherry blossom of Atami.' },
   { slug: 'nikko', name: 'Tochigi', title: 'Nikko and Tochigi', kanji: '栃木', hero: 'pmxuhjtls3qnvk', prefs: ['Tochigi'], q: ['Tochigi', 'Nikko'],
     lead: 'Kegon Falls in autumn colour and in snow, the red-capped Jizo statues of Nikko, and Ashikaga’s wisteria at night.' },
-  { slug: 'saitama', name: 'Saitama', title: 'Kawagoe and Saitama', kanji: '埼玉', hero: 'pmxuhln6yb20t4', heroPos: '50% 22%', prefs: ['Saitama'], q: ['Saitama', 'Kawagoe'],
+  { slug: 'saitama', name: 'Saitama', title: 'Kawagoe and Saitama', kanji: '埼玉', hero: 'pmxuhk5zzow94z', heroPos: '50% 60%', prefs: ['Saitama'], q: ['Saitama', 'Kawagoe'],
     lead: 'Cherry blossom along the Shingashi River, the burial mounds of Sakitama and the red fields of Kinchakuda.' },
   { slug: 'toyama', name: 'Toyama', kanji: '富山', hero: 'pmxuhicdk192bp', heroPos: '50% 20%', prefs: ['Toyama'], q: ['Toyama'],
     lead: 'Tulips and cherry blossom under the snowy Tateyama range, and the Amaharashi coast across Toyama Bay.' },

@@ -49,6 +49,8 @@ class Mock(BaseHTTPRequestHandler):
         fb = u.path.startswith('/fb/')
         if q.get('access_token') != (FB_GOOD if fb else GOOD):
             return self.send(400, b'{"error":{"message":"Invalid OAuth access token"}}')
+        if q.get('fields') == 'followers_count' and u.path in ('/me', f'/fb/{ACCT}'):
+            return self.send(200, json.dumps({'followers_count': 4893, 'id': ACCT}).encode())
         if u.path == '/fb/me/assigned_instagram_accounts':
             return self.send(200, json.dumps({'data': [{'id': '17840000000000009', 'username': 'someone.else'},
                                                        {'id': ACCT, 'username': 'lim.karhong'}]}).encode())
@@ -121,6 +123,7 @@ for kind, tok in (('Instagram login', GOOD), ('Unified login', FB_GOOD)):
     j = json.loads((OUT / 'latest.json').read_text()) if (OUT / 'latest.json').exists() else {'posts': []}
     posts = j['posts']
     ids = [p['id'] for p in posts]
+    ok(f'{kind}: follower count', j.get('followers') == 4893, j.get('followers'))
     ok(f'{kind}: 8 posts', len(posts) == 8, ids)
     ok(f'{kind}: bad link and broken image skipped', '1790000002' not in ids and '1790000003' not in ids, ids)
     ok(f'{kind}: trial reel left out', '1790000004' not in ids, ids)

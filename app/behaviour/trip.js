@@ -3,19 +3,13 @@
 // except the named counts below (GoatCounter: trip-save, trip-open, trip-route, trip-share ...).
 // Started by app/components/Behaviour.tsx once React has taken over the page.
 import SIMILAR from '../data/similar.json';   // hidden photo id -> the similar photo shown instead
+import { load, store } from './trip-store';
 export function start() {
 (() => {
 const $ = id => document.getElementById(id);
-const KEY = 'trip-list';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const track = name => window.track?.(name);
 const say = text => window.toast?.(text);
-
-function load() {
-  try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; }
-  catch (e) { return []; }
-}
-function store(ids) { try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {} }
 
 function setup() {
   const A = window.atlasData;
@@ -163,6 +157,10 @@ function setup() {
 
   // a link ending in #trip-ID.ID.ID opens someone's shared list
   function fromHash() {
+    if (location.hash === '#trip') {   // "See your trip list" on a place page
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      return open('trip-open');
+    }
     const m = /^#trip-([a-z0-9.]+)$/i.exec(location.hash);
     if (!m) return;
     const list = known(m[1].split('.'));

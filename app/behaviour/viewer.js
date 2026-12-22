@@ -4,6 +4,7 @@
 import { ask, closeAsk, placeHtml } from './ask';
 import { B } from './root';
 import { follow } from './swipe';
+import { load, store } from './trip-store';
 
 let started = false;
 export function start() {
@@ -31,8 +32,9 @@ dlg.innerHTML = `<div class="pg-vstage"><button type="button" class="pg-vx" aria
 <div class="pg-vbar"><div class="pg-vtext"><h2></h2><p></p></div><button type="button" class="askb" aria-haspopup="dialog">More</button></div>`;
 document.body.appendChild(dlg);
 // on the sheet that More opens (ask.js)
-const acts = document.createElement('div'); acts.className = 'one';
-acts.innerHTML = `<a class="pg-vmap" href="#">See on the map</a><a class="pg-follow" data-where="photo-page" href="${IG}">Follow @lim.karhong</a>`;
+const acts = document.createElement('div'); acts.innerHTML = `<button type="button" class="vsave" aria-pressed="false"></button><a class="vmaps" target="_blank" rel="noopener">Google Maps</a>
+<button type="button" class="vcopy">${navigator.share ? 'Share' : 'Copy link'}</button><button type="button" class="vstory" aria-label="Make an Instagram Story image of this photo">Story</button>
+<a class="vtrip" href="${B}/#trip" hidden>See your trip list</a><p class="vsay" role="status"></p><a class="pg-follow" data-where="photo-page" href="${IG}">Follow @lim.karhong</a>`;
 const frame = dlg.querySelector('.pg-vframe'), img = frame.querySelector('img'), q = s => dlg.querySelector(s);
 let list = [], i = 0, pushed = false;
 
@@ -48,9 +50,36 @@ function show(n) {
   q('h2').innerHTML = d.area && !here ? `<a href="${esc(d.area)}">${placeHtml(d.label, esc)}</a>` : placeHtml(d.label, esc);
   q('p').textContent = d.cap || ''; q('p').hidden = !d.cap;
   ask(q('.askb'), { place: d.label, taken: [d.when, (d.set || '').replace(' · ', ', ')].filter(Boolean).join('. '), season: d.season, actions: acts });
-  acts.querySelector('.pg-vmap').href = `${B}/#photo-${d.ph}`;
+  // Google Maps finds a place by its name, or by where the camera stood when that is known
+  const a = s => acts.querySelector(s);
+  a('.vmaps').hidden = a('.vsave').hidden = !d.gm;
+  a('.vmaps').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.gm || '')}`;
+  say(''); paintSave();
   dlg.querySelectorAll('.pg-vnav').forEach(b => { b.hidden = list.length < 2; });
 }
+const say = text => { acts.querySelector('.vsay').textContent = text; };
+function paintSave() {
+  const ids = load(), on = ids.includes(list[i].dataset.ph), b = acts.querySelector('.vsave');
+  b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '✓ In your trip' : '+ Save to trip';
+  acts.querySelector('.vtrip').hidden = !ids.length;
+}
+acts.querySelector('.vsave').onclick = () => {
+  const id = list[i].dataset.ph, ids = load(), had = ids.includes(id);
+  if (!store(had ? ids.filter(x => x !== id) : [...ids, id])) return say('This browser won’t keep a trip list.');
+  if (!had) navigator.vibrate?.(8);
+  window.track?.(had ? 'trip-remove' : 'trip-save'); say(''); paintSave();
+};
+acts.querySelector('.vcopy').onclick = async () => {
+  const d = list[i].dataset, url = new URL(`${B}/p/${d.ph}/`, location.href).href;
+  window.track?.('share-photo');
+  if (navigator.share) { try { await navigator.share({ title: `${d.label} · Lim Kar Hong`, url }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(url); say('Link copied.'); } catch (e) { say('The link couldn’t be copied.'); }
+};
+acts.querySelector('.vstory').onclick = async e => {
+  const d = list[i].dataset, button = e.currentTarget;
+  const { storyShare } = await import('./story');
+  storyShare({ src: d.full + ext, title: d.label, sub: d.when, name: d.ph, from: 'photo', button }, say);
+};
 // once the photo on screen has arrived, the neighbours' 800 px copies
 function ahead() { for (const d of [1, -1]) { const t = list[(i + d + list.length) % list.length]; if (t) new Image().src = t.dataset.mid + ext; } }
 

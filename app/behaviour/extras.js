@@ -2,6 +2,7 @@
 // before-and-after edits and the About block. Wrapped so its names stay private.
 // Started by app/components/Behaviour.tsx once React has taken over the page.
 import { B } from './root';
+import { storyShare } from './story';
 export function start() {
 (() => {
 const $ = id => document.getElementById(id);
@@ -117,100 +118,7 @@ function askWallpaper(msg, event) {
   toast('Message copied. Paste it in the Instagram chat.');
 }
 
-/* ---------- Instagram Story image (1080 x 1920) ----------
-   The photo on a blurred copy of itself, its name and date, and @lim.karhong.
-   Phones get the share sheet (Instagram Stories is one of the choices); elsewhere it downloads.
-   Instagram covers the top and bottom ~250 px with its own buttons, so text stays clear of them. */
-const SW = 1080, SH = 1920;
-const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-function cover(x, img, w, h) {
-  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-  x.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
-}
-function lines(x, text, max, most) {
-  const words = text.split(/\s+/), out = [];
-  let line = '';
-  for (const w of words) {
-    const t = line ? line + ' ' + w : w;
-    if (x.measureText(t).width <= max || !line) line = t; else { out.push(line); line = w; }
-  }
-  if (line) out.push(line);
-  if (out.length > most) { out.length = most; out[most - 1] = out[most - 1].replace(/\s*\S*$/, '') + '…'; }
-  return out;
-}
-function rounded(x, X, Y, w, h, r) {
-  x.beginPath();
-  if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h);
-}
-// the page's fonts come from next/font, which gives them generated family names: read them from the page
-const fam = (v, alt) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || alt;
-async function storyCard({ src, title, sub, stamp }) {
-  const M = fam('--mplus', '"M PLUS 2"'), D = fam('--dotgothic', '"DotGothic16"');
-  await Promise.all([`800 64px ${M}`, `500 34px ${M}`, `40px ${D}`]
-    .map(f => document.fonts?.load(f).catch(() => {})));
-  const img = await loadImg(src);
-  const c = document.createElement('canvas'); c.width = SW; c.height = SH;
-  const x = c.getContext('2d');
-  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
-  // background: the same photo, blurred (drawn tiny and stretched where canvas blur isn't available)
-  if ('filter' in x) { x.filter = 'blur(48px)'; x.save(); x.translate(SW / 2, SH / 2); x.scale(1.2, 1.2); x.translate(-SW / 2, -SH / 2); cover(x, img, SW, SH); x.restore(); x.filter = 'none'; }
-  else { const t = document.createElement('canvas'); t.width = 27; t.height = 48; cover(t.getContext('2d'), img, 27, 48); x.drawImage(t, 0, 0, SW, SH); }
-  x.fillStyle = 'rgba(8,10,12,.42)'; x.fillRect(0, 0, SW, SH);
-  // the photo, as large as fits
-  const r = img.naturalWidth / img.naturalHeight, maxW = 920, maxH = 1040;
-  const pw = Math.round(r >= maxW / maxH ? maxW : maxH * r), ph = Math.round(pw / r);
-  x.font = `800 64px ${M}, sans-serif`;
-  const tl = title ? lines(x, title, 920, 2) : [];
-  const block = ph + (tl.length ? 64 + tl.length * 76 : 0) + (sub ? 52 : 0);
-  const top = Math.max(250, Math.round(250 + (1300 - block) / 2)), left = Math.round((SW - pw) / 2);
-  x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 60; x.shadowOffsetY = 18;
-  rounded(x, left, top, pw, ph, 28); x.fillStyle = '#111'; x.fill(); x.restore();
-  x.save(); rounded(x, left, top, pw, ph, 28); x.clip(); x.drawImage(img, left, top, pw, ph); x.restore();
-  if (stamp) {                              // the orange date stamp, as on the site
-    x.font = `40px ${D}, monospace`; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
-    x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8; x.fillStyle = '#ff8a2e';
-    x.fillText(stamp, left + pw - 28, top + ph - 28); x.shadowBlur = 0;
-  }
-  // name, date, handle
-  x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
-  let y = top + ph + 64 + 58;
-  x.font = `800 64px ${M}, sans-serif`;
-  for (const l of tl) { x.fillText(l, SW / 2, y); y += 76; }
-  if (sub) {                                // just under the name (or the photo, if there is no name)
-    x.font = `500 34px ${M}, sans-serif`; x.fillStyle = 'rgba(255,255,255,.8)';
-    x.fillText(sub, SW / 2, tl.length ? y - 76 + 60 : top + ph + 64 + 34);
-  }
-  x.fillStyle = '#fff'; x.font = `800 46px ${M}, sans-serif`; x.fillText('@lim.karhong', SW / 2, 1606);
-  x.fillStyle = 'rgba(255,255,255,.75)'; x.font = `500 30px ${M}, sans-serif`; x.fillText('Japan, season by season', SW / 2, 1652);
-  return new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.9));
-}
-const stories = new Map();
-let storyBusy = false;
-window.storyShare = async opts => {
-  if (storyBusy) return;
-  const key = opts.name;
-  let file = stories.get(key);
-  if (!file) {
-    storyBusy = true; opts.button?.classList.add('busy');
-    try {
-      const blob = await storyCard(opts);
-      file = new File([blob], 'lim-karhong-' + key + '-story.jpg', { type: 'image/jpeg' });
-      stories.set(key, file);
-    } catch (err) { toast('That didn’t work. Try again in a moment.'); return; }
-    finally { storyBusy = false; opts.button?.classList.remove('busy'); }
-  }
-  window.track('story-' + opts.from);
-  if (navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file] }); }
-    catch (err) { if (err.name === 'NotAllowedError') toast('Your Story image is ready. Tap Story again to share it.'); }
-    return;
-  }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(file); a.download = file.name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  toast('Story image saved. Post it to your Story and tag @lim.karhong.');
-};
+window.storyShare = opts => storyShare(opts, toast);   // story.js; year.js uses it too
 
 /* the full-screen photo gets "Story" and "Ask for wallpaper" on the published site */
 function photoButtons() {

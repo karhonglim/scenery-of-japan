@@ -12,7 +12,7 @@ export function Bar({ here }: { here?: 'places' | 'plan' | 'seasons' }) {
       <nav className="pg-nav" aria-label="Pages">
         <a href={`${B}/places/`} aria-current={here === 'places' ? 'page' : undefined}>Places</a>
         <a className="pg-opt" href={`${B}/seasons/spring/`} aria-current={here === 'seasons' ? 'page' : undefined}>Seasons</a>
-        <a href={`${B}/plan/`} aria-current={here === 'plan' ? 'page' : undefined}>Plan a trip</a>
+        <a href={`${B}/plan/`} aria-current={here === 'plan' ? 'page' : undefined}>Plan<i> a trip</i></a>
       </nav>
       <a className="pg-follow" data-where="bar" href={IG}>Follow</a>
     </header>

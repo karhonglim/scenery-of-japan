@@ -34,6 +34,8 @@ export function Pic({ p, size = 'mid', sizes, alt = altOf(p), eager, vt, defer, 
   );
 }
 
+export const mapsQuery = (p: Photo) => p.placed && p.lat != null && p.lon != null ? (p.approx ? p.label : `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`) : undefined;
+
 // the data a tile hands to the viewer
 export function tileData(p: Photo) {
   const a = areaOf(p);
@@ -41,6 +43,8 @@ export function tileData(p: Photo) {
     'data-ph': p.id, 'data-label': p.placed ? p.label : 'Japan', 'data-cap': p.cap, 'data-when': when(p), 'data-season': p.season,
     'data-set': [p.cam, p.set].filter(Boolean).join(' · '), 'data-ar': p.ar.toFixed(3), 'data-c': p.sw,
     'data-mid': src(p, 'mid'), 'data-full': src(p, 'full'), 'data-avif': p.avif ? '1' : undefined,
+    // for Google Maps: the camera's position, else the place's name (as on the home page)
+    'data-gm': mapsQuery(p),
     'data-area': a ? `${B}/places/${a.slug}/` : undefined, 'data-area-name': a?.name,
   };
 }

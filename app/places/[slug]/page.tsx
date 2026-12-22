@@ -7,6 +7,7 @@ import { Page, FollowBand, B } from '../../components/sub/Shell';
 import { Tiles, Pic, when, tileData } from '../../components/sub/Tiles';
 import { MiniMap } from '../../components/sub/MiniMap';
 import { PlaceCard, placeHero, placeVt } from '../../components/sub/Cards';
+import { answerFor } from '../../data/visit';
 import { ogImage, SITE } from '../../components/sub/meta';
 import { placeLd } from '../../components/sub/ld';
 
@@ -32,6 +33,32 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+// "Getting there": the places here that have an answer (app/data/visit.json), the most photographed first
+function guide(list: Photo[]) {
+  const by = new Map<string, Photo[]>();
+  for (const p of list) if (p.placed && answerFor(p.label)) by.set(p.label, [...(by.get(p.label) || []), p]);
+  return [...by].map(([label, ps]) => ({ name: label.split(',')[0], p: ps.find(p => p.ar < 1) || ps[0], n: ps.length, a: answerFor(label)! })).sort((x, y) => y.n - x.n);
+}
+
+function Guide({ items }: { items: ReturnType<typeof guide> }) {
+  return (
+    <ul className="pg-guide">
+      {items.map(({ name, p, a }) => (
+        <li key={p.id}>
+          <button type="button" {...tileData(p)} aria-label={`Open ${name}`} style={{ '--c': p.sw } as React.CSSProperties}>
+            <img src={`${B}/${p.thumb}`} alt="" loading="lazy" decoding="async" />
+          </button>
+          <div>
+            <h3>{name}</h3>
+            <p>{a.when}</p>
+            <details><summary>How to get there</summary><p>{a.how}</p>{a.know && <p>{a.know}</p>}</details>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default async function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
   const a = find((await params).slug);
   const list = a.photos, hero = placeHero(a);
@@ -42,7 +69,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   // seasons of photos whose date isn't known, unless a dated photo already covers that season
   const undated = SEASONS.filter(s => list.some(p => !p.month && p.season === s.key) && !list.some(p => p.month && p.season === s.key)).map(s => s.name.toLowerCase());
   const others = areas().filter(x => x.slug !== a.slug);
-  const sp = spots(list).filter(([n]) => n !== a.name);
+  const go = guide(list), SHOW = 4, checked = go.map(g => g.a.checked).sort()[0];
+  const rest = spots(list).map(([n]) => n).filter(n => n !== a.name && !go.some(g => g.name === n));
   const bySeason = (k: string) => list.filter(p => p.season === k);
   const seasons = new Set(list.map(p => p.season));
   const few = list.filter(p => bySeason(p.season).length < 3);
@@ -79,9 +107,11 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           <MiniMap list={list} label={`Map of the places photographed around ${a.name}`} link={{ href: `#place-${a.q[0]}`, text: 'Open on the big map' }} />
         </div>
 
-        {sp.length > 1 && <section className="pg-sec">
-          <div className="pg-sechead"><h2 className="pg-h2">Places in {a.name}</h2></div>
-          <ul className="pg-chips">{sp.map(([n, c]) => <li key={n}><span>{n} <b>{c}</b></span></li>)}</ul>
+        {go.length > 0 && <section className="pg-sec" id="go">
+          <div className="pg-sechead"><h2 className="pg-h2">Places in {a.name}</h2><p>When to go, and how to get there.</p></div>
+          <Guide items={go.slice(0, SHOW)} />
+          {go.length > SHOW && <details className="pg-rest"><summary>Show {go.length - SHOW} more</summary><Guide items={go.slice(SHOW)} /></details>}
+          <p className="pg-small">{rest.length > 0 && <>Also photographed: {rest.join(', ')}. </>}Checked in {MONTHS_LONG[+checked.slice(5) - 1]} {checked.slice(0, 4)}. Times and dates can change.</p>
         </section>}
 
         {SEASONS.filter(s => bySeason(s.key).length >= 3).map(s => {

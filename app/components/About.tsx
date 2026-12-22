@@ -1,5 +1,6 @@
 // About Kar Hong (on /album/), and the foot of the home page.
 import { photos } from '../data/photos';
+import { followers } from '../data/instagram';
 import { MORE } from '../data/site';
 
 export function About() {
@@ -21,7 +22,7 @@ export function About() {
           {' '}
           <p className="ab-stats">{all.length} photos · {places} places · {y0 === y1 ? y0 : `${y0}–${y1}`}</p>
           {' '}
-          <p>New photos go up on Instagram first. Join 4,700+ people following.</p>
+          <p>New photos go up on Instagram first. Join {followers()} people following.</p>
           {' '}
           <a className="ffollow" data-where="about" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
         </div>
