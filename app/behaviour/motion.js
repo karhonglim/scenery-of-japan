@@ -176,7 +176,9 @@ export function start() {
     const show = { slide, img, scene, seen: false, t: 60, art: null, pieces: null, canvas: null };
     shows.push(show);
     new IntersectionObserver(es => { show.seen = es.at(-1).isIntersecting; wake(); }).observe(slide);
-    if (!img.classList.contains('in')) img.addEventListener('load', wake, { once: true });
+    // a photo is only up for a moment, so its scene is made and drawn beforehand, once the photo has arrived
+    const ahead = () => { wake(); (window.requestIdleCallback || setTimeout)(() => { if (!show.canvas) setUp(show); }); };
+    img.classList.contains('in') ? ahead() : img.addEventListener('load', ahead, { once: true });
   });
 
   function setUp(show) {
@@ -188,6 +190,7 @@ export function start() {
     const begin = sheet => {
       show.art = show.scene.make(sheet);
       fit(show);
+      if (show.pieces) paint(show);
       new ResizeObserver(() => fit(show)).observe(show.slide);
       requestAnimationFrame(() => c.classList.add('in'));
     };

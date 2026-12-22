@@ -263,7 +263,7 @@ update();
 // ---- Slideshow: each photo plays for a few seconds, like Instagram Stories ----
 // Pauses while held, while the tab is hidden, or when the pause button is used.
 // Tapping or swiping just moves on and restarts the clock for that photo.
-const PHOTO_MS = 4000, END_MS = 7000;
+const PHOTO_MS = 2000, END_MS = 7000;
 // Only play while at least a third of the slideshow is on screen.
 let inView = true;
 new IntersectionObserver(([en]) => { inView = en.intersectionRatio > 0.33; document.body.classList.toggle('past-hero', en.intersectionRatio < 0.1 && en.boundingClientRect.top < 0); }, { threshold: [0, 0.1, 0.33, 0.66, 1] }).observe(hero);
