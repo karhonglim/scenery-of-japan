@@ -200,9 +200,11 @@ addEventListener('drop',e=>{e.preventDefault();dc=0;$('drop').classList.remove('
 /* ---------- helpers ---------- */
 let tl=null;
 const byTime=()=>tl||(tl=photos.slice().sort((a,b)=>(a.time??9e15)-(b.time??9e15)));
-const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* days and times are Japan's, whatever time zone the visitor is in */
+const JST=t=>new Date(t+9*3600e3);
+const dkey=t=>JST(t).toISOString().slice(0,10);
 const fmtDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
-const fmtTime=t=>new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const fmtTime=t=>new Date(t).toLocaleString(undefined,{timeZone:'Asia/Tokyo',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const fmtExp=e=>e>=1?e+' s':'1/'+Math.round(1/e)+' s';
 const cur=()=>photos.find(p=>p.id===sel);
 const pname=p=>p._pl||(p._pl=placeName(p));
@@ -433,7 +435,7 @@ function drawLb(){const p=cur();if(!p)return lb.close();const i=lbL.indexOf(p.id
     (p.sample?Promise.resolve(p.url):fullUrl(p)).then(u=>{if(sel!==p.id||!u||!lb.open)return;im.src=u;
       const next=()=>{if(im.dataset.id===p.id)lbAhead(p.id)};if(im.complete&&im.naturalWidth)next();else{im.addEventListener('load',next,{once:true});im.addEventListener('error',next,{once:true})}})}
   im.alt=label(p);
-  const sp=$('lbstamp');if(p.time!=null&&!p.timeGuess){const d=new Date(p.time);sp.textContent="'"+String(d.getFullYear()).slice(2)+' '+(d.getMonth()+1)+' '+d.getDate();sp.hidden=false}else sp.hidden=true;
+  const sp=$('lbstamp');if(p.time!=null&&!p.timeGuess){sp.textContent=ledDate(p.time,1);sp.hidden=false}else sp.hidden=true;
   $('lbn').textContent=i>=0?`${nf(i+1)} / ${nf(lbL.length)}`:'';
   $('lbt').textContent=p.lat!=null||p.sample||p.where?label(p):'Place unknown';
   const m=MOOD[p.mood],set=[p.f&&'f/'+(+p.f).toFixed(1).replace(/\.0$/,''),p.exp&&fmtExp(p.exp),p.iso&&'ISO '+p.iso,flOf(p)&&flOf(p)+' mm'].filter(Boolean).join(', ');
@@ -528,9 +530,9 @@ function chapters(list){
     const cs=[...new Set(r.ps.map(cityOf))],nm=cs.length>2?cs.slice(0,2).join(', ')+' and more':cs.join(' and ');
     return{...r,title:n>1&&cs.length===1&&!pub?r.city+', again':nm,days:new Set(ts.map(dkey)).size,key:r.city+'|'+(ts.length?dkey(ts[0]):'undated'),d0:ts.length?dkey(ts[0]):null,d1:ts.length?dkey(ts[ts.length-1]):null}})
 }
-const ledDate=(t,yr)=>{const d=new Date(t);return(yr?"'"+String(d.getFullYear()).slice(2)+' ':'')+(d.getMonth()+1)+' '+d.getDate()};
+const ledDate=(t,yr)=>{const d=JST(t);return(yr?"'"+String(d.getUTCFullYear()).slice(2)+' ':'')+(d.getUTCMonth()+1)+' '+d.getUTCDate()};
 function chStamp(c){const ts=c.ps.map(p=>p.time).filter(t=>t!=null);if(!ts.length)return'';const a=ts[0],b=ts[ts.length-1];
-  if(c.d0===c.d1)return ledDate(a,1);const sy=new Date(a).getFullYear()===new Date(b).getFullYear();return ledDate(a,1)+' – '+ledDate(b,!sy)}
+  if(c.d0===c.d1)return ledDate(a,1);const sy=JST(a).getUTCFullYear()===JST(b).getUTCFullYear();return ledDate(a,1)+' – '+ledDate(b,!sy)}
 let notes={};try{notes=JSON.parse(st?.getItem('jpa-notes')||'{}')||{}}catch(e){notes={}}
 /* a chapter keeps its note even when its first photo changes, as long as the place and dates still match */
 function noteKey(c){if(notes[c.key]!=null)return c.key;if(!c.d0)return c.key;
@@ -547,7 +549,6 @@ let chNear=false;
 function chLoad(){if(!chNear)return;for(const im of $('chlist').querySelectorAll('img[data-src]')){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src')}}
 new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){chNear=true;chLoad()}},{rootMargin:'900px 0px'}).observe($('chapters'));
 /* spot card: when, settings, a tip and where it was taken, for anyone who wants the same shot */
-const JST=t=>new Date(t+9*3600e3);
 function spotHtml(c,p){if(!p||(!c.tip&&!Number.isFinite(p.time)))return'';
   const rows=[];
   if(Number.isFinite(p.time)&&!p.timeGuess){const d=JST(p.time),h=d.getUTCHours(),m=d.getUTCMinutes(),day=d.getUTCDate();
@@ -596,7 +597,7 @@ function coverPick(){const c=photos.find(p=>p.id===coverId);if(c)return c;
 let coverShown=null;
 async function drawCover(){if($('hero')){document.body.classList.remove('cov');return}const c=coverPick();document.body.classList.toggle('cov',!!c);document.body.classList.toggle('kj',/^Scenery of Japan\b/.test($('ttl').textContent.trim()));const im=$('cover');
   if(!c){coverShown=null;im.removeAttribute('src');return}
-  $('ccap').textContent=[label(c),c.time!=null&&!c.timeGuess?new Date(c.time).toLocaleDateString(undefined,{month:'long',year:'numeric'}):''].filter(Boolean).join(', ');
+  $('ccap').textContent=[label(c),c.time!=null&&!c.timeGuess?new Date(c.time).toLocaleDateString(undefined,{month:'long',year:'numeric',timeZone:'Asia/Tokyo'}):''].filter(Boolean).join(', ');
   if(coverShown===c.id)return;coverShown=c.id;im.classList.remove('ok');const u=c.sample?c.url:await fullUrl(c);if(coverShown===c.id&&u)im.src=u}
 $('cover').addEventListener('load',e=>e.target.classList.add('ok'));
 $('setcover').onclick=()=>{const p=cur();if(!p||p.sample)return;coverId=coverId===p.id?null:p.id;
@@ -678,7 +679,7 @@ async function upgrade(p){
         const c=pins[p.where];if(p.lat==null&&!chk.has(p.id)&&Array.isArray(c)&&c.length===2){p.lat=+c[0];p.lon=+c[1];p.approx=true}}}}catch(e){}
     
     const places=new Set(photos.map(label).filter(n=>n!=='Unplaced photo')).size,ts=photos.map(p=>p.time).filter(Number.isFinite);
-    const range=ts.length?[Math.min(...ts),Math.max(...ts)].map(t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'})):[];
+    const range=ts.length?[Math.min(...ts),Math.max(...ts)].map(t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric',timeZone:'Asia/Tokyo'})):[];
     $('pmcount').textContent=(`${nf(photos.length)} photo${photos.length===1?'':'s'}`+(places?` from ${nf(places)} place${places===1?'':'s'}`:'')+(range.length?', '+(range[0]===range[1]?range[0]:range.join(' to ')):''));
     $('foot').closest('footer').classList.add('endfoot');
     $('foot').innerHTML='<span class="fmap">© '+new Date().getFullYear()+' Lim Kar Hong. Map: Natural Earth and Geospatial Information Authority of Japan.</span>';

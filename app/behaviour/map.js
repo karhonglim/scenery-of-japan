@@ -125,9 +125,11 @@ export function makeMap(A) {
     const clash = b => taken.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
     const fits = b => b[0] > 6 && b[2] < w - 6 && b[1] > 6 && b[3] < bottom && !clash(b);
     for (const d of dots.children) { const s = d.classList.contains('on') ? 16 : 7; taken.push([d.x - s, d.y - s, d.x + s, d.y + s]); }
+    const on = [...dots.children].find(d => d.classList.contains('on'));
     for (const d of dots.children) {
       const t = d.lastElementChild;
-      if (d.classList.contains('on')) { t.hidden = true; continue; }
+      // a mark under the one on show stays unnamed: its name would read as the name of the photo shown
+      if (d === on || on && Math.hypot(d.x - on.x, d.y - on.y) < 24) { t.hidden = true; continue; }
       if (!d.w) { t.hidden = false; d.w = t.offsetWidth; }
       const right = [d.x + 10, d.y - 13, d.x + 10 + d.w, d.y + 13], left = [d.x - 10 - d.w, d.y - 13, d.x - 10, d.y + 13];
       const box = fits(right) ? right : fits(left) ? left : null;

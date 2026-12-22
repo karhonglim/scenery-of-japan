@@ -52,6 +52,7 @@ export function Footer() {
           <div>
             <h3>More</h3>
             <nav aria-label="More">
+              <a href="where/">Where should I go?</a>
               <a href="plan/">Plan a trip by date</a>
               {WALLPAPERS && <a href="#wallpapers">Phone wallpapers</a>}
               <a data-where="footer" href="https://www.instagram.com/lim.karhong/">@lim.karhong on Instagram</a>

@@ -15,9 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ season: s
   const s = find((await params).season);
   const title = `${s.name} in Japan: when and where to go · Photos by Lim Kar Hong`;
   const url = `${SITE}seasons/${s.key}/`;
-  const what = momentsOf(s.key).map(m => `${m.name.toLowerCase()} (${m.when})`).join(', ');
+  const what = momentsOf(s.key).map(m => m.name === 'Clear views of Fuji' || m.name.includes('Tokyo') ? m.name[0].toLowerCase() + m.name.slice(1) : m.name.toLowerCase()).join(', ');
   return {
-    title, description: `${s.line} When each moment usually happens: ${what}.`, alternates: { canonical: url },
+    title, description: `${s.line} When to go for ${what}.`, alternates: { canonical: url },
     openGraph: { type: 'article', url, title: `${s.name} in Japan`, description: s.line, images: [ogImage(`seasons-${s.key}`)] },
     twitter: { card: 'summary_large_image' },
   };
