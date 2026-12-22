@@ -211,3 +211,4 @@ The owner asked for a better map design, saw a preview and chose to have it buil
 - Tap an area, then swipe its photos: the map follows. Search, Save to trip, trip replay and the mood filter work on the new map.
 - An area's photo is always from the place it names.
 - **Phone wallpapers:** taken off the site on 22 December 2026 at Kar Hong's request, for now. `WALLPAPERS` in `app/data/site.ts` brings them back.
+- **Similar photos:** since 22 December 2026, where two photos show the same scene only one is shown, the vertical one if there is one (Kar Hong's choice). The list is `app/data/similar.json`.

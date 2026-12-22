@@ -46,7 +46,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   return (
     <Page here="places">
       <section className="pg-hero" style={{ '--hero-c': hero.sw } as React.CSSProperties}>
-        <Pic p={hero} size="hero" eager alt={`${hero.label}, ${when(hero)}`} vt={placeVt(a.slug)} />
+        <Pic p={hero} size="hero" eager alt={`${hero.label}, ${when(hero)}`} vt={placeVt(a.slug)} pos={a.heroPos} />
         <div className="pg-in">
           <div className="pg-kick">Place · {list.length} photos · {years[0]}{years.length > 1 ? `–${years.at(-1)}` : ''}</div>
           <h1>{a.name}</h1>

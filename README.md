@@ -86,6 +86,13 @@ In the photo atlas on claude.ai, star favourites, click **Publish favourites**, 
 Unzip it into `public/` so the new `gallery/` folder replaces the old one (keep the zip's `index.html` out), run `python3 tools/avif.py`, then commit and push. Until that script has run, the atlas simply uses the JPEGs.
 The atlas's own cover photo isn't shown on this page; the slideshow takes its place.
 
+## Hiding similar photos
+
+`app/data/similar.json` lists photos kept off the site because a very similar one is shown: the hidden photo's id, then the id of the one that stays.
+The hidden photos' files stay in `gallery/`, so deleting a line brings a photo back. Links and saved trips that point to a hidden photo open the one that stays.
+Where a scene has a wide and an upright version, the upright one stays (owner's choice, December 2026). Don't list a photo used in
+`books.ts`, `map-areas.json`, a `hero` in `areas.ts` or `chapters.json`, and keep at least 3 photos for each place page. After a change run `python3 tools/og_pages.py`.
+
 ## Chapter names
 
 The trip chapters take their names from `chapters.json`, keyed by the id of any photo in the chapter (ids are in `gallery/photos.json`). It sits outside `gallery/`, so exporting the atlas again doesn't replace it. A chapter with no entry falls back to its place name. Under each name, the place and photo count are shown.
