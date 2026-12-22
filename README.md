@@ -267,7 +267,9 @@ shows up on its place's page, its season's page and in the planner by itself.
 - GoatCounter counts `page-photo`, `plan`, `plan-moment`, `plan-trip`, `plan-route`, `plan-share` and
   `follow-<where>` for the Follow buttons on these pages (`follow-place-tokyo`, `follow-plan`, …).
 
-**Search engines:** the build writes `sitemap.xml` (`app/sitemap.ts`) with every page. A site at
+**Search engines:** each photo is described in `app/data/alts.json` (what can be seen, without the place name, which is added after it). It is
+never shown on the page; add a line there for a new photo. Place pages carry the photographer's credit for every photo (`app/components/sub/ld.ts`), and
+`title` in `app/data/areas.ts` puts the names people search for in the page's title. The build writes `sitemap.xml` (`app/sitemap.ts`) with every page and its photos. A site at
 `karhonglim.github.io/scenery-of-japan/` can't have its own `robots.txt` pointing to it, so add it by hand
 once: [Google Search Console](https://search.google.com/search-console), add the property
 `https://karhonglim.github.io/scenery-of-japan/`, verify it (the HTML file method: put the file Google gives you in

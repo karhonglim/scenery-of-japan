@@ -2,12 +2,13 @@
 // photos were taken, a small map, the places within it, the photos by season, spot tips and a follow band.
 import { Hero } from '../../components/sub/Hero';
 import type { Metadata } from 'next';
-import { areas, MOMENTS, MONTHS, MONTHS_LONG, SEASONS, spots, tips, type Photo } from '../../data/photos';
+import { altOf, areas, MOMENTS, MONTHS, MONTHS_LONG, SEASONS, spots, tips, type Photo } from '../../data/photos';
 import { Page, FollowBand, B } from '../../components/sub/Shell';
 import { Tiles, Pic, when, tileData } from '../../components/sub/Tiles';
 import { MiniMap } from '../../components/sub/MiniMap';
 import { PlaceCard, placeHero, placeVt } from '../../components/sub/Cards';
 import { ogImage, SITE } from '../../components/sub/meta';
+import { placeLd } from '../../components/sub/ld';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => areas().map(a => ({ slug: a.slug }));
@@ -21,8 +22,8 @@ function monthList(list: Photo[]) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = find((await params).slug);
-  const title = `${a.name}, season by season · Photos by Lim Kar Hong`;
-  const description = `${a.photos.length} photos of ${a.name}: ${a.lead} When to go and what each season looks like.`;
+  const title = `${a.title || a.name}: photos and when to go · Lim Kar Hong`;
+  const description = `${a.photos.length} photos of ${a.title || a.name}: ${a.lead} When to go and what each season looks like.`;
   const url = `${SITE}places/${a.slug}/`;
   return {
     title, description, alternates: { canonical: url },
@@ -47,8 +48,9 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const few = list.filter(p => bySeason(p.season).length < 3);
   return (
     <Page here="places">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(placeLd(a, hero)) }} />
       <Hero first={`gallery/first/${hero.id}.avif`} color={hero.sw} pos={a.heroPos}>
-        <Pic p={hero} size="hero" eager alt={`${hero.label}, ${when(hero)}`} vt={placeVt(a.slug)} pos={a.heroPos} />
+        <Pic p={hero} size="hero" eager alt={`${altOf(hero)}, ${when(hero)}`} vt={placeVt(a.slug)} pos={a.heroPos} />
         <div className="pg-in">
           <div className="pg-kick">Place · {list.length} photos · {years[0]}{years.length > 1 ? `–${years.at(-1)}` : ''}</div>
           <h1>{a.name}</h1>

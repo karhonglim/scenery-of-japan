@@ -1,13 +1,13 @@
 // Photo tiles for the place and season pages. Each tile carries what the full-screen viewer needs
 // (SubBehaviour.tsx reads it from the tile), so the page needs no extra data.
-import { areaOf, MONTHS_LONG, type Photo } from '../../data/photos';
+import { altOf, areaOf, MONTHS_LONG, type Photo } from '../../data/photos';
 import { B } from './Shell';
 
 export const when = (p: Photo) => p.month ? `${MONTHS_LONG[p.month - 1]} ${p.year}` : p.season[0].toUpperCase() + p.season.slice(1);
 const src = (p: Photo, size: 'mid' | 'full') => `${B}/${p[size]}`;
 
 // <picture> with the AVIF copy first; the JPEG for browsers without AVIF
-export function Pic({ p, size = 'mid', sizes, alt = '', eager, vt, defer, pos }: { p: Photo; size?: 'mid' | 'full' | 'hero' | 'card'; sizes?: string; alt?: string; eager?: boolean; vt?: string; defer?: boolean; pos?: string }) {
+export function Pic({ p, size = 'mid', sizes, alt = altOf(p), eager, vt, defer, pos }: { p: Photo; size?: 'mid' | 'full' | 'hero' | 'card'; sizes?: string; alt?: string; eager?: boolean; vt?: string; defer?: boolean; pos?: string }) {
   const style = vt || pos ? { viewTransitionName: vt, objectPosition: pos } as React.CSSProperties : undefined;
   // cards: the 400 px thumbnail is enough for most screens, the 800 px copy for wide or sharp ones (as AVIF
   // where the browser reads it; thumbnails are JPEG only, so that list holds both)

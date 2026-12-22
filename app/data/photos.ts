@@ -5,6 +5,7 @@ import path from 'node:path';
 import { AREAS, type Area } from './areas';
 import { prefectureOf } from './prefecture';
 import similar from './similar.json';   // photos kept off the site: a very similar one is shown instead
+import alts from './alts.json';         // what can be seen in each photo
 import { MOMENTS, SEASONS, inWindow, seasonOfMonth, type Season } from './moments';
 
 const PUB = path.join(process.cwd(), 'public');
@@ -69,6 +70,9 @@ export function heroOf(list: Photo[], prefer: string[] = []) {
   const score = (p: Photo) => { const r = raw.find(x => x.id === p.id) || {}; const l = r.l ?? .5; return (r.c ?? 0) * (l > .18 && l < .8 ? 1 : .3) * (p.ar >= 1.3 ? 1 : .55); };
   return [...list].sort((a, b) => score(b) - score(a))[0];
 }
+
+// The photo in words, for search engines and screen readers: what can be seen (alts.json), then where
+export const altOf = (p: Photo) => [(alts as Record<string, string>)[p.id], p.placed ? p.label : 'Japan'].filter(Boolean).join(', ');
 
 // Short place name for chips: the part before the first comma ("Senso-ji, Asakusa, Tokyo" -> "Senso-ji")
 export const short = (label: string) => label.split(',')[0];
