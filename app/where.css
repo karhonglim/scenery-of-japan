@@ -45,4 +45,3 @@
   .wh-three li{--h:clamp(300px,calc(100svh - 372px),620px);width:auto;flex:0 1 calc(var(--h) * var(--ar))}
   #wh.wh .wh-three .wh-name{font-size:24px}
 }
-.pg-vbar h2 a{color:inherit}

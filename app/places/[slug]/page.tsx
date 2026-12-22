@@ -21,7 +21,7 @@ function monthList(list: Photo[]) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = find((await params).slug);
   const title = `${a.name}, season by season · Photos by Lim Kar Hong`;
-  const description = `${a.photos.length} photos of ${a.name}: ${a.lead} When to go, where I stood and what each season looks like.`;
+  const description = `${a.photos.length} photos of ${a.name}: ${a.lead} When to go and what each season looks like.`;
   const url = `${SITE}places/${a.slug}/`;
   return {
     title, description, alternates: { canonical: url },
@@ -42,6 +42,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const others = areas().filter(x => x.slug !== a.slug);
   const sp = spots(list).filter(([n]) => n !== a.name);
   const bySeason = (k: string) => list.filter(p => p.season === k);
+  const seasons = new Set(list.map(p => p.season));
   const few = list.filter(p => bySeason(p.season).length < 3);
   return (
     <Page here="places">
@@ -59,7 +60,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         <div className="pg-facts">
           <div>
             <h2 className="pg-h2">When to go</h2>
-            <p className="pg-sub">The months I photographed {a.name}. Every season looks different here, so pick the one you want to see.</p>
+            <p className="pg-sub">The months I photographed {a.name}. {seasons.size > 1 && 'Every season looks different here, so pick the one you want to see.'}</p>
             <div className="pg-months" aria-hidden="true">
               {per.map((n, m) => <i key={m} className={n ? 'on' : ''} style={{ height: `${n ? 14 + 86 * n / top : 6}%` }} />)}
             </div>
@@ -94,6 +95,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         })}
         {/* seasons with only one or two photos here share one section */}
         {few.length > 0 && <section className="pg-sec">
+          {/* links to a season of this place land here (the season books have some) */}
+          {SEASONS.filter(s => few.some(p => p.season === s.key)).map(s => <span key={s.key} id={s.key} />)}
           <div className="pg-sechead">
             <h2 className="pg-h2">{few.length === list.length ? `Photos of ${a.name}` : `More of ${a.name}`}</h2><span>{few.length} photo{few.length === 1 ? '' : 's'}</span>
             {few.every(p => p.month) && <p>Taken in {monthList(few)}.</p>}

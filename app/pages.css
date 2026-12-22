@@ -142,7 +142,9 @@
 .pg-vframe img.ok{opacity:1}
 .pg-vbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px max(16px,4vw) max(16px,env(safe-area-inset-bottom))}
 .pg-vbar h2{margin:0;font-size:17px;font-weight:700;line-height:1.3}
-.pg-vbar h2 a{text-decoration-color:rgba(255,255,255,.35)}
+/* a linked section stops below the bar */
+.pg [id]{scroll-margin-top:86px}
+.pg-vbar h2 a{color:inherit;text-decoration-color:rgba(255,255,255,.35)}
 .pg-vbar p{margin:0;font-size:13px;color:rgba(255,255,255,.62)}
 .pg-vbar p time{font-family:var(--dot);color:#ffb070}
 .pg-vtext{margin-right:auto;min-width:min(100%,260px)}

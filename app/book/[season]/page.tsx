@@ -94,7 +94,7 @@ export default async function Book({ params }: { params: Promise<{ season: strin
         <ol className="bk-strip" tabIndex={0} aria-label={`${s.name} in Japan, ${list.length} photos. Swipe or use the arrow keys.`}>
           {list.map((p, i) => <BookPage key={p.id} p={p} n={i + 1} season={s.key} />)}
           <li className="bk-page bk-end" data-now={next.key} aria-label="The next season">
-            <a className="bk-print" href={`${B}/book/${next.key}/`} style={{ '--ar': '.75', '--c': sl.color, '--ct': sl.text, '--cs': sl.shade } as React.CSSProperties}>
+            <a className="bk-print" aria-hidden="true" tabIndex={-1} href={`${B}/book/${next.key}/`} style={{ '--ar': '.75', '--c': sl.color, '--ct': sl.text, '--cs': sl.shade } as React.CSSProperties}>
               <SlidePic s={next.key} file={sl.file} sizes="(max-width: 640px) 84vw, 40vw" />
               <span lang="ja" aria-hidden="true">{KANJI[next.key]}</span>
             </a>

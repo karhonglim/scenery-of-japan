@@ -136,6 +136,17 @@ const page = async (c, errs) => {
     ok('no view transitions: no errors', !errs.length, errs.join(' | '));
     await c.close();
   }
+  // a photo's date and time are Japan's, whatever the visitor's time zone (taken 31 Dec 2025, 12:54 in Japan)
+  {
+    const c = await b.newContext({ ...devices['iPhone 13'], timezoneId: 'America/Los_Angeles', locale: 'en-GB' }), errs = [], p = await page(c, errs);
+    await p.goto(SITE + '#photo-pmxuhkow7z52qq'); await p.waitForSelector('#lb[open]'); await p.waitForTimeout(500);
+    const got = await p.evaluate(() => document.getElementById('lbstamp').textContent + ' ' + document.getElementById('lbm').textContent);
+    ok('photo times are in Japan time', /^'25 12 31 /.test(got) && got.includes('12:54'), got);
+    await p.goto(SITE + 'places/shizuoka/#winter'); await p.waitForTimeout(800);
+    const top = await p.evaluate(() => document.getElementById('winter').getBoundingClientRect().top);
+    ok('a link to a season of a place lands below the bar', top > 60 && top < 200, top);
+    await c.close();
+  }
   await b.close();
   for (const [s, n, i] of results) console.log(s, n, s === 'FAIL' ? ' [' + i + ']' : '');
   console.log(results.filter(r => r[0] === 'PASS').length + '/' + results.length + ' passed');
