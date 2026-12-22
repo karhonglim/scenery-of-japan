@@ -72,6 +72,8 @@ body.ready::before{display:none}
 
 /* a place carries its prefecture's name, written downwards like the cover's season */
 .pg-card .pc-char{position:absolute;left:auto;right:12px;top:14px;bottom:auto;width:1em;word-break:break-all;text-align:center;font:500 28px/1.12 var(--book);color:#fff;text-shadow:0 0 8px rgb(0 0 0/.5),0 1px 20px rgb(0 0 0/.55)}
+/* a little shade in that corner, for snow and pale blossom */
+.pg-card:has(.pc-char)::after{background:linear-gradient(to top,rgba(0,0,0,.66),transparent 55%),linear-gradient(to bottom left,rgba(0,0,0,.5),transparent 42%)}
 #go{padding-top:0}
 @media (min-width:821px){#go .ex-seasons .pg-card{aspect-ratio:auto;height:100%}}
 
