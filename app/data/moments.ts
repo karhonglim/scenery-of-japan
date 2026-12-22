@@ -49,8 +49,8 @@ export const MOMENTS: Moment[] = [
     ids: ['pmxuhju22px9zo', 'pmxuhjw241auro', 'pmxuhjw51c30fj', 'pmxuhjhfrsyrg7', 'pmxuhj95iyqqw9', 'pmxuhj4z68dv0d', 'pmxuhjdy2p3j5x', 'pmxuhm2eqk9ljw', 'pmxuhlf7ie6vtq', 'pmxuhjg55uvy6v', 'pmxuhjhrk7oujq'],
     slides: ['winter/1-enoden-dusk'] },
   { key: 'nights', name: 'Winter nights in Tokyo', season: 'winter', from: '11-20', to: '02-15', when: 'late November to mid February',
-    line: 'Crisp, clear nights over Tokyo Tower, Tokyo Station and the bay at Odaiba.',
-    ids: ['pmxuhjbah515da', 'pmxuhigmtwvr91', 'pmxuhklrsx1r95', 'pmxuhjzyvfaba9', 'pmxuhma8i8xglk', 'pmxuhjmdvhv0wj'],
+    line: 'Trees wrapped in lights along Keyakizaka, and crisp, clear nights over Tokyo Tower and the bay.',
+    ids: ['pmxuhjbah515da', 'pmxuhma8i8xglk', 'pmxuhigmtwvr91', 'pmxuhklrsx1r95', 'pmxuhjzyvfaba9', 'pmxuhjmdvhv0wj'],
     slides: ['winter/3-tokyo-tower-through-glass', 'winter/2-neon-corner-dusk'] },
   { key: 'snow', name: 'Snow country', season: 'winter', from: '12-20', to: '02-28', when: 'late December to February',
     line: 'Ainokura, Ginzan Onsen, the snow monkeys of Jigokudani, Kanazawa, Nikko and Hokkaido under snow.',
@@ -60,9 +60,9 @@ export const MOMENTS: Moment[] = [
 
 export const SEASONS: { key: Season; name: string; months: number[]; line: string }[] = [
   { key: 'spring', name: 'Spring', months: [3, 4, 5], line: 'Cherry blossom from late March, then tulips, wisteria and blue nemophila into May.' },
-  { key: 'summer', name: 'Summer', months: [6, 7, 8], line: 'Hydrangeas in the June rain, then summer fireworks, lanterns and long evenings by the sea.' },
+  { key: 'summer', name: 'Summer', months: [6, 7, 8], line: 'Hydrangeas in the June rain, then fireworks on summer nights.' },
   { key: 'autumn', name: 'Autumn', months: [9, 10, 11], line: 'Red kochia in October, then autumn leaves from the mountains down to Tokyo’s ginkgo avenues.' },
-  { key: 'winter', name: 'Winter', months: [12, 1, 2], line: 'Snow country, the clearest views of Fuji and crisp nights over Tokyo.' },
+  { key: 'winter', name: 'Winter', months: [12, 1, 2], line: 'Snow country, city lights and the first cherry blossom of the year.' },
 ];
 
 export const seasonOfMonth = (m: number): Season => (SEASONS.find(s => s.months.includes(m)) as { key: Season }).key;

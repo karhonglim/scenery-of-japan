@@ -5,13 +5,14 @@ import { SubBehaviour } from './SubBehaviour';
 const IG = 'https://www.instagram.com/lim.karhong/';
 export const B = '/scenery-of-japan';
 
-export function Bar({ here }: { here?: 'places' | 'plan' | 'seasons' }) {
+export function Bar({ here }: { here?: 'places' | 'plan' | 'seasons' | 'landmarks' }) {
   return (
     <header className="pg-bar">
       <a className="pg-home" href={`${B}/`}><b>Lim Kar Hong</b><span>Japan, season by season</span></a>
       <nav className="pg-nav" aria-label="Pages">
         <a href={`${B}/places/`} aria-current={here === 'places' ? 'page' : undefined}>Places</a>
         <a className="pg-opt" href={`${B}/seasons/spring/`} aria-current={here === 'seasons' ? 'page' : undefined}>Seasons</a>
+        <a className="pg-opt" href={`${B}/landmarks/`} aria-current={here === 'landmarks' ? 'page' : undefined}>Landmarks</a>
         <a href={`${B}/plan/`} aria-current={here === 'plan' ? 'page' : undefined}>Plan a trip</a>
       </nav>
       <a className="pg-follow" data-where="bar" href={IG}>Follow</a>
@@ -37,6 +38,7 @@ export function Foot() {
         <h2>Seasons</h2>
         <nav aria-label="Seasons">
           {SEASONS.map(s => <a key={s.key} href={`${B}/seasons/${s.key}/`}>{s.name} in Japan</a>)}
+          <a href={`${B}/landmarks/`}>Landmarks, any time of year</a>
           <a href={`${B}/where/`}>Where should I go?</a>
           <a href={`${B}/plan/`}>Plan a trip by date</a>
           <a href={`${B}/#atlas`}>The map of every photo</a>
@@ -48,7 +50,7 @@ export function Foot() {
   );
 }
 
-export function Page({ here, season, children }: { here?: 'places' | 'plan' | 'seasons'; season?: string; children: React.ReactNode }) {
+export function Page({ here, season, children }: { here?: 'places' | 'plan' | 'seasons' | 'landmarks'; season?: string; children: React.ReactNode }) {
   return (
     <div className="pg" data-now={season}>
       <Bar here={here} />

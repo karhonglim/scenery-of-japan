@@ -23,7 +23,7 @@ export default function Places() {
           <div>
             <div className="pg-kick">{areas().length} places · {photos().length} photos</div>
             <h1 className="pg-h2" style={{ fontSize: 'clamp(36px,6vw,72px)', margin: '10px 0 14px', lineHeight: 1 }}>Japan, place by place</h1>
-            <p className="pg-sub">Where I took my photos, when I was there and what each season looks like. Pick a place, a season, or <a href={`${B}/plan/`}>plan a trip by your dates</a>.</p>
+            <p className="pg-sub">Where I took my photos, when I was there and what each season looks like. Pick a place, a season, <a href={`${B}/landmarks/`}>landmarks for any time of year</a>, or <a href={`${B}/plan/`}>plan a trip by your dates</a>.</p>
           </div>
           <MiniMap list={all} label="Map of Japan with a dot for each photo's place" minSpan={700} link={{ href: '#atlas', text: 'Open the big map' }} />
         </div>

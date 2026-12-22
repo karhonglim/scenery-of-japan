@@ -41,9 +41,9 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const undated = SEASONS.filter(s => list.some(p => !p.month && p.season === s.key) && !list.some(p => p.month && p.season === s.key)).map(s => s.name.toLowerCase());
   const others = areas().filter(x => x.slug !== a.slug);
   const sp = spots(list).filter(([n]) => n !== a.name);
-  const bySeason = (k: string) => list.filter(p => p.season === k);
+  const bySeason = (k: string) => list.filter(p => p.only === k), anytime = list.filter(p => !p.only);
   const seasons = new Set(list.map(p => p.season));
-  const few = list.filter(p => bySeason(p.season).length < 3);
+  const few = list.filter(p => p.only && bySeason(p.only).length < 3);
   return (
     <Page here="places">
       <section className="pg-hero" style={{ '--hero-c': hero.sw } as React.CSSProperties}>
@@ -69,7 +69,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             {moments.length > 0 && <>
               <p className="pg-sub" style={{ margin: '18px 0 10px' }}>Seasonal moments here:</p>
               <ul className="pg-chips">
-                {moments.map(m => <li key={m.key}><a href={`${B}/seasons/${m.season}/#${m.key}`}>{m.name} <b>{m.when}</b></a></li>)}
+                {moments.map(m => <li key={m.key}><a href={m.key === 'fuji' ? `${B}/landmarks/#fuji` : `${B}/seasons/${m.season}/#${m.key}`}>{m.name} <b>{m.when}</b></a></li>)}
               </ul>
             </>}
           </div>
@@ -96,12 +96,20 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         {/* seasons with only one or two photos here share one section */}
         {few.length > 0 && <section className="pg-sec">
           {/* links to a season of this place land here (the season books have some) */}
-          {SEASONS.filter(s => few.some(p => p.season === s.key)).map(s => <span key={s.key} id={s.key} />)}
+          {SEASONS.filter(s => few.some(p => p.only === s.key)).map(s => <span key={s.key} id={s.key} />)}
           <div className="pg-sechead">
-            <h2 className="pg-h2">{few.length === list.length ? `Photos of ${a.name}` : `More of ${a.name}`}</h2><span>{few.length} photo{few.length === 1 ? '' : 's'}</span>
+            <h2 className="pg-h2">{few.length === list.length ? `Photos of ${a.name}` : `${[...new Set(few.map(p => p.only))].length > 1 ? 'Other seasons' : SEASONS.find(s => s.key === few[0].only)!.name} in ${a.name}`}</h2><span>{few.length} photo{few.length === 1 ? '' : 's'}</span>
             {few.every(p => p.month) && <p>Taken in {monthList(few)}.</p>}
           </div>
           <Tiles list={few} />
+        </section>}
+
+        {anytime.length > 0 && <section className="pg-sec" id="landmarks">
+          <div className="pg-sechead">
+            <h2 className="pg-h2">Any time of year in {a.name}</h2><span>{anytime.length} photo{anytime.length === 1 ? '' : 's'}</span>
+            <p><a href={`${B}/landmarks/`}>All landmarks in Japan</a></p>
+          </div>
+          <Tiles list={anytime} />
         </section>}
 
         {tipList.length > 0 && <section className="pg-sec">

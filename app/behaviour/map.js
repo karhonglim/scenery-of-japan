@@ -7,6 +7,7 @@
 //   search  the photos a place search found, shown the same way
 //   replay  one photo per day of travel, in order, with the route drawn between them
 import AREAS from '../data/map-areas.json';
+import { seasonNeeded } from '../data/landmarks';
 
 const $ = id => document.getElementById(id);
 const DAY = 864e5, JST = 9 * 3600e3;
@@ -20,7 +21,8 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const seasonOfMonth = m => ['winter', 'spring', 'summer', 'autumn'][Math.floor(m % 12 / 3)];   // 1 to 12
 const monthOf = t => new Date(t + JST).getUTCMonth() + 1;
-const seasonOf = p => p.time != null ? seasonOfMonth(monthOf(p.time)) : p.season;
+const takenIn = p => p.time != null ? seasonOfMonth(monthOf(p.time)) : p.season;
+const seasonOf = p => seasonNeeded(p.id, takenIn(p));   // null for landmarks: they show under All Year only
 const dayOf = t => Math.floor((t + JST) / DAY);
 
 /** Which area a photo belongs to: by position, with a few places filed under the name visitors know them by. */
@@ -188,7 +190,7 @@ export function makeMap(A) {
     const date = p.time != null && !p.timeGuess ? new Date(p.time + JST).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
     place.textContent = A.label(p);
     small.textContent = [date, mode === 'replay' ? `day ${i + 1} of ${A.nf(list.length)}` : list.length > 1 && `${A.nf(i + 1)} of ${A.nf(list.length)}`, !placed(p) && 'not on the map'].filter(Boolean).join(', ');
-    if (mode === 'replay') { $('day').value = i; paper(seasonOf(p)); route(i); }
+    if (mode === 'replay') { $('day').value = i; paper(takenIn(p)); route(i); }
     if (A.selected() !== p.id) A.select(p.id);
     glide(viewOf(p), ms);
   }

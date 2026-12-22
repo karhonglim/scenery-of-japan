@@ -38,7 +38,7 @@ function names(p: Photo) {
 function BookPage({ p, n, season }: { p: Photo; n: number; season: Season }) {
   const { place, region } = names(p), area = areaOf(p), moment = momentsFor(p)[0], answer = answerFor(p.label);
   // the same place in the other seasons it was photographed in
-  const others = area ? SEASONS.filter(s => s.key !== season && area.photos.some(x => x.month && x.season === s.key)) : [];
+  const others = area ? SEASONS.filter(s => s.key !== season && area.photos.some(x => x.only === s.key)) : [];
   const mid = `${B}/${p.mid}`, full = `${B}/${p.full}`, sizes = p.ar > 1 ? '62vw' : '40vw';
   return (
     <li className="bk-page" aria-label={`Photo ${n}`}>
