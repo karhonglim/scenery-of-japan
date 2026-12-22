@@ -34,6 +34,7 @@ const {chromium,devices}=require('playwright');
 
   // months strip and colour grid
   for(const sel of ['#mstrip button','#grid button','.wall']){
+    if(!await p.$(sel)){console.log(sel,'is not on the page');continue}   // wallpapers can be switched off (app/data/site.ts)
     await p.evaluate(s=>document.querySelector(s).scrollIntoView({block:'center',behavior:'instant'}),sel);await p.waitForTimeout(700);
     [x,y]=await centre(sel);await touch('touchStart',x,y);await p.waitForTimeout(650);const s=await state();await touch('touchEnd');await p.waitForTimeout(400);
     console.log('hold on',sel,'->',s.peek,JSON.stringify(s.cap),'| after: lightbox',(await state()).lb);

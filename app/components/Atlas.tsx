@@ -1,6 +1,7 @@
 // The photo atlas: the site bar, the atlas tool's own cover (hidden on the published site), colour and mood, the trip chapters, the publish panel,
 // the drop zone, the full-screen viewer and the toast. Behaviour: app/behaviour/atlas.js.
 // The map between the cover and these is PhotoMap.tsx.
+import { WALLPAPERS } from '../data/site';
 
 export function SiteBar() {
   return (
@@ -39,9 +40,9 @@ export function SiteBar() {
         <a className="wide" href="#mood">
           <span>Colour</span>
         </a>
-        <a className="wide" href="#wallpapers">
+        {WALLPAPERS && <a className="wide" href="#wallpapers">
           <span>Wallpapers</span>
-        </a>
+        </a>}
         <a className="wide" href="plan/">
           <span>Plan a trip</span>
         </a>
@@ -223,9 +224,9 @@ export function Viewer() {
           <a id="lbmap" target="_blank" rel="noopener">Open in Google Maps</a>
           <button id="lbcopy" type="button" hidden>Copy link</button>
           <button id="lbstory" type="button" aria-label="Make an Instagram Story image of this photo" hidden>Story</button>
-          <button id="lbwall" type="button" aria-label="Ask for this photo as a phone wallpaper" hidden>
+          {WALLPAPERS && <button id="lbwall" type="button" aria-label="Ask for this photo as a phone wallpaper" hidden>
             Ask for wallpaper
-          </button>
+          </button>}
           <button id="lbfav" className="own" type="button" aria-pressed="false">☆ Favourite</button>
         </div>
       </div>

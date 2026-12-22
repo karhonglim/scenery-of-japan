@@ -2,6 +2,7 @@
 import { Instagram } from './Instagram';
 import { areas, photos } from '../data/photos';
 import { SEASONS } from '../data/moments';
+import { WALLPAPERS } from '../data/site';
 
 export function About() {
   // worked out from the photos at build time, so it stays right as photos are added
@@ -52,7 +53,7 @@ export function Footer() {
             <h3>More</h3>
             <nav aria-label="More">
               <a href="plan/">Plan a trip by date</a>
-              <a href="#wallpapers">Phone wallpapers</a>
+              {WALLPAPERS && <a href="#wallpapers">Phone wallpapers</a>}
               <a data-where="footer" href="https://www.instagram.com/lim.karhong/">@lim.karhong on Instagram</a>
             </nav>
           </div>

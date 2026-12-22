@@ -4,6 +4,7 @@ import { Slideshow } from './components/Slideshow';
 import { Collage, NextCard } from './components/Seasons';
 import { Months, Edits } from './components/Extras';
 import { Wallpapers } from './components/Wallpapers';
+import { WALLPAPERS } from './data/site';
 import { About, Footer } from './components/About';
 import { TripPill, TripList } from './components/Trip';
 import { Behaviour } from './components/Behaviour';
@@ -24,7 +25,7 @@ export default function Home() {
         <Chapters />
         <Months />
         <Go />
-        <Wallpapers />
+        {WALLPAPERS && <Wallpapers />}
         <Edits />
         <About />
         <Publish />

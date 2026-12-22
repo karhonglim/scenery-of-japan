@@ -214,9 +214,10 @@ window.storyShare = async opts => {
 /* the full-screen photo gets "Story" and "Ask for wallpaper" on the published site */
 function photoButtons() {
   const A = window.atlasData, sBtn = $('lbstory'), wBtn = $('lbwall');
-  if (!A || !sBtn || !wBtn) return;
+  if (!A || !sBtn) return;
   const current = () => { const m = /#photo-([a-z0-9]+)/i.exec(location.hash); return m && A.photos.find(p => p.id === m[1]); };
-  sBtn.hidden = wBtn.hidden = false;
+  sBtn.hidden = false;
+  if (wBtn) wBtn.hidden = false;   // not there while wallpapers are switched off (app/data/site.ts)
   sBtn.addEventListener('click', () => {
     const p = current(); if (!p) return;
     let sub = '', stamp = '';
@@ -228,7 +229,7 @@ function photoButtons() {
     }
     window.storyShare({ src: p.full || p.murl || p.turl, title: $('lbt').textContent, sub, stamp, name: p.id, from: 'photo', button: sBtn });
   });
-  wBtn.addEventListener('click', () => {
+  wBtn?.addEventListener('click', () => {
     const p = current(); if (!p) return;
     const url = new URL('p/' + p.id + '/', location.href).href;
     askWallpaper('Hi! Could you make a phone wallpaper of this photo: ' + $('lbt').textContent + ' ' + url, 'wallpaper-request-photo');
@@ -275,10 +276,10 @@ function setup() {
   if (!A) return;
   const { photos, openLb, esc, nf, label } = A;
   // Where these sections sit: after the trip chapters, then wallpapers, edits, About.
-  const order = ['months', 'go', 'mood', 'wallpapers', 'edits', 'about'];
+  const order = ['months', 'go', 'mood', 'wallpapers', 'edits', 'about'].filter($);   // wallpapers can be switched off (app/data/site.ts)
   let prev = $('chapters');
   order.forEach(id => { prev.after($(id)); prev = $(id); });
-  ['months', 'wallpapers', 'about'].forEach(id => { $(id).hidden = false; });
+  ['months', 'wallpapers', 'about'].filter($).forEach(id => { $(id).hidden = false; });
 
   // Months follow the place search above the map (A.hit), when there is one.
   let byMonth = [];

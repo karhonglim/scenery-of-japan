@@ -210,3 +210,4 @@ The owner asked for a better map design, saw a preview and chose to have it buil
 - 春夏秋冬 and All Year change the photos and the map's colours. It opens on the current season.
 - Tap an area, then swipe its photos: the map follows. Search, Save to trip, trip replay and the mood filter work on the new map.
 - An area's photo is always from the place it names.
+- **Phone wallpapers:** taken off the site on 22 December 2026 at Kar Hong's request, for now. `WALLPAPERS` in `app/data/site.ts` brings them back.
