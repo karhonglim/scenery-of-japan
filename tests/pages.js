@@ -39,11 +39,14 @@ const page = async (c, errs) => {
       months: document.querySelectorAll('.pg-months i.on').length, pins: document.querySelectorAll('.pg-map circle').length,
       canon: document.querySelector('link[rel=canonical]')?.href, og: document.querySelector('meta[property="og:image"]')?.content,
       title: document.title, follow: document.querySelectorAll('a[href*="instagram.com/lim.karhong"]').length,
-      cover: !document.querySelector('link[rel=preload][as=image]'),
+      cover: ![...document.querySelectorAll('link[rel=preload][as=image]')].some(l => l.href.includes('/photos/')),
+      first: [...document.querySelectorAll('link[rel=preload][as=image]')].map(l => l.href.split('/scenery-of-japan/')[1]).join(),
+      behind: getComputedStyle(document.querySelector('.pg-hero')).backgroundImage, held: 'hold' in document.documentElement.dataset,
     }));
     ok(`${tag}: Tokyo page`, tk.h1 === 'Tokyo' && tk.tiles >= 20 && tk.months >= 5 && tk.pins > 3 && tk.follow >= 3, JSON.stringify(tk));
     ok(`${tag}: Tokyo page address and share image`, tk.canon === 'https://karhonglim.github.io/scenery-of-japan/places/tokyo/' && /og\/places-tokyo\.jpg$/.test(tk.og || ''), tk.canon + ' ' + tk.og);
-    ok(`${tag}: no home cover preload on other pages`, tk.cover);
+    ok(`${tag}: no home cover preload on other pages`, tk.cover, tk.first);
+    ok(`${tag}: the big photo's tiny copy is preloaded and behind it, and the rows are let go`, /^gallery\/first\/\w+\.avif$/.test(tk.first) && tk.behind.includes(tk.first) && !tk.held, tk.first + ' ' + tk.behind + ' ' + tk.held);
     await p.locator('.pg-tiles [data-ph]').first().scrollIntoViewIfNeeded();
     const vt0 = await p.evaluate(() => window.__vt);
     await p.locator('.pg-tiles [data-ph]').first().click();

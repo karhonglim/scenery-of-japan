@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-type Post = { id: string; url: string; img: string; alt: string; time: string; video?: boolean };
+type Post = { id: string; url: string; img: string; avif?: string; alt: string; time: string; video?: boolean };
 
 function latest(): Post[] {
   try {
@@ -34,7 +34,10 @@ export function Instagram() {
         {posts.map(p => (
           <li key={p.id}>
             <a href={p.url} data-ig={p.id} target="_blank" rel="noopener">
-              <img src={p.img} alt={p.alt || 'Instagram post'} width={480} height={600} loading="lazy" decoding="async" />
+              <picture>
+                {p.avif && <source type="image/avif" srcSet={p.avif} />}
+                <img src={p.img} alt={p.alt || 'Instagram post'} width={480} height={600} loading="lazy" decoding="async" />
+              </picture>
               <time dateTime={p.time}>{day(p.time)}{p.video ? ', reel' : ''}</time>
             </a>
           </li>

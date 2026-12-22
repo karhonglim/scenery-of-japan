@@ -3,7 +3,8 @@
 
     IG_TOKEN=... python3 tools/instagram.py
 
-Writes public/ig/latest.json and one small JPEG per post (public/ig/<id>.jpg). The site build
+Writes public/ig/latest.json and one small picture per post, as AVIF and as JPEG for browsers
+without AVIF (public/ig/<id>.avif and .jpg). The site build
 reads latest.json; without it the strip is simply left out. public/ig/ is not committed: the
 GitHub Actions build runs this every night and on every push, before `npm run build`.
 
@@ -148,10 +149,16 @@ def main():
         note('no posts with a picture came back, so the strip is left out', warn=True)
         return
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in list(OUT.glob('*.jpg')) + [OUT / 'latest.json']:
+    for old in [*OUT.glob('*.jpg'), *OUT.glob('*.avif')] + [OUT / 'latest.json']:
         old.unlink(missing_ok=True)
-    for pid, im, _ in posts:
+    for pid, im, post in posts:
         im.save(OUT / f'{pid}.jpg', 'JPEG', quality=80, optimize=True, progressive=True)
+        try:                  # about half the size; quality 55 as in tools/avif.py
+            im.save(OUT / f'{pid}.avif', 'AVIF', quality=55)
+            post['avif'] = f'ig/{pid}.avif'
+        except Exception as e:  # noqa: BLE001 (a Pillow without AVIF: the JPEG is enough)
+            (OUT / f'{pid}.avif').unlink(missing_ok=True)
+            note(f'no AVIF for post {pid} ({type(e).__name__})')
     (OUT / 'latest.json').write_text(json.dumps({
         'updated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'posts': [p for _, _, p in posts],
