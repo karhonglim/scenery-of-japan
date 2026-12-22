@@ -21,7 +21,7 @@ export const SCENES: [moods: string, months: string, ids: string][] = [
   ['colour', '4', 'pmxuhi2aqz27yz'],                                   // Sakura Furusato Square
   ['colour views', '4', 'pmxuhicdk192bp pmxuhidqxwrs51 pmxuhigtyrzel7'], // Asahi tulips and Tateyama
   ['colour views', '4-5', 'pmxuhja39lzdst'],                           // Hitachi Seaside Park
-  ['colour night', '4-5', 'pmxuhjhcnyoick pmxuhjgjkcz53l pmxuhjl31i499c'], // Ashikaga Flower Park
+  ['colour night', '4-5', 'pmxuhjhcnyoick pmxuhjgjkcz53l p260425n3921 pmxuhjl31i499c'], // Ashikaga Flower Park
   ['colour quiet', '4-5', 'pmxuhkrva77dpz pmxuhkr715opkx'],            // Kawachi Wisteria Garden
   ['colour views', '5', 'pmxuhm04w44q6q'],                             // Oishi Park and Mount Fuji
   ['night views water', '5', 'pmxuhhzokncd86 pmxuhmdm2l3wmu'],         // Oishi Park and Mount Fuji
@@ -54,6 +54,24 @@ export const SCENES: [moods: string, months: string, ids: string][] = [
   ['colour old views', '10-11', 'p261103n6593'],                       // Shirakawa-go, from above
   ['colour old quiet', '10-11', 'p261103n6812'],                       // Shirakawa-go, three roofs
   ['colour quiet', '10-11', 'p261107n7098 p261107n7031'],              // Togakushi
+  ['colour views quiet', '4', 'p260412n1346'],                         // Funakawa, trees and mountains
+  ['colour water views', '4', 'p260412n1365'],                         // Funakawa, river
+  ['colour', '6', 'p260613n2534'],                                     // Enoden and hydrangeas
+  ['colour quiet old', '6', 'p260614n3192'],                           // Hase-dera
+  ['colour quiet', '6-7', 'p260621n4148'],                             // Amabiki Kannon
+  ['colour night', '7', 'p260725n5700'],                               // Tokyo Skytree, fireworks
+  ['views', '12-4', 'p260412n1686'],                                   // Toyama city and Tateyama
+  ['old quiet', '1-2', 'p260103n1000115010 p260103n8119'],             // Higashi Chaya
+  ['quiet old', '1-2', 'p260111n9153'],                                // Zao Onsen
+  ['quiet', '1-2', 'p260112n9203'],                                    // Inari-koji
+  ['old', '12-2', 'p260216n5243'],                                     // Otaru
+  ['quiet old', '12-2', 'p260217n5751'],                               // Hokkaido Shrine
+  ['quiet', '12-2', 'p260217n6601'],                                   // Biei
+  ['colour old', '1-12', 'p260719n0459'],                              // Katsuo-ji
+  ['old', '1-12', 'p260721n3828'],                                     // Namba Yasaka Shrine
+  ['old views', '1-12', 'p260427n4268'],                               // Kurume Daikannon
+  ['views', '1-12', 'p260721n4152'],                                   // PL Peace Tower
+  ['views', '1-12', 'p260110n8981 pmxuhlvzcdapez'],                    // Sendai Daikannon
   ['colour old', '11-12', 'pmxuhlrgq9djfd'],                           // Ofuna Kannon
   ['views', '10-12', 'pmxuhjdy2p3j5x'],                                // Mount Fuji
   ['quiet old', '12-2', 'pmxuhkp1i4baxz pmxuhkow7z52qq'],              // Ainokura
