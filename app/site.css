@@ -15,7 +15,9 @@ html{scroll-behavior:smooth}
 #hero .year{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;outline:none;
   scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 #hero .year::-webkit-scrollbar{display:none}
-#hero .slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden;background:var(--c,#222)}
+/* --first: the photo's tiny copy, behind it until the full one arrives */
+#hero .slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden;
+  background:var(--c,#222) var(--first,none) center/cover no-repeat}
 #hero .slide picture,#hero .slide img{position:absolute;inset:0;width:100%;height:100%}
 #hero .slide img{object-fit:cover;opacity:0;transition:opacity .5s}
 #hero .slide img.in{opacity:1}
@@ -41,6 +43,7 @@ html{scroll-behavior:smooth}
 /* wide screens: whole photo with a soft blurred fill, visible arrows */
 @media (min-width:800px){
   #hero:not(.pnl) .slide::before{content:"";position:absolute;inset:-40px;background:var(--photo) center/cover;filter:blur(30px) brightness(.55)}
+  #hero:not(.pnl) .slide:not(.end){background-size:contain}
   #hero:not(.pnl) .slide img{object-fit:contain;object-position:center!important}
   #hero .nav{bottom:0}
   #hero .nav::after{content:"";position:absolute;top:50%;width:14px;height:14px;border:solid #fff;border-width:0 2px 2px 0;opacity:0;transition:opacity .2s;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}

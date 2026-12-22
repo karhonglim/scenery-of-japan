@@ -130,6 +130,8 @@ Pressing and holding a photo in the trip, month strip or colour grid, or a wallp
 
 Every slideshow photo and every atlas photo (except the small thumbnails) has an `.avif` copy next to its `.jpg`, a little under half the size. Browsers that can show AVIF (nearly all) load those; the rest load the JPEGs. `tools/avif.py` makes the copies, all at AVIF quality 55 (chosen in a side-by-side test in Dec 2026: no visible difference on a phone, and about a quarter lighter than the earlier near-lossless copies). Change `QUALITY` in the script and run it with `--all` to redo them. The Ainokura snowfall cover photo is at 45 (`QUALITY_FOR`), because the falling snow made its file twice the size of the others. It then sets `"avif": true` in `gallery/photos.json`; without that mark, the atlas uses the JPEGs. Share previews, wallpapers and thumbnails stay JPEG.
 
+The script also makes a tiny copy (300 px, about 12 KB) of each cover photo in `app/slides.json`, named `<photo>-first.avif`. On a slow connection the cover shows it at once, a little soft, until the full photo has arrived. The end card's blurred background is the tiny copy of `og.jpg`, so run the script again after changing that picture too.
+
 ## Story images, wallpaper requests and the countdown
 
 - **Story**: the slideshow (the icon left of share) and every full-screen photo have a Story button. It makes a 1080 × 1920 image: the photo on a blurred copy of itself, its name and date, and @lim.karhong. On phones the share sheet opens (Instagram Stories is one of the choices); on laptops the image downloads. The code is in `app/behaviour/extras.js` (search for `storyCard`).

@@ -11,7 +11,7 @@ import type React from 'react';
 import slidesData from '../slides.json';
 import former from '../former-slides.json';
 import { BOOKS } from '../data/books';
-import { SMALL_COVER, SMALL_PANEL } from '../cover-media';
+import { SMALL_COVER, SMALL_PANEL, FIRST } from '../cover-media';
 
 type Slide = { season: string; file: string; color: string; text?: string; shade?: string; pool?: number; alt: string; caption: string; position?: string; place?: string; motion?: string };
 const slides = slidesData as Slide[];
@@ -46,6 +46,7 @@ const O=['spring','summer','autumn','winter'];[...y.children].forEach(s=>{s.styl
 const sl=window.__pnl.S();let i=m?sl.findIndex(s=>slug(s)===m[1]):-1;if(i<0)i=Math.max(0,sl.findIndex(s=>s.dataset.season===now));
 const s=sl[i],im=s&&s.querySelector('img');if(!im)return;
 s.dataset.loaded='1';im.fetchPriority='high';
+window.__pnl.F(s);
 s.querySelectorAll('source').forEach(x=>{x.srcset=x.dataset.srcset});
 im.addEventListener('load',()=>{im.classList.add('in');s.style.setProperty('--photo','url("'+im.currentSrc+'")');window.__pnl&&window.__pnl.load()},{once:true});
 im.addEventListener('error',function f(){if(/\\.avif$/.test(im.currentSrc)&&s.querySelector('source[type="image/avif"]')){s.querySelectorAll('source[type="image/avif"]').forEach(x=>x.remove());im.src=im.dataset.src+'#jpg';return}im.removeEventListener('error',f)});
@@ -69,7 +70,9 @@ if(on){const ps=[...h.querySelectorAll('.pn')];if(!ps.length)return;const s=(sl[
 last=s;const n=ps.length,W=n>1?40:100,o=n>1?60/(n-1):0;h.style.setProperty('--aw',W+'%');h.style.setProperty('--cut',(1-o/W)*50+'%');let x=0;
 for(const p of ps){const a=p.dataset.season===s;p.style.setProperty('--at',(a?x:x-(W-o)/2)/W);p.classList.toggle('on',a);if(a){h.style.setProperty('--at',x/W);h.style.setProperty('--al',x+'%')}x+=a?W:o}}
 if(on!==was&&k==null){y.style.scrollSnapType='none';y.scrollLeft=i*y.clientWidth;y.style.scrollSnapType=''}};
-window.__pnl={L,S,load,mq}})()`;
+// the tiny copy of a slide's photo, behind it until the full one arrives
+const F=s=>{const im=s.querySelector('img');s.style.setProperty('--first','url("'+new URL(im.dataset.src.replace('.jpg','${FIRST}'),document.baseURI).href+'")');if(im.style.objectPosition)s.style.backgroundPosition=im.style.objectPosition};
+window.__pnl={L,S,F,load,mq}})()`;
 
 export function Slideshow() {
   return (
@@ -99,7 +102,7 @@ export function Slideshow() {
             <a className="into" href={`book/${s.season}/`}>{BOOKS[s.season as keyof typeof BOOKS].length} {s.season} photos</a>
           </section>
         ))}
-        <section className="slide end" data-bg="og.jpg" aria-label="End">
+        <section className="slide end" data-bg={`og${FIRST}`} aria-label="End">
           <div className="end-in">
             <p className="end-kicker" id="end-kicker">
               <span id="next-season">Spring</span>

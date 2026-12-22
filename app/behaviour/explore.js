@@ -8,27 +8,31 @@
 let started = false;
 export function start() {
   if (started) return; started = true;
-  if (document.readyState === 'complete') nearLoad(); else addEventListener('load', nearLoad, { once: true });
+  loadCards();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   follow();
   drift();
 }
 
-// The place cards' photos (data-src, see Pic in app/components/sub/Tiles.tsx) load all at once,
-// so a quick swipe never shows a gap. The row sits right under the cover, so it first lets the
-// page finish loading: the cover's photo comes first.
-function nearLoad() {
-  const sec = document.getElementById('explore');
-  if (!sec) return;
-  const io = new IntersectionObserver(es => {
-    if (!es.some(e => e.isIntersecting)) return;
-    io.disconnect();
-    sec.querySelectorAll('img[data-src]').forEach(im => {
-      if (im.dataset.srcset) im.srcset = im.dataset.srcset;
-      im.src = im.dataset.src; im.removeAttribute('data-src');
+// The place cards' photos (data-src, see Pic in app/components/sub/Tiles.tsx). The row sits right under the
+// cover, so the cards seen first load as soon as the cover's first two photos have arrived, and the rest
+// once the cover has all of its photos. As soon as the visitor scrolls they all load at once, so a quick
+// swipe never shows a gap.
+function loadCards() {
+  const rail = document.querySelector('#explore .ex-rail');
+  if (!rail) return;
+  const cards = [...rail.children];
+  const show = list => list.forEach(card => {
+    card.querySelectorAll('source[data-srcset], img[data-src]').forEach(el => {
+      if (el.dataset.srcset) { el.srcset = el.dataset.srcset; el.removeAttribute('data-srcset'); }
+      if (el.dataset.src) { el.src = el.dataset.src; el.removeAttribute('data-src'); }
     });
-  }, { rootMargin: '150% 0px' });
-  io.observe(sec);
+  });
+  const inView = () => show(cards.slice(0, Math.ceil(rail.clientWidth / (cards[0]?.offsetWidth || 160))));
+  const all = () => show(cards);
+  if (window.coverDone || scrollY > 0) { all(); return; }
+  if (window.coverNext) inView(); else addEventListener('cover-next', inView, { once: true });
+  ['cover-done', 'scroll'].forEach(ev => addEventListener(ev, all, { once: true, passive: true }));
 }
 
 function follow() {
