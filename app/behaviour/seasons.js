@@ -11,8 +11,8 @@ const track = name => window.track?.(name);
 const col = $('collage');
 if (col) {
   const figs = [...col.querySelectorAll('.cl-ph')];
-  // photos load as soon as the cover's opening photo has arrived (so they never hold it up) and the
-  // collage is within a screen of view, which on a fresh visit is straight away: it sits right under the cover
+  // photos load once the cover's first two photos have arrived (so they never hold them up) or the visitor
+  // scrolls, and the collage is within a screen of view
   const near = new IntersectionObserver(es => {
     if (!es.some(e => e.isIntersecting)) return;
     near.disconnect();
@@ -25,9 +25,8 @@ if (col) {
     });
   }, { rootMargin: '0px 0px 100% 0px' });
   let go = () => { go = () => {}; near.observe(col); };
-  const cover = document.querySelector('#year .slide[data-loaded] img');
-  if (document.readyState === 'complete' || !cover || (cover.complete && cover.naturalWidth)) go();
-  else { cover.addEventListener('load', () => go(), { once: true }); addEventListener('load', () => go(), { once: true }); setTimeout(() => go(), 2500); }
+  if (window.coverNext || scrollY > 0) go();
+  else ['cover-next', 'scroll'].forEach(ev => addEventListener(ev, () => go(), { once: true, passive: true }));
 
   if (!reduce) {
     let on = false, raf = 0;

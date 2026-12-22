@@ -57,7 +57,8 @@ await p.tap('.bar-links a[href="#explore"]');await p.waitForTimeout(1500);ok('ph
 const gc=()=>p.evaluate(()=>parseInt(document.getElementById('gcount').textContent.replace(/,/g,'')));   // the grid shows a first few, so count what it lists
 const n0=await gc();
 await p.evaluate(()=>[...document.querySelectorAll('button')].find(b=>/^Sakura pink/.test(b.textContent))?.click());await p.waitForTimeout(800);
-const n1=await gc();ok('phone: mood filter narrows grid',n1>0&&n1<n0,n0+' -> '+n1);
+const n1=await gc();ok('phone: Colour and mood has only vertical photos',await p.evaluate(()=>{const v=window.atlasData.photos.filter(x=>x.ar<1).length,c=+document.querySelector('#chips [data-m=all] b').textContent,ids=[...document.querySelectorAll('#grid [data-id]')].map(b=>window.atlasData.photos.find(x=>x.id===b.dataset.id).ar);return c===v&&document.querySelectorAll('#wheel .d').length===v&&ids.length>0&&ids.every(a=>a<1)}));
+ok('phone: mood filter narrows grid',n1>0&&n1<n0,n0+' -> '+n1);
 await p.evaluate(()=>scrollTo(0,1e7));await p.waitForTimeout(800);
 const fb=await p.evaluate(()=>{const f=document.querySelector('.ffollow').getBoundingClientRect(),b=document.getElementById('bar').getBoundingClientRect();return f.bottom<=b.top});ok('phone: footer Follow not hidden behind tab bar',fb);
 // images

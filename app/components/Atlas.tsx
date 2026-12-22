@@ -225,7 +225,7 @@ export function Mood() {
         <h2>Colour and mood</h2>
         {' '}
         <p className="lead">
-          Each dot is a photo, placed by its main colour. Pick a mood to filter the wheel, the map and the grid.
+          Each dot is a vertical photo, placed by its main colour. Pick a mood to filter the wheel, the map and the grid.
         </p>
         {' '}
         <div className="mgrid">
