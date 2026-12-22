@@ -1,17 +1,12 @@
-// Explore on the home page:
-// 1. The row of place cards moves with the page: scrolling down carries it to the right, towards the last card,
+// Explore on the home page: the row of place cards moves with the page: scrolling down carries it to the right, towards the last card,
 //    and scrolling up brings it back (follow, off for visitors who ask for less motion). It never moves by itself
 //    or loops, and a swipe by hand always wins: the page then carries on from wherever the visitor left it.
-// 2. The season cards move with the page (off for visitors who ask for less motion): as they pass through the
-//    screen, scrolling up or down, each photo drifts inside its frame and the cards rise and settle at
-//    slightly different speeds.
 let started = false;
 export function start() {
   if (started) return; started = true;
   loadCards();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   follow();
-  drift();
 }
 
 // The place cards' photos (data-src, see Pic in app/components/sub/Tiles.tsx). The row sits right under the
@@ -71,29 +66,4 @@ function follow() {
     cur = to = rail.scrollLeft;
   }, { passive: true });
   addEventListener('resize', () => { was = wanted(); });
-}
-
-function drift() {
-  const cards = [...document.querySelectorAll('#go .ex-seasons .pg-card')];
-  if (!cards.length) return;
-  document.querySelector('#go .ex-seasons').classList.add('drifting');
-  let queued = false;
-  const update = () => {
-    queued = false;
-    const vh = innerHeight;
-    cards.forEach((c, i) => {
-      const r = c.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      // -1 as the card enters at the bottom, 0 mid-screen, 1 as it leaves at the top
-      const p = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)));
-      const lift = (i % 2 ? 26 : 12) * -p;          // neighbours move at different speeds
-      const settle = 1 - Math.min(Math.abs(p), 1) * 0.06;
-      c.style.transform = `translate3d(0,${lift.toFixed(1)}px,0) scale(${settle.toFixed(3)})`;
-      c.style.setProperty('--pan', `${(p * 9).toFixed(2)}%`);
-    });
-  };
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', ask);
-  update();
 }

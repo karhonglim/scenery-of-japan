@@ -14,26 +14,26 @@
   --stamp:var(--ink);--stamp-ink:var(--mute);--tint:var(--bg);--print-shadow:0 0 #0000}
 
 /* one flat paper: no blurred colour, no texture, no change of colour from section to section */
-body,body[data-tone]{--tint:var(--bg);background-color:var(--bg);transition:none}
+body{--tint:var(--bg);background-color:var(--bg)}
 body.ready::before{display:none}
 :is(#chapters,#months,#mood,#wallpapers,#edits,#about){--mute:color-mix(in srgb,var(--ink) 76%,var(--bg))}
 :is(#chapters,#months,#mood,#wallpapers,#edits,#about)::before{display:none}
-:is(#chapters,#months,#mood,#wallpapers,#edits,#explore,#go){padding-block:clamp(44px,6vw,88px)}
+:is(#chapters,#months,#mood,#wallpapers,#edits,#explore){padding-block:clamp(44px,6vw,88px)}
 
 /* type */
-:is(#site,.pg) :is(h2,h3):not(.endnav h3,.pg-foot h2,.pmap h2),.pg h1,.plan-q b,.bar-name,.pg-home b,.nc-t b,.pg-card b,.wname,.trip h2{
+:is(#site,.pg) :is(h2,h3):not(.pg-foot h2,.pmap h2),.pg h1,.plan-q b,.bar-name,.pg-home b,.pg-card b,.wname,.trip h2{
   font-family:var(--book);font-weight:500;letter-spacing:0}
-:is(#site,.pg) :is(h2,.pg-h2):not(.endnav h3,.pg-foot h2,.pg-vbar h2,.lbc h2,.triptop h2,.pmap h2){font-size:clamp(30px,3.9vw,50px);line-height:1.15}
-.cl-ph figcaption,.pg-card small,.chs,.chpos,.about .ab-stats,.nc-k,.nc-d .cd,.pg-kick,.pg-sechead span,.pg-mlab,.pg-chips b,.pg-tile span time,.plan-form label,.plan-when,.pg-hero .pg-cred{
+:is(#site,.pg) :is(h2,.pg-h2):not(.pg-foot h2,.pg-vbar h2,.lbc h2,.triptop h2,.pmap h2,.ask h2){font-size:clamp(30px,3.9vw,50px);line-height:1.15}
+.cl-ph figcaption,.pg-card small,.chs,.chpos,.about .ab-stats,.pg-kick,.pg-sechead span,.pg-mlab,.pg-chips b,.pg-tile span time,.plan-form label,.plan-when,.pg-hero .pg-cred{
   font-family:var(--font)!important;letter-spacing:0;text-transform:none}
-.endnav h3,.pg-foot h2{font:500 18px/1.3 var(--book);letter-spacing:0;text-transform:none;color:var(--ink)}
+.pg-foot h2{font:500 18px/1.3 var(--book);letter-spacing:0;text-transform:none;color:var(--ink)}
 
 /* buttons: outlined like a page's margin note; the one that matters is filled, as Follow is on the cover */
 #site :is(.gtop button,#more,#chmore),.wreqd>summary{border-radius:999px;background:none;border-color:var(--line);font-weight:600;padding-inline:20px}
 .bar-name{font-size:19px}
 
 /* the line under the cover */
-.cl-say h2#clh{font-size:clamp(31px,4.5vw,64px);line-height:1.22}
+.cl-say h1#clh{font-family:var(--book);font-weight:500;letter-spacing:0;font-size:clamp(31px,4.5vw,64px);line-height:1.22}
 .cl-ph button{border-radius:2px;box-shadow:none}
 .cl-ph figcaption{font-size:13px;color:var(--ink)}
 .cl-ph figcaption time{color:var(--mute);margin-left:4px}
@@ -64,9 +64,8 @@ body.ready::before{display:none}
 #grid i{left:0;right:0;bottom:0}
 
 /* cards: square corners like the other prints; a season carries its character, as on the cover */
-.pg-card,.ex-seasons .pg-card,.pg-moment,.pg-tile,.pg-tip,.pg-tip button,.pg-map,.plan-stops li,.plan-th,.ig-rail a{border-radius:2px}
+.pg-card,.pg-moment,.pg-tile,.pg-tip,.pg-tip button,.pg-map,.plan-stops li,.plan-th,.ig-rail a{border-radius:2px}
 .pg-card b{font-size:21px;line-height:1.2}
-.ex-seasons .pg-card b{font-size:20px}
 .pg-card small,.pg-tile span time{color:inherit;font-size:13px;opacity:.9}
 .pg-card .sc-char{position:absolute;left:auto;right:12px;top:12px;bottom:auto;font:500 clamp(40px,4.4vw,60px)/1 var(--book);color:var(--ct);text-shadow:0 0 10px var(--cs),0 0 22px var(--cs)}
 
@@ -74,24 +73,16 @@ body.ready::before{display:none}
 .pg-card .pc-char{position:absolute;left:auto;right:12px;top:14px;bottom:auto;width:1em;word-break:break-all;text-align:center;font:500 28px/1.12 var(--book);color:#fff;text-shadow:0 0 8px rgb(0 0 0/.5),0 1px 20px rgb(0 0 0/.55)}
 /* a little shade in that corner, for snow and pale blossom */
 .pg-card:has(.pc-char)::after{background:linear-gradient(to top,rgba(0,0,0,.66),transparent 55%),linear-gradient(to bottom left,rgba(0,0,0,.5),transparent 42%)}
-.ex-ask{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--ink);font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
-#go{padding-top:0}
-@media (min-width:821px){#go .ex-seasons .pg-card{aspect-ratio:auto;height:100%}}
 
 /* wide screens: the row of places starts under the heading */
 @media (min-width:1379px){.ex-rail{margin-inline:0;padding-inline:0;scroll-padding-inline:0}}
 
-/* when are you going: the page's one block of ink */
+/* the planner's form: the page's one block of ink */
 .plan-form{border-radius:2px;padding:clamp(20px,2.6vw,30px)}
 .plan-q b{font-size:clamp(24px,2.6vw,32px);line-height:1.2}
 .plan-form label{font-size:14px;opacity:1}
 .plan-form input{border-radius:2px}
 .plan-form button{background:var(--bg);color:var(--ink);font-weight:700;justify-content:center}
-.plan-pick{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr)}
-.plan-pick a{display:flex;align-items:center;min-height:46px;color:inherit;text-decoration:none;font:500 21px/1 var(--book)}
-@media (hover:hover){.plan-pick a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}}
-.plan-pick a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-.plan-or{grid-column:1/-1;margin:6px 0 2px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--bg) 28%,transparent);font-size:14px;opacity:.85}
 .plan-n{background:var(--ink);color:var(--bg)}
 .trippill b{background:var(--bg);color:var(--ink)}
 .pg-map circle{stroke:var(--bg)}
@@ -109,8 +100,6 @@ body.ready::before{display:none}
 #site #about h2{font-size:clamp(36px,5vw,64px);margin-bottom:14px}
 .about .ab-stats{font-size:15px;color:var(--mute)}
 
-.nextcard,.nc-go img{border-radius:2px}
-.nc-t b{font-size:18px}
 .pg-cta{border-radius:2px}
 .pg-hero h1{letter-spacing:0;line-height:1.05}
 

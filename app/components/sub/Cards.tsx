@@ -36,7 +36,7 @@ export function SlidePic({ s, file, eager, vt, sizes = '(max-width: 799px) 100vw
   );
 }
 
-const KANJI = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
+export const KANJI = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
 export function SeasonCard({ s }: { s: (typeof SEASONS)[number] }) {
   const sl = seasonSlide(s.key);
   return (

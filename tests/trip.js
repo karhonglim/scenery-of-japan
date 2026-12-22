@@ -17,11 +17,12 @@ const U = process.argv[2] || 'http://localhost:8811/';
     const ids = await p.evaluate(() => { const ph = window.atlasData.photos; const pick = re => ph.find(x => re.test(window.atlasData.label(x)))?.id; return [pick(/Kyoto/), pick(/Fuji/), pick(/Nikko/), pick(/Kanazawa/)].filter(Boolean) });
     for (const id of ids) {
       await p.evaluate(id => window.atlasData.openLb(id), id); await p.waitForTimeout(300);
-      await p.click('#lbtrip'); await p.waitForTimeout(200);
+      await p.click('#lbask'); await p.waitForTimeout(350); await p.click('#lbtrip'); await p.waitForTimeout(200);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(100);
     }
     console.log(n, 'lb button now', await p.evaluate(() => document.getElementById('lbtrip').textContent), 'toast', await p.evaluate(() => document.getElementById('toast').textContent));
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
-    await p.evaluate(() => document.getElementById('mood').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(500);
+    await p.evaluate(() => document.getElementById('where').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(500);
     await p.click('#trippill'); await p.waitForTimeout(600);
     const panel = await p.evaluate(() => ({ open: document.getElementById('trip').open, sum: document.getElementById('tripsum').textContent, rows: [...document.querySelectorAll('#triplist li')].map(li => li.querySelector('b').textContent + ' | ' + li.querySelector('span').textContent), route: document.getElementById('triproute').href, routeHidden: document.getElementById('triproute').hidden, maps: document.querySelector('#triplist a[data-maps]')?.href }));
     console.log(n, 'panel', JSON.stringify(panel, null, 1));

@@ -1,10 +1,10 @@
-// The ways from the home page to the place pages, the season pages and the trip planner.
+// The ways from the home page into the photos.
 // Explore: right under the cover, one row of place cards to swipe. The cards' photos grow into the page they open.
-// Go: the season cards and the planner form, after Japan by month (extras.js keeps that order).
-import { areas, SEASONS } from '../data/photos';
-import { PlaceCard, SeasonCard } from './sub/Cards';
+// Months: under the map, the year as four pages, one season each on its own paper. The season's character opens the
+// season's page, a month opens "Where should I go?" (/where/). Plain links, so it works before any script runs.
+import { areas, MONTHS, MONTHS_LONG, SEASONS } from '../data/photos';
+import { KANJI, PlaceCard } from './sub/Cards';
 import { B } from './sub/Shell';
-import { PlanForm } from './sub/PlanForm';
 
 export function Explore() {
   return (
@@ -16,18 +16,30 @@ export function Explore() {
         <div className="ex-rail" role="list" aria-label="Places">
           {areas().map(a => <div role="listitem" key={a.slug}><PlaceCard a={a} defer /></div>)}
         </div>
-        <a className="ex-ask" href={`${B}/where/`}>Where should I go?</a>
       </div>
     </section>
   );
 }
 
-export function Go() {
+export function Months() {
   return (
-    <section className="band explore" id="go" aria-label="Seasons and trip planner">
-      <div className="ex-in ex-low">
-        <div className="ex-seasons">{SEASONS.map(s => <SeasonCard key={s.key} s={s} />)}</div>
-        <PlanForm />
+    <section className="yr" id="where" aria-labelledby="yrh">
+      <div className="yr-top">
+        <h2 id="yrh">Where should I go?</h2>
+        <p className="lead">Pick the month you’re travelling. I’ll show you three places.</p>
+      </div>
+      <div className="yr-year">
+        {SEASONS.map(s => (
+          <div key={s.key} className="yr-s" data-now={s.key}>
+            <a className="yr-k" href={`${B}/seasons/${s.key}/`} aria-label={`${s.name} in Japan`}>
+              <b lang="ja" aria-hidden="true">{KANJI[s.key]}</b>
+              <span>{s.name}</span>
+            </a>
+            <nav aria-label={`Months of ${s.name.toLowerCase()}`}>
+              {s.months.map(m => <a key={m} href={`${B}/where/?m=${m}`} aria-label={MONTHS_LONG[m - 1]}>{MONTHS[m - 1]}</a>)}
+            </nav>
+          </div>
+        ))}
       </div>
     </section>
   );

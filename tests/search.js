@@ -15,10 +15,7 @@ const U = process.argv[2] || 'http://localhost:8811/';
       status: document.getElementById('pmcount').textContent,
       res: document.getElementById('pres').hidden ? '' : document.getElementById('pres').textContent,
       strip: document.querySelectorAll('#pmstrip button').length,
-      grid: document.getElementById('gcount').textContent,
       pins: document.querySelectorAll('.pm-dot').length,
-      wheelOn: document.querySelectorAll('#wheel circle.d:not(.off)').length,
-      months: document.getElementById('msum').textContent,
       viewer: document.getElementById('pmcap').textContent,
     }));
     if (n === 'ph') console.log('start', await state());
@@ -32,7 +29,7 @@ const U = process.argv[2] || 'http://localhost:8811/';
     if (n === 'ph') {
       // open a result: an unplaced photo now shows its place
       await p.click('#pmstrip button.on'); await p.waitForTimeout(1200);
-      console.log('lightbox title:', await p.evaluate(() => document.getElementById('lbt').textContent), '| of', await p.evaluate(() => document.getElementById('lbn').textContent));
+      console.log('lightbox title:', await p.evaluate(() => document.getElementById('lbt').textContent));
       await p.keyboard.press('Escape'); await p.waitForTimeout(300);
       await p.fill('#pq', 'zzz'); await p.waitForTimeout(600);
       console.log('no match', await state());

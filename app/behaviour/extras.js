@@ -1,6 +1,7 @@
 // Extras below the atlas: visit counting, Japan by month, wallpapers,
 // before-and-after edits and the About block. Wrapped so its names stay private.
 // Started by app/components/Behaviour.tsx once React has taken over the page.
+import { B } from './root';
 export function start() {
 (() => {
 const $ = id => document.getElementById(id);
@@ -9,12 +10,12 @@ const $ = id => document.getElementById(id);
 
 /* ---------- a short message at the top of the screen ---------- */
 // once a full-screen photo closes, the message goes back to the page
-document.addEventListener('close', ev => { if (toastEl && ev.target.contains?.(toastEl)) document.body.appendChild(toastEl); }, true);
+document.addEventListener('close', ev => { if (toastEl && ev.target.contains?.(toastEl)) ([...document.querySelectorAll('dialog[open]')].pop() || document.body).appendChild(toastEl); }, true);
 const toastEl = $('toast');
 let toastTimer = 0;
 function toast(text) {
   if (!toastEl) return;
-  const host = document.querySelector('dialog[open]') || document.body;
+  const host = [...document.querySelectorAll('dialog[open]')].pop() || document.body;   // the one on top: the sheet over a photo comes later in the page
   if (toastEl.parentNode !== host) host.appendChild(toastEl);
   toastEl.textContent = text;
   toastEl.classList.add('show');
@@ -231,14 +232,14 @@ function photoButtons() {
   });
   wBtn?.addEventListener('click', () => {
     const p = current(); if (!p) return;
-    const url = new URL('p/' + p.id + '/', location.href).href;
+    const url = new URL(B + '/p/' + p.id + '/', location.href).href;
     askWallpaper('Hi! Could you make a phone wallpaper of this photo: ' + $('lbt').textContent + ' ' + url, 'wallpaper-request-photo');
   });
 }
 if (window.atlasData) photoButtons(); else addEventListener('atlas-ready', photoButtons, { once: true });
 
 /* ---------- before and after (pairs listed in edits.json) ---------- */
-fetch('edits.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(list => {
+if ($('edits')) fetch(B + '/edits.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(list => {
   list = (Array.isArray(list) ? list : []).filter(x => x && x.before && x.after);
   if (!list.length) return;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -273,15 +274,10 @@ const jstMonth = t => new Date(t + 9 * 3600e3).getUTCMonth();   // months as the
 
 function setup() {
   const A = window.atlasData;
-  if (!A) return;
+  if (!A || !$('months')) return;   // on /album/ only
   const { photos, openLb, esc, nf, label } = A;
-  // Where these sections sit: after the trip chapters, then wallpapers, edits, About.
-  const order = ['months', 'go', 'mood', 'wallpapers', 'edits', 'about'].filter($);   // wallpapers can be switched off (app/data/site.ts)
-  let prev = $('chapters');
-  order.forEach(id => { prev.after($(id)); prev = $(id); });
   ['months', 'wallpapers', 'about'].filter($).forEach(id => { $(id).hidden = false; });
 
-  // Months follow the place search above the map (A.hit), when there is one.
   let byMonth = [];
   const pick = $('mpick');
   function build() {
@@ -312,7 +308,7 @@ function setup() {
     const pad = n => String(n).padStart(2, '0'), first = m === now.getMonth() && y === now.getFullYear() ? now.getDate() : 1;
     const plan = $('mplan');
     if (plan) {
-      plan.href = `plan/?from=${y}-${pad(m + 1)}-${pad(first)}&to=${y}-${pad(m + 1)}-${pad(new Date(y, m + 1, 0).getDate())}`;
+      plan.href = `${B}/plan/?from=${y}-${pad(m + 1)}-${pad(first)}&to=${y}-${pad(m + 1)}-${pad(new Date(y, m + 1, 0).getDate())}`;
       plan.textContent = `Plan a trip in ${MONTHS[m]} →`; plan.hidden = !list.length;
     }
     const strip = $('mstrip');
@@ -338,6 +334,13 @@ function setup() {
   let m = now;
   for (let k = 0; k < 12 && !byMonth[m].length; k++) m = (now + k) % 12;
   show(m, false);
+  // a link to one section (/album/#months): the sections above it have only now taken their places
+  const goal = /^#[a-z]+$/.test(location.hash) && $(location.hash.slice(1));
+  if (goal) {
+    stripNear = true; fillStrip();   // the row of photos takes its height before the jump, not after
+    const jump = () => goal.scrollIntoView({ behavior: 'instant' });
+    jump(); requestAnimationFrame(() => requestAnimationFrame(jump));
+  }
   addEventListener('atlas-filter', () => {
     const cur = +(pick.querySelector('[aria-pressed=true]')?.dataset.m ?? now);
     build();

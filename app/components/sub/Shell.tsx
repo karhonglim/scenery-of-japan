@@ -40,6 +40,7 @@ export function Foot() {
           <a href={`${B}/where/`}>Where should I go?</a>
           <a href={`${B}/plan/`}>Plan a trip by date</a>
           <a href={`${B}/#atlas`}>The map of every photo</a>
+          <a href={`${B}/album/`}>The trip, months and colours</a>
         </nav>
         <p>© {new Date().getFullYear()} Lim Kar Hong. Every photo taken in Japan by me. <a data-where="footer" href={IG}>@lim.karhong on Instagram</a></p>
       </div>

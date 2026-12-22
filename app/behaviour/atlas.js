@@ -2,11 +2,15 @@
 // Started by app/components/Behaviour.tsx once React has taken over the page.
 import { makeMap } from './map.js';
 import { prefectureWords } from '../data/prefecture';
-import { ask } from './ask';
+import { ask, closeAsk, placeHtml } from './ask';
+import { B } from './root';
 import SIMILAR from '../data/similar.json';   // hidden photo id -> the similar photo shown instead
 export function start() {
 {
-const $=id=>document.getElementById(id);
+/* the home page has the map, /album/ has the trip and the colours: a part that isn't on this page is an empty
+   element off to the side, so the code below needs no checks. here() says whether the part is really here */
+const here=id=>!!document.getElementById(id),off={};
+const $=id=>document.getElementById(id)||(off[id]||=Object.assign(document.createElement('div'),{id}));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const MOODS=[
@@ -217,7 +221,7 @@ async function fullUrl(p){if(p.sample)return p.url;if(p.full)return p.full;if(fu
   if(fullCache.size>8){const [k,v]=fullCache.entries().next().value;URL.revokeObjectURL(v);fullCache.delete(k)}return u}
 
 /* ---------- map (map.js) ---------- */
-const M=makeMap({photos:()=>photos,selected:()=>sel,select:id=>select(id),inFilter:inF,label,esc,nf,openLb:(id,l)=>openLb(id,l),
+const M=!here('atlas')?{refresh(){},search(){},follow(){},goTo:()=>false}:makeMap({photos:()=>photos,selected:()=>sel,select:id=>select(id),inFilter:inF,label,esc,nf,openLb:(id,l)=>openLb(id,l),
   filterName:()=>mood==='all'?'':mood==='fav'?'Favourites':MOOD[mood].n,
   clearFilter(){mood='all';drawChips();drawGrid();drawWheel();markSel();M.refresh()},
   clearSearch(){if(pq)setPlace('')},
@@ -326,14 +330,14 @@ $('clear').onclick=async()=>{if(!clearArm){clearArm=1;$('clear').textContent='Ta
   photos.forEach(p=>p.turl&&URL.revokeObjectURL(p.turl));fullCache.forEach(u=>URL.revokeObjectURL(u));fullCache.clear();photos=[];sel=null;loadSamples();setStatus('All your photos were removed from this device. Showing samples.');refresh()};
 
 /* ---------- colour wheel + grid ---------- */
-function drawWheel(){
+function drawWheel(){if(!here('wheel'))return;
   const ps=photos.filter(vert),big=ps.length>600,on=inF;
   const dots=ps.map(p=>{const a=(p.h-90)*Math.PI/180,r=p.c<0.04?6:22+48*Math.min(1,p.c*2.2);
     return`<circle class="d${on(p)?'':' off'}" data-id="${esc(p.id)}" cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${big?2.6:5.5}" fill="${esc(p.sw)}"><title>${esc(label(p))} · ${esc(MOOD[p.mood].n)}</title></circle>`}).join('');
   $('wheel').innerHTML=`<circle class="g" r="22"/><circle class="g" r="46"/>${dots}`;
 }
 $('wheel').addEventListener('click',e=>{const t=e.target.closest('.d');if(t)select(t.dataset.id,true)});
-function drawChips(){
+function drawChips(){if(!here('chips'))return;
   const ps=photos.filter(vert),n={};for(const p of ps)n[p.mood]=(n[p.mood]||0)+1;
   const nfav=pub?0:photos.filter(p=>p.fav).length;
   $('chips').innerHTML=`<button type="button" data-m="all" aria-pressed="${mood==='all'}">All <b>${nf(ps.length)}</b></button>`+
@@ -367,7 +371,7 @@ function setPlace(v,how){
   res.hidden=!pq;
   if(pq){
     res.innerHTML=(list.length?`${nf(list.length)} photo${list.length===1?'':'s'} from <b>${esc(pqRaw)}</b>`:`No photos from <b>${esc(pqRaw)}</b> yet.`)+' <button type="button" id="pclear">Clear</button>';
-    const ar=AREAS.find(a=>a.q.some(w=>words(w)===pq));if(ar&&list.length)res.insertAdjacentHTML('beforeend',` <a class="parea" href="places/${esc(ar.slug)}/">${esc(ar.name)}: when to go →</a>`);
+    const ar=AREAS.find(a=>a.q.some(w=>words(w)===pq));if(ar&&list.length)res.insertAdjacentHTML('beforeend',` <a class="parea" href="${B}/places/${esc(ar.slug)}/">${esc(ar.name)}: when to go →</a>`);
   }
   dispatchEvent(new Event('atlas-filter'));
   if(how&&pq)window.track?.('search');
@@ -379,7 +383,7 @@ $('pres').addEventListener('click',e=>{if(e.target.id==='pclear'){setPlace('');$
 /* the search box opens from the button beside the title */
 function openSearch(focus){$('psearch').hidden=false;$('atlas').classList.add('searching');$('pfind').setAttribute('aria-expanded','true');$('pfind').setAttribute('aria-label','Close search');if(focus)$('pq').focus()}
 $('pfind').onclick=()=>{if($('psearch').hidden)return openSearch(true);setPlace('');$('psearch').hidden=true;$('atlas').classList.remove('searching');$('pfind').setAttribute('aria-expanded','false');$('pfind').setAttribute('aria-label','Search a place')};
-function drawGrid(){
+function drawGrid(){if(!here('grid'))return;
   gl=gridList();shown=Math.min(Math.max(shown,PAGE),gl.length);$('order').textContent='Order: '+(ORD[order]||ORD.hue);
   const top=order==='fl'?Object.entries(gl.reduce((m,p)=>{const v=flOf(p);if(v)m[v]=(m[v]||0)+1;return m},{})).sort((x,y)=>y[1]-x[1])[0]:null;
   $('gcount').textContent=`${nf(gl.length)}${pub?' vertical':''} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':' · '+(mood==='fav'?'Favourites':MOOD[mood].n))+(pq?' · '+pqRaw:'');
@@ -435,13 +439,12 @@ function drawLb(){const p=cur();if(!p)return lb.close();const i=lbL.indexOf(p.id
     (p.sample?Promise.resolve(p.url):fullUrl(p)).then(u=>{if(sel!==p.id||!u||!lb.open)return;im.src=u;
       const next=()=>{if(im.dataset.id===p.id)lbAhead(p.id)};if(im.complete&&im.naturalWidth)next();else{im.addEventListener('load',next,{once:true});im.addEventListener('error',next,{once:true})}})}
   im.alt=label(p);
-  const sp=$('lbstamp');if(p.time!=null&&!p.timeGuess){sp.textContent=ledDate(p.time,1);sp.hidden=false}else sp.hidden=true;
-  $('lbn').textContent=i>=0?`${nf(i+1)} / ${nf(lbL.length)}`:'';
-  $('lbt').textContent=p.lat!=null||p.sample||p.where?label(p):'Place unknown';
-  const m=MOOD[p.mood],set=[p.f&&'f/'+(+p.f).toFixed(1).replace(/\.0$/,''),p.exp&&fmtExp(p.exp),p.iso&&'ISO '+p.iso,flOf(p)&&flOf(p)+' mm'].filter(Boolean).join(', ');
-  $('lbm').innerHTML=[p.time!=null&&!p.timeGuess&&esc(fmtTime(p.time)),p.cam&&esc(p.cam),set&&esc(set),m&&`<span><span class="dot" style="background:${m.c}"></span>${esc(m.n)}</span>`].filter(Boolean).map(x=>x.startsWith('<span')?x:`<span>${x}</span>`).join('');
+  $('lbt').innerHTML=placeHtml(p.lat!=null||p.sample||p.where?label(p):'Place unknown',esc);
+  const set=[flOf(p)&&flOf(p)+' mm',p.f&&'f/'+(+p.f).toFixed(1).replace(/\.0$/,''),p.exp&&fmtExp(p.exp),p.iso&&'ISO '+p.iso].filter(Boolean);
   const a=$('lbmap');a.hidden=p.lat==null;if(p.lat!=null)a.href=gmap(p);
-  ask($('lbask'),p.where||p.place||'',p.time!=null?{month:new Date(p.time+9*36e5).getUTCMonth()+1}:{season:p.season});
+  /* the one button: the answers about the place, how the photo was taken, and the buttons that were here */
+  ask($('lbask'),{place:p.where||p.place||'',name:$('lbt').textContent,taken:[p.time!=null&&!p.timeGuess&&fmtTime(p.time),[p.cam,...set].filter(Boolean).join(', ')].filter(Boolean).join('. '),
+    actions:$('lba'),...(p.time!=null?{month:new Date(p.time+9*36e5).getUTCMonth()+1}:{season:p.season||'winter'})});
   capUI(p,'lbcap','lbcapin');
   $('lbcopy').hidden=!pub||!(navigator.share||navigator.clipboard);if(navigator.share)$('lbcopy').textContent='Share';
   const fv=$('lbfav');fv.hidden=!!p.sample;fv.setAttribute('aria-pressed',String(!!p.fav));fv.textContent=p.fav?'★ Favourite':'☆ Favourite';
@@ -452,8 +455,8 @@ $('lbimg').addEventListener('load',e=>e.target.classList.add('ok'));
 $('lbx').onclick=()=>lb.close();
 $('lbp').onclick=()=>lbStep(-1);$('lbq').onclick=()=>lbStep(1);
 $('lbfav').onclick=toggleFav;
-lb.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
-$('lbcopy').onclick=async()=>{const b=$('lbcopy');const url=new URL('p/'+sel+'/',location.href).href;window.track?.('share-photo');if(navigator.share){try{await navigator.share({title:$('lbt').textContent+' · Lim Kar Hong',url})}catch(e){}return}try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>{b.textContent='Copy link'},2000)};
+lb.addEventListener('close',()=>{closeAsk();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+$('lbcopy').onclick=async()=>{const b=$('lbcopy');const url=new URL(B+'/p/'+sel+'/',location.href).href;window.track?.('share-photo');if(navigator.share){try{await navigator.share({title:$('lbt').textContent+' · Lim Kar Hong',url})}catch(e){}return}try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>{b.textContent='Copy link'},2000)};
 /* swipe sideways for the next photo; tap the dark mat to close */
 $('lbs').addEventListener('pointerdown',e=>{lbX={x:e.clientX,y:e.clientY};lbSwiped=false});
 $('lbs').addEventListener('pointerup',e=>{if(!lbX)return;const dx=e.clientX-lbX.x,dy=e.clientY-lbX.y;lbX=null;
@@ -547,7 +550,7 @@ function imgTag(p,big){const s=p.sample?p.url:big&&p.full?p.full:p.turl;
   return`<img src="${esc(big&&!pub&&!p.sample?p.turl:s)}"${ss} alt="${esc(label(p))}" loading="lazy" decoding="async"${big&&!pub&&!p.sample?` data-full="${esc(p.id)}"`:''}>`}
 let chNear=false;
 function chLoad(){if(!chNear)return;for(const im of $('chlist').querySelectorAll('img[data-src]')){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src')}}
-new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){chNear=true;chLoad()}},{rootMargin:'900px 0px'}).observe($('chapters'));
+if(here('chapters'))new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){chNear=true;chLoad()}},{rootMargin:'900px 0px'}).observe($('chapters'));
 /* spot card: when, settings, a tip and where it was taken, for anyone who wants the same shot */
 function spotHtml(c,p){if(!p||(!c.tip&&!Number.isFinite(p.time)))return'';
   const rows=[];
@@ -572,7 +575,7 @@ function chHtml(c,i){const lead=leadOf(c),rest=c.ps.filter(p=>p!==lead).slice(0,
 let leadUrls=[];
 const ioLead=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;ioLead.unobserve(e.target);const im=e.target,p=photos.find(q=>q.id===im.dataset.full);
   if(p)getFull(p.id).then(r=>{if(r?.blob&&im.isConnected){const u=URL.createObjectURL(r.blob);leadUrls.push(u);im.src=u}})}},{rootMargin:'400px'});
-function drawChapters(){
+function drawChapters(){if(!here('chapters'))return;
   const src=chSrc();chs=chapters(src);for(const c of chs){const id=c.ps.map(p=>p.id).find(id=>chNames[id]&&(typeof chNames[id]==='string'||chNames[id].name));if(id){const v=chNames[id];c.place=c.title;c.title=typeof v==='string'?v:v.name;c.tip=typeof v==='string'?'':v.tip||'';c.leadId=id}}const sec=$('chapters');sec.hidden=!chs.length&&(!!pub||photos.every(p=>p.sample));
   for(const u of leadUrls)URL.revokeObjectURL(u);leadUrls=[];
   const sample=photos.length&&photos.every(p=>p.sample);
@@ -595,7 +598,7 @@ let coverId=null;try{coverId=st?.getItem('jpa-cover')||null}catch(e){}
 function coverPick(){const c=photos.find(p=>p.id===coverId);if(c)return c;
   if(!pub)return null;const l=byTime();return l.find(p=>(p.ar||1.5)>=1.3)||l[0]||null}
 let coverShown=null;
-async function drawCover(){if($('hero')){document.body.classList.remove('cov');return}const c=coverPick();document.body.classList.toggle('cov',!!c);document.body.classList.toggle('kj',/^Scenery of Japan\b/.test($('ttl').textContent.trim()));const im=$('cover');
+async function drawCover(){if(here('hero')||!here('cover')){document.body.classList.remove('cov');return}const c=coverPick();document.body.classList.toggle('cov',!!c);document.body.classList.toggle('kj',/^Scenery of Japan\b/.test($('ttl').textContent.trim()));const im=$('cover');
   if(!c){coverShown=null;im.removeAttribute('src');return}
   $('ccap').textContent=[label(c),c.time!=null&&!c.timeGuess?new Date(c.time).toLocaleDateString(undefined,{month:'long',year:'numeric',timeZone:'Asia/Tokyo'}):''].filter(Boolean).join(', ');
   if(coverShown===c.id)return;coverShown=c.id;im.classList.remove('ok');const u=c.sample?c.url:await fullUrl(c);if(coverShown===c.id&&u)im.src=u}
@@ -660,20 +663,20 @@ async function upgrade(p){
 }
 (async()=>{
   /* published site: a gallery folder next to this page holds the photos everyone sees */
-  try{const r=await fetch('gallery/photos.json',{cache:'no-cache'});if(r.ok)pub=await r.json()}catch(e){}
+  try{const r=await fetch(B+'/gallery/photos.json',{cache:'no-cache'});if(r.ok)pub=await r.json()}catch(e){}
   if(pub&&Array.isArray(pub.photos)){
     document.body.classList.add('pub');
-    if(pub.title&&pub.title.trim()!=='Scenery of Japan'){$('ttl').textContent=pub.title;document.title=pub.title}
+    if(here('ttl')&&pub.title&&pub.title.trim()!=='Scenery of Japan'){$('ttl').textContent=pub.title;document.title=pub.title}
     $('intro').textContent=pub.intro||'';
     const mids=Array.isArray(pub.sizes)&&pub.sizes.includes('mid');
     const ext=pub.avif===true&&await window.avifOk.catch(()=>false)?'.avif':'.jpg';  /* tools/avif.py makes the copies and sets pub.avif; thumbnails stay JPEG */
-    photos=pub.photos.filter(p=>!(p.id in SIMILAR)&&/^[a-z0-9]+$/i.test(p.id)&&Number.isFinite(p.h)).map(p=>({...p,fav:false,turl:'gallery/thumb/'+p.id+'.jpg',murl:mids?'gallery/mid/'+p.id+ext:null,full:'gallery/full/'+p.id+ext}));
+    photos=pub.photos.filter(p=>!(p.id in SIMILAR)&&/^[a-z0-9]+$/i.test(p.id)&&Number.isFinite(p.h)).map(p=>({...p,fav:false,turl:B+'/gallery/thumb/'+p.id+'.jpg',murl:mids?B+'/gallery/mid/'+p.id+ext:null,full:B+'/gallery/full/'+p.id+ext}));
     if(typeof pub.cover==='string')coverId=pub.cover;
     {const placed=photos.filter(p=>p.lat!=null).sort((a,b)=>(a.time??9e15)-(b.time??9e15)),fuji=placed.filter(p=>/fujifilm/i.test(p.cam||''));const c=fuji.find(p=>p.id===coverId)||fuji[0]||placed.find(p=>p.id===coverId)||placed[0];if(c)sel=c.id}
     notes=pub.notes&&typeof pub.notes==='object'?pub.notes:{};
-    $('atlas').after($('chapters'));CHPAGE=matchMedia('(max-width:640px)').matches?99:4;PAGE=matchMedia('(max-width:860px)').matches?9:18;
-    try{const r=await fetch('chapters.json',{cache:'no-cache'});if(r.ok)chNames=await r.json()}catch(e){}
-    try{const r=await fetch('places.json',{cache:'no-cache'});if(r.ok){const pl=await r.json(),chk=new Set(pl._check||[]),pins=pl._pins||{};
+    CHPAGE=matchMedia('(max-width:640px)').matches?99:4;PAGE=matchMedia('(max-width:860px)').matches?9:18;
+    try{const r=await fetch(B+'/chapters.json',{cache:'no-cache'});if(r.ok)chNames=await r.json()}catch(e){}
+    try{const r=await fetch(B+'/places.json',{cache:'no-cache'});if(r.ok){const pl=await r.json(),chk=new Set(pl._check||[]),pins=pl._pins||{};
       for(const p of photos)if(!p.where&&typeof pl[p.id]==='string'){p.where=pl[p.id];p._pl=null;
         /* no GPS: pin it at the landmark it shows, marked as approximate */
         const c=pins[p.where];if(p.lat==null&&!chk.has(p.id)&&Array.isArray(c)&&c.length===2){p.lat=+c[0];p.lon=+c[1];p.approx=true}}}}catch(e){}
@@ -681,8 +684,6 @@ async function upgrade(p){
     const places=new Set(photos.map(label).filter(n=>n!=='Unplaced photo')).size,ts=photos.map(p=>p.time).filter(Number.isFinite);
     const range=ts.length?[Math.min(...ts),Math.max(...ts)].map(t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric',timeZone:'Asia/Tokyo'})):[];
     $('pmcount').textContent=(`${nf(photos.length)} photo${photos.length===1?'':'s'}`+(places?` from ${nf(places)} place${places===1?'':'s'}`:'')+(range.length?', '+(range[0]===range[1]?range[0]:range.join(' to ')):''));
-    $('foot').closest('footer').classList.add('endfoot');
-    $('foot').innerHTML='<span class="fmap">© '+new Date().getFullYear()+' Lim Kar Hong. Map: Natural Earth and Geospatial Information Authority of Japan.</span>';
     refresh();fromHash();
     window.atlasData={photos,openLb,MOOD,esc,nf,label,hit,gmap,selId:()=>sel};dispatchEvent(new Event('atlas-ready'));return;
   }else pub=null;

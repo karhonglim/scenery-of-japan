@@ -35,6 +35,12 @@ Map, and pauses the slideshow until the next tap. With a mouse those buttons sho
 to the next photo (left third: back).
 The site opens on the season it currently is in Japan and goes on through the seasons that follow.
 
+The home page has four parts: the cover, Explore Japan, the map and "Where should I go?" (the seasons and months, in
+`Months` in `app/components/Explore.tsx`), then a short foot. The rest is on `/album/` (`app/album/page.tsx`): the seasons
+collage, the trip chapters, Japan by month, Colour and mood, before and after, and About. The Menu in the bar
+(`SiteMenu` in `app/components/Atlas.tsx`, links in `MORE` in `app/data/site.ts`) and the foot lead there. Links shared
+before the move (`#chapters`, `#months`, `#mood`, `#about`, `#collage`, `#go`) are sent on by a small script in `app/page.tsx`.
+
 ## Slideshow
 Photos advance on their own (2 s each; the end card 7 s, then back to the first photo). On phones, double-tap likes a photo and the share button opens the share sheet.
 To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behaviour/year.js`.
@@ -116,7 +122,7 @@ Where a scene has a wide and an upright version, the upright one stays (owner's 
 
 The trip chapters take their names from `chapters.json`, keyed by the id of any photo in the chapter (ids are in `gallery/photos.json`). It sits outside `gallery/`, so exporting the atlas again doesn't replace it. A chapter with no entry falls back to its place name. Under each name, the place and photo count are shown.
 
-## Extras (below the map)
+## Extras (on `/album/`)
 
 - **Japan by month** is built from the atlas photos' dates (Japan time). Nothing to maintain.
 - **Phone wallpapers** are switched off since 22 December 2026: set `WALLPAPERS` to `true` in `app/data/site.ts` to bring back the section, its links and the "Ask for wallpaper" button. They live in `wallpapers/`. To change them, edit `PICKS` in `tools/wallpapers.py` and run `python3 tools/wallpapers.py`. Under them, a "Want a different photo?" box lets visitors ask for another one: it copies their message and opens an Instagram chat with you (`ig.me/m/lim.karhong`), since the site has no server to receive messages. To change the account, search `ig.me` in `app/behaviour/extras.js`.
@@ -131,7 +137,7 @@ Each named chapter shows a small card: when the photo was taken (Japan time), th
 
 ## Ask about this photo (`app/data/visit.json`)
 
-Every full-screen photo whose place has an answer shows "Ask about this photo" under its name. It opens a sheet, on the paper of the photo's season, with when to go, how to get there and sometimes one thing worth knowing. The season books show the same answers under "When and where". Nothing is asked of an AI while someone visits: the answers are written in advance and checked by hand.
+A full-screen photo shows only the photo, its place, its caption and one button, More (`app/behaviour/ask.js`). It opens a sheet, on the paper of the photo's season. First come the answers for that place: when to go, how to get there and sometimes one thing worth knowing. Under them are Save to trip, Google Maps, Copy link, Story and Follow, then the date, camera and settings in small print. A place without an answer shows the rest. The season books show the same answers under "When and where". Nothing is asked of an AI while someone visits: the answers are written in advance and checked by hand.
 
 - **An answer** is keyed by the exact place name in `places.json`: `when` and `how` (up to 160 characters each), `know` (optional, up to 140), `src` (the pages the facts came from), `checked` (year and month) and `ok`. Only answers with `"ok": true` are on the site; the rest are drafts. Leave prices out, and leave out a place whose exact spot isn't known.
 - **To see drafts too**, build with `ASK_DRAFTS=1 npm run build`.
@@ -163,13 +169,13 @@ The script also makes a tiny copy (300 px, about 12 KB) of each cover photo in `
 
 ## Story images, wallpaper requests and the countdown
 
-- **Story**: the slideshow (the icon left of share) and every full-screen photo have a Story button. It makes a 1080 × 1920 image: the photo on a blurred copy of itself, its name and date, and @lim.karhong. On phones the share sheet opens (Instagram Stories is one of the choices); on laptops the image downloads. The code is in `app/behaviour/extras.js` (search for `storyCard`).
+- **Story**: the slideshow (the icon left of share) and every full-screen photo (under More) have a Story button. It makes a 1080 × 1920 image: the photo on a blurred copy of itself, its name and date, and @lim.karhong. On phones the share sheet opens (Instagram Stories is one of the choices); on laptops the image downloads. The code is in `app/behaviour/extras.js` (search for `storyCard`).
 - **Ask for wallpaper**: every full-screen photo has this button. It copies a message with the photo's link and opens an Instagram chat with you, like the box under the wallpapers.
 - **Countdown**: the end card of the slideshow counts down to the next big moment of Japan's year: sakura (25 March), summer fireworks (26 July), autumn leaves (15 November) and snow (10 December). These are rough Tokyo dates; change them in `MOMENTS` in `app/behaviour/year.js`.
 
 ## Search by place and `places.json`
 
-The magnifying glass beside the map's title opens a search box. A search filters the map, the grid, the colour wheel and Japan by month together: the map moves to the photos found and shows them in the strip under it. Typed words must start a word of the place name, so "kyoto" finds Kyoto but not "Tokyo Tower".
+The magnifying glass beside the map's title opens a search box. A search filters the map: it moves to the photos found and shows them in the strip under it. Typed words must start a word of the place name, so "kyoto" finds Kyoto but not "Tokyo Tower".
 
 Most atlas photos have no GPS, so `places.json` names their place by hand, keyed by photo id (`"id": "Kifune Shrine, Kyoto"`). The ids listed in `_check` are guesses worth confirming. A named photo is searchable and shows its place name. `_pins` in the same file gives each place name an approximate position (latitude, longitude), so the photo also gets a map pin at that landmark. Its Google Maps link searches the landmark by name. Guesses in `_check` get no pin until you confirm them (take the id out of `_check`). To change a name, edit `places.json`; if the new name is not in `_pins`, add its position there too. A photo's real GPS always wins.
 
@@ -188,19 +194,18 @@ Trip chapters use only GPS photos, so their hand-written names and tips stay wit
 
 ## Trip list (`app/behaviour/trip.js`)
 
-Visitors tap "+ Save to trip" on the map (once an area is open) or on a full-screen photo (shown only for photos with a place). A "Trip list" button then appears at the bottom right: it opens their saved places in route order (nearest next stop from the first one saved), each with its thumbnail, the month it was photographed, a Google Maps link and Remove, plus "Route in Google Maps" (the first 10 places), "Share list" and "Clear list". The list is kept in the visitor's own browser (`localStorage` key `trip-list`, photo ids). A shared link ends in `#trip-ID.ID.ID`; it opens that list for the friend with "Save these to my list". GoatCounter counts `trip-save`, `trip-remove`, `trip-open`, `trip-route`, `trip-maps`, `trip-share`, `trip-shared-open`, `trip-shared-save`, `trip-clear` and `follow-trip`.
+Visitors tap "+ Save to trip" on the map (once an area is open) or under More on a full-screen photo (shown only for photos with a place). A "Trip list" button then appears at the bottom right: it opens their saved places in route order (nearest next stop from the first one saved), each with its thumbnail, the month it was photographed, a Google Maps link and Remove, plus "Route in Google Maps" (the first 10 places), "Share list" and "Clear list". The list is kept in the visitor's own browser (`localStorage` key `trip-list`, photo ids). A shared link ends in `#trip-ID.ID.ID`; it opens that list for the friend with "Save these to my list". GoatCounter counts `trip-save`, `trip-remove`, `trip-open`, `trip-route`, `trip-maps`, `trip-share`, `trip-shared-open`, `trip-shared-save`, `trip-clear` and `follow-trip`.
 
 ## Slideshow motion
 
 The photo on screen slowly zooms and pans (`@keyframes drift` in `app/site.css`; `year.js` marks it `.live`). Four movements take turns by slide position. It pauses while the photo is held and is off for visitors who ask for less motion.
 
-## Seasons collage, page colour, next-season card, contour lines (`app/behaviour/seasons.js`)
+## Seasons collage, page colour, contour lines (`app/behaviour/seasons.js`)
 
-- **Collage** (`#collage`, right under the cover): the photos are plain `<figure className="cl-ph">` in `app/components/Seasons.tsx`. Each has `data-id` (a photo id from `gallery/photos.json`, so a tap opens it full screen), `data-speed` (how fast it drifts while scrolling: negative moves ahead of the page, positive lags behind), and its place in `style`: `--x`/`--y`/`--w` for wide screens, `--px`/`--py`/`--pw` for phones (positions are % of the stage; `--w` is vw, `--pw` is %). Phones show the 400 px thumbnail, wider screens the 800 px copy. To swap a photo, change its id in `data-id` and the three file names, and the caption. On phones the line comes first and the photos sit under it in two columns, so the phone positions (`--px`/`--py`/`--pw`) are no longer used.
+- **Collage** (`#collage`, at the top of `/album/`): the photos are plain `<figure className="cl-ph">` in `app/components/Seasons.tsx`. Each has `data-id` (a photo id from `gallery/photos.json`, so a tap opens it full screen), `data-speed` (how fast it drifts while scrolling: negative moves ahead of the page, positive lags behind), and its place in `style`: `--x`/`--y`/`--w` for wide screens, `--px`/`--py`/`--pw` for phones (positions are % of the stage; `--w` is vw, `--pw` is %). Phones show the 400 px thumbnail, wider screens the 800 px copy. To swap a photo, change its id in `data-id` and the three file names, and the caption. On phones the line comes first and the photos sit under it in two columns, so the phone positions (`--px`/`--py`/`--pw`) are no longer used.
 - **Page colour**: `seasons.js` sets `body[data-tone]` to the section in the middle of the screen; the colours are in `app/site.css` (each section photo's average, light and dark). Each section's photo is drawn on its `::before` and fades out at the top and bottom (`--fade`).
-- **Next in Japan card** (`#nextcard`): uses the countdown worked out in `year.js` (`window.nextMoment`); the thumbnails per moment are in `PHOTO` in `seasons.js`.
 - **Contour lines**: `bg/contours.svg`, made by `python3 tools/contours.py` (`--seed N` for a different landscape). It is a mask on `body::before`, so its colour follows the text colour in light and dark.
-- GoatCounter counts `collage-open`, `nextcard-open`, `nextcard-hide` and `follow-collage`.
+- GoatCounter counts `collage-open` and `follow-collage`.
 
 ## Fonts and loading speed
 
@@ -235,20 +240,20 @@ shows up on its place's page, its season's page and in the planner by itself.
 - **Planner** (`/plan/`, `app/components/sub/Planner.tsx`): a visitor picks dates (or taps "Plan a trip for
   sakura" on a season page, `?m=sakura`) and sees what is in season, the places photographed within 10 days of
   those dates in any year, a route starting from Tokyo, and buttons to open it as a trip list on the map, to get
-  Google Maps directions (first 10 stops) and to share the plan. The home page has the date form after Japan by month, under the months that open the picker below.
+  Google Maps directions (first 10 stops) and to share the plan. The menu and the picker below lead to it.
 - **Where should I go?** (`/where/`, `app/where/page.tsx`, `app/components/sub/Where.tsx`): a visitor taps a month and a mood
   and gets three photos with their places, then others. There is no AI in it: `app/data/moods.ts` lists each scene with its moods
   and the months it looks like that. After adding a photo, add its id there (to the line of the same scene, or a new line); until
   then it only comes up for its own month with no mood chosen. A mood with fewer than three places in a month shows what there is
   and names the next month that has three. The choice is in the address (`/where/?m=4&mood=quiet`), so it can be linked from a
-  story. The home page opens it from under the Explore row and from the months above the date form.
+  story. The home page opens it from the months under "Where should I go?".
   GoatCounter counts `where`, `where-month`, `where-<mood>`, `where-more` and `follow-where`.
 - **Share images**: each page has its own preview picture in `public/og/`. After changing `areas.ts` or a
   cover photo, run `python3 tools/og_pages.py` (needs Pillow) and commit `public/og/`.
 - **Morphs**: a tapped photo grows into full screen and shrinks back to its place when closed, on the home page
   and on these pages; a place or season card grows into the next page's cover. Browsers without View
   Transitions (and visitors who ask for less motion) get the plain open and close.
-- **Explore on the home page** (`app/behaviour/explore.js`): the row of place cards moves with the page: scrolling down carries it to the right, scrolling up brings it back (`SPEED`, `FROM`). It stops at the first and last card, never moves by itself, and a swipe by hand always wins. The season cards move with the page: their photos pan inside the frame and the cards rise and settle at slightly different speeds as they pass. Both are off for visitors who ask for less motion.
+- **Explore on the home page** (`app/behaviour/explore.js`): the row of place cards moves with the page: scrolling down carries it to the right, scrolling up brings it back (`SPEED`, `FROM`). It stops at the first and last card, never moves by itself, and a swipe by hand always wins. It is off for visitors who ask for less motion.
 - **Links**: `…/#place-Tokyo` on the home page runs the map search for Tokyo; the search result links to the
   place page when there is one.
 - GoatCounter counts `page-photo`, `plan`, `plan-moment`, `plan-trip`, `plan-route`, `plan-share` and

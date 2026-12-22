@@ -4,7 +4,7 @@ const {chromium,devices}=require('playwright');
   const ctx=await b.newContext({...devices['iPhone 13']});await ctx.route(/gc\.zgo\.at|cdn\.jsdelivr\.net/,r=>r.abort());const p=await ctx.newPage();
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.addInitScript(()=>{localStorage.setItem('seen-hint','1');navigator.vibrate=()=>true});
-  await p.goto(U,{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500);
+  await p.goto(U+'album/',{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500);
   const cdp=await ctx.newCDPSession(p);
   const touch=async(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
   const centre=async sel=>{const r=await p.locator(sel).first().boundingBox();return [r.x+r.width/2,r.y+r.height/2]};
