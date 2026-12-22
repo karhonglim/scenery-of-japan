@@ -10,6 +10,7 @@
 import type React from 'react';
 import slidesData from '../slides.json';
 import former from '../former-slides.json';
+import { BOOKS } from '../data/books';
 import { SMALL_COVER, SMALL_PANEL } from '../cover-media';
 
 type Slide = { season: string; file: string; color: string; text?: string; shade?: string; pool?: number; alt: string; caption: string; position?: string; place?: string; motion?: string };
@@ -94,6 +95,8 @@ export function Slideshow() {
             </picture>
             {/* the caption opens the photo's place page, or its season's page when it has no place page */}
             <p className="cap"><a href={s.place ? `places/${s.place}/` : `seasons/${s.season}/`}>{unbroken(s.caption)}</a></p>
+            {/* the way into the season's book (app/book), on the same line as Follow */}
+            <a className="into" href={`book/${s.season}/`}>{BOOKS[s.season as keyof typeof BOOKS].length} {s.season} photos</a>
           </section>
         ))}
         <section className="slide end" data-bg="og.jpg" aria-label="End">

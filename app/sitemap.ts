@@ -13,5 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}plan/`, changeFrequency: 'monthly', priority: .8 },
     ...areas().map(a => ({ url: `${SITE}places/${a.slug}/`, changeFrequency: 'monthly' as const, priority: .7 })),
     ...SEASONS.map(s => ({ url: `${SITE}seasons/${s.key}/`, changeFrequency: 'monthly' as const, priority: .7 })),
+    ...SEASONS.map(s => ({ url: `${SITE}book/${s.key}/`, changeFrequency: 'monthly' as const, priority: .7 })),
   ];
 }

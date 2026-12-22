@@ -17,9 +17,16 @@ for (const file of fs.readdirSync(OUT, { recursive: true })) {
   if (!css) continue;                    // the small share pages have no React in them
   // the data comes in pieces that are joined before being read; a text in it is written T<bytes in hex>,<text>
   const data = [...html.matchAll(DATA)].map(m => JSON.parse(m[1])[1]).join('');
-  const parts = data.split(`T${Buffer.byteLength(css).toString(16)},${css}`);
-  if (parts.length < 2) { console.warn(`trim_pages: no spare styles found in ${file}`); continue; }
-  const script = `<script>self.__next_f.push(${escape(JSON.stringify([1, parts.join('T0,')]))})</script>`;
+  // a page with a stylesheet of its own (the season books) has several, joined in its one <style>
+  let kept = '', found = 0, from = 0;
+  for (const m of data.matchAll(/T([0-9a-f]{3,}),/g)) {
+    if (m.index < from) continue;        // inside a text already dealt with
+    const start = m.index + m[0].length, text = Buffer.from(data.slice(start)).subarray(0, parseInt(m[1], 16)).toString();
+    if (!css.includes(text)) continue;
+    kept += data.slice(from, m.index) + 'T0,'; from = start + text.length; found++;
+  }
+  if (!found) { console.warn(`trim_pages: no spare styles found in ${file}`); continue; }
+  const script = `<script>self.__next_f.push(${escape(JSON.stringify([1, kept + data.slice(from)]))})</script>`;
   let first = true;
   const out = html.replace(DATA, () => { const s = first ? script : ''; first = false; return s; });
   fs.writeFileSync(full, out);
