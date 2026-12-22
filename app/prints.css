@@ -1,0 +1,62 @@
+/* Prints (app/prints/page.tsx) and Work with me (app/work/page.tsx). Paper and inks come from book.css. */
+.prints>header{padding-block:clamp(22px,4vw,52px) clamp(20px,3vw,36px)}
+.prints h1{margin:0;font-size:clamp(44px,7vw,92px);line-height:1.05}
+.prints>header p{margin:6px 0 0;color:var(--mute);font-size:clamp(16px,1.5vw,19px)}
+
+/* the wall: each photo has a print's white margin, the only place on the site that does.
+   --m is that margin, drawn outside the photo so nothing is cropped */
+.pr-wall{--m:8px;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:26px calc(12px + 2*var(--m));padding:var(--m)}
+.pr-row{display:contents}
+.pr{display:block;margin:0;min-width:0}
+.pr.big{grid-column:1/-1}
+.pr button{display:block;width:100%;min-height:0;padding:0;border:0;border-radius:0;aspect-ratio:var(--ar);cursor:zoom-in;box-shadow:0 0 0 var(--m) #fff,0 calc(var(--m) + 2px) 14px calc(var(--m) - 3px) color-mix(in srgb,var(--deep) 34%,transparent)}
+.pr img{display:block;width:100%;height:100%;object-fit:cover}
+.pr button:focus-visible{outline:2px solid var(--ink);outline-offset:calc(var(--m) + 3px)}
+.pr figcaption{margin-top:calc(var(--m) + 9px);font:500 17px/1.25 var(--book);text-wrap:balance}
+.pr small{display:block;margin-top:2px;font:400 13px/1.4 var(--font);color:var(--mute)}
+/* wide screens: each row is one height across the page */
+@media (min-width:800px){
+  .pr-wall{--m:12px;display:grid;grid-template-columns:none;gap:clamp(40px,4vw,60px)}
+  .pr-row{display:flex;gap:calc(clamp(16px,2vw,30px) + 2*var(--m))}
+  .pr{flex:var(--ar) 1 0}
+  .pr figcaption{font-size:19px}
+}
+
+.pr-terms{margin-top:clamp(48px,7vw,96px);padding-bottom:clamp(40px,6vw,80px)}
+.pr-terms dl{display:grid;grid-template-columns:1fr;gap:22px clamp(24px,4vw,56px);margin:22px 0 30px}
+.pr-terms dt,.wk-write li{font:500 20px/1.3 var(--book);color:inherit}
+.pr-terms dd{margin:4px 0 0;max-width:44ch;color:var(--mute);line-height:1.5}
+.pr-terms>p{margin:0}
+@media (min-width:800px){.pr-terms dl{grid-template-columns:repeat(4,1fr)}}
+
+/* not decided yet */
+.todo{display:inline-block;padding:3px 10px;border:1px dashed currentColor;border-radius:2px;font-size:14px}
+.msg .pg-follow{margin-top:12px}
+.msg p{min-height:1.5em;margin:6px 0 0;font-size:14px}
+.pr-terms .msg .pg-follow{min-height:44px;margin:0;padding:0;border-radius:0;background:none;color:var(--ink)!important;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.pr-terms .msg p{margin:0}
+
+/* the print's own sheet, over the full-screen photo */
+#print-do dl{margin:0;grid-column:1/-1}
+#print-do dd{margin-bottom:4px}
+#print-do p{margin:10px 0 0;font-size:14px;color:var(--mute);text-align:center}
+
+/* work with me */
+.work{padding-block:clamp(36px,6vw,88px);display:grid;gap:clamp(44px,7vw,104px)}
+.wk-offer{display:grid;gap:18px}
+.wk-offer h2{margin:0}
+.wk-offer p{margin:10px 0 0;max-width:46ch;font-size:17px;line-height:1.55;text-wrap:pretty}
+.wk-offer div>a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
+.wk-shots{display:flex;gap:8px}
+.wk-shots button{display:block;flex:var(--ar) 1 0;min-width:0;padding:0;border:0;border-radius:2px;overflow:hidden;aspect-ratio:var(--ar);cursor:zoom-in}
+.wk-shots img{display:block;width:100%;height:100%;object-fit:cover}
+.wk-shots button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (min-width:800px){.wk-offer{grid-template-columns:1.5fr 1fr;gap:clamp(32px,5vw,72px);align-items:end}.wk-offer:nth-child(even){grid-template-columns:1fr 1.5fr}.wk-offer:nth-child(even) .wk-shots{order:1}}
+/* the first message, on the season's dark ink, like the last page of the site */
+.wk-write{background:var(--deep);color:var(--pale);padding-block:clamp(48px,7vw,96px)}
+.wk-write h2{margin:0}
+.wk-write ul{margin:20px 0 14px;padding:0;list-style:none;max-width:460px}
+.wk-write li{padding:13px 0;border-top:1px solid color-mix(in srgb,var(--pale) 30%,var(--deep))}
+.wk-write p{margin:0}
+@media (min-width:800px){.wk-write .pg-in{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:0 clamp(32px,5vw,72px)}.wk-write ul{grid-area:1/2/3/3;margin:6px 0 0;max-width:none}}
+.wk-write .pg-follow{min-height:52px;padding:0 26px;background:var(--pale);color:var(--deep)!important;font-size:16px}

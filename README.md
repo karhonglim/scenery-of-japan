@@ -62,6 +62,14 @@ leads into the next book.
 A full-screen photo follows the finger: sideways the next one comes in beside it, downwards it closes and shrinks back into its place, and two
 fingers zoom. Both viewers (`atlas.js` on the home page and `/album/`, `viewer.js` on the other pages) share `app/behaviour/swipe.js`. Check: `tests/swipe.js`.
 
+## Prints and Work with me (`/prints/`, `/work/`)
+Two pages reached from the menu and the foot, not from the home page's four parts. The photos, the print details and where people write are in `app/data/prints.ts`.
+- **Not decided yet:** a `null` there shows as an outlined "To be decided". Fill in sizes, paper and delivery before the pages go live, and either set `EMAIL` or take its line out of `app/work/page.tsx`.
+- **No selling on the site:** [GitHub Pages doesn't allow it](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). "Ask for this print" copies a message and opens the Instagram chat; an order would be paid for in an outside shop.
+- **Before adding a photo:** check that the place allows photos to be sold (parks, shrines and gardens often want to be asked), and that nobody in it can be recognised. A print needs the full-size export from Lightroom; the 1600 px copies here are too small.
+- **Files:** `app/prints/page.tsx`, `app/work/page.tsx`, `app/prints.css`, `app/components/sub/Message.tsx`. The button under a print opened full screen is set in `app/behaviour/viewer.js`.
+- GoatCounter counts `print-ask`, `print-other` and `work-message`. Check: `tests/prints.js`.
+
 ## Changing a cover photo
 The cover shows one photo per season. When you replace one, add the old one to `app/former-slides.json` (its share page's name in
 `public/p/`, then its id in the atlas) and run `python3 tools/share_pages.py`, so links people shared still open it. Keep its files in
