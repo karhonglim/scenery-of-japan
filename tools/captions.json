@@ -1,6 +1,12 @@
 {
  "_about": "Approved photo captions, keyed by photo id, and the ids already dealt with. Written by tools/new_photos.py; kept outside gallery/ so a new atlas export doesn't lose them. The photos that were on the site before captions began count as seen.",
- "captions": {},
+ "captions": {
+  "pmxuhk8ueytg03": "Mossy stone steps, a straw rope and very tall trees.",
+  "pmxuhl8yig8a7w": "Red lanterns coming on along the steps, just before dark.",
+  "pmxuhlew48w4w7": "Half past five in August, and the lane is still empty.",
+  "pmxuhm70dpe21o": "The last of the sun behind the gate, with the tide in.",
+  "pmxuhicdk192bp": "Snow, cherry blossom and tulips, all on one April morning."
+ },
  "seen": [
   "pmxuhkd13t2zj8",
   "pmxuhklrsx1r95",

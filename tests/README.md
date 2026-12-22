@@ -8,7 +8,7 @@ To run them all at once:
 
 One at a time:
 
-    SITE=http://localhost:8822/scenery-of-japan/ node tests/full.js     # 55 checks: slideshow, bar, map, share, 404 …
+    SITE=http://localhost:8822/scenery-of-japan/ node tests/full.js     # 57 checks: slideshow, bar, map, share, 404 …
     node tests/peek.js  <url>     # press and hold to enlarge
     node tests/shift.js <url>     # sections don't jump while photos load
     node tests/story.js <url>     # Story images, ask for wallpaper, countdown

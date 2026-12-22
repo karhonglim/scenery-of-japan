@@ -2,6 +2,7 @@
 // or share the list. Kept on the visitor's own device (localStorage); nothing is sent anywhere
 // except the named counts below (GoatCounter: trip-save, trip-open, trip-route, trip-share ...).
 // Started by app/components/Behaviour.tsx once React has taken over the page.
+import SIMILAR from '../data/similar.json';   // hidden photo id -> the similar photo shown instead
 export function start() {
 (() => {
 const $ = id => document.getElementById(id);
@@ -21,7 +22,9 @@ function setup() {
   if (!A) return;
   const byId = new Map(A.photos.map(p => [p.id, p]));
   const placed = p => p && !p.sample && (p.where || p.lat != null);
-  let ids = load().filter(id => byId.has(id));
+  // a saved photo that has since been hidden becomes the similar one shown in its place
+  const known = list => [...new Set(list.map(id => SIMILAR[id] || id))].filter(id => byId.has(id));
+  let ids = known(load());
   let shared = null;            // ids from a shared link, shown until saved or closed
   const dlg = $('trip'), pill = $('trippill');
 
@@ -162,7 +165,7 @@ function setup() {
   function fromHash() {
     const m = /^#trip-([a-z0-9.]+)$/i.exec(location.hash);
     if (!m) return;
-    const list = m[1].split('.').filter(id => byId.has(id));
+    const list = known(m[1].split('.'));
     if (!list.length) return;
     shared = list; open('trip-shared-open');
   }

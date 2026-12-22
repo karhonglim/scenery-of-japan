@@ -186,7 +186,8 @@ def apply(site, folder, numbers):
         if pid not in site.captions['seen']:
             site.captions['seen'].append(pid)
     write(CAPTIONS, site.captions)
-    write(PLACES, site.places)
+    if site.places != read(PLACES):
+        write(PLACES, site.places)
     if any('note' in d for d in chosen):
         write(VISIT, site.visit)
     restore(site)

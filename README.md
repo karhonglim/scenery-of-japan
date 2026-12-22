@@ -105,6 +105,13 @@ After the new photos are in `gallery/` (either way above):
 Approved captions are kept in `tools/captions.json`. A new atlas export replaces `gallery/photos.json` and drops them: `python3 tools/new_photos.py restore` puts them back.
 Photos that were on the site before 22 December 2026 count as dealt with; to draft captions for some of them, give their ids: `draft FOLDER id id`.
 
+## Hiding similar photos
+
+`app/data/similar.json` lists photos kept off the site because a very similar one is shown: the hidden photo's id, then the id of the one that stays.
+The hidden photos' files stay in `gallery/`, so deleting a line brings a photo back. Links and saved trips that point to a hidden photo open the one that stays.
+Where a scene has a wide and an upright version, the upright one stays (owner's choice, December 2026). Don't list a photo used in
+`books.ts`, `map-areas.json`, a `hero` in `areas.ts` or `chapters.json`, and keep at least 3 photos for each place page. After a change run `python3 tools/og_pages.py`.
+
 ## Chapter names
 
 The trip chapters take their names from `chapters.json`, keyed by the id of any photo in the chapter (ids are in `gallery/photos.json`). It sits outside `gallery/`, so exporting the atlas again doesn't replace it. A chapter with no entry falls back to its place name. Under each name, the place and photo count are shown.

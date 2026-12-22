@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AREAS, type Area } from './areas';
 import { prefectureOf } from './prefecture';
+import similar from './similar.json';   // photos kept off the site: a very similar one is shown instead
 import { MOMENTS, SEASONS, inWindow, seasonOfMonth, type Season } from './moments';
 
 const PUB = path.join(process.cwd(), 'public');
@@ -26,7 +27,7 @@ export function photos(): Photo[] {
   const g = json('gallery/photos.json'), pl = json('places.json');
   const chk = new Set<string>(pl._check || []), pins: Record<string, [number, number]> = pl._pins || {};
   const avif = !!g.avif;
-  cache = (g.photos as any[]).map(p => {
+  cache = (g.photos as any[]).filter(p => !(p.id in similar)).map(p => {
     const where = typeof pl[p.id] === 'string' ? pl[p.id] as string : null;
     const label: string = where || p.place;
     let lat = p.lat ?? null, lon = p.lon ?? null, approx = false;
