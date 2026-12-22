@@ -21,6 +21,7 @@ const mincho = localFont({ src: './fonts/shippori-mincho-b1.woff2', weight: '500
 // opens on the season it is in Japan, so this preloads that season's first photo (from slides.json):
 // its tiny copy, which shows at once, and the full one.
 import { SMALL_COVER, FIRST } from './cover-media';
+import './ask.css';
 import './book.css';   // last, so it sets the look over the others
 
 const first = Object.fromEntries(['spring', 'summer', 'autumn', 'winter'].flatMap(season => {

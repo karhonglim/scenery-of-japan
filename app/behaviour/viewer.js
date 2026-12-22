@@ -1,6 +1,8 @@
 // The full-screen viewer of the place, season and planner pages. A tap on any tile with data-ph opens it;
 // the tile's photo grows into place (a view transition) and shrinks back into its tile on close.
 // Started by app/components/sub/SubBehaviour.tsx.
+import { ask, closeAsk } from './ask';
+
 let started = false;
 export function start() {
 if (started) return; started = true;
@@ -24,7 +26,7 @@ dlg.className = 'pg-view'; dlg.setAttribute('aria-label', 'Photo');
 dlg.innerHTML = `<div class="pg-vstage"><span class="pg-vcount"></span><button type="button" class="pg-vx" aria-label="Close">×</button>
 <button type="button" class="pg-vnav pg-vprev" aria-label="Previous photo">‹</button><div class="pg-vframe"><img alt=""></div>
 <button type="button" class="pg-vnav pg-vnext" aria-label="Next photo">›</button></div>
-<div class="pg-vbar"><div class="pg-vtext"><h2></h2><p></p></div><a class="pg-vbtn pg-vmap" href="#">See on the map</a><a class="pg-follow" data-where="photo-page" href="${IG}">Follow</a></div>`;
+<div class="pg-vbar"><div class="pg-vtext"><h2></h2><p></p><button type="button" class="askb" aria-haspopup="dialog" hidden>Ask about this photo</button></div><a class="pg-vbtn pg-vmap" href="#">See on the map</a><a class="pg-follow" data-where="photo-page" href="${IG}">Follow</a></div>`;
 document.body.appendChild(dlg);
 const frame = dlg.querySelector('.pg-vframe'), img = frame.querySelector('img'), q = s => dlg.querySelector(s);
 let list = [], i = 0, pushed = false;
@@ -40,6 +42,7 @@ function show(n) {
   const here = d.area && location.pathname.startsWith(d.area);
   q('h2').innerHTML = d.area && !here ? `<a href="${esc(d.area)}">${esc(d.label)}</a>` : esc(d.label);
   q('p').innerHTML = `<time>${esc(d.when)}</time>${d.set ? ' · ' + esc(d.set) : ''}`;
+  ask(q('.askb'), d.label, { season: d.season });
   q('.pg-vmap').href = `${B}/#photo-${d.ph}`;
   q('.pg-vcount').textContent = list.length > 1 ? `${i + 1} / ${list.length}` : '';
   dlg.querySelectorAll('.pg-vnav').forEach(b => { b.hidden = list.length < 2; });
@@ -65,7 +68,7 @@ function open(tile) {
 let closing = false;
 function close(fromHistory) {
   if (!dlg.open || closing) return;
-  closing = true;
+  closing = true; closeAsk();
   const id = list[i]?.dataset.ph;
   const to = [...document.querySelectorAll(`[data-ph="${id}"] img`)].find(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width; });
   frame.style.viewTransitionName = 'pg-photo';

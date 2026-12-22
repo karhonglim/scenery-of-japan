@@ -2,8 +2,9 @@
 // The photos are in app/data/books.ts, the look in app/season-book.css, what it does in app/behaviour/book.js.
 import type { Metadata } from 'next';
 import { BOOKS } from '../../data/books';
-import { areaOf, byId, momentsFor, seasonPhotos, SEASONS, type Photo } from '../../data/photos';
+import { areaOf, byId, momentsFor, MONTHS_LONG, seasonPhotos, SEASONS, type Photo } from '../../data/photos';
 import type { Season } from '../../data/moments';
+import { answerFor } from '../../data/visit';
 import { B } from '../../components/sub/Shell';
 import { when } from '../../components/sub/Tiles';
 import { seasonSlide, SlidePic } from '../../components/sub/Cards';
@@ -35,7 +36,7 @@ function names(p: Photo) {
 }
 
 function BookPage({ p, n, season }: { p: Photo; n: number; season: Season }) {
-  const { place, region } = names(p), area = areaOf(p), moment = momentsFor(p)[0];
+  const { place, region } = names(p), area = areaOf(p), moment = momentsFor(p)[0], answer = answerFor(p.label);
   // the same place in the other seasons it was photographed in
   const others = area ? SEASONS.filter(s => s.key !== season && area.photos.some(x => x.month && x.season === s.key)) : [];
   const mid = `${B}/${p.mid}`, full = `${B}/${p.full}`, sizes = p.ar > 1 ? '62vw' : '40vw';
@@ -58,7 +59,12 @@ function BookPage({ p, n, season }: { p: Photo; n: number; season: Season }) {
       {/* shown in the sheet by "When and where" */}
       <div className="bk-info" hidden>
         <h2>{place}</h2>
-        {moment && <p><b>{moment.name}</b><br />Usually {moment.when}</p>}
+        {answer ? <>
+          <p><b>When to go</b><br />{answer.when}</p>
+          <p><b>How to get there</b><br />{answer.how}</p>
+          {answer.know && <p><b>Good to know</b><br />{answer.know}</p>}
+          <p className="bk-chk">Checked in {MONTHS_LONG[+answer.checked.slice(5) - 1]} {answer.checked.slice(0, 4)}. Times and dates can change.</p>
+        </> : moment && <p><b>{moment.name}</b><br />Usually {moment.when}</p>}
         <p><b>This photo</b><br />{when(p)}{p.set ? <><br />{p.set}</> : null}</p>
         <nav aria-label={place}>
           {(p.lat != null || area) && <a href={`${B}/#photo-${p.id}`}>See it on the map</a>}

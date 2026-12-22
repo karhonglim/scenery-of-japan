@@ -215,6 +215,7 @@ export function Viewer() {
         <div>
           <h2 id="lbt" />
           <p className="lbm" id="lbm" />
+          <button id="lbask" className="askb" type="button" aria-haspopup="dialog" hidden>Ask about this photo</button>
           <p id="lbcap" hidden />
           <textarea className="capin own" id="lbcapin" rows={2} maxLength={280} aria-label="Caption" placeholder="Write a caption (optional)" hidden />
         </div>

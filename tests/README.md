@@ -19,6 +19,7 @@ One at a time:
     node tests/search.js <url>    # place search ("kyoto", "fuji", no match, clear)
     node tests/seasons.js <url>   # seasons collage, next-season card, page colour
     node tests/pages.js <url>     # place, season and planner pages, morphs, Explore section
+    node tests/ask.js   <url>     # Ask about this photo: the link, the sheet, keys, Back, no answer
     node tests/where.js <url>     # Where should I go?: every month and mood, others, shared address, links
     python3 tests/instagram_mock.py # the Instagram strip script, against a pretend API
     node tests/audit.js <url>     # screenshots, tap sizes, text sizes, speed

@@ -47,7 +47,7 @@ const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
     ok(`${tag}: a link to page 4 opens it`, await p.evaluate(() => /^4 of/.test(document.querySelector('.bk-n').textContent)));
     await p.locator('.bk-page.on .bk-more').click(); await p.waitForTimeout(400);
     const sh = await p.evaluate(() => { const d = document.querySelector('.bk-sheet'), r = d.getBoundingClientRect(); return { open: d.open, text: d.textContent, fits: r.top >= 0 && r.bottom <= innerHeight + 1 }; });
-    ok(`${tag}: When and where`, sh.open && sh.fits && /Usually late December/.test(sh.text), JSON.stringify(sh));
+    ok(`${tag}: When and where`, sh.open && sh.fits && /Usually late December|When to go/.test(sh.text), JSON.stringify(sh));
     await p.locator('.bk-sheet nav a', { hasText: 'photos of' }).click(); await p.waitForURL(/places\/nagano/); await p.goBack(); await p.waitForSelector('.bk-strip.ready'); await p.waitForTimeout(400);
     ok(`${tag}: Back returns to the same photo`, await p.evaluate(() => /^4 of/.test(document.querySelector('.bk-n').textContent)));
     if (await p.evaluate(() => document.querySelector('.bk-sheet').open)) await p.keyboard.press('Escape');
