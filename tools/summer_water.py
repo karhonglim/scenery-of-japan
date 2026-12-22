@@ -1,12 +1,12 @@
-"""Cuts the water out of the summer cover photo so the cover can make it fall (app/behaviour/motion.js, "water").
+"""Paints the frozen water out of part of the summer cover photo, so the cover can draw water that moves
+(app/behaviour/water.js) with the flowers seen through it.
 
     python3 tools/summer_water.py     # about half a minute; needs opencv-contrib-python-headless and Pillow
 
-Writes public/photos/summer/1-hydrangea-basin-water.webp: one small sheet holding the strip behind the water
-with the frozen water painted out, the same for the pool, and each drop cut out of the photo. The photo itself
-is not touched. Prints where each piece sits: copy that into WATER in motion.js if it changes.
+Writes public/photos/summer/1-hydrangea-basin-water.webp. The photo itself is not touched. The part it covers is
+X0, Y0, X1, Y1 below, which must match BOX in water.js; the column beside it holds the water's own light.
 """
-import json, os
+import os
 import cv2, numpy as np
 from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,40 +33,15 @@ clean[m==0]=c[m==0]
 g=cv2.GaussianBlur(np.random.default_rng(1).normal(0,5,c.shape[:2]).astype(np.float32),(0,0),0.7)
 clean=np.where(m[...,None]>0,np.clip(clean+g[...,None],0,255),clean).astype(np.uint8)
 
-diff=np.abs(cv2.GaussianBlur(c,(0,0),.7).astype(int)-cv2.GaussianBlur(clean,(0,0),.7).astype(int)).max(2)
-glass=((diff>13)&(m>0)).astype(np.uint8)*255
-glass=cv2.morphologyEx(glass,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
-glass=cv2.morphologyEx(glass,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(3,3)))
-def cut(img,alpha,x0,y0,x1,y1):
-    s=np.s_[y0-Y0:y1-Y0,x0-X0:x1-X0]
-    return Image.fromarray(np.dstack([cv2.cvtColor(img[s],cv2.COLOR_BGR2RGB),alpha[s]]))
-def piece(x0,y0,x1,y1,soft=0,oval=False):
-    a=np.zeros_like(glass); a[y0-Y0:y1-Y0,x0-X0:x1-X0]=255
-    if oval: a[:]=0; cv2.ellipse(a,(int((x0+x1)/2-X0),int((y0+y1)/2-Y0)),(int((x1-x0)/2),int((y1-y0)/2)),0,0,360,255,-1)
-    else: a=cv2.bitwise_and(a,glass)
-    n,l,st,_=cv2.connectedComponentsWithStats(a)
-    if n>1: a=np.where(l==1+st[1:,4].argmax(),255,0).astype(np.uint8)
-    k,_=cv2.findContours(a,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); cv2.drawContours(a,k,-1,255,-1)
-    a=cv2.GaussianBlur(a,(0,0),.9).astype(float)
-    if soft:
-        y=np.arange(a.shape[0])+Y0; a*=np.clip(np.minimum((y-y0+1)/soft,(y1-y)/soft),0,1)[:,None]
-    return cut(c,a.astype(np.uint8),x0-2,y0-2,x1+2,y1+2)
-strip=cv2.GaussianBlur(cv2.dilate(m,np.ones((5,5),np.uint8)),(0,0),1.6)
-full=np.full_like(m,255)
-tiles={'strip':(cut(clean,strip,735,664,797,1290),(735,664)),'pool':(cut(clean,full,640,1150,880,1320),(640,1150)),
- 'a':(piece(750,672,782,712,7),0),'b':(piece(748,702,784,758,8),0),'c':(piece(748,748,782,794,7),0),'d':(piece(750,788,778,866,9),0),
- 'e':(piece(752,914,780,946,oval=True),0),'f':(piece(751,990,778,1019,oval=True),0),'g':(piece(751,1100,777,1126,oval=True),0),
- 'h':(piece(757,1143,781,1174,oval=True),0),'i':(piece(767,1124,780,1137,oval=True),0),'j':(piece(765,1064,775,1082,oval=True),0)}
-W=320; sheet=Image.new('RGBA',(W,630)); where={}; x,y,row=64,176,0
-for k,(t,at) in tiles.items():
-    if k=='strip': q=(0,0)
-    elif k=='pool': q=(70,0)
-    else:
-        if x+t.width>W: x=64; y+=row+4; row=0
-        q=(x+4,y); x+=t.width+8; row=max(row,t.height)
-    sheet.paste(t,q); where[k]=[*q,*t.size,*(at or [])]
-sheet=sheet.crop((0,0,W,630))
-sheet.save(OUT,quality=86,alpha_quality=95,method=6,exact=False)
-print(json.dumps(where),os.path.getsize(OUT))
-if os.environ.get('LOOK'):
-    b=Image.new('RGBA',sheet.size,(150,90,110,255)); b.alpha_composite(sheet); b.convert('RGB').resize((960,1890)).save(os.environ['LOOK'])
+# what light really does inside this water, taken from the photo: the stream pulled straight (32 x 192)
+# and four drops as discs (32 x 32 each), in a column to the right of the picture
+sheet=np.full((Y1-Y0,X1-X0+40,3),150,np.uint8); sheet[:,:X1-X0]=clean
+rows=np.array([(676,765,8),(696,765,8.5),(704,765.5,10),(716,765.5,12.5),(728,766,11),(738,765,10),(752,764.5,8.5),(762,766,9),(774,765,11),(786,764.5,11),(796,765,8),(815,764.5,8.5),(840,764,8.5),(858,763,9),(866,763,8.5)],float)
+yy=np.linspace(676,866,192); mid=np.interp(yy,rows[:,0],rows[:,1]); half=np.interp(yy,rows[:,0],rows[:,2])*.9
+u=np.linspace(-1,1,32)
+def pick(mx,my): return cv2.remap(c,(mx-X0).astype(np.float32),(my-Y0).astype(np.float32),cv2.INTER_CUBIC)
+sheet[4:196,X1-X0+4:X1-X0+36]=pick(mid[:,None]+half[:,None]*u,np.repeat(yy[:,None],32,1))
+for i,(x,y,rx,ry) in enumerate([(765.5,928,12.5,14),(764,1004,12.5,13.5),(763.5,1112.5,11.5,12),(768.5,1158,11.5,14)]):
+    sheet[204+36*i:236+36*i,X1-X0+4:X1-X0+36]=pick(np.repeat(x+rx*.94*u[None],32,0),np.repeat(y+ry*.94*u[:,None],32,1))
+Image.fromarray(cv2.cvtColor(sheet,cv2.COLOR_BGR2RGB)).save(OUT,quality=88,method=6)
+print(OUT,os.path.getsize(OUT))
