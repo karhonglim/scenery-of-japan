@@ -19,15 +19,12 @@ PUB = Path(__file__).resolve().parent.parent / 'public'
 JST = timezone(timedelta(hours=9))
 # id: (cover photo, taken, camera details from the original)
 COVERS = {
-    'covernakano': ('spring/2-yellow-train-sakura', None, {}),
     'coverjufukuji': ('spring/4-sakura-temple-gate', None, {}),
     'coveryuragawa': ('summer/3-train-red-bridge', None, {}),
-    'coversuwa': ('summer/3-fireworks-lake', None, {}),
     'covernarai': ('autumn/1-post-town-autumn', None, {}),
     'coverkiyomizu': ('autumn/2-kiyomizu-light-up', None, {}),
     'coveryusaitei': ('autumn/3-maple-round-windows', None, {}),
     'coverukimido': ('autumn/4-maple-lake-pavilion', None, {}),
-    'coverainokura': ('winter/2-thatched-house-snowfall', None, {}),
 }
 
 

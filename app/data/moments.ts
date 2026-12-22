@@ -18,7 +18,7 @@ export const MOMENTS: Moment[] = [
     ids: ['pmxuhizyk5mk1g', 'pmxuhj0dacpkb3', 'pmxuhl5ehp4vs0', 'pmxuhio4pvy456', 'pmxuhiq2wq9t5f'] },
   { key: 'sakura', name: 'Cherry blossom', season: 'spring', from: '03-20', to: '04-15', when: 'late March to mid April',
     line: 'Tokyo usually blooms in the last week of March; Kawagoe and Saitama follow within days.',
-    ids: ['pmxuhk08ikhg6x', 'pmxuhj76oz35zd', 'pmxuhjbewvw5vh', 'pmxuhk6vd62pwd', 'pmxuhkv7iesqmh', 'pmxuhlwf74xfg9', 'pmxuhljgvr4jyl', 'pmxuhl5ix3wjm4', 'pmxuhll7azp84z', 'pmxuhln6yb20t4', 'covernakano', 'coverjufukuji'],
+    ids: ['pmxuhk08ikhg6x', 'pmxuhj76oz35zd', 'pmxuhjbewvw5vh', 'pmxuhk6vd62pwd', 'pmxuhkv7iesqmh', 'pmxuhlwf74xfg9', 'pmxuhljgvr4jyl', 'pmxuhl5ix3wjm4', 'pmxuhll7azp84z', 'pmxuhln6yb20t4', 'pmxuhkmyg7ob3w', 'coverjufukuji'],
     slides: ['spring/1-skytree-sakura', 'spring/2-yellow-train-sakura'] },
   { key: 'tulips', name: 'Tulips', season: 'spring', from: '04-05', to: '04-30', when: 'April',
     line: 'Tulip fields by the windmill in Sakura, Chiba, and under the snowy Tateyama range in Toyama.',
@@ -37,7 +37,7 @@ export const MOMENTS: Moment[] = [
     ids: ['pmxuhimx2im0bc', 'pmxuhipca902lu', 'pmxuhiyep39x31', 'pmxuhik39fb2vf'] },
   { key: 'fireworks', name: 'Summer fireworks', season: 'summer', from: '07-20', to: '08-31', when: 'late July and August',
     line: 'Summer evenings bring big fireworks shows over rivers, bays and lakes all over Japan.',
-    ids: ['coversuwa'], slides: ['summer/3-fireworks-lake'] },
+    ids: ['pmxuhmcur3ysky'], slides: ['summer/3-fireworks-lake'] },
   { key: 'kochia', name: 'Red kochia', season: 'autumn', from: '10-01', to: '10-25', when: 'October',
     line: 'Round kochia bushes turn the hills of Hitachi Seaside Park red.',
     ids: ['pmxuhls14d0ukl', 'pmxuhlwc6u6o5p'] },
@@ -54,7 +54,7 @@ export const MOMENTS: Moment[] = [
     slides: ['winter/3-tokyo-tower-through-glass', 'winter/2-neon-corner-dusk'] },
   { key: 'snow', name: 'Snow country', season: 'winter', from: '12-20', to: '02-28', when: 'late December to February',
     line: 'Shirakawa-go, Ginzan Onsen, the snow monkeys of Jigokudani, Kanazawa, Nikko and Hokkaido under snow.',
-    ids: ['pmxuhkow7z52qq', 'pmxuhkp1i4baxz', 'pmxuhma50bnp0m', 'pmxuhjtw85yr4t', 'pmxuhjypxcdgh2', 'pmxuhjsbx4kohg', 'pmxuhlar174hyu', 'pmxuhlb228sdfn', 'pmxuhlbm6asqlf', 'pmxuhlerimpo8r', 'pmxuhkinhh9hye', 'pmxuhkiuzur6qq', 'pmxuhkxz3t7vuv', 'pmxuhhwpa2vxiy', 'pmxuhjoafvk23c', 'pmxuhjzpuntdqb', 'pmxuhjui42fmoe', 'pmxuhjvz643svc', 'coverainokura'],
+    ids: ['pmxuhkow7z52qq', 'pmxuhkp1i4baxz', 'pmxuhma50bnp0m', 'pmxuhjtw85yr4t', 'pmxuhjypxcdgh2', 'pmxuhjsbx4kohg', 'pmxuhlar174hyu', 'pmxuhlb228sdfn', 'pmxuhlbm6asqlf', 'pmxuhlerimpo8r', 'pmxuhkinhh9hye', 'pmxuhkiuzur6qq', 'pmxuhkxz3t7vuv', 'pmxuhhwpa2vxiy', 'pmxuhjoafvk23c', 'pmxuhjzpuntdqb', 'pmxuhjui42fmoe', 'pmxuhjvz643svc'],
     slides: ['winter/4-torii-snowfall', 'winter/5-hill-of-the-buddha'] },
 ];
 
