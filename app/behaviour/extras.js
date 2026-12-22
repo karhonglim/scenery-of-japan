@@ -359,7 +359,7 @@ if (window.atlasData) setup(); else addEventListener('atlas-ready', setup, { onc
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     // a sideways row (the wallpapers) loads together, so swiping never shows an empty frame
-    for (const im of (e.target.closest('.wgrid') || e.target.parentNode).querySelectorAll('img[data-near]:not([src])')) { io.unobserve(im); im.parentNode.querySelectorAll('source[data-srcset]').forEach(s => { s.srcset = s.dataset.srcset; }); im.src = im.dataset.near; }
+    for (const im of (e.target.closest('.wgrid') || e.target.parentNode).querySelectorAll('img[data-near]:not([src])')) { io.unobserve(im); im.src = im.dataset.near; }
   }), { rootMargin: '400px 0px' });
   document.querySelectorAll('img[data-near]').forEach(im => io.observe(im));
 }

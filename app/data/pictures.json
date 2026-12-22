@@ -1,8 +1,18 @@
 {
- "_about": "The photos of \"Where should I go?\". behind: the wide photo behind the months on the home page, best with open sky at the top and something calm, like water, in its lower half; position is the part kept in view on narrow screens. moods: the small photo of each mood on /where/; after changing one run python3 tools/map_prints.py, which makes the small copies.",
- "behind": {
-  "id": "pmxuhid4if8p5u",
-  "position": "51% 50%"
+ "_about": "The small photos beside the choices in \"Where should I go?\": one for each month (home page; it is also the first of that month's three places) and one for each mood (/where/). A photo must be listed in app/data/moods.ts for its month. After a change run python3 tools/map_prints.py, which makes the small copies.",
+ "months": {
+  "1": "pmxuhjtw85yr4t",
+  "2": "pmxuhjoafvk23c",
+  "3": "pmxuhiq2wq9t5f",
+  "4": "pmxuhi2aqz27yz",
+  "5": "pmxuhm04w44q6q",
+  "6": "pmxuhipca902lu",
+  "7": "pmxuhl8yig8a7w",
+  "8": "pmxuhmcur3ysky",
+  "9": "pmxuhm70dpe21o",
+  "10": "pmxuhlwc6u6o5p",
+  "11": "pmxuhkzt9rxr66",
+  "12": "pmxuhjbah515da"
  },
  "moods": {
   "quiet": "pmxuhk8ueytg03",

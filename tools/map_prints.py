@@ -17,7 +17,7 @@ with open(os.path.join(ROOT, 'app/data/map-areas.json')) as f:
     ids = {i for a in json.load(f).values() for i in a['photo'].values()}
 with open(os.path.join(ROOT, 'app/data/pictures.json')) as f:
     j = json.load(f)
-    ids |= set(j['moods'].values())
+    ids |= {*j['months'].values(), *j['moods'].values()}
 os.makedirs(OUT, exist_ok=True)
 total = 0
 for i in sorted(ids):
