@@ -17,7 +17,7 @@ export function PlaceCard({ a, defer }: { a: A; defer?: boolean }) {
     <a className="pg-card" href={`${B}/places/${a.slug}/`} style={{ '--c': h.sw } as React.CSSProperties}>
       <Pic p={h} size="card" alt="" vt={placeVt(a.slug)} defer={defer} />
       <span className="pc-char" lang="ja" aria-hidden="true">{a.kanji}</span>
-      <span><b>{a.card ?? a.name}</b><small>{a.photos.length} photos</small></span>
+      <span><b>{a.name}</b><small>{a.photos.length} photos</small></span>
     </a>
   );
 }

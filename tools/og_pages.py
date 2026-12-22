@@ -6,7 +6,7 @@ Run from the repository folder after changing photos, places or app/data/areas.t
 Needs Pillow. The cover of each place follows the same rule as the place page (app/data/photos.ts heroOf):
 the photo named in hero:, else the most colourful wide photo. Pages without an image use og.jpg.
 """
-import json, re, unicodedata
+import json, re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -23,15 +23,18 @@ def font(path, size, weight=None):
     return f
 
 
-def words(t):
-    t = unicodedata.normalize('NFD', t.lower())
-    return ' ' + re.sub(r'[^a-z0-9]+', ' ', ''.join(c for c in t if not unicodedata.combining(c))).strip()
+PREF = json.loads((ROOT / 'app/data/prefectures.json').read_text())
+FIND = {**{t: k for k, v in PREF.items() for t in v.get('towns', [])}, **{k: k for k in PREF}}
+
+
+def prefecture(label):   # the same rule as app/data/prefecture.js
+    return next((FIND[s.strip()] for s in reversed(label.split(',')) if s.strip() in FIND), None)
 
 
 def areas():
     src = (ROOT / 'app/data/areas.ts').read_text()
-    for m in re.finditer(r"\{ slug: '([^']+)', name: '([^']+)',(?: hero: '([^']+)',)? q: \[([^\]]*)\]", src):
-        yield {'slug': m[1], 'name': m[2], 'hero': m[3], 'q': re.findall(r"'([^']+)'", m[4])}
+    for m in re.finditer(r"\{ slug: '([^']+)', name: '([^']+)', kanji: '[^']+',(?: hero: '([^']+)',)? prefs: \[([^\]]*)\]", src):
+        yield {'slug': m[1], 'name': m[2], 'hero': m[3], 'prefs': re.findall(r"'([^']+)'", m[4])}
 
 
 def cover(img, w, h):
@@ -91,7 +94,7 @@ def main():
 
     made = 0
     for a in areas():
-        mine = [p for p in photos if label(p) != 'Unplaced photo' and any(words(w) in words(label(p)) for w in a['q'])]
+        mine = [p for p in photos if prefecture(label(p)) in a['prefs']]
         if len(mine) < 3:
             continue
         h = next((p for p in mine if p['id'] == a['hero']), None) or max(mine, key=score)

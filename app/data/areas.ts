@@ -1,39 +1,40 @@
-// The places that get their own page (/places/<slug>/). A photo belongs to a place when one of the
-// place's words starts a word of the photo's place name, the same rule as the atlas's place search
-// (so "Fuji" finds "Mount Fuji" and "Fujiyoshida"). A place needs at least 3 photos for a page.
+// The prefectures that get their own card and page (/places/<slug>/). A photo belongs to the prefecture at the
+// end of its place name (prefecture.js), never to one that only shares a word with it. A page needs at least
+// 3 photos. The slugs of the first pages stay as they were (fuji, kamakura, nikko, kanazawa, kobe), so old links work.
+// prefs: the prefectures it covers (Kyushu is a region of seven). q: searches that offer the page
 // hero: optionally, the id of the photo for the page's cover (otherwise the most colourful wide photo)
-// card: optionally, the title on the place's card (Explore Japan and the Places page): the prefecture,
-// except Mount Fuji (in two prefectures) and Kyushu (a region of several)
-// kanji: the card's title in Japanese. A new one also needs its characters added to app/fonts/shippori-mincho-b1.woff2
-export type Area = { slug: string; name: string; q: string[]; lead: string; hero?: string; card?: string; kanji: string };
+// kanji: the name in Japanese. A new one also needs its characters added to app/fonts/shippori-mincho-b1.woff2
+export type Area = { slug: string; name: string; kanji: string; prefs: string[]; q: string[]; lead: string; hero?: string };
 
 export const AREAS: Area[] = [
-  { slug: 'tokyo', name: 'Tokyo', kanji: '東京', hero: 'pmxuhk08ikhg6x', q: ['Tokyo'],
+  { slug: 'tokyo', name: 'Tokyo', kanji: '東京', hero: 'pmxuhk08ikhg6x', prefs: ['Tokyo'], q: ['Tokyo'],
     lead: 'Skytree in cherry blossom, Senso-ji, Tokyo Tower and the bay at blue hour: the city through the year.' },
-  { slug: 'fuji', name: 'Mount Fuji', kanji: '富士山', hero: 'pmxuhj4z68dv0d', q: ['Fuji'],
-    lead: 'Fuji from the Five Lakes, Chureito Pagoda, Shiraito Falls and the Shonan coast, in every season it shows itself.' },
-  { slug: 'kamakura', name: 'Kamakura and the Shonan coast', card: 'Kanagawa', kanji: '神奈川', hero: 'pmxuhimx2im0bc', q: ['Kamakura', 'Enoshima', 'Hayama'],
+  { slug: 'fuji', name: 'Yamanashi', kanji: '山梨', hero: 'pmxuhj4z68dv0d', prefs: ['Yamanashi'], q: ['Yamanashi', 'Fuji'],
+    lead: 'Mount Fuji from Chureito Pagoda, across Lake Kawaguchi and over fields of flowers, by day and under the stars.' },
+  { slug: 'kamakura', name: 'Kanagawa', kanji: '神奈川', hero: 'pmxuhimx2im0bc', prefs: ['Kanagawa'], q: ['Kanagawa', 'Kamakura', 'Enoshima', 'Hayama'],
     lead: 'Hydrangeas at Meigetsu-in, the Enoden by the sea, and Fuji across the water from Enoshima and Hayama.' },
-  { slug: 'nikko', name: 'Nikko', card: 'Tochigi', kanji: '栃木', q: ['Nikko'],
-    lead: 'Kegon Falls in autumn colour and in snow, and the red-capped Jizo statues of Kanmangafuchi.' },
-  { slug: 'saitama', name: 'Kawagoe and Saitama', card: 'Saitama', kanji: '埼玉', q: ['Kawagoe', 'Saitama'],
+  { slug: 'shizuoka', name: 'Shizuoka', kanji: '静岡', hero: 'pmxuhmb3boistr', prefs: ['Shizuoka'], q: ['Shizuoka', 'Fujinomiya', 'Atami'],
+    lead: 'Shiraito Falls and Lake Tanuki on the western side of Mount Fuji, and the early cherry blossom of Atami.' },
+  { slug: 'nikko', name: 'Tochigi', kanji: '栃木', hero: 'pmxuhjtls3qnvk', prefs: ['Tochigi'], q: ['Tochigi', 'Nikko'],
+    lead: 'Kegon Falls in autumn colour and in snow, the red-capped Jizo statues of Nikko, and Ashikaga’s wisteria at night.' },
+  { slug: 'saitama', name: 'Saitama', kanji: '埼玉', prefs: ['Saitama'], q: ['Saitama', 'Kawagoe'],
     lead: 'Cherry blossom along the Shingashi River, the burial mounds of Sakitama and the red fields of Kinchakuda.' },
-  { slug: 'toyama', name: 'Toyama', kanji: '富山', q: ['Toyama'],
+  { slug: 'toyama', name: 'Toyama', kanji: '富山', prefs: ['Toyama'], q: ['Toyama'],
     lead: 'Tulips and cherry blossom under the snowy Tateyama range, and the Amaharashi coast across Toyama Bay.' },
-  { slug: 'kyushu', name: 'Kyushu', kanji: '九州', q: ['Kumamoto', 'Miyazaki', 'Kitakyushu'],
-    lead: 'Kumamoto’s lantern-lined shrine steps, the Amakusa coast, Takachiho Gorge and the wisteria tunnel at Kawachi Fujien.' },
-  { slug: 'nagano', name: 'Nagano', kanji: '長野', q: ['Nagano'],
+  { slug: 'kyushu', name: 'Kyushu', kanji: '九州', prefs: ['Fukuoka', 'Saga', 'Nagasaki', 'Kumamoto', 'Oita', 'Miyazaki', 'Kagoshima'], q: ['Kyushu', 'Kumamoto', 'Miyazaki', 'Kitakyushu'],
+    lead: 'Kumamoto’s lantern-lined shrine steps, the Amakusa coast, Takachiho Gorge and the tunnel at Kawachi Wisteria Garden.' },
+  { slug: 'nagano', name: 'Nagano', kanji: '長野', prefs: ['Nagano'], q: ['Nagano'],
     lead: 'The snow monkeys of Jigokudani, Matsumoto Castle and Togakushi in deep winter.' },
-  { slug: 'ibaraki', name: 'Ibaraki', kanji: '茨城', q: ['Ibaraki'],
+  { slug: 'ibaraki', name: 'Ibaraki', kanji: '茨城', prefs: ['Ibaraki'], q: ['Ibaraki'],
     lead: 'Blue nemophila in spring and red kochia in autumn at Hitachi Seaside Park, and the torii on the rocks at Oarai.' },
-  { slug: 'kyoto', name: 'Kyoto', kanji: '京都', hero: 'coverkiyomizu', q: ['Kyoto'],
+  { slug: 'kyoto', name: 'Kyoto', kanji: '京都', hero: 'coverkiyomizu', prefs: ['Kyoto'], q: ['Kyoto'],
     lead: 'Kiyomizu-dera and Yusai-tei in autumn colour, Yasaka Pagoda, Kifune Shrine and the long red railway bridge over the Yura River.' },
-  { slug: 'hiroshima', name: 'Hiroshima and Miyajima', card: 'Hiroshima', kanji: '広島', q: ['Miyajima', 'Hiroshima', 'Iwakuni'],
-    lead: 'The floating torii of Itsukushima Shrine, the Peace Memorial Park and Kintaikyo Bridge.' },
-  { slug: 'kanazawa', name: 'Kanazawa', card: 'Ishikawa', kanji: '石川', q: ['Kanazawa'],
+  { slug: 'hiroshima', name: 'Hiroshima', kanji: '広島', prefs: ['Hiroshima'], q: ['Hiroshima', 'Miyajima'],
+    lead: 'The floating torii of Itsukushima Shrine and the Peace Memorial Park.' },
+  { slug: 'kanazawa', name: 'Ishikawa', kanji: '石川', prefs: ['Ishikawa'], q: ['Ishikawa', 'Kanazawa'],
     lead: 'Kenroku-en and Kanazawa Castle Park under January snow.' },
-  { slug: 'hokkaido', name: 'Hokkaido', kanji: '北海道', q: ['Hokkaido', 'Sapporo'],
+  { slug: 'hokkaido', name: 'Hokkaido', kanji: '北海道', prefs: ['Hokkaido'], q: ['Hokkaido', 'Sapporo'],
     lead: 'Sapporo, the Hill of the Buddha and the blue water of Shirahige Falls in deep winter.' },
-  { slug: 'kobe', name: 'Kobe', card: 'Hyogo', kanji: '兵庫', q: ['Kobe'],
-    lead: 'The Akashi Kaikyo Bridge, one of the longest suspension bridges in the world, from sunset into the night.' },
+  { slug: 'kobe', name: 'Hyogo', kanji: '兵庫', hero: 'pmxuhlqlseeqsk', prefs: ['Hyogo'], q: ['Hyogo', 'Kobe', 'Himeji'],
+    lead: 'The Akashi Kaikyo Bridge, one of the longest suspension bridges in the world, and Himeji Castle.' },
 ];
