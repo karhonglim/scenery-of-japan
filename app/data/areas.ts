@@ -31,6 +31,8 @@ export const AREAS: Area[] = [
     lead: 'Blue nemophila in spring and red kochia in autumn at Hitachi Seaside Park, and the torii on the rocks at Oarai.' },
   { slug: 'kyoto', name: 'Kyoto', kanji: '京都', hero: 'coverkiyomizu', prefs: ['Kyoto'], q: ['Kyoto'],
     lead: 'Kiyomizu-dera and Yusai-tei in autumn colour, Yasaka Pagoda, Kifune Shrine and the long red railway bridge over the Yura River.' },
+  { slug: 'osaka', name: 'Osaka', kanji: '大阪', hero: 'p260719n0459', prefs: ['Osaka'], q: ['Osaka'],
+    lead: 'The red daruma of Katsuo-ji, the giant lion head of Namba Yasaka Shrine, and the PL Peace Tower above the streets of Tondabayashi.' },
   { slug: 'hiroshima', name: 'Hiroshima', title: 'Miyajima and Hiroshima', kanji: '広島', prefs: ['Hiroshima'], q: ['Hiroshima', 'Miyajima'],
     lead: 'The floating torii of Itsukushima Shrine and the Peace Memorial Park.' },
   { slug: 'kanazawa', name: 'Ishikawa', title: 'Kanazawa and Ishikawa', kanji: '石川', hero: 'pmxuhlb228sdfn', prefs: ['Ishikawa'], q: ['Ishikawa', 'Kanazawa'],
