@@ -14,7 +14,7 @@ const find = (slug: string) => areas().find(a => a.slug === slug)!;
 
 // "March, May and December" from the months a list of photos was taken in
 function monthList(list: Photo[]) {
-  const ms = [...new Set(list.map(p => p.month))].sort((a, b) => a - b).map(m => MONTHS_LONG[m - 1]);
+  const ms = [...new Set(list.map(p => p.month).filter(Boolean))].sort((a, b) => a - b).map(m => MONTHS_LONG[m - 1]);
   return ms.length > 1 ? ms.slice(0, -1).join(', ') + ' and ' + ms.at(-1) : ms[0] || '';
 }
 
@@ -35,8 +35,10 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const list = a.photos, hero = placeHero(a);
   const per = MONTHS.map((_, m) => list.filter(p => p.month === m + 1).length), top = Math.max(...per);
   const moments = MOMENTS.filter(m => m.ids.some(id => list.some(p => p.id === id)));
-  const years = [...new Set(list.map(p => p.year))].sort();
+  const years = [...new Set(list.map(p => p.year).filter(Boolean))].sort();
   const tipList = tips().filter(t => list.some(p => p.id === t.id));
+  // seasons of photos whose date isn't known, unless a dated photo already covers that season
+  const undated = SEASONS.filter(s => list.some(p => !p.month && p.season === s.key) && !list.some(p => p.month && p.season === s.key)).map(s => s.name.toLowerCase());
   const others = areas().filter(x => x.slug !== a.slug);
   const sp = spots(list).filter(([n]) => n !== a.name);
   const bySeason = (k: string) => list.filter(p => p.season === k);
@@ -62,7 +64,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
               {per.map((n, m) => <i key={m} className={n ? 'on' : ''} style={{ height: `${n ? 14 + 86 * n / top : 6}%` }} />)}
             </div>
             <div className="pg-mlab" aria-hidden="true">{MONTHS.map((m, i) => per[i] ? <b key={m}>{m[0]}</b> : <span key={m}>{m[0]}</span>)}</div>
-            <p className="pg-best">Photographed in <b>{monthList(list)}</b>.</p>
+            <p className="pg-best">Photographed in <b>{monthList(list)}</b>{undated.length > 0 && <>, and in <b>{undated.join(' and ')}</b></>}.</p>
             {moments.length > 0 && <>
               <p className="pg-sub" style={{ margin: '18px 0 10px' }}>Seasonal moments here:</p>
               <ul className="pg-chips">
@@ -84,7 +86,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             <section className="pg-sec" key={s.key} id={s.key}>
               <div className="pg-sechead">
                 <h2 className="pg-h2">{s.name} in {a.name}</h2><span>{l.length} photos</span>
-                <p>Taken in {monthList(l)}. <a href={`${B}/seasons/${s.key}/`}>All of {s.name.toLowerCase()} in Japan</a></p>
+                <p>{l.every(p => p.month) && <>Taken in {monthList(l)}. </>}<a href={`${B}/seasons/${s.key}/`}>All of {s.name.toLowerCase()} in Japan</a></p>
               </div>
               <Tiles list={l} />
             </section>
@@ -94,7 +96,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         {few.length > 0 && <section className="pg-sec">
           <div className="pg-sechead">
             <h2 className="pg-h2">{few.length === list.length ? `Photos of ${a.name}` : `More of ${a.name}`}</h2><span>{few.length} photo{few.length === 1 ? '' : 's'}</span>
-            <p>Taken in {monthList(few)}.</p>
+            {few.every(p => p.month) && <p>Taken in {monthList(few)}.</p>}
           </div>
           <Tiles list={few} big />
         </section>}

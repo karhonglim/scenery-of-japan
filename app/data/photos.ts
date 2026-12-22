@@ -10,7 +10,7 @@ const json = (f: string) => JSON.parse(fs.readFileSync(path.join(PUB, f), 'utf8'
 
 export type Photo = {
   id: string; label: string; placed: boolean;   // placed: has a place name (not "Unplaced photo")
-  time: number; md: string; month: number; year: number; season: Season;
+  time: number | null; md: string; month: number; year: number; season: Season;   // no date: md '', month and year 0
   lat: number | null; lon: number | null; approx: boolean;
   ar: number; sw: string; mood: string;
   cam?: string; set?: string;                   // camera and settings, as the atlas viewer shows them
@@ -32,18 +32,18 @@ export function photos(): Photo[] {
     let lat = p.lat ?? null, lon = p.lon ?? null, approx = false;
     const c = where ? pins[where] : undefined;
     if (lat == null && where && !chk.has(p.id) && Array.isArray(c)) { [lat, lon] = c; approx = true; }
-    const d = new Date(p.time + 9 * 3600e3);   // Japan time
-    const month = d.getUTCMonth() + 1;
+    const d = p.time == null ? null : new Date(p.time + 9 * 3600e3);   // Japan time; cover photos may have no date, only a season
+    const month = d ? d.getUTCMonth() + 1 : 0;
     const flv = Math.round(+(p.fl35 || p.fl)) || null;
     const set = [p.f && 'f/' + (+p.f).toFixed(1).replace(/\.0$/, ''), p.exp && fmtExp(p.exp), p.iso && 'ISO ' + p.iso, flv && flv + ' mm'].filter(Boolean).join(', ');
     return {
       id: p.id, label, placed: label !== 'Unplaced photo', time: p.time,
-      md: String(month).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'), month, year: d.getUTCFullYear(),
-      season: seasonOfMonth(month), lat, lon, approx, ar: p.ar || 1.5, sw: p.sw || '#888', mood: p.mood,
+      md: d ? String(month).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0') : '', month, year: d ? d.getUTCFullYear() : 0,
+      season: d ? seasonOfMonth(month) : p.season as Season, lat, lon, approx, ar: p.ar || 1.5, sw: p.sw || '#888', mood: p.mood,
       cam: p.cam, set: set || undefined,
       thumb: `gallery/thumb/${p.id}.jpg`, mid: `gallery/mid/${p.id}`, full: `gallery/full/${p.id}`, avif,
     } satisfies Photo;
-  }).sort((a, b) => a.time - b.time);
+  }).sort((a, b) => (a.time ?? 9e15) - (b.time ?? 9e15));
   return cache;
 }
 

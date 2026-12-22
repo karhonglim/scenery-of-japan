@@ -7,7 +7,7 @@ export function About() {
   // worked out from the photos at build time, so it stays right as photos are added
   const all = photos();
   const places = new Set(all.filter(p => p.placed).map(p => p.label)).size;
-  const y0 = Math.min(...all.map(p => p.year)), y1 = Math.max(...all.map(p => p.year));
+  const years = all.map(p => p.year).filter(Boolean), y0 = Math.min(...years), y1 = Math.max(...years);
   return (
     <section className="band about" id="about" aria-labelledby="abh" hidden>
       <div className="wrap about-in">

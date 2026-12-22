@@ -23,6 +23,8 @@ export const AREAS: Area[] = [
     lead: 'The snow monkeys of Jigokudani, Matsumoto Castle and Togakushi in deep winter.' },
   { slug: 'ibaraki', name: 'Ibaraki', q: ['Ibaraki'],
     lead: 'Blue nemophila in spring and red kochia in autumn at Hitachi Seaside Park, and the torii on the rocks at Oarai.' },
+  { slug: 'kyoto', name: 'Kyoto', hero: 'coverkiyomizu', q: ['Kyoto'],
+    lead: 'Kiyomizu-dera and Yusai-tei in autumn colour, Yasaka Pagoda, Kifune Shrine and the long red railway bridge over the Yura River.' },
   { slug: 'hiroshima', name: 'Hiroshima and Miyajima', q: ['Miyajima', 'Hiroshima', 'Iwakuni'],
     lead: 'The floating torii of Itsukushima Shrine, the Peace Memorial Park and Kintaikyo Bridge.' },
   { slug: 'kanazawa', name: 'Kanazawa', q: ['Kanazawa'],

@@ -214,7 +214,7 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 .about p{margin:0 0 10px;font-size:17px;line-height:1.6;max-width:46ch}
 .about .ffollow{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:12px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 .about .ffollow:hover{opacity:.88}
-.about .ab-stats{font:14px var(--dot);letter-spacing:.08em;color:var(--stamp);margin-bottom:14px}
+.about .ab-stats{font:14px var(--dot);letter-spacing:.08em;color:var(--stamp-ink);margin-bottom:14px}
 @media (max-width:640px){.about-in{flex-direction:column;align-items:flex-start}}
 /* Latest on Instagram (only there when the build fetched the posts) */
 .ig{margin-top:clamp(32px,5vw,56px)}
@@ -316,7 +316,7 @@ body.peeking{overflow:hidden}
   background:var(--ink);color:var(--bg);box-shadow:0 10px 28px -10px rgba(0,0,0,.55);gap:8px;transition:opacity .25s,transform .25s}
 .trippill:hover:not(:disabled){border-color:transparent}
 .trippill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.trippill b{min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--stamp);color:#fff;display:grid;place-items:center;font-size:14px}
+.trippill b{min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--stamp);color:#1b1b1b;display:grid;place-items:center;font-size:14px}
 body:not(.past-hero) .trippill{opacity:0;transform:translateY(12px);pointer-events:none}
 .trippill.pop b{animation:trippop .45s ease-out}
 @keyframes trippop{40%{transform:scale(1.35)}}
@@ -383,7 +383,7 @@ body:not(.past-hero) .trippill{opacity:0;transform:translateY(12px);pointer-even
 .cl-ph.reveal.shown picture{transform:none}
 .cl-ph.reveal img{height:116%;transform:translate3d(0,calc(-6.9% + var(--pan,0%)),0)}
 .cl-ph figcaption{margin-top:8px;font:12px/1.3 var(--dot);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
-.cl-ph figcaption time{color:var(--stamp);margin-left:6px}
+.cl-ph figcaption time{color:var(--stamp-ink);margin-left:6px}
 @media (max-width:640px){
   /* phones: the statement comes first, then the photos in two loose columns, so nothing overlaps */
   .cl-stage{height:auto;max-height:none;columns:2;column-gap:12px}
@@ -435,7 +435,7 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 .nc-k{font:11px/1.3 var(--dot);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .nc-t b{font-size:16px;font-weight:800;letter-spacing:-.01em}
 .nc-d{font-size:13px;color:var(--mute)}
-.nc-d .cd{font:15px/1 var(--dot);color:var(--stamp)}
+.nc-d .cd{font:15px/1 var(--dot);color:var(--stamp-ink)}
 .nc-x{flex:0 0 auto;width:36px;height:36px;min-height:0;margin-right:6px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}
 .nc-x:hover{background:var(--line);color:var(--ink)}
 .nc-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -527,6 +527,8 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 #hero .name{--s:var(--name-cs,var(--cs));font:500 20px/1.2 var(--book);color:var(--name-ct,var(--ct))}
 #hero .cap{--s:var(--cs);position:absolute;z-index:1;left:var(--in);right:var(--in);bottom:calc(var(--foot) + 58px);
   font:500 21px/1.3 var(--book);color:var(--ct);text-wrap:balance;transition:opacity .25s}
+/* on busy photos (pool in slides.json) an extra patch of the shade behind the caption */
+#hero .cap::before{content:"";position:absolute;z-index:-1;inset:-12px 8% -12px -24px;border-radius:40px;background:var(--cs);opacity:var(--pool,0);filter:blur(16px)}
 #hero .cap a::after{content:"\00a0→";opacity:0;transition:opacity .3s}   /* no-break space: the arrow stays with the last word */
 #hero.open .cap a::after,#hero .cap a:hover::after,#hero .cap a:focus-visible::after{opacity:.8}
 #hero .follow{position:absolute;z-index:3;left:var(--in);bottom:var(--foot);display:inline-flex;align-items:center;min-height:44px;padding:0 20px;

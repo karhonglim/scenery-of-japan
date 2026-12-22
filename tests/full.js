@@ -14,27 +14,29 @@ const cap=p=>p.evaluate(()=>{const y=document.getElementById('year');return y.ch
 let p=await open({...devices['iPhone 13']});
 ok('phone: hero fills screen',await p.evaluate(()=>document.getElementById('hero').offsetHeight===innerHeight),await p.evaluate(()=>document.getElementById('hero').offsetHeight+' vs '+innerHeight));
 ok('phone: opens on current season (winter)',await p.evaluate(()=>document.querySelector('.seasons a[aria-current]')?.dataset.season)==='winter');
-const c0=await cap(p);await p.waitForTimeout(2600);const c1=await cap(p);ok('phone: auto-advances within ~2s',c0!==c1,c0+' -> '+c1);
-await p.tap('.play');await p.waitForTimeout(700);const pc=await cap(p);await p.waitForTimeout(3000);ok('phone: pause holds',pc===await cap(p),pc);
-let i=await idx(p);await p.tap('#year',{position:{x:330,y:400}});await p.waitForTimeout(900);ok('phone: tap right = next',await idx(p)===i+1);
-i=await idx(p);await p.tap('#year',{position:{x:40,y:400}});await p.waitForTimeout(900);ok('phone: tap left = previous',await idx(p)===i-1);
+const c0=await cap(p);await p.waitForTimeout(5000);const c1=await cap(p);ok('phone: auto-advances within ~4s',c0!==c1,c0+' -> '+c1);
+const menu=async()=>{if(!await p.evaluate(()=>document.getElementById('hero').classList.contains('open'))){await p.tap('#year',{position:{x:120,y:330}});await p.waitForTimeout(800)}};   // a tap on the photo opens the menu
+const turn=async d=>{await p.evaluate(d=>{const y=document.getElementById('year');y.scrollBy({left:d*y.clientWidth,behavior:'instant'})},d);await p.waitForTimeout(700)};
+await menu();ok('phone: tap opens the menu',await p.evaluate(()=>getComputedStyle(document.querySelector('#hero .acts')).opacity)==='1');
+await p.tap('.play');await p.tap('#year',{position:{x:120,y:330}});await p.waitForTimeout(700);const pc=await cap(p);await p.waitForTimeout(5000);ok('phone: pause holds',pc===await cap(p),pc);
+let i=await idx(p);
 i=await idx(p);await p.tap('#year',{position:{x:200,y:350}});await p.waitForTimeout(110);await p.tap('#year',{position:{x:200,y:350}});await p.waitForTimeout(200);
 ok('phone: double-tap shows heart',await p.evaluate(()=>document.querySelectorAll('#hero .heart').length)===1);
 ok('phone: first like shows toast',await p.evaluate(()=>document.getElementById('toast').classList.contains('show')));
 await p.waitForTimeout(900);ok('phone: double-tap does not move photo',await idx(p)===i);
 ok('phone: heart removed after',await p.evaluate(()=>document.querySelectorAll('#hero .heart').length)===0);
-await p.tap('.seasons a[data-season="summer"]');await p.waitForTimeout(1000);ok('phone: season tab jumps',await cap(p)==='Doctor Yellow in the rain, Tokyo',await cap(p));
+await menu();await p.tap('.seasons a[data-season="summer"]');await p.waitForTimeout(1000);ok('phone: season tab jumps',await cap(p)==='Hydrangeas at Tsurugaoka Hachiman-gu, Kamakura',await cap(p));
 // share fallback (no navigator.share in headless): copies link
-await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:'https://karhonglim.github.io'});
-await p.tap('#hero .share');await p.waitForTimeout(400);ok('phone: share fallback copies link',await p.evaluate(()=>document.getElementById('toast').textContent)==='Link copied',await p.evaluate(()=>document.getElementById('toast').textContent));
-ok('phone: share tap did not move photo',await cap(p)==='Doctor Yellow in the rain, Tokyo');
+await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(U).origin});
+await menu();await p.tap('#hero .share');await p.waitForTimeout(400);ok('phone: share fallback copies link',await p.evaluate(()=>document.getElementById('toast').textContent)==='Link copied',await p.evaluate(()=>document.getElementById('toast').textContent));
+ok('phone: share tap did not move photo',await cap(p)==='Hydrangeas at Tsurugaoka Hachiman-gu, Kamakura');
 // end card
-await p.tap('.seasons a[data-season="winter"]');await p.waitForTimeout(800);for(let k=0;k<6;k++){await p.tap('#year',{position:{x:330,y:400}});await p.waitForTimeout(700)}
+await menu();await p.tap('.seasons a[data-season="winter"]');await p.waitForTimeout(1200);for(let k=0;k<4;k++)await turn(1);
 ok('phone: end card reached',await cap(p)==='END');
-ok('phone: end card hides share/follow',await p.evaluate(()=>getComputedStyle(document.querySelector('#hero .share')).opacity==='0'&&getComputedStyle(document.querySelector('#hero .follow')).opacity==='0'));
-await p.tap('.again');await p.waitForTimeout(1000);ok('phone: start from spring',await cap(p)==='Skytree in early sakura');
+ok('phone: end card hides share/follow',await p.evaluate(()=>getComputedStyle(document.querySelector('#hero .acts')).opacity==='0'&&getComputedStyle(document.querySelector('#hero .follow')).opacity==='0'));
+await p.tap('.again');await p.waitForTimeout(1000);ok('phone: start from spring',await cap(p)==='Sakura at Sakitama Kofun, Saitama');
 // overlap check top controls
-const ov=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();const rg=document.createRange();rg.selectNodeContents(document.querySelector('#hero .name'));const a=rg.getBoundingClientRect(),s=r('#hero .share'),pl=r('#hero .play');return a.right<s.left&&s.right<=pl.left});ok('phone: name/share/play do not overlap',ov);
+const ov=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();const rg=document.createRange();rg.selectNodeContents(document.querySelector('#hero .name'));const a=rg.getBoundingClientRect(),m=r('#hero .spine'),s=r('#hero .share'),pl=r('#hero .play');return a.right<m.left&&a.bottom<s.top&&s.right<=pl.left});ok('phone: name/share/play do not overlap',ov);
 // broken slideshow images
 ok('phone: tab bar hidden on cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='hidden');
 await p.evaluate(()=>scrollTo(0,document.getElementById('atlas').offsetTop+50));await p.waitForTimeout(900);

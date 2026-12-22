@@ -1,6 +1,6 @@
 // The cover slideshow. Its photos are listed in app/slides.json, grouped by season in the order of the year.
 // To add a photo: add an entry there (season, file name without .jpg, the colour shown while it loads,
-// alt text, caption, optionally the colours of the type (text) and the shade behind it (shade), and where to keep the photo centred on narrow screens), and put the
+// alt text, caption, optionally the colours of the type (text) and the shade behind it (shade), an extra patch of shade behind the caption where the photo is busy (pool, 0 to 1), and where to keep the photo centred on narrow screens), and put the
 // photo files in public/photos/<season>/ (the .jpg, the -1080.jpg phone copy and both .avif copies).
 // Most phones (sharp screens) get the full-size copy; the -1080 copy is for older, lower-density screens.
 // Wide screens show the four seasons side by side (PANELS below and app/behaviour/panels.js): the season
@@ -10,13 +10,14 @@ import type React from 'react';
 import slidesData from '../slides.json';
 import { SMALL_COVER, SMALL_PANEL } from '../cover-media';
 
-type Slide = { season: string; file: string; color: string; text?: string; shade?: string; alt: string; caption: string; position?: string; place?: string };
+type Slide = { season: string; file: string; color: string; text?: string; shade?: string; pool?: number; alt: string; caption: string; position?: string; place?: string };
 const slides = slidesData as Slide[];
 const SEASON_ORDER = ['spring', 'summer', 'autumn', 'winter'];
 const NAMES: Record<string, [string, string]> = { spring: ['Spring', '春'], summer: ['Summer', '夏'], autumn: ['Autumn', '秋'], winter: ['Winter', '冬'] };
 
-// Each photo's own colours: --c while it loads, --ct for the type on it, --cs for the soft shade behind the type.
-const colours = (s: Slide) => ({ '--c': s.color, ...(s.text && s.shade ? { '--ct': s.text, '--cs': s.shade } : {}) } as React.CSSProperties);
+// Each photo's own colours: --c while it loads, --ct for the type on it, --cs for the soft shade behind the type,
+// --pool for how strong an extra patch of that shade sits behind the caption (busy photos only).
+const colours = (s: Slide) => ({ '--c': s.color, ...(s.text && s.shade ? { '--ct': s.text, '--cs': s.shade } : {}), ...(s.pool ? { '--pool': s.pool } : {}) } as React.CSSProperties);
 
 // Keeps hyphenated place names on one line.
 const unbroken = (text: string) => text.split(/(\S+-\S+)/).map((t, i) => (i % 2 ? <span key={i} className="nb">{t}</span> : t));

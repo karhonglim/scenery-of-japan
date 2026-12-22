@@ -102,6 +102,12 @@ def main():
     for s, x in first.items():
         card([PUB / f"photos/{s}/{x['file']}.jpg"], 'Seasons in Japan', f'{s.title()} in Japan', 'What is in season, when, and where to go', OUT / f'seasons-{s}.jpg')
         made += 1
+    # the home page: the same four photos, without words
+    home = Image.new('RGB', (W, H))
+    for i, (s, x) in enumerate(first.items()):
+        home.paste(cover(Image.open(PUB / f"photos/{s}/{x['file']}.jpg").convert('RGB'), W // 4, H), (i * W // 4, 0))
+    home.save(PUB / 'og.jpg', quality=86, optimize=True, progressive=True)
+    made += 1
     four = [PUB / f"photos/{s}/{x['file']}-1080.jpg" for s, x in first.items()]
     card(four, 'Japan, place by place', 'Places in Japan', 'Photographed season by season', OUT / 'places.jpg')
     card(four, 'Trip planner', 'What will be in season?', 'Put in your dates: moments, places and a route', OUT / 'plan.jpg')

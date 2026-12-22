@@ -4,7 +4,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#edefea,#15191b);--sheet:light-dark(#f9faf7,#1e2427);--ink:light-dark(#1e2a2f,#e9ece8);--mute:light-dark(#566265,#9aa5a6);
 --line:light-dark(#cdd3cc,#2e373a);--card:var(--sheet);
---stamp:light-dark(#ff7a1a,#ff8a2e);--lcd:light-dark(#1e2a2f,#0b0e0f);
+--stamp:light-dark(#ff7a1a,#ff8a2e);--stamp-ink:light-dark(#9a3b00,#ff8a2e);--lcd:light-dark(#1e2a2f,#0b0e0f);
 --acc:var(--ink);--red:var(--ink);--redink:var(--bg);
 --sea:light-dark(#bfd0d3,#0f1a1e);--land:light-dark(#f9faf7,#273034);--coast:light-dark(#8fa3a6,#46555a);
 --print-shadow:light-dark(0 1px 2px rgba(30,42,47,.14),0 1px 2px rgba(0,0,0,.5));
@@ -52,7 +52,7 @@ body.pub .chap{border-top:0}
 .ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(18px,3.5vw,56px);align-items:start}
 @media(min-width:861px){.cht{position:sticky;top:88px}}
 @media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}}
-.chs{font:15px/1 var(--dot);color:var(--stamp);letter-spacing:.08em;white-space:pre}
+.chs{font:15px/1 var(--dot);color:var(--stamp-ink);letter-spacing:.08em;white-space:pre}
 .cht h3{font-size:clamp(32px,4.2vw,54px);line-height:1;margin:12px 0 10px;font-weight:800;letter-spacing:-.035em}
 .chm{color:var(--mute);margin:0;font-size:15px}
 .spot{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);max-width:40ch;font-size:15px;line-height:1.5}
