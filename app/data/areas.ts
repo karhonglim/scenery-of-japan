@@ -14,7 +14,7 @@ export const AREAS: Area[] = [
   { slug: 'kamakura', name: 'Kanagawa', kanji: '神奈川', hero: 'pmxuhimx2im0bc', prefs: ['Kanagawa'], q: ['Kanagawa', 'Kamakura', 'Enoshima', 'Hayama'],
     lead: 'Hydrangeas at Meigetsu-in, the Enoden by the sea, and Fuji across the water from Enoshima and Hayama.' },
   { slug: 'shizuoka', name: 'Shizuoka', kanji: '静岡', hero: 'pmxuhmb3boistr', prefs: ['Shizuoka'], q: ['Shizuoka', 'Fujinomiya', 'Atami'],
-    lead: 'Shiraito Falls and Lake Tanuki on the western side of Mount Fuji, and the early cherry blossom of Atami.' },
+    lead: 'Shiraito Falls and Lake Tanuki on the western side of Mount Fuji, the grassy crater of Mount Omuro, and the early cherry blossom of Atami.' },
   { slug: 'nikko', name: 'Tochigi', kanji: '栃木', hero: 'pmxuhjtls3qnvk', prefs: ['Tochigi'], q: ['Tochigi', 'Nikko'],
     lead: 'Kegon Falls in autumn colour and in snow, the red-capped Jizo statues of Nikko, and Ashikaga’s wisteria at night.' },
   { slug: 'saitama', name: 'Saitama', kanji: '埼玉', prefs: ['Saitama'], q: ['Saitama', 'Kawagoe'],
