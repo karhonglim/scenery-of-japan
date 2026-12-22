@@ -36,7 +36,7 @@ to the next photo (left third: back).
 The site opens on the season it currently is in Japan and goes on through the seasons that follow.
 
 ## Slideshow
-Photos advance on their own (4 s each; the end card 7 s, then back to the first photo). On phones, double-tap likes a photo and the share button opens the share sheet.
+Photos advance on their own (2 s each; the end card 7 s, then back to the first photo). On phones, double-tap likes a photo and the share button opens the share sheet.
 To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behaviour/year.js`.
 
 ## Changing a cover photo

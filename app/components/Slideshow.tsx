@@ -1,7 +1,7 @@
 // The cover slideshow: one photo per season, listed in app/slides.json in the order of the year. It plays from the
 // season it is now in Japan, then the ones that follow (BOOT puts them in that order), then the end card.
 // To add a photo: add an entry there (season, file name without .jpg, the colour shown while it loads,
-// alt text, caption, optionally the colours of the type (text) and the shade behind it (shade), an extra patch of shade behind the caption where the photo is busy (pool, 0 to 1), and where to keep the photo centred on narrow screens), and put the
+// alt text, caption, optionally the colours of the type (text) and the shade behind it (shade), an extra patch of shade behind the caption where the photo is busy (pool, 0 to 1), where to keep the photo centred on narrow screens, and motion: snow, petals, leaves or water, app/behaviour/motion.js), and put the
 // photo files in public/photos/<season>/ (the .jpg, the -1080.jpg phone copy and both .avif copies).
 // Most phones (sharp screens) get the full-size copy; the -1080 copy is for older, lower-density screens.
 // Wide screens show the four seasons side by side (PANELS below and app/behaviour/panels.js): the season
@@ -12,7 +12,7 @@ import slidesData from '../slides.json';
 import former from '../former-slides.json';
 import { SMALL_COVER, SMALL_PANEL } from '../cover-media';
 
-type Slide = { season: string; file: string; color: string; text?: string; shade?: string; pool?: number; alt: string; caption: string; position?: string; place?: string };
+type Slide = { season: string; file: string; color: string; text?: string; shade?: string; pool?: number; alt: string; caption: string; position?: string; place?: string; motion?: string };
 const slides = slidesData as Slide[];
 const SEASON_ORDER = ['spring', 'summer', 'autumn', 'winter'];
 const NAMES: Record<string, [string, string]> = { spring: ['Spring', '春'], summer: ['Summer', '夏'], autumn: ['Autumn', '秋'], winter: ['Winter', '冬'] };
@@ -83,7 +83,7 @@ export function Slideshow() {
       {' '}
       <main className="year" id="year" tabIndex={-1} aria-label="Photos, playing as a slideshow. Swipe for the next photo. Tap for the seasons, sharing and the map. Touch and hold to pause and hide the text.">
         {slides.map(s => (
-          <section key={s.file} className="slide" data-season={s.season} style={colours(s)}>
+          <section key={s.file} className="slide" data-season={s.season} data-motion={s.motion} style={colours(s)}>
             <picture>
               <source type="image/avif" media={SMALL_COVER} data-srcset={`photos/${s.season}/${s.file}-1080.avif`} />
               <source type="image/avif" data-srcset={`photos/${s.season}/${s.file}.avif`} />
