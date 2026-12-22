@@ -40,7 +40,7 @@ const page = async (c, errs) => {
       canon: document.querySelector('link[rel=canonical]')?.href, og: document.querySelector('meta[property="og:image"]')?.content,
       title: document.title, follow: document.querySelectorAll('a[href*="instagram.com/lim.karhong"]').length,
       cover: ![...document.querySelectorAll('link[rel=preload][as=image]')].some(l => l.href.includes('/photos/')),
-      first: [...document.querySelectorAll('link[rel=preload][as=image]')].map(l => l.href.split('/scenery-of-japan/')[1]).join(),
+      first: [...new Set([...document.querySelectorAll('link[rel=preload][as=image]')].map(l => l.href.split('/scenery-of-japan/')[1]))].join(),
       behind: getComputedStyle(document.querySelector('.pg-hero')).backgroundImage, held: 'hold' in document.documentElement.dataset,
     }));
     ok(`${tag}: Tokyo page`, tk.h1 === 'Tokyo' && tk.tiles >= 20 && tk.months >= 5 && tk.pins > 3 && tk.follow >= 3, JSON.stringify(tk));
