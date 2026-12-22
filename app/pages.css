@@ -216,6 +216,8 @@
 #pres .parea{display:inline-block;margin-left:6px;font-weight:700;color:var(--ink);text-underline-offset:3px}
 ::view-transition-group(lbph){animation-duration:.4s}
 
+/* the place row moves with the page (app/behaviour/explore.js), so it can't also snap to cards */
+#explore .ex-rail.follows{scroll-snap-type:none}
 /* season cards drift with the page: the photo pans inside its frame */
 #go .ex-seasons.drifting .pg-card{will-change:transform}
 #go .ex-seasons.drifting .pg-card img{inset:-10% 0;height:120%;transform:translate3d(0,var(--pan,0),0);transition:none}
