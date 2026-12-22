@@ -16,7 +16,7 @@ async function visit(b, url, phone) {
   const slide = await p.evaluate(() => document.querySelector('#hero .slide img.in')?.currentSrc || '');
   for (let y = 0; y < 9000; y += 600) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(250); }
   await p.waitForTimeout(1500);
-  const atlas = await p.evaluate(() => ({ vimg: document.getElementById('vimg')?.src || '', thumb: document.querySelector('#grid button img')?.currentSrc || '', month: document.querySelector('#mstrip img')?.currentSrc || '' }));
+  const atlas = await p.evaluate(() => ({ print: document.querySelector('.pm-print img')?.currentSrc || '', thumb: document.querySelector('#grid button img')?.currentSrc || '', month: document.querySelector('#mstrip img')?.currentSrc || '' }));
   // open one photo full screen
   await p.evaluate(() => scrollTo({ top: document.getElementById('grid').getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }));
   await p.waitForTimeout(500);
@@ -27,7 +27,7 @@ async function visit(b, url, phone) {
   const k = x => Math.round(x / 1024) + ' KB';
   console.log((phone ? 'phone ' : 'laptop') + ' ' + url.replace(/\?.*/, ''));
   console.log('  images: avif', img.nAvif, k(img.avif), '| jpg', img.nJpg, k(img.jpg), '| total', k(img.avif + img.jpg));
-  console.log('  slideshow', slide.split('/').slice(-2).join('/'), '| map', atlas.vimg.split('/').slice(-2).join('/'), '| grid', atlas.thumb.split('/').slice(-2).join('/'), '| month', atlas.month.split('/').slice(-2).join('/'));
+  console.log('  slideshow', slide.split('/').slice(-2).join('/'), '| map', atlas.print.split('/').slice(-2).join('/'), '| grid', atlas.thumb.split('/').slice(-2).join('/'), '| month', atlas.month.split('/').slice(-2).join('/'));
   console.log('  full screen', lb && lb.src.split('/').slice(-2).join('/'), 'width', lb && lb.w);
   console.log('  missing', img.bad, 'errors', errs.filter(e => !/jsdelivr|zgo/.test(e)));
 }
