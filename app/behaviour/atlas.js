@@ -114,7 +114,10 @@ const words=t=>' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'
 const hay=p=>p._hay??(p._hay=label(p)==='Unplaced photo'?'':words(label(p)));
 const has=(p,q)=>hay(p).includes(q);
 const hit=p=>!pq||has(p,pq);
-const inF=p=>(mood==='all'||(mood==='fav'?!!p.fav:p.mood===mood))&&hit(p);
+/* Colour and mood on the published page is vertical photos only (the owner's choice); the map keeps every photo until a mood is picked */
+const vert=p=>!pub||p.ar<1;
+const inF=p=>(mood==='all'||vert(p)&&(mood==='fav'?!!p.fav:p.mood===mood))&&hit(p);
+const inM=p=>vert(p)&&inF(p);
 try{order=st?.getItem('jpa-order')||'hue'}catch(e){}
 
 /* IndexedDB, device-only: "photos" holds details + a small thumbnail, "full" holds the 1600 px image */
@@ -479,21 +482,21 @@ $('clear').onclick=async()=>{if(!clearArm){clearArm=1;$('clear').textContent='Ta
 
 /* ---------- colour wheel + grid ---------- */
 function drawWheel(){
-  const big=photos.length>600,on=inF;
-  const dots=photos.map(p=>{const a=(p.h-90)*Math.PI/180,r=p.c<0.04?6:22+48*Math.min(1,p.c*2.2);
+  const ps=photos.filter(vert),big=ps.length>600,on=inF;
+  const dots=ps.map(p=>{const a=(p.h-90)*Math.PI/180,r=p.c<0.04?6:22+48*Math.min(1,p.c*2.2);
     return`<circle class="d${on(p)?'':' off'}" data-id="${esc(p.id)}" cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${big?2.6:5.5}" fill="${esc(p.sw)}"><title>${esc(label(p))} · ${esc(MOOD[p.mood].n)}</title></circle>`}).join('');
   $('wheel').innerHTML=`<circle class="g" r="22"/><circle class="g" r="46"/>${dots}`;
 }
 $('wheel').addEventListener('click',e=>{const t=e.target.closest('.d');if(t)select(t.dataset.id,true)});
 function drawChips(){
-  const n={};for(const p of photos)n[p.mood]=(n[p.mood]||0)+1;
+  const ps=photos.filter(vert),n={};for(const p of ps)n[p.mood]=(n[p.mood]||0)+1;
   const nfav=pub?0:photos.filter(p=>p.fav).length;
-  $('chips').innerHTML=`<button type="button" data-m="all" aria-pressed="${mood==='all'}">All <b>${nf(photos.length)}</b></button>`+
+  $('chips').innerHTML=`<button type="button" data-m="all" aria-pressed="${mood==='all'}">All <b>${nf(ps.length)}</b></button>`+
    (nfav?`<button type="button" data-m="fav" aria-pressed="${mood==='fav'}">★ Favourites <b>${nf(nfav)}</b></button>`:'')+
    MOODS.filter(m=>n[m.k]).map(m=>`<button type="button" data-m="${m.k}" aria-pressed="${mood===m.k}"><span class="dot" style="background:${m.c}"></span>${m.n} <b>${nf(n[m.k])}</b></button>`).join('');
 }
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mood=b.dataset.m;drawChips();drawGrid();drawWheel();markSel();drawPins()});
-function gridList(){const l=photos.filter(inF);
+function gridList(){const l=photos.filter(inM);
   if(order==='fl')return l.sort((a,b)=>(flOf(a)??9e9)-(flOf(b)??9e9)||(a.time??9e15)-(b.time??9e15));
   return order==='hue'?l.sort((a,b)=>(a.c<0.06)-(b.c<0.06)||a.h-b.h||a.l-b.l):l.sort((a,b)=>(a.time??9e15)-(b.time??9e15))}
 /* focal length: the 35 mm equivalent when the photo recorded it, so phone and camera shots compare fairly */
@@ -547,8 +550,8 @@ $('pstrip').addEventListener('click',e=>{const b=e.target.closest('button[data-i
 function drawGrid(){
   gl=gridList();shown=Math.min(Math.max(shown,PAGE),gl.length);$('order').textContent='Order: '+(ORD[order]||ORD.hue);
   const top=order==='fl'?Object.entries(gl.reduce((m,p)=>{const v=flOf(p);if(v)m[v]=(m[v]||0)+1;return m},{})).sort((x,y)=>y[1]-x[1])[0]:null;
-  $('gcount').textContent=`${nf(gl.length)} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':' · '+(mood==='fav'?'Favourites':MOOD[mood].n))+(pq?' · '+pqRaw:'');
-  $('grid').innerHTML=gl.length?gl.slice(0,shown).map(tileHtml).join(''):`<p class="empty">No photos ${pq?'from '+esc(pqRaw)+(mood==='all'?'':' in this mood'):'in this mood'}.</p>`;moreBtn();shownOk();watchGrid();
+  $('gcount').textContent=`${nf(gl.length)}${pub?' vertical':''} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':' · '+(mood==='fav'?'Favourites':MOOD[mood].n))+(pq?' · '+pqRaw:'');
+  $('grid').innerHTML=gl.length?gl.slice(0,shown).map(tileHtml).join(''):`<p class="empty">No${pub?' vertical':''} photos ${pq?'from '+esc(pqRaw)+(mood==='all'?'':' in this mood'):'in this mood'}.</p>`;moreBtn();shownOk();watchGrid();
 }
 function more(){if(shown>=gl.length)return;const n=pub?gl.length:PAGE;$('grid').insertAdjacentHTML('beforeend',gl.slice(shown,shown+n).map(tileHtml).join(''));shown=Math.min(shown+n,gl.length);moreBtn();shownOk();watchGrid()}
 const gridIO=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const im=e.target;gridIO.unobserve(im);if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src}},{rootMargin:'250px 0px'});
