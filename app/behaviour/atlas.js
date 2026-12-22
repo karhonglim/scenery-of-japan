@@ -265,7 +265,9 @@ async function webFind(q){
 }
 /* guess the place from the picture itself: only this one photo is sent, at 1024 px */
 async function guessPhoto(){
-  const ph=cur(),im=$('vimg');if(!ph||!im.naturalWidth)return;
+  const ph=cur();if(!ph)return;
+  const im=new Image();im.src=await fullUrl(ph)||ph.murl||ph.url||ph.turl;
+  try{await im.decode()}catch(e){return}
   if(webCtl)webCtl.abort();webCtl=new AbortController();const ctl=webCtl;
   $('psug').innerHTML='<p class="busy">Looking at the photo…</p>';
   try{

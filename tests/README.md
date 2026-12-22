@@ -15,8 +15,8 @@ One at a time:
     node tests/wreq.js  <url>     # the wallpaper request box
     node tests/avif.js  <url>     # AVIF photos and bytes per visit
     node tests/trip.js  <url>     # trip list: save, list, route, share, shared link
-    node tests/prints.js <url>    # photo pins on the map when zoomed in
-    node tests/search.js <url>    # place search ("kyoto", the Fuji chip) and landmark pins
+    node tests/map.js   <url>     # the photo map: areas, swiping, seasons, replay
+    node tests/search.js <url>    # place search ("kyoto", "fuji", no match, clear)
     node tests/seasons.js <url>   # seasons collage, next-season card, page colour
     node tests/pages.js <url>     # place, season and planner pages, morphs, Explore section
     python3 tests/instagram_mock.py # the Instagram strip script, against a pretend API
