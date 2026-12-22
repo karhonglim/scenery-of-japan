@@ -33,7 +33,7 @@ def prefecture(label):   # the same rule as app/data/prefecture.js
 
 def areas():
     src = (ROOT / 'app/data/areas.ts').read_text()
-    for m in re.finditer(r"\{ slug: '([^']+)', name: '([^']+)', kanji: '[^']+',(?: hero: '([^']+)',)?(?: heroPos: '\S+ (\d+)%',)? prefs: \[([^\]]*)\]", src):
+    for m in re.finditer(r"\{ slug: '([^']+)', name: '([^']+)',(?: title: '[^']+',)? kanji: '[^']+',(?: hero: '([^']+)',)?(?: heroPos: '\S+ (\d+)%',)? prefs: \[([^\]]*)\]", src):
         yield {'slug': m[1], 'name': m[2], 'hero': m[3], 'pos': int(m[4] or 50) / 100, 'prefs': re.findall(r"'([^']+)'", m[5])}
 
 
