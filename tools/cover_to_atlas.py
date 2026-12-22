@@ -19,13 +19,18 @@ PUB = Path(__file__).resolve().parent.parent / 'public'
 JST = timezone(timedelta(hours=9))
 # id: (cover photo, taken, camera details from the original)
 COVERS = {
-    'coverjufukuji': ('spring/4-sakura-temple-gate', None, {}),
+    'coverjufukuji': ('spring/4-sakura-temple-gate', '2026-03-07 09:22',
+                      {'cam': 'FUJIFILM X-T5', 'lens': 'XF70-300mmF4-5.6 R LM OIS WR', 'f': 7.1, 'exp': 1 / 150, 'iso': 125, 'fl': 87.5, 'fl35': 131}),
+    # its original says 1 November 2026, which would move it from summer to autumn: waiting for the owner's choice
     'coveryuragawa': ('summer/3-train-red-bridge', None, {}),
-    'covernarai': ('autumn/1-post-town-autumn', None, {}),
-    'coverkiyomizu': ('autumn/2-kiyomizu-light-up', None, {}),
+    'covernarai': ('autumn/1-post-town-autumn', '2026-11-08 07:58',
+                      {'cam': 'FUJIFILM X-T5', 'lens': 'XF70-300mmF4-5.6 R LM OIS WR', 'f': 8, 'exp': 1 / 25, 'iso': 200, 'fl': 75.4, 'fl35': 113}),
+    'coverkiyomizu': ('autumn/2-kiyomizu-light-up', '2026-11-28 21:38',
+                      {'cam': 'FUJIFILM X-T5', 'lens': 'SIGMA 10-18mm F2.8 DC DN | Contemporary 023', 'f': 2.8, 'exp': 0.6, 'iso': 2500, 'fl': 12.2, 'fl35': 18}),
     'coveryusaitei': ('autumn/3-maple-round-windows', '2026-11-28 14:43',
                       {'cam': 'FUJIFILM X-T5', 'lens': 'SIGMA 10-18mm F2.8 DC DN | Contemporary 023', 'f': 7.1, 'exp': 1 / 9, 'iso': 125, 'fl': 16, 'fl35': 24}),
-    'coverukimido': ('autumn/4-maple-lake-pavilion', None, {}),
+    'coverukimido': ('autumn/4-maple-lake-pavilion', '2026-11-29 12:53',
+                      {'cam': 'FUJIFILM X-T5', 'lens': 'XF18-55mmF2.8-4 R LM OIS', 'f': 3.2, 'exp': 1 / 350, 'iso': 250, 'fl': 20.5, 'fl35': 31}),
 }
 
 
