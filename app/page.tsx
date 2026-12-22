@@ -10,13 +10,16 @@ import { Explore, Months } from './components/Explore';
 // Sections that used to be on this page: links to them, from before 23 December 2026, go where they live now.
 const MOVED = `(()=>{const h=location.hash.slice(1);if(/^(collage|chapters|months|mood|wallpapers|edits|about)$/.test(h))location.replace('album/'+location.search+(h==='collage'?'':'#'+h));else if(h==='go')location.replace('#where')})()`;
 
+// Closing a season's book: the cover swings shut over it (pages.css). Only when the cover is what the visitor comes back to.
+const SHUT = `addEventListener('pagereveal',e=>{if(e.viewTransition&&/\\/book\\//.test(window.navigation?.activation?.from?.url||'')&&!/^#(photo|place)-/.test(location.hash))e.viewTransition.types?.add('shut')})`;
+
 // The home page, in four parts: the cover, Explore Japan, the map and "Where should I go?", then the latest Instagram posts and the foot. Everything else is on
 // /album/ (app/album/page.tsx) and the other pages, one tap away in the menu. The scripts that bring each part to
 // life are loaded after it.
 export default function Home() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: MOVED }} />
+      <script dangerouslySetInnerHTML={{ __html: MOVED + ';' + SHUT }} />
       <div id="site" style={{ display: 'contents' }}>
         <SiteBar />
         <Slideshow />

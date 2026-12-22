@@ -185,8 +185,8 @@ footer p{max-width:76ch;margin:0}
 #drop{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);display:none;place-items:center;font-size:clamp(28px,4.5vw,48px);font-weight:800;letter-spacing:-.02em;z-index:9;pointer-events:none;outline:3px dashed var(--ink);outline-offset:-18px}
 #drop.on{display:grid}
 /* full-screen photo: always on a dark mat, whatever the page theme */
-#lb{color-scheme:dark;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#101416;color:#e9ece8;overflow:hidden}
-#lb::backdrop{background:#101416}
+#lb{color-scheme:dark;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgb(16 20 22/var(--mat,1));color:#e9ece8;overflow:hidden}
+#lb::backdrop{background:none}
 #lb[open]{display:grid;grid-template-rows:56px minmax(0,1fr) auto}
 html:has(#lb[open]){overflow:hidden}
 .lbtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px max(12px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
@@ -194,11 +194,12 @@ html:has(#lb[open]){overflow:hidden}
 #lb button:hover:not(:disabled){border-color:#e9ece8}
 #lb button:focus-visible,#lb a:focus-visible{outline:2px solid #e9ece8;outline-offset:2px}
 #lbx{width:44px;padding:0;justify-content:center;font-size:26px;line-height:1}
-.lbs{position:relative;container-type:size;display:grid;place-items:center;margin:0 clamp(8px,6vw,88px);touch-action:pan-y pinch-zoom;user-select:none}
+.lbs{position:relative;container-type:size;display:grid;place-items:center;margin:0 clamp(8px,6vw,88px);touch-action:pinch-zoom;user-select:none}
+.zoomed,.zoomed *{touch-action:auto!important}   /* zoomed in with two fingers: one finger looks around (swipe.js) */
 .lbf{position:relative;margin:0;--ar:1.5;aspect-ratio:var(--ar);width:min(100cqw,calc(100cqh * var(--ar)));background:#1e2427 center/cover no-repeat}
 .lbf img{width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .25s}
 .lbf img.ok{opacity:1}
-.lbnav{position:absolute;top:50%;width:48px;height:64px;min-height:0;padding:0;justify-content:center;font-size:30px;transform:translateY(-50%);border-radius:6px}
+.lbnav{position:absolute;z-index:1;top:50%;width:48px;height:64px;min-height:0;padding:0;justify-content:center;font-size:30px;transform:translateY(-50%);border-radius:6px}
 #lbp{left:max(8px,env(safe-area-inset-left,0px))}#lbq{right:max(8px,env(safe-area-inset-right,0px))}
 #lb .lbnav{background:rgba(16,20,22,.6)}
 .lbnav:disabled{visibility:hidden}

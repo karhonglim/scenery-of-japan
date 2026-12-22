@@ -15,6 +15,9 @@ import '../../season-book.css';
 const KANJI: Record<Season, string> = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
 const IG = 'https://www.instagram.com/lim.karhong/';
 
+// Back to a book doesn't open it again (season-book.css)
+const BACK = `addEventListener('pagereveal',e=>{if(e.viewTransition&&window.navigation?.activation?.navigationType==='traverse')e.viewTransition.types?.add('back')})`;
+
 export const dynamicParams = false;
 export const generateStaticParams = () => SEASONS.map(s => ({ season: s.key }));
 const pagesOf = (s: Season) => BOOKS[s].map(byId).filter((p): p is Photo => !!p);
@@ -81,6 +84,7 @@ export default async function Book({ params }: { params: Promise<{ season: strin
   const list = pagesOf(s.key), sl = seasonSlide(next.key), here = seasonSlide(s.key);
   return (
     <div className="bk" data-now={s.key} data-count={list.length} data-season={s.key}>
+      <script dangerouslySetInnerHTML={{ __html: BACK }} />
       {/* the next season's paper, which comes through as its page is turned to */}
       <div className="bk-paper" data-now={next.key} aria-hidden="true" />
       <header className="bk-head">

@@ -48,3 +48,5 @@
 .menu nav a{display:flex;align-items:center;min-height:56px;border-top:1px solid var(--line);color:var(--ink);font:500 21px/1.2 var(--book);text-decoration:none}
 @media (hover:hover){.menu nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
 .menu nav a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+/* the words and buttons fade as a photo is pulled down to close (swipe.js) */
+.lbtop,#lb .lbc,.pg-vbar,.pg-vx{opacity:var(--mat,1)}
