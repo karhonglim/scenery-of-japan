@@ -16,20 +16,21 @@
 .yr-k b{font:500 clamp(60px,6vw,88px)/1 var(--book)}
 .yr-k span{margin-bottom:.4em;font:500 20px/1 var(--book)}
 .yr-k span:hover{text-decoration:underline;text-underline-offset:6px}
-.yr-s nav{display:flex;gap:clamp(18px,2vw,30px);margin-top:12px}
-.yr-s nav a{display:flex;align-items:center;min-height:52px;font:500 26px/1 var(--book);text-decoration:underline;text-decoration-color:rgb(255 255 255/.45);text-decoration-thickness:1px;text-underline-offset:8px}
+.yr-s nav{display:flex;gap:clamp(6px,1.4vw,18px);margin:12px -6px 0}
+.yr-s nav a{display:flex;align-items:center;box-sizing:border-box;min-width:44px;min-height:52px;padding:0 6px;font:500 26px/1 var(--book);text-decoration:underline;text-decoration-color:rgb(255 255 255/.45);text-decoration-thickness:1px;text-underline-offset:8px}
 .yr-cap{margin:12px 0 0;font-size:13px;opacity:.85}
 @media (hover:hover){.yr-s nav a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}}
 .yr a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media (max-width:899px){
   .yr-in{min-height:740px}
+  .yr::after{background:linear-gradient(to bottom,rgb(6 24 30/.62),rgb(6 24 30/.42) 18%,transparent 34%),linear-gradient(to top,rgb(6 24 30/.8),rgb(6 24 30/.6) 38%,transparent 52%)}
   .yr-year{grid-template-columns:1fr;gap:0}
   .yr-s{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2.6fr);align-items:center}
   .yr-k{gap:10px;align-items:center}
   .yr-k b{font-size:38px}
   .yr-k span{margin:0;font-size:16px}
   .yr-s nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0}
-  .yr-s nav a{justify-content:flex-end;min-height:60px;font-size:24px}
+  .yr-s nav a{justify-content:flex-end;min-height:60px;padding:0;font-size:24px}
 }
 
 /* the menu's button, like the links beside it */
