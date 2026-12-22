@@ -97,7 +97,7 @@ const page = async (c, errs) => {
     // home page: Explore links, the plan form, #place- links, and the full-screen morph
     await p.goto(SITE, { waitUntil: 'load' }); await p.waitForTimeout(2500);
     const ex = await p.evaluate(() => ({ cards: document.querySelectorAll('#explore .pg-card').length, parts: [...document.querySelectorAll('#site > :is(#hero, section, footer)')].filter(e => e.offsetHeight).map(e => e.id).join(), months: document.querySelectorAll('#where nav a').length, seasons: document.querySelectorAll('#where .yr-k').length }));
-    ok(`${tag}: home page has four parts and its foot`, ex.cards >= 13 && ex.parts === 'hero,explore,atlas,where,end' && ex.months === 12 && ex.seasons === 4, JSON.stringify(ex));
+    ok(`${tag}: home page has four parts and its foot`, ex.cards >= 13 && ex.parts.replace('instagram,', '') === 'hero,explore,atlas,where,end' && ex.months === 12 && ex.seasons === 4, JSON.stringify(ex));
     // links to sections that have moved
     for (const [h, id, at] of [['chapters', 'chapters', 'album/'], ['months', 'months', 'album/'], ['mood', 'mood', 'album/'], ['about', 'about', 'album/'], ['collage', 'collage', 'album/'], ['go', 'where', '']]) {
       await p.goto('about:blank'); await p.goto(SITE + '#' + h, { waitUntil: 'load' }); await p.waitForTimeout(2500);

@@ -1,6 +1,7 @@
 import { SiteBar, SiteMenu, AtlasCover, Publish, Drop, Viewer, Toast } from './components/Atlas';
 import { PhotoMap } from './components/PhotoMap';
 import { Slideshow } from './components/Slideshow';
+import { Instagram } from './components/Instagram';
 import { Footer } from './components/About';
 import { TripPill, TripList } from './components/Trip';
 import { Behaviour } from './components/Behaviour';
@@ -9,7 +10,7 @@ import { Explore, Months } from './components/Explore';
 // Sections that used to be on this page: links to them, from before 23 December 2026, go where they live now.
 const MOVED = `(()=>{const h=location.hash.slice(1);if(/^(collage|chapters|months|mood|wallpapers|edits|about)$/.test(h))location.replace('album/'+location.search+(h==='collage'?'':'#'+h));else if(h==='go')location.replace('#where')})()`;
 
-// The home page, in four parts: the cover, Explore Japan, the map and "Where should I go?". Everything else is on
+// The home page, in four parts: the cover, Explore Japan, the map and "Where should I go?", then the latest Instagram posts and the foot. Everything else is on
 // /album/ (app/album/page.tsx) and the other pages, one tap away in the menu. The scripts that bring each part to
 // life are loaded after it.
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
         <Explore />
         <PhotoMap />
         <Months />
+        <Instagram />
         <Publish />
         <Footer />
         <Drop />

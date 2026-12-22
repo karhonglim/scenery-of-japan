@@ -1,4 +1,4 @@
-// "Latest on Instagram": the newest posts, under About. Built from public/ig/latest.json, which
+// "Latest on Instagram": the newest posts, at the bottom of the home page. Built from public/ig/latest.json, which
 // tools/instagram.py writes during the GitHub Actions build (it needs the IG_TOKEN secret).
 // Without that file the strip is left out and the page looks as before.
 import fs from 'node:fs';
@@ -25,9 +25,9 @@ export function Instagram() {
   const posts = latest();
   if (!posts.length) return null;
   return (
-    <section className="ig" aria-labelledby="igh">
+    <section className="ig" id="instagram" aria-labelledby="igh">
       <div className="ig-head">
-        <h3 id="igh">Latest on Instagram</h3>
+        <h2 id="igh">Latest on Instagram</h2>
         <a className="ig-all" data-where="ig-strip" href="https://www.instagram.com/lim.karhong/">See all</a>
       </div>
       <ul className="ig-rail">
@@ -35,8 +35,7 @@ export function Instagram() {
           <li key={p.id}>
             <a href={p.url} data-ig={p.id} target="_blank" rel="noopener">
               <img src={p.img} alt={p.alt || 'Instagram post'} width={480} height={600} loading="lazy" decoding="async" />
-              {p.video ? <span className="ig-play" aria-label="Reel">▶</span> : null}
-              <time dateTime={p.time}>{day(p.time)}</time>
+              <time dateTime={p.time}>{day(p.time)}{p.video ? ', reel' : ''}</time>
             </a>
           </li>
         ))}

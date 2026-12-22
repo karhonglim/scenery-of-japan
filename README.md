@@ -36,7 +36,7 @@ to the next photo (left third: back).
 The site opens on the season it currently is in Japan and goes on through the seasons that follow.
 
 The home page has four parts: the cover, Explore Japan, the map and "Where should I go?" (the seasons and months, in
-`Months` in `app/components/Explore.tsx`), then a short foot. The rest is on `/album/` (`app/album/page.tsx`): the seasons
+`Months` in `app/components/Explore.tsx`), then the latest Instagram posts and a short foot. The rest is on `/album/` (`app/album/page.tsx`): the seasons
 collage, the trip chapters, Japan by month, Colour and mood, before and after, and About. The Menu in the bar
 (`SiteMenu` in `app/components/Atlas.tsx`, links in `MORE` in `app/data/site.ts`) and the foot lead there. Links shared
 before the move (`#chapters`, `#months`, `#mood`, `#about`, `#collage`, `#go`) are sent on by a small script in `app/page.tsx`.
@@ -269,7 +269,7 @@ once: [Google Search Console](https://search.google.com/search-console), add the
 
 ## Latest on Instagram
 
-Under "I'm Kar Hong." the home page shows the 8 newest Instagram posts, each linking to the post. Trial reels (shown only to people who don't follow you, and not on your profile grid) are left out.
+At the bottom of the home page, above "I'm Kar Hong.", are the 8 newest Instagram posts (6 on wider screens), each linking to the post. Trial reels (shown only to people who don't follow you, and not on your profile grid) are left out.
 `tools/instagram.py` fetches them during the GitHub Actions build (every push to `main` and every night at
 03:23 in Japan, with a second try at 05:47 because GitHub sometimes skips a scheduled run) into `public/ig/` (not committed). Without the token below, the strip is simply left out.
 GoatCounter counts taps on a post as `ig-post` and the "See all" link as `follow-ig-strip`.
