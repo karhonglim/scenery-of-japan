@@ -5,7 +5,7 @@ export function start() {
 (() => {
 const hero = document.getElementById('hero');
 // Swipe through the seasons. A tap brings up the menu: the other seasons, Story, Share, Play and Map.
-// Photos load on demand: the one on screen first, then its neighbours.
+// Photos load on demand, one at a time: the one on screen first, then the next one, then its other neighbours.
 const year = document.getElementById('year');
 const tabs = [...hero.querySelectorAll('.seasons a')];
 const slides = window.__pnl.S();   // in the order they play, from the season it is now (Slideshow.tsx)
@@ -50,6 +50,25 @@ function go(i, smooth = !reduce) {
   year.scrollTo({ left: i * year.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
 }
 
+// Loads photos one after the other, so the next one is never held up by the ones after it. The rest of the
+// page's photos wait for the first two (seasons.js listens for 'cover-next').
+let turn = 0;
+function loadInTurn(list) {
+  const mine = ++turn;
+  const step = k => {
+    if (mine !== turn) return;            // moved on to another photo meanwhile
+    if (k === 2 && !window.coverNext) { window.coverNext = true; dispatchEvent(new Event('cover-next')); }
+    if (k >= list.length) return;
+    const s = list[k], im = s?.querySelector('img');
+    load(s);
+    if (!im || im.complete) { step(k + 1); return; }
+    const on = () => { im.removeEventListener('load', on); im.removeEventListener('error', on); step(k + 1); };
+    im.addEventListener('load', on);
+    im.addEventListener('error', on);
+  };
+  step(0);
+}
+
 let liveSlide = null;
 function update() {
   const i = index(), s = slides[i];
@@ -60,12 +79,9 @@ function update() {
     liveSlide = s;
     slides.forEach((x, n) => { if (Math.abs(n - i) > 1) x.classList.remove('live'); });
     s.classList.add('live');
+    // after the last slide the slideshow goes back to the first, so "next" wraps around
+    loadInTurn([s, slides[(i + 1) % slides.length], slides[i - 1], slides[(i + 2) % slides.length]]);
   }
-  // the photo on screen first, with the whole connection to itself; its neighbours once it has arrived
-  load(s);
-  const more = () => [i + 1, i - 1, i + 2].forEach(n => load(slides[n]));
-  const im = s.querySelector('img');
-  if (!im || (im.complete && im.naturalWidth)) more(); else im.addEventListener('load', more, { once: true });
   const atEnd = s === endCard;
   document.body.classList.toggle('at-end', atEnd);
   if (atEnd) setOpen(false);
@@ -265,7 +281,7 @@ setPaused(paused);
 playBtn.addEventListener('click', e => { e.stopPropagation(); setPaused(!paused); if (!paused) setOpen(false); });
 
 function ready(s) {                  // don't count time until the photo is actually showing
-  return s === endCard || !!s.querySelector('img.in');
+  return s === endCard || !s.isConnected || !!s.querySelector('img.in');   // (a photo that failed is taken out of the page)
 }
 function tick(now) {
   const dt = Math.min(now - lastTick, 100); lastTick = now;
@@ -274,7 +290,8 @@ function tick(now) {
   const running = !paused && !open && inView && !document.hidden && !document.body.classList.contains('clean') && ready(s);
   if (running) elapsed += dt;
   const limit = s === endCard ? END_MS : PHOTO_MS;
-  if (elapsed >= limit) { elapsed = 0; i + 1 < slides.length ? go(i + 1) : go(0, false); }   // after the end card, jump back to the first photo
+  // on a slow connection, stay on this photo until the next one has arrived
+  if (elapsed >= limit && ready(slides[(i + 1) % slides.length])) { elapsed = 0; i + 1 < slides.length ? go(i + 1) : go(0, false); }   // after the end card, jump back to the first photo
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);

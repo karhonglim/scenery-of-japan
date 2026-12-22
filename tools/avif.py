@@ -6,7 +6,7 @@
 Browsers that read AVIF (nearly all today) load the .avif; the rest load the .jpg.
 Every copy is saved at AVIF quality 55 ("Smaller" in the Dec 2026 side-by-side test:
 about a quarter lighter than the old near-lossless copies, with no visible difference
-on a phone), and never larger than the JPEG.
+on a phone), except the few in QUALITY_FOR, and never larger than the JPEG.
 Thumbnails stay JPEG.
 Needs Pillow 11.3 or later (AVIF built in).
 """
@@ -18,6 +18,8 @@ ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 # Thumbnails stay JPEG: at 300 px AVIF saves almost nothing and is sometimes larger.
 GLOBS = ['photos/*/*.jpg', 'gallery/mid/*.jpg', 'gallery/full/*.jpg']
 QUALITY = 55
+# Photos with their own quality. The falling snow makes this one far heavier than the rest, and it opens the site in winter.
+QUALITY_FOR = {'photos/winter/2-thatched-house-snowfall.jpg': 45}
 FALLBACK = (50, 45)   # used only if quality 55 is no smaller than the JPEG
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'avif-sources.json')
 
@@ -27,7 +29,7 @@ def convert(path):
     im = Image.open(path)
     icc = im.info.get('icc_profile')
     im = im.convert('RGB')
-    q, buf = QUALITY, io.BytesIO()
+    q, buf = QUALITY_FOR.get(os.path.relpath(path, ROOT).replace(os.sep, '/'), QUALITY), io.BytesIO()
     im.save(buf, 'AVIF', quality=q, speed=6, **({'icc_profile': icc} if icc else {}))
     size = os.path.getsize(path)
     for q2 in FALLBACK:          # never serve an AVIF that is bigger than its JPEG
