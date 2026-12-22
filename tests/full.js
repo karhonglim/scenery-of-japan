@@ -46,7 +46,7 @@ await p.evaluate(()=>scrollTo(0,document.getElementById('atlas').offsetTop+50));
 ok('phone: tab bar shows below cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='visible');
 ok('phone: Map tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Map');
 ok('phone: slideshow paused while away',await (async()=>{const a=await cap(p);await p.waitForTimeout(2500);return a===await cap(p)})());
-ok('phone: map has pins',await p.evaluate(()=>document.querySelectorAll('#map circle, #map .pin, #map g g').length)>0);
+ok('phone: map has a print per area, all loaded',await p.evaluate(()=>{const i=[...document.querySelectorAll('.pm-print img')];return i.length>=4&&i.every(x=>x.naturalWidth>0)}));
 ok('phone: photo shown has a place',!/Unplaced/.test(await p.evaluate(()=>document.getElementById('viewer')?.innerText||'')),await p.evaluate(()=>(document.getElementById('viewer')?.innerText||'').split('\n')[0]));
 await p.tap('.bar-links a[href="#chapters"]');await p.waitForTimeout(1500);ok('phone: Trip tab scrolls to chapters',Math.abs(await p.evaluate(()=>document.getElementById('chapters').getBoundingClientRect().top))<5);
 ok('phone: chapter names',(await p.evaluate(()=>[...document.querySelectorAll('#chlist h3')].slice(0,4).map(h=>h.textContent).join('|')))==='Tokyo Station after dark|Fuji under the stars|Red-capped Jizo, Nikko|Tokyo Tower through the glass');

@@ -7,10 +7,11 @@ const U = process.argv[2] || 'http://localhost:8811/';
     const ctx = await b.newContext(o); await ctx.route(/gc\.zgo\.at|cdn\.jsdelivr\.net/, r => r.abort());
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(U, { waitUntil: 'load' }); await p.waitForTimeout(1200);
-    const st = () => p.evaluate(() => ({ pill: !document.getElementById('trippill').hidden, n: document.getElementById('tripn').textContent, v: document.getElementById('vtrip').textContent, vh: document.getElementById('vtrip').hidden, saved: localStorage.getItem('trip-list') }));
-    await p.evaluate(() => document.getElementById('viewer').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.waitForTimeout(400);
+    const st = () => p.evaluate(() => ({ pill: !document.getElementById('trippill').hidden, n: document.getElementById('tripn').textContent, v: document.querySelector('.pm-save').textContent, vh: document.querySelector('.pm-save').hidden, saved: localStorage.getItem('trip-list') }));
+    await p.evaluate(() => document.getElementById('atlas').scrollIntoView({ behavior: 'instant' })); await p.waitForSelector('.pm-print');
+    await p.click('.pm-print[data-a=toyama]'); await p.waitForTimeout(1200);   // an area opens; its photo can be saved
     console.log(n, 'before', await st());
-    await p.click('#vtrip'); await p.waitForTimeout(300);
+    await p.click('.pm-save'); await p.waitForTimeout(300);
     console.log(n, 'after map save', await st());
     // save 3 more from the full-screen view: Kyoto, Fuji, Nikko-ish via search ids
     const ids = await p.evaluate(() => { const ph = window.atlasData.photos; const pick = re => ph.find(x => re.test(window.atlasData.label(x)))?.id; return [pick(/Kyoto/), pick(/Fuji/), pick(/Nikko/), pick(/Kanazawa/)].filter(Boolean) });
