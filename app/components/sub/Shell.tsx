@@ -37,6 +37,7 @@ export function Foot() {
         <h2>Seasons</h2>
         <nav aria-label="Seasons">
           {SEASONS.map(s => <a key={s.key} href={`${B}/seasons/${s.key}/`}>{s.name} in Japan</a>)}
+          <a href={`${B}/where/`}>Where should I go?</a>
           <a href={`${B}/plan/`}>Plan a trip by date</a>
           <a href={`${B}/#atlas`}>The map of every photo</a>
         </nav>

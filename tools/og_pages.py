@@ -114,7 +114,8 @@ def main():
     four = [PUB / f"photos/{s}/{x['file']}-1080.jpg" for s, x in first.items()]
     card(four, 'Japan, place by place', 'Places in Japan', 'Photographed season by season', OUT / 'places.jpg')
     card(four, 'Trip planner', 'What will be in season?', 'Put in your dates: moments, places and a route', OUT / 'plan.jpg')
-    print(f'{made + 2} share images in {OUT.relative_to(ROOT)}')
+    card(four, 'Pick a month and a mood', 'Where should I go?', 'Three places in Japan that fit', OUT / 'where.jpg')
+    print(f'{made + 3} share images in {OUT.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':

@@ -197,7 +197,14 @@ shows up on its place's page, its season's page and in the planner by itself.
 - **Planner** (`/plan/`, `app/components/sub/Planner.tsx`): a visitor picks dates (or taps "Plan a trip for
   sakura" on a season page, `?m=sakura`) and sees what is in season, the places photographed within 10 days of
   those dates in any year, a route starting from Tokyo, and buttons to open it as a trip list on the map, to get
-  Google Maps directions (first 10 stops) and to share the plan. The home page has the date form after Japan by month.
+  Google Maps directions (first 10 stops) and to share the plan. The home page has the date form after Japan by month, under the months that open the picker below.
+- **Where should I go?** (`/where/`, `app/where/page.tsx`, `app/components/sub/Where.tsx`): a visitor taps a month and a mood
+  and gets three photos with their places, then others. There is no AI in it: `app/data/moods.ts` lists each scene with its moods
+  and the months it looks like that. After adding a photo, add its id there (to the line of the same scene, or a new line); until
+  then it only comes up for its own month with no mood chosen. A mood with fewer than three places in a month shows what there is
+  and names the next month that has three. The choice is in the address (`/where/?m=4&mood=quiet`), so it can be linked from a
+  story. The home page opens it from under the Explore row and from the months above the date form.
+  GoatCounter counts `where`, `where-month`, `where-<mood>`, `where-more` and `follow-where`.
 - **Share images**: each page has its own preview picture in `public/og/`. After changing `areas.ts` or a
   cover photo, run `python3 tools/og_pages.py` (needs Pillow) and commit `public/og/`.
 - **Morphs**: a tapped photo grows into full screen and shrinks back to its place when closed, on the home page
