@@ -1,35 +1,36 @@
 /* What only the home page has: the year under the map, the menu's button in the bar, and the foot of the page. */
 
-/* "Where should I go?": the year as four pages side by side, each season on its own paper and in its own ink
-   (data-now, colours in book.css) */
-.yr{scroll-margin-top:56px}
-.yr-top{box-sizing:content-box;max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,88px) max(5vw,16px) clamp(24px,3vw,40px)}
-.yr-top h2{margin:0}
-.yr-top .lead{margin:8px 0 0;color:var(--mute)}
-.yr-year{--side:max(5vw,16px,calc((100vw - 1240px) / 2));display:grid;grid-template-columns:repeat(4,1fr)}
-/* wide: spring starts under the heading, and the outer papers run on to the edges of the screen */
-@media (min-width:900px){.yr-year{grid-template-columns:var(--side) repeat(4,1fr) var(--side)}.yr-s:first-child{grid-column:1/3;padding-left:var(--side)}.yr-s:last-child{grid-column:5/7;padding-right:var(--side)}}
-.yr-s{background:var(--bg);color:var(--ink);padding:clamp(28px,3vw,48px) clamp(16px,2vw,32px)}
-.yr-s a{color:inherit;text-decoration:none}
-.yr-k{display:flex;align-items:flex-end;gap:12px;width:max-content;max-width:100%}
-.yr-k b{font:500 clamp(60px,5.6vw,84px)/1 var(--book)}
-.yr-k span{margin-bottom:.5em;font:500 20px/1 var(--book);border-bottom:1px solid;padding-bottom:4px}
-.yr-s nav{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,.9vw,14px);margin-top:20px}
-.yr-s nav a{display:block;font:500 22px/1 var(--book)}
-.yr-s nav img{display:block;width:100%;height:clamp(84px,7.4vw,108px);object-fit:cover;object-position:50% 20%;border-radius:2px;margin-bottom:10px}
-@media (hover:hover){.yr-s nav a:hover span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}}
-.yr-s a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* "Where should I go?": the months on one wide photo, the question in its sky and the year on its water */
+.yr{position:relative;scroll-margin-top:56px;overflow:hidden;background:var(--c);color:#fff}
+.yr-pic{display:contents}
+.yr-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yr-pic img:not([src]){visibility:hidden}
+/* a little shade where the words are, none on the mountain */
+.yr::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgb(6 24 30/.5),transparent 32%),linear-gradient(to top,rgb(6 24 30/.78),rgb(6 24 30/.5) 38%,transparent 54%)}
+.yr-in{position:relative;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;max-width:calc(1240px + 2 * max(5vw,16px));min-height:clamp(660px,56.25vw,900px);margin:0 auto;padding:clamp(48px,5vw,72px) max(5vw,16px) 20px}
+.yr h2{margin:0}
+.yr .lead{margin:8px 0 0;color:inherit}
+.yr-year{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,4vw,64px);margin-top:auto}
+.yr a{color:inherit;text-decoration:none}
+.yr-k{display:flex;align-items:flex-end;gap:12px;width:max-content}
+.yr-k b{font:500 clamp(60px,6vw,88px)/1 var(--book)}
+.yr-k span{margin-bottom:.4em;font:500 20px/1 var(--book)}
+.yr-k span:hover{text-decoration:underline;text-underline-offset:6px}
+.yr-s nav{display:flex;gap:clamp(18px,2vw,30px);margin-top:12px}
+.yr-s nav a{display:flex;align-items:center;min-height:52px;font:500 26px/1 var(--book);text-decoration:underline;text-decoration-color:rgb(255 255 255/.45);text-decoration-thickness:1px;text-underline-offset:8px}
+.yr-cap{margin:12px 0 0;font-size:13px;opacity:.85}
+@media (hover:hover){.yr-s nav a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}}
+.yr a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media (max-width:899px){
-  .yr-year{grid-template-columns:1fr}
-  .yr-s{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:start;gap:12px;padding:16px max(5vw,16px)}
-  .yr-k{display:grid;gap:10px;justify-items:start;min-height:100%;align-content:start}
-  .yr-k b{font-size:52px}
-  .yr-k span{margin:0;font-size:15px}
-  .yr-s nav{margin:0;gap:8px}
-  .yr-s nav a{font-size:18px}
-  .yr-s nav img{height:auto;aspect-ratio:1;margin-bottom:8px}
+  .yr-in{min-height:740px}
+  .yr-year{grid-template-columns:1fr;gap:0}
+  .yr-s{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2.6fr);align-items:center}
+  .yr-k{gap:10px;align-items:center}
+  .yr-k b{font-size:38px}
+  .yr-k span{margin:0;font-size:16px}
+  .yr-s nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0}
+  .yr-s nav a{justify-content:flex-end;min-height:60px;font-size:24px}
 }
-
 
 /* the menu's button, like the links beside it */
 #menuopen{min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--mute);font:inherit;gap:0}

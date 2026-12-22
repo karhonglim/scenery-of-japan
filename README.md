@@ -245,9 +245,9 @@ shows up on its place's page, its season's page and in the planner by itself.
   and gets three photos with their places, then others. There is no AI in it: `app/data/moods.ts` lists each scene with its moods
   and the months it looks like that. After adding a photo, add its id there (to the line of the same scene, or a new line); until
   then it only comes up for its own month with no mood chosen. A mood with fewer than three places in a month shows what there is
-  and names the next month that has three. The small photos on
-  the twelve months (home page) and six moods are chosen in `app/data/pictures.json`; a month's photo is also the first of its three places.
-  After changing one, run `python3 tools/map_prints.py`. The choice is in the address (`/where/?m=4&mood=quiet`), so it can be linked from a
+  and names the next month that has three. The wide
+  photo behind the months on the home page and the small photo of each mood are chosen in `app/data/pictures.json` (after changing a
+  mood's photo, run `python3 tools/map_prints.py`). The choice is in the address (`/where/?m=4&mood=quiet`), so it can be linked from a
   story. The home page opens it from the months under "Where should I go?".
   GoatCounter counts `where`, `where-month`, `where-<mood>`, `where-more` and `follow-where`.
 - **Share images**: each page has its own preview picture in `public/og/`. After changing `areas.ts` or a
