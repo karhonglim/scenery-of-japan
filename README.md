@@ -96,6 +96,10 @@ Each named chapter shows a small card: when the photo was taken (Japan time), th
 
 Use `https://karhonglim.github.io/scenery-of-japan/?ref=instagram` as the link in your bio. Any `?ref=` word works for other places, for example `?ref=ig-story` for a story link. In GoatCounter these visits show as a referrer and as a `from-instagram` (or `from-ig-story`) event; the page view itself is counted on the main page. The tag is removed from the address bar after counting, so it isn't passed on when someone copies the link.
 
+## The look below the cover (`app/book.css`)
+
+Everything below the cover follows the photo book: one flat paper colour and one ink per season, square prints, headings in Shippori Mincho, and few words on top of photos. `app/book.css` is loaded last and overrides `app/site.css`. The season comes from today's date in Japan (an inline script in `app/layout.tsx` sets `html[data-now]`); a season page uses its own season. To change a colour, edit `--paper`, `--deep` and `--pale` at the top of `app/book.css`. The blurred section photos, the contour lines and the per-section page colours described under "Section backgrounds" and "Seasons collage" are no longer shown.
+
 ## Section backgrounds
 
 Each section below the slideshow, except the map (it has its own colours), sits on a soft, blurred version of one photo: a pale version for light mode and a deep one for dark mode, in `bg/`. To change which photo a section uses, edit `PICKS` in `tools/section_backgrounds.py` and run `python3 tools/section_backgrounds.py` (needs Pillow and NumPy). The script keeps every part of the background light (or dark) enough that the grey text still reads at 4.9:1 or better.
