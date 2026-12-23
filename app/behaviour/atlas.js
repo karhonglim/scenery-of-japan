@@ -4,6 +4,7 @@ import { makeMap } from './map.js';
 import { prefectureWords } from '../data/prefecture';
 import { ask, closeAsk, placeHtml } from './ask';
 import { follow } from './swipe';
+import { makeWheel, byColour } from './wheel';
 import { B } from './root';
 import SIMILAR from '../data/similar.json';   // hidden photo id -> the similar photo shown instead
 export function start() {
@@ -232,9 +233,9 @@ const M=!here('atlas')?{refresh(){},search(){},follow(){},goTo:()=>false}:makeMa
 /* scroll: also go to it on the map (or, when its place isn't known, open it full screen) */
 function select(id,scroll){if(placing&&id!==sel)closePlacer();sel=id;showSel();markSel();M.follow(id);if(scroll&&!M.goTo(id))openLb(id)}
 function markSel(){
-  for(const el of document.querySelectorAll('#grid .sel,#wheel .sel'))el.classList.remove('sel');
+  for(const el of document.querySelectorAll('#grid .sel'))el.classList.remove('sel');
   const g=$('grid').querySelector(`[data-id="${CSS.escape(sel||'')}"]`);g?.classList.add('sel');
-  const w=$('wheel').querySelector(`[data-id="${CSS.escape(sel||'')}"]`);if(w){w.classList.add('sel');w.parentNode.appendChild(w)}
+  W?.show(sel);
 }
 function showSel(){
   const p=cur();if(!p)return;
@@ -331,13 +332,9 @@ $('clear').onclick=async()=>{if(!clearArm){clearArm=1;$('clear').textContent='Ta
   photos.forEach(p=>p.turl&&URL.revokeObjectURL(p.turl));fullCache.forEach(u=>URL.revokeObjectURL(u));fullCache.clear();photos=[];sel=null;loadSamples();setStatus('All your photos were removed from this device. Showing samples.');refresh()};
 
 /* ---------- colour wheel + grid ---------- */
-function drawWheel(){if(!here('wheel'))return;
-  const ps=photos.filter(vert),big=ps.length>600,on=inF;
-  const dots=ps.map(p=>{const a=(p.h-90)*Math.PI/180,r=p.c<0.04?6:22+48*Math.min(1,p.c*2.2);
-    return`<circle class="d${on(p)?'':' off'}" data-id="${esc(p.id)}" cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${big?2.6:5.5}" fill="${esc(p.sw)}"><title>${esc(label(p))} · ${esc(MOOD[p.mood].n)}</title></circle>`}).join('');
-  $('wheel').innerHTML=`<circle class="g" r="22"/><circle class="g" r="46"/>${dots}`;
-}
-$('wheel').addEventListener('click',e=>{const t=e.target.closest('.d');if(t)select(t.dataset.id,true)});
+/* the wheel itself is wheel.js */
+const W=here('wheel')?makeWheel({svg:$('wheel'),pic:$('whpic'),cap:$('whcap'),label:p=>label(p),when:p=>p.time!=null&&!p.timeGuess?new Date(p.time).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'Asia/Tokyo'}):'',pick:id=>select(id),open:id=>openLb(id,photos.filter(inM).sort(byColour))}):null;
+function drawWheel(){W?.set(photos.filter(vert).sort(byColour),inF,sel)}
 function drawChips(){if(!here('chips'))return;
   const ps=photos.filter(vert),n={};for(const p of ps)n[p.mood]=(n[p.mood]||0)+1;
   const nfav=pub?0:photos.filter(p=>p.fav).length;
@@ -348,7 +345,7 @@ function drawChips(){if(!here('chips'))return;
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mood=b.dataset.m;drawChips();drawGrid();drawWheel();markSel();M.refresh()});
 function gridList(){const l=photos.filter(inM);
   if(order==='fl')return l.sort((a,b)=>(flOf(a)??9e9)-(flOf(b)??9e9)||(a.time??9e15)-(b.time??9e15));
-  return order==='hue'?l.sort((a,b)=>(a.c<0.06)-(b.c<0.06)||a.h-b.h||a.l-b.l):l.sort((a,b)=>(a.time??9e15)-(b.time??9e15))}
+  return order==='hue'?l.sort(byColour):l.sort((a,b)=>(a.time??9e15)-(b.time??9e15))}
 /* focal length: the 35 mm equivalent when the photo recorded it, so phone and camera shots compare fairly */
 const flOf=p=>{const v=+(p.fl35||p.fl);return v>0?Math.round(v):null};
 const ORD={hue:'by colour',time:'by time',fl:'by focal length'};
