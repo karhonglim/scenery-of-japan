@@ -242,3 +242,9 @@ The cover and home page were the strongest part; the pages behind them looked mo
 
 ## Spot tips off the place pages (23 Dec 2026)
 Kar Hong asked to remove the "Where I stood" section. Place pages now go from the photos to the places nearby. The tips stay in `chapters.json` for the trip chapters.
+
+## Map photos enlarge while held (23 Dec 2026)
+
+The owner tried a version with up to 48 small photos that enlarged on hover, and chose to keep today's number of photos and enlarge one for as long as it is pressed.
+- One photo per area as before, about a fifth smaller, with its name under it.
+- Holding a photo enlarges it with its place's name; letting go shrinks it. A quick tap opens the area, as before.

@@ -2,7 +2,8 @@
 // tells the map when they change; the map owns the season, the camera, the strip of photos and the trip replay.
 //
 // It is always in one of four modes:
-//   home    all of Japan, one print per area (app/data/map-areas.json), each with a line to its place
+//   home    all of Japan, one print per area (app/data/map-areas.json), each with a line to its place;
+//           holding one enlarges it until it is let go, a tap goes to the area
 //   area    one area's photos: the strip and the camera move together
 //   search  the photos a place search found, shown the same way
 //   replay  one photo per day of travel, in order, with the route drawn between them
@@ -15,7 +16,7 @@ const K = 40, C = Math.cos(36 * Math.PI / 180);
 const X = lon => (lon - 122) * K * C, Y = lat => (46 - lat) * K;
 const LON = x => x / (K * C) + 122, LAT = y => 46 - y / K;
 const FUJI = [X(138.7274), Y(35.3606)];
-const HOME = { x: 212, y: 10, w: 566, h: 700, print: 80 };   // the part of the map seen at home, and a print's width
+const HOME = { x: 212, y: 10, w: 566, h: 700, print: 64 };   // the part of the map seen at home, and a print's width
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const seasonOfMonth = m => ['winter', 'spring', 'summer', 'autumn'][Math.floor(m % 12 / 3)];   // 1 to 12
@@ -145,10 +146,58 @@ export function makeMap(A) {
       const l = ps.filter(p => areaOf(p) === a), own = AREAS[a].photo[season];
       return l.length && { a, n: l.length, own, p: l.find(p => p.id === own) || l.find(p => p.ar < 1) || l[0] };
     }).filter(Boolean);
+    unpeek();
     $('pmlines').innerHTML = here.map(({ a }) => `<line id="pml-${a}"/>`).join('');
     $('pmpoints').innerHTML = here.map(({ a }) => `<i id="pmp-${a}"></i>`).join('');
-    $('pmprints').innerHTML = here.map(({ a, n, own, p }) => `<button type="button" class="pm-print" data-a="${a}" aria-label="${esc(AREAS[a].name)}, ${n} photo${n === 1 ? '' : 's'}">`
+    $('pmprints').innerHTML = here.map(({ a, n, own, p }) => `<button type="button" class="pm-print" data-a="${a}" data-id="${esc(p.id)}" aria-label="${esc(AREAS[a].name)}, ${n} photo${n === 1 ? '' : 's'}">`
       + `<img loading="lazy" decoding="async" src="${p.id === own && !p.sample ? `gallery/print/${esc(p.id)}.webp` : esc(p.turl)}" alt="" style="background:${esc(p.sw)}"><span>${esc(AREAS[a].name)}</span></button>`).join('');
+  }
+  /* ---------- a photo on the map, enlarged ---------- */
+  const peek = $('pmpeek');
+  let peeked = null;
+  function unpeek() {
+    if (!peeked) return;
+    peeked.classList.remove('on');
+    for (const id of ['pml-', 'pmp-']) $(id + peeked.dataset.a)?.classList.remove('on');
+    peeked = null; peek.classList.remove('open'); section.classList.remove('peeking');
+  }
+  function enlarge(b, touch) {
+    if (b === peeked || mode !== 'home') return;
+    unpeek();
+    const { at, print: slot } = AREAS[b.dataset.a], p = A.photos().find(q => q.id === b.dataset.id), w = map.clientWidth, img = peek.querySelector('img');
+    // over its small photo, but whole: inside the map, and clear of the bars at the top and foot of the screen
+    const m = map.getBoundingClientRect(), wide = innerWidth >= 900, side = wide ? 300 : Math.min(230, w * 0.62), ar = Math.min(Math.max(p.ar || 1.5, 0.56), 1.8);
+    const top = Math.max(8, 8 - m.top + (wide ? 56 : 0)), foot = Math.min(map.clientHeight, innerHeight - m.top - (wide ? 0 : 76)) - 8;
+    let pw = Math.min(ar < 1 ? side * Math.sqrt(ar / 0.75) * (wide ? 0.9 : 1) : side * (wide ? 1.2 : 1.12), Math.max(120, foot - top - 114) * ar), ph = pw / ar;
+    peek.style.width = pw + 'px';
+    img.style.aspectRatio = ar;
+    img.style.background = `${p.sw} url("${b.firstChild.currentSrc || b.firstChild.src}") center/cover`;   // the small one, until the large one is here
+    img.src = p.turl; img.srcset = p.murl ? `${p.turl} 400w, ${p.murl} 800w` : ''; img.sizes = Math.round(pw) + 'px';
+    const [name, more] = peek.querySelector('span').children;
+    name.textContent = A.label(p);
+    const all = onMap().filter(q => inSeason(q) && areaOf(q) === b.dataset.a).length;
+    more.textContent = all > 1 ? `${touch ? 'Tap' : 'Click'} for ${all} photos` : '';
+    let h = peek.offsetHeight;
+    if (h > foot - top) { pw = Math.max(110, pw - (h - foot + top + 24) * ar); ph = pw / ar; peek.style.width = pw + 'px'; h = peek.offsetHeight; }   // a long name on a small phone
+    const v = view, px = ([x, y]) => [(x - v.x) * v.k + w / 2, (y - v.y) * v.k + map.clientHeight / 2];
+    const [bx, by] = px(slot), [ax, ay] = px(at);
+    const clamp = (x, a, z) => Math.max(a, Math.min(z, x));
+    // clear of the finger holding it, above or below, where there is room
+    const over = by - h - 34, under = by + 40;
+    const below = over < top && under + h <= foot;
+    const y = clamp(!touch ? by - ph / 2 : below ? under : over, top, Math.max(top, foot - h));
+    peek.classList.toggle('name-first', !!touch && !below);           // the finger is at its foot, so the name goes on top
+    let x = clamp(bx - pw / 2, 10, w - pw - 10);
+    if (ax > x - 14 && ax < x + pw + 14 && ay > y - 14 && ay < y + h + 14) {   // step aside to leave the place itself in view, where there is room
+      const aside = bx > ax ? ax + 16 : ax - 16 - pw;
+      if (aside >= 10 && aside <= w - pw - 10 && Math.abs(aside + pw / 2 - bx) < pw / 2 + 20) x = aside;
+    }
+    peek.style.left = x + 'px'; peek.style.top = y + 'px';
+    peek.style.transformOrigin = `${bx - x}px ${by - y}px`;
+    peek.style.setProperty('--from', (HOME.print * v.k / pw).toFixed(3));
+    peek.style.transition = 'none'; peek.classList.remove('open'); void peek.offsetWidth; peek.style.transition = '';             // start again from the small photo
+    peeked = b; b.classList.add('on'); peek.classList.add('open'); section.classList.add('peeking');
+    for (const id of ['pml-', 'pmp-']) $(id + b.dataset.a).classList.add('on');
   }
   function paper(s) {                     // the colours of a season, and its character lit
     section.dataset.season = s;
@@ -164,7 +213,7 @@ export function makeMap(A) {
   /* ---------- the strip and its photo ---------- */
   function openList(m, l, first) {
     const { esc } = A;
-    mode = m; list = l; shown = null;
+    unpeek(); mode = m; list = l; shown = null;
     if (m !== 'replay') endReplay();
     const at = new Map();                 // one mark per place
     for (const p of list) if (placed(p)) { const k = short(p) + p.lat.toFixed(2) + p.lon.toFixed(2); if (!at.has(k)) at.set(k, { p, ids: [] }); at.get(k).ids.push(p.id); }
@@ -269,8 +318,27 @@ export function makeMap(A) {
   dots.addEventListener('click', e => { const d = e.target.closest('.pm-dot'); if (d) { taken(); pick(d.dataset.ids.split(' ')[0]); } });
   $('pmprints').addEventListener('click', e => {
     const b = e.target.closest('.pm-print');
-    if (b) { navigator.vibrate?.(8); window.track?.('map-' + b.dataset.a); openArea(b.dataset.a); }
+    if (b && !held) { navigator.vibrate?.(8); window.track?.('map-' + b.dataset.a); openArea(b.dataset.a); }
+    held = false;
   });
+  // press and hold: the photo is large for as long as it is held; a quick tap opens the area (above)
+  const prints = $('pmprints');
+  let hold = 0, held = false, since = 0;
+  const release = () => { clearTimeout(hold); hold = 0; unpeek(); };
+  prints.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.pm-print');
+    release(); held = false;
+    if (!b || !e.isPrimary || e.button) return;
+    const touch = e.pointerType !== 'mouse';
+    since = performance.now();
+    hold = setTimeout(() => { hold = 0; navigator.vibrate?.(8); window.track?.('map-enlarge'); enlarge(b, touch); }, 180);
+  });
+  addEventListener('pointerup', () => { held = !!peeked && performance.now() - since > 300; release(); setTimeout(() => { held = false; }, 60); });   // a slightly slow tap is still a tap
+  addEventListener('pointercancel', release);                          // the finger scrolls the page
+  addEventListener('blur', release);
+  prints.addEventListener('touchmove', e => { if (peeked) e.preventDefault(); }, { passive: false });   // a held photo stays put
+  prints.addEventListener('contextmenu', e => { if (hold || peeked) e.preventDefault(); });
+  prints.addEventListener('dragstart', e => e.preventDefault());
   $('pmseasons').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -302,6 +370,7 @@ export function makeMap(A) {
   let width = 0;
   new ResizeObserver(() => {
     if (!map.clientWidth) return;
+    unpeek();
     cancelAnimationFrame(frame); frame = 0; view = resting(); paint();
     if (shown && map.clientWidth !== width) scrollTo(shown.id, false);
     width = map.clientWidth;
