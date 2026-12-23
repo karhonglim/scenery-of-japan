@@ -253,7 +253,7 @@ shows up on its place's page, its season's page and in the planner by itself.
   which share a row, once for phones and once for wider screens.
   Each page has: when to go (photos per month), what's in season there, a small map, its places with when to go and how to get
   there (`app/data/visit.json`, four and a button for the rest), the photos by season
-  (tap for full screen), the spot tips from `chapters.json`, a Follow band and other places.
+  (tap for full screen), a Follow band and other places.
 - **Seasons** (`app/seasons/[season]/page.tsx`): the season's slideshow photo, its moments, where I went and
   the photos month by month.
 - **Moments** (`app/data/moments.ts`): sakura, wisteria, red leaves, snow and so on, each with typical dates

@@ -86,9 +86,3 @@ export function spots(list: Photo[]) {
 
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-// chapters.json: names and spot tips, keyed by the id of a photo in the chapter
-export function tips(): { id: string; name: string; tip: string }[] {
-  const c = json('chapters.json');
-  return Object.entries(c).filter(([k, v]: any) => !k.startsWith('_') && v && v.tip).map(([id, v]: any) => ({ id, name: v.name, tip: v.tip }));
-}

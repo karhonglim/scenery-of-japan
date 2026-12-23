@@ -231,3 +231,6 @@ The home page had tabs at the foot (Explore, Map, When to go, Menu) and the othe
 
 ## Colour wheel made of the photos (23 Dec 2026)
 The dots on the colour wheel piled up on each other, were too small to tap and left half the circle empty. Now each vertical photo is a petal in its own colour, in rainbow order, with the chosen photo in the middle. Going round the wheel turns through the photos, and a mood folds the other petals away. Scrolling up and down always stays with the page.
+
+## Spot tips off the place pages (23 Dec 2026)
+Kar Hong asked to remove the "Where I stood" section. Place pages now go from the photos to the Follow band. The tips stay in `chapters.json` for the trip chapters.

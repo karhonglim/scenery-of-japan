@@ -1,8 +1,8 @@
 // One page per place (/places/tokyo/ ...), made at build time from the atlas photos: the cover, when the
-// photos were taken, a small map, the places within it, the photos by season, spot tips and a follow band.
+// photos were taken, a small map, the places within it, the photos by season and a follow band.
 import { Hero } from '../../components/sub/Hero';
 import type { Metadata } from 'next';
-import { altOf, areas, MOMENTS, MONTHS, MONTHS_LONG, SEASONS, spots, tips, type Photo } from '../../data/photos';
+import { altOf, areas, MOMENTS, MONTHS, MONTHS_LONG, SEASONS, spots, type Photo } from '../../data/photos';
 import { Page, FollowBand, B } from '../../components/sub/Shell';
 import { Tiles, Pic, when, tileData } from '../../components/sub/Tiles';
 import { MiniMap } from '../../components/sub/MiniMap';
@@ -65,7 +65,6 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const per = MONTHS.map((_, m) => list.filter(p => p.month === m + 1).length), top = Math.max(...per);
   const moments = MOMENTS.filter(m => m.ids.some(id => list.some(p => p.id === id)));
   const years = [...new Set(list.map(p => p.year).filter(Boolean))].sort();
-  const tipList = tips().filter(t => list.some(p => p.id === t.id));
   // seasons of photos whose date isn't known, unless a dated photo already covers that season
   const undated = SEASONS.filter(s => list.some(p => !p.month && p.season === s.key) && !list.some(p => p.month && p.season === s.key)).map(s => s.name.toLowerCase());
   const others = areas().filter(x => x.slug !== a.slug);
@@ -135,23 +134,6 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             {few.every(p => p.month) && <p>Taken in {monthList(few)}.</p>}
           </div>
           <Tiles list={few} />
-        </section>}
-
-        {tipList.length > 0 && <section className="pg-sec">
-          <div className="pg-sechead"><h2 className="pg-h2">Where I stood</h2><p>Tips for taking the same shot.</p></div>
-          <div className="pg-tips">
-            {tipList.map(t => {
-              const p = list.find(x => x.id === t.id)!;
-              return (
-                <div className="pg-tip" key={t.id}>
-                  <button type="button" className="pg-tile" {...tileData(p)} aria-label={`Open ${t.name}`} style={{ '--c': p.sw } as React.CSSProperties}>
-                    <Pic p={p} />
-                  </button>
-                  <div><h3>{t.name}</h3><p>{t.tip}</p></div>
-                </div>
-              );
-            })}
-          </div>
         </section>}
 
         <FollowBand title={`See ${a.name} each season as it arrives`} line="I post Japan as the seasons change: sakura, summer fireworks, autumn leaves and snow." where={`place-${a.slug}`} />
