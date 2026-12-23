@@ -1,14 +1,14 @@
 {
- "hokkaido": {"name": "Hokkaido", "at": [627, 118], "print": [500, 80], "photo": {"winter": "pmxuhkxz3t7vuv", "all": "pmxuhkxz3t7vuv"}},
- "tohoku": {"name": "Tohoku", "at": [600, 304], "print": [722, 226], "photo": {"winter": "pmxuhma50bnp0m", "all": "pmxuhma50bnp0m"}},
- "nikko": {"name": "Nikko, Ibaraki", "at": [578, 382], "print": [722, 360], "photo": {"winter": "pmxuhjoafvk23c", "spring": "pmxuhja39lzdst", "autumn": "pmxuhjtls3qnvk", "all": "pmxuhja39lzdst"}},
- "tokyo": {"name": "Tokyo", "at": [573, 411], "print": [722, 512], "photo": {"winter": "pmxuhjbah515da", "spring": "pmxuhj76oz35zd", "summer": "pmxuhk8zafu7or", "autumn": "pmxuhllpb033wv", "all": "pmxuhj76oz35zd"}},
- "kamakura": {"name": "Kamakura", "at": [567, 427], "print": [636, 584], "photo": {"winter": "pmxuhjhrk7oujq", "summer": "pmxuhiyep39x31", "autumn": "pmxuhikev2qxf3", "all": "pmxuhiyep39x31"}},
- "fuji": {"name": "Mount Fuji", "at": [541, 422], "print": [545, 612], "photo": {"winter": "pmxuhju22px9zo", "spring": "pmxuhm04w44q6q", "autumn": "pmxuhkzt9rxr66", "all": "pmxuhkzt9rxr66"}},
- "nagano": {"name": "Nagano", "at": [516, 392], "print": [464, 232], "photo": {"winter": "pmxuhjsbx4kohg", "summer": "pmxuhmcur3ysky", "autumn": "covernarai", "all": "covernarai"}},
- "toyama": {"name": "Toyama, Kanazawa", "at": [482, 378], "print": [366, 262], "photo": {"winter": "pmxuhkp1i4baxz", "spring": "pmxuhicdk192bp", "all": "pmxuhkp1i4baxz"}},
- "kyoto": {"name": "Kyoto", "at": [446, 440], "print": [454, 584], "photo": {"summer": "coveryuragawa", "autumn": "coverkiyomizu", "all": "coverkiyomizu"}},
- "nagoya": {"name": "Nagoya", "at": [482, 431], "print": [454, 584], "photo": {"winter": "pmxuhkbq9rixwr"}},
- "hiroshima": {"name": "Hiroshima", "at": [336, 466], "print": [266, 338], "photo": {"autumn": "pmxuhm37l157qx", "all": "pmxuhm37l157qx"}},
- "kyushu": {"name": "Kyushu", "at": [296, 528], "print": [363, 620], "photo": {"spring": "pmxuhkikzyxy6h", "all": "pmxuhkikzyxy6h"}}
+ "hokkaido": {"name": "Hokkaido", "photo": {"winter": "pmxuhkxz3t7vuv", "all": "pmxuhkxz3t7vuv"}},
+ "tohoku": {"name": "Tohoku", "photo": {"winter": "pmxuhma50bnp0m", "all": "pmxuhma50bnp0m"}},
+ "nikko": {"name": "Nikko, Ibaraki", "photo": {"winter": "pmxuhjoafvk23c", "spring": "pmxuhja39lzdst", "autumn": "pmxuhjtls3qnvk", "all": "pmxuhja39lzdst"}},
+ "tokyo": {"name": "Tokyo", "photo": {"winter": "pmxuhjbah515da", "spring": "pmxuhj76oz35zd", "summer": "pmxuhk8zafu7or", "autumn": "pmxuhllpb033wv", "all": "pmxuhj76oz35zd"}},
+ "kamakura": {"name": "Kamakura", "photo": {"winter": "pmxuhjhrk7oujq", "summer": "pmxuhiyep39x31", "autumn": "pmxuhikev2qxf3", "all": "pmxuhiyep39x31"}},
+ "fuji": {"name": "Mount Fuji", "photo": {"winter": "pmxuhju22px9zo", "spring": "pmxuhm04w44q6q", "autumn": "pmxuhkzt9rxr66", "all": "pmxuhkzt9rxr66"}},
+ "nagano": {"name": "Nagano", "photo": {"winter": "pmxuhjsbx4kohg", "summer": "pmxuhmcur3ysky", "autumn": "covernarai", "all": "covernarai"}},
+ "toyama": {"name": "Toyama, Kanazawa", "photo": {"winter": "pmxuhkp1i4baxz", "spring": "pmxuhicdk192bp", "all": "pmxuhkp1i4baxz"}},
+ "kyoto": {"name": "Kyoto", "photo": {"summer": "coveryuragawa", "autumn": "coverkiyomizu", "all": "coverkiyomizu"}},
+ "nagoya": {"name": "Nagoya", "photo": {"winter": "pmxuhkbq9rixwr"}},
+ "hiroshima": {"name": "Hiroshima", "photo": {"autumn": "pmxuhm37l157qx", "all": "pmxuhm37l157qx"}},
+ "kyushu": {"name": "Kyushu", "photo": {"spring": "pmxuhkikzyxy6h", "all": "pmxuhkikzyxy6h"}}
 }

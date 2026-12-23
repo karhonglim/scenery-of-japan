@@ -2,11 +2,13 @@
 // tells the map when they change; the map owns the season, the camera, the strip of photos and the trip replay.
 //
 // It is always in one of four modes:
-//   home    all of Japan, one print per area (app/data/map-areas.json), each with a line to its place
+//   home    all of Japan, a small photo per place set in the sea (pins.js), each with a line to its place;
+//           hovering over one, or tapping it, enlarges it
 //   area    one area's photos: the strip and the camera move together
 //   search  the photos a place search found, shown the same way
 //   replay  one photo per day of travel, in order, with the route drawn between them
 import AREAS from '../data/map-areas.json';
+import { pinsOf } from './pins';
 
 const $ = id => document.getElementById(id);
 const DAY = 864e5, JST = 9 * 3600e3;
@@ -15,7 +17,7 @@ const K = 40, C = Math.cos(36 * Math.PI / 180);
 const X = lon => (lon - 122) * K * C, Y = lat => (46 - lat) * K;
 const LON = x => x / (K * C) + 122, LAT = y => 46 - y / K;
 const FUJI = [X(138.7274), Y(35.3606)];
-const HOME = { x: 212, y: 10, w: 566, h: 700, print: 80 };   // the part of the map seen at home, and a print's width
+const HOME = { x: 212, y: 10, w: 566, h: 700, print: 50 };   // the part of the map seen at home, and a print's width (PIN in tools/map_slots.py)
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const seasonOfMonth = m => ['winter', 'spring', 'summer', 'autumn'][Math.floor(m % 12 / 3)];   // 1 to 12
@@ -49,13 +51,11 @@ export function makeMap(A) {
   let mode = 'home', area = null, list = [], shown = null;
   let season = seasonOfMonth(monthOf(Date.now()));
   let view = null, frame = 0;             // view: the map unit at the middle of the box, and pixels per unit
-  let days = [], timer = 0, holdUntil = 0;
+  let timer = 0, holdUntil = 0, pins = [];   // pins: the photos on the map at home, in the order they are drawn
 
   const xy = p => [X(p.lon), Y(p.lat)];
   const placed = p => p?.lat != null && p.lon != null;
-  // Nagoya's print takes Kyoto's place on the map, so its photos go with Kyoto's when there are both
-  let withKyoto = true;
-  const areaOf = p => { const a = areaAt(p, A.label(p)); return a === 'nagoya' && withKyoto ? 'kyoto' : a; };
+  const areaOf = p => areaAt(p, A.label(p));
   const inSeason = p => season === 'all' || seasonOf(p) === season;
   const onMap = () => A.photos().filter(p => placed(p) && A.inFilter(p));
   const byTime = l => l.slice().sort((a, b) => (a.time ?? 9e15) - (b.time ?? 9e15));
@@ -105,14 +105,11 @@ export function makeMap(A) {
     const px = (x, y) => [(x - v.x) * v.k + w / 2, (y - v.y) * v.k + h / 2];
     $('pmland').setAttribute('transform', `translate(${w / 2 - v.x * v.k} ${h / 2 - v.y * v.k}) scale(${v.k})`);
     if (mode === 'home' || frame) for (const el of $('pmprints').children) {
-      const { at, print } = AREAS[el.dataset.a], [ax, ay] = px(...at), [bx, by] = px(...print), half = HOME.print * 0.6 * v.k;
+      const i = +el.dataset.i, { at, slot } = pins[i], [ax, ay] = px(...at), [bx, by] = px(...slot), l = $('pmlines').children[i];
       el.style.setProperty('--w', HOME.print * v.k + 'px');
-      el.style.transform = `translate(${bx}px,${by - half}px)`;
-      // the line leaves from under the name when the print is up and to the left of its place
-      const under = print[0] < 500 && print[1] < at[1] - 60, l = $('pml-' + el.dataset.a);
-      l.setAttribute('x1', bx); l.setAttribute('y1', under ? by - half + el.offsetHeight + 3 : by);
-      l.setAttribute('x2', ax); l.setAttribute('y2', ay);
-      $('pmp-' + el.dataset.a).style.transform = `translate(${ax}px,${ay}px)`;
+      el.style.transform = `translate(${bx}px,${by}px) translate(-50%,-50%)`;
+      l.setAttribute('x1', bx); l.setAttribute('y1', by); l.setAttribute('x2', ax); l.setAttribute('y2', ay);
+      $('pmpoints').children[i].style.transform = `translate(${ax}px,${ay}px)`;
     }
     for (const el of dots.children) { [el.x, el.y] = px(+el.dataset.x, +el.dataset.y); el.style.transform = `translate(${el.x}px,${el.y}px)`; }
     const f = $('pmfuji'); [f.x, f.y] = px(...FUJI); f.style.transform = `translate(${f.x}px,${f.y}px)`;
@@ -139,16 +136,59 @@ export function makeMap(A) {
   }
   function drawPrints() {
     const all = onMap(), ps = byTime(all.filter(inSeason)), { esc } = A;
-    withKyoto = ps.some(p => areaAt(p, A.label(p)) === 'kyoto');
     for (const b of $('pmseasons').children) b.disabled = !!A.filterName() && b.dataset.s !== 'all' && !all.some(p => seasonOf(p) === b.dataset.s);
-    const here = Object.keys(AREAS).map(a => {
-      const l = ps.filter(p => areaOf(p) === a), own = AREAS[a].photo[season];
-      return l.length && { a, n: l.length, own, p: l.find(p => p.id === own) || l.find(p => p.ar < 1) || l[0] };
-    }).filter(Boolean);
-    $('pmlines').innerHTML = here.map(({ a }) => `<line id="pml-${a}"/>`).join('');
-    $('pmpoints').innerHTML = here.map(({ a }) => `<i id="pmp-${a}"></i>`).join('');
-    $('pmprints').innerHTML = here.map(({ a, n, own, p }) => `<button type="button" class="pm-print" data-a="${a}" aria-label="${esc(AREAS[a].name)}, ${n} photo${n === 1 ? '' : 's'}">`
-      + `<img loading="lazy" decoding="async" src="${p.id === own && !p.sample ? `gallery/print/${esc(p.id)}.webp` : esc(p.turl)}" alt="" style="background:${esc(p.sw)}"><span>${esc(AREAS[a].name)}</span></button>`).join('');
+    unpeek();
+    const own = new Set(Object.values(AREAS).map(a => a.photo[season]));   // the photos chosen by hand lead
+    const best = p => (own.has(p.id) ? 4 : 0) + (p.ar < 1 ? 2 : 0) + (p.c || 0);
+    pins = pinsOf(ps, best, xy);
+    $('pmlines').innerHTML = pins.map(() => '<line/>').join('');
+    $('pmpoints').innerHTML = pins.map(() => '<i></i>').join('');
+    $('pmprints').innerHTML = pins.map(({ p, n }, i) => `<button type="button" class="pm-print" data-i="${i}" data-id="${esc(p.id)}" data-a="${areaOf(p)}" aria-label="${esc(A.label(p))}${n > 1 ? `, ${n} photos` : ''}">`
+      + `<img loading="lazy" decoding="async" src="${p.sample ? esc(p.turl) : `gallery/pin/${esc(p.id)}.webp`}" data-turl="${esc(p.turl)}" alt="" style="background:${esc(p.sw)}"></button>`).join('');
+  }
+
+  /* ---------- a photo on the map, enlarged ---------- */
+  const peek = $('pmpeek');
+  let peeked = null;
+  function unpeek() {
+    if (!peeked) return;
+    peeked.classList.remove('on');
+    for (const id of ['pmlines', 'pmpoints']) $(id).children[peeked.dataset.i]?.classList.remove('on');
+    peeked = null; peek.classList.remove('open'); section.classList.remove('peeking');
+  }
+  function enlarge(b) {
+    if (b === peeked || mode !== 'home') return;
+    unpeek();
+    const { p, slot, at } = pins[b.dataset.i], w = map.clientWidth, img = peek.querySelector('img');
+    // over its small photo, but whole: inside the map, and clear of the bars at the top and foot of the screen
+    const m = map.getBoundingClientRect(), wide = innerWidth >= 900, side = wide ? 300 : Math.min(230, w * 0.62), ar = Math.min(Math.max(p.ar || 1.5, 0.56), 1.8);
+    const top = Math.max(8, 8 - m.top + (wide ? 56 : 0)), foot = Math.min(map.clientHeight, innerHeight - m.top - (wide ? 0 : 76)) - 8;
+    let pw = Math.min(ar < 1 ? side * Math.sqrt(ar / 0.75) * (wide ? 0.9 : 1) : side * (wide ? 1.2 : 1.12), Math.max(120, foot - top - 114) * ar), ph = pw / ar;
+    peek.style.width = pw + 'px';
+    img.style.aspectRatio = ar;
+    img.style.background = `${p.sw} url("${b.firstChild.currentSrc || b.firstChild.src}") center/cover`;   // the small one, until the large one is here
+    img.src = p.turl; img.srcset = p.murl ? `${p.turl} 400w, ${p.murl} 800w` : ''; img.sizes = Math.round(pw) + 'px';
+    const [name, more] = peek.querySelector('span').children;
+    name.textContent = A.label(p);
+    const all = onMap().filter(q => inSeason(q) && areaOf(q) === b.dataset.a).length;
+    more.textContent = all > 1 ? `See ${all} photos around here` : 'See this photo';
+    let h = peek.offsetHeight;
+    if (h > foot - top) { pw = Math.max(110, pw - (h - foot + top + 24) * ar); ph = pw / ar; peek.style.width = pw + 'px'; h = peek.offsetHeight; }   // a long name on a small phone
+    const v = view, px = ([x, y]) => [(x - v.x) * v.k + w / 2, (y - v.y) * v.k + map.clientHeight / 2];
+    const [bx, by] = px(slot), [ax, ay] = px(at);
+    const clamp = (x, a, z) => Math.max(a, Math.min(z, x));
+    const y = clamp(by - ph / 2, top, Math.max(top, foot - h));
+    let x = clamp(bx - pw / 2, 10, w - pw - 10);
+    if (ax > x - 14 && ax < x + pw + 14 && ay > y - 14 && ay < y + h + 14) {   // step aside to leave the place itself in view, where there is room
+      const aside = bx > ax ? ax + 16 : ax - 16 - pw;
+      if (aside >= 10 && aside <= w - pw - 10 && Math.abs(aside + pw / 2 - bx) < pw / 2 + 20) x = aside;
+    }
+    peek.style.left = x + 'px'; peek.style.top = y + 'px';
+    peek.style.transformOrigin = `${bx - x}px ${by - y}px`;
+    peek.style.setProperty('--from', (HOME.print * v.k / pw).toFixed(3));
+    peek.classList.remove('open'); void peek.offsetWidth;             // start again from the small photo
+    peeked = b; b.classList.add('on'); peek.classList.add('open'); section.classList.add('peeking');
+    for (const id of ['pmlines', 'pmpoints']) $(id).children[b.dataset.i].classList.add('on');
   }
   function paper(s) {                     // the colours of a season, and its character lit
     section.dataset.season = s;
@@ -164,7 +204,7 @@ export function makeMap(A) {
   /* ---------- the strip and its photo ---------- */
   function openList(m, l, first) {
     const { esc } = A;
-    mode = m; list = l; shown = null;
+    unpeek(); mode = m; list = l; shown = null;
     if (m !== 'replay') endReplay();
     const at = new Map();                 // one mark per place
     for (const p of list) if (placed(p)) { const k = short(p) + p.lat.toFixed(2) + p.lon.toFixed(2); if (!at.has(k)) at.set(k, { p, ids: [] }); at.get(k).ids.push(p.id); }
@@ -267,10 +307,26 @@ export function makeMap(A) {
     if (b.dataset.id === shown?.id) A.openLb(shown.id, list); else pick(b.dataset.id);
   });
   dots.addEventListener('click', e => { const d = e.target.closest('.pm-dot'); if (d) { taken(); pick(d.dataset.ids.split(' ')[0]); } });
-  $('pmprints').addEventListener('click', e => {
+  // a mouse enlarges a photo by resting on it and opens its area with a click; a finger enlarges it with the
+  // first tap and opens its area with a tap on the large one
+  const enter = b => { navigator.vibrate?.(8); window.track?.('map-' + b.dataset.a); unpeek(); openArea(b.dataset.a, b.dataset.id); };
+  const prints = $('pmprints');
+  let touch = false;
+  prints.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; });
+  prints.addEventListener('pointerover', e => { const b = e.target.closest('.pm-print'); if (b && e.pointerType === 'mouse') enlarge(b); });
+  prints.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && !e.relatedTarget?.closest?.('.pm-print')) unpeek(); });
+  prints.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) enlarge(e.target); });
+  prints.addEventListener('focusout', e => { if (!touch && e.relatedTarget !== peek) unpeek(); });
+  prints.addEventListener('error', e => { const t = e.target.dataset.turl; if (t && !e.target.src.endsWith(t)) e.target.src = t; }, true);   // a photo added without its small copy
+  prints.addEventListener('click', e => {
     const b = e.target.closest('.pm-print');
-    if (b) { navigator.vibrate?.(8); window.track?.('map-' + b.dataset.a); openArea(b.dataset.a); }
+    if (!b) return;
+    if (touch && e.detail && b !== peeked) { window.track?.('map-enlarge'); enlarge(b); } else enter(b);
+    touch = false;
   });
+  peek.addEventListener('click', () => { if (peeked) enter(peeked); });
+  document.addEventListener('pointerdown', e => { if (peeked && e.pointerType !== 'mouse' && !e.target.closest?.('.pm-print,#pmpeek')) unpeek(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') unpeek(); });
   $('pmseasons').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -302,6 +358,7 @@ export function makeMap(A) {
   let width = 0;
   new ResizeObserver(() => {
     if (!map.clientWidth) return;
+    unpeek();
     cancelAnimationFrame(frame); frame = 0; view = resting(); paint();
     if (shown && map.clientWidth !== width) scrollTo(shown.id, false);
     width = map.clientWidth;

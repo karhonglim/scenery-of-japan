@@ -1,31 +1,36 @@
-"""Make the small prints shown on the photo map and in "Where should I go?" (public/gallery/print/<id>.webp).
+"""Make the small photos for the photo map (public/gallery/pin/<id>.webp, one for every photo with a place) and
+for "Where should I go?" (public/gallery/print/<id>.webp, the ones in app/data/pictures.json).
 
     python3 tools/map_prints.py
 
-Run it after changing a photo in app/data/map-areas.json or app/data/pictures.json. Prints are 180 x 225, about three times the size
-they show at on a phone, and weigh a few KB. Prints no longer used are removed. An area whose own photo is
-filtered out (by a mood, say) shows the thumbnail of another photo instead, so it needs no print.
+Run it after adding photos or changing app/data/pictures.json. Both are about three times the size they show at on
+a phone, and weigh a few KB. Copies no longer used are removed. The map shows the thumbnail of a photo that has none.
 Needs Pillow.
 """
 import glob, json, os
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'public/gallery/print')
 
-with open(os.path.join(ROOT, 'app/data/map-areas.json')) as f:
-    ids = {i for a in json.load(f).values() for i in a['photo'].values()}
-with open(os.path.join(ROOT, 'app/data/pictures.json')) as f:
-    j = json.load(f)
-    ids |= set(j['moods'].values())
-os.makedirs(OUT, exist_ok=True)
-total = 0
-for i in sorted(ids):
-    im = Image.open(os.path.join(ROOT, f'public/gallery/mid/{i}.jpg')).convert('RGB')
-    out = os.path.join(OUT, i + '.webp')
-    ImageOps.fit(im, (180, 225), Image.LANCZOS).save(out, quality=72, method=6)
-    total += os.path.getsize(out)
-for f in glob.glob(OUT + '/*.webp'):
-    if os.path.basename(f)[:-5] not in ids:
-        os.remove(f)
-print(f'{len(ids)} prints, {total // 1024} KB')
+def read(path):
+    with open(os.path.join(ROOT, path)) as f:
+        return json.load(f)
+
+def make(folder, ids, size, quality):
+    out = os.path.join(ROOT, 'public/gallery', folder)
+    os.makedirs(out, exist_ok=True)
+    total = 0
+    for i in sorted(ids):
+        im = Image.open(os.path.join(ROOT, f'public/gallery/mid/{i}.jpg')).convert('RGB')
+        file = os.path.join(out, i + '.webp')
+        ImageOps.fit(im, size, Image.LANCZOS).save(file, quality=quality, method=6)
+        total += os.path.getsize(file)
+    for f in glob.glob(out + '/*.webp'):
+        if os.path.basename(f)[:-5] not in ids:
+            os.remove(f)
+    print(f'{folder}: {len(ids)} photos, {total // 1024} KB')
+
+similar, places = read('app/data/similar.json'), read('public/places.json')
+make('pin', {p['id'] for p in read('public/gallery/photos.json')['photos']
+             if p['id'] not in similar and (p.get('lat') is not None or places.get(p['id']) in places['_pins'])}, (120, 149), 70)
+make('print', set(read('app/data/pictures.json')['moods'].values()), (180, 225), 72)
