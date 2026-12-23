@@ -64,7 +64,7 @@ body.ready::before{display:none}
 #grid i{left:0;right:0;bottom:0}
 
 /* cards: square corners like the other prints; a season carries its character, as on the cover */
-.pg-card,.pg-moment,.pg-tile,.pg-tip,.pg-tip button,.pg-map,.plan-stops li,.plan-th{border-radius:2px}
+.pg-card,.pg-moment,.pg-tile,.pg-map,.plan-stops li,.plan-th{border-radius:2px}
 .pg-card b{font-size:21px;line-height:1.2}
 .pg-card small,.pg-tile span time{color:inherit;font-size:13px;opacity:.9}
 .pg-card .sc-char{position:absolute;left:auto;right:12px;top:12px;bottom:auto;font:500 clamp(40px,4.4vw,60px)/1 var(--book);color:var(--ct);text-shadow:0 0 10px var(--cs),0 0 22px var(--cs)}
@@ -104,7 +104,7 @@ body.ready::before{display:none}
 .pg-hero h1{letter-spacing:0;line-height:1.05}
 
 /* photo buttons hold only a photo: as a flex box each left an 8 px strip beside it */
-.pg-tile,.pg-moment .pg-mph button,.pg-tip button,.plan-th{display:block}
+.pg-tile,.pg-moment .pg-mph button,.plan-th{display:block}
 /* the small maps on the place pages, in the season's inks */
 :root,[data-now]{--sea:color-mix(in srgb,var(--ink) 26%,var(--bg));--land:var(--sheet);--coast:transparent}
 .chips b{opacity:1;color:var(--mute)}

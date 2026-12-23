@@ -121,14 +121,6 @@
 .pg-card small{font:12px var(--dot);color:#ffd0a8}
 .pg-cards.pg-wide .pg-card{aspect-ratio:16/10}
 
-/* spot tips */
-.pg-tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.pg-tip{display:grid;grid-template-columns:96px 1fr;gap:14px;background:var(--sheet);border-radius:16px;padding:12px;box-shadow:var(--print-shadow);align-items:start}
-.pg-tip button{border:0;padding:0;border-radius:10px;overflow:hidden;aspect-ratio:1;background:var(--c,#888);cursor:zoom-in}
-.pg-tip img{width:100%;height:100%;object-fit:cover;display:block}
-.pg-tip h3{margin:2px 0 4px;font-size:16px}
-.pg-tip p{margin:0;font-size:14px;color:var(--mute);line-height:1.5}
-
 /* the follow band */
 .pg-cta{margin-block:clamp(28px,5vw,56px);border-radius:24px;padding:clamp(24px,5vw,56px);background:var(--ink);color:var(--bg);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
 .pg-cta h2{margin:0 0 6px;font-size:clamp(24px,3.4vw,40px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
