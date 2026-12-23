@@ -12,3 +12,7 @@ export const BOOKS: Record<Season, string[]> = {
   winter: ['pmxuhjbah515da', 'pmxuhju22px9zo', 'pmxuhkow7z52qq', 'pmxuhjsbx4kohg', 'pmxuhkmblx57qp', 'pmxuhlb228sdfn',
     'pmxuhma50bnp0m', 'pmxuhjg55uvy6v', 'pmxuhjoafvk23c', 'pmxuhhwpa2vxiy', 'pmxuhkxz3t7vuv', 'pmxuhl5ehp4vs0'],
 };
+
+// Photos that open a month or a season of a place whatever else is there (openerOf in photos.ts):
+// Ainokura under snow, or December would open on a maple.
+export const OPENERS = ['pmxuhkp1i4baxz'];

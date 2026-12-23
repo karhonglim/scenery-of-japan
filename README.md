@@ -259,6 +259,10 @@ shows up on its place's page, its season's page and in the planner by itself.
 - **The last page** (`Footer` in `app/components/About.tsx`) is the same on every page. Each page says what to follow for in `end` (`Page` in `app/components/sub/Shell.tsx`).
 - **Seasons** (`app/seasons/[season]/page.tsx`): the season's slideshow photo, its moments, where I went and
   the photos month by month.
+- **Chapters** (`Chapter` in `app/components/sub/Tiles.tsx`): each month of a season page and each season of a place page opens like a chapter,
+  with its name set large and one photo out to the edge of the page, then the rest in rows. Which photo opens it is worked out in `openerOf`
+  (`app/data/photos.ts`): one listed in `OPENERS` (`app/data/books.ts`), else one from the season books, else the most colourful, upright ones first.
+  To choose another, add its id to `OPENERS`.
 - **Moments** (`app/data/moments.ts`): sakura, wisteria, red leaves, snow and so on, each with typical dates
   (`from`/`to` as month-day; they are typical years, not forecasts) and the photos that show it. Used by the
   season pages, the place pages and the planner.

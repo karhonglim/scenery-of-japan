@@ -4,7 +4,7 @@ import { Hero } from '../../components/sub/Hero';
 import type { Metadata } from 'next';
 import { altOf, areas, MOMENTS, MONTHS, MONTHS_LONG, SEASONS, spots, type Photo } from '../../data/photos';
 import { Page, B } from '../../components/sub/Shell';
-import { Tiles, Pic, when, tileData } from '../../components/sub/Tiles';
+import { Chapter, Tiles, Pic, when, tileData } from '../../components/sub/Tiles';
 import { MonthLetters, Year } from '../../components/sub/Year';
 import { MiniMap } from '../../components/sub/MiniMap';
 import { PlaceCard, placeHero, placeVt } from '../../components/sub/Cards';
@@ -112,13 +112,9 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         {SEASONS.filter(s => bySeason(s.key).length >= 3).map(s => {
           const l = bySeason(s.key);
           return (
-            <section className="pg-sec" key={s.key} id={s.key}>
-              <div className="pg-sechead">
-                <h2 className="pg-h2">{s.name} in {a.name}</h2><span>{l.length} photos</span>
-                <p>{l.every(p => p.month) && <>Taken in {monthList(l)}. </>}<a href={`${B}/seasons/${s.key}/`}>All of {s.name.toLowerCase()} in Japan</a></p>
-              </div>
-              <Tiles list={l} />
-            </section>
+            <Chapter key={s.key} id={s.key} title={`${s.name} in ${a.name}`} count={`${l.length} photos`} list={l} skip={[hero.id]}>
+              <p>{l.every(p => p.month) && <>Taken in {monthList(l)}. </>}<a href={`${B}/seasons/${s.key}/`}>All of {s.name.toLowerCase()} in Japan</a></p>
+            </Chapter>
           );
         })}
         {/* seasons with only one or two photos here share one section */}
