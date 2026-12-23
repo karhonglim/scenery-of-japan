@@ -18,7 +18,7 @@ export type Photo = {
   ar: number; sw: string; mood: string;
   cam?: string; set?: string;                   // camera and settings, as the atlas viewer shows them
   cap?: string;                                 // the caption, for the few photos that have one
-  thumb: string; mid: string; full: string; avif: boolean;
+  thumb: string; mid: string; full: string; avif: boolean;   // the addresses without .jpg or .avif; avif: it has both
 };
 
 const fmtExp = (e: number) => e >= 1 ? `${+e.toFixed(1)} s` : `1/${Math.round(1 / e)} s`;
@@ -44,7 +44,7 @@ export function photos(): Photo[] {
       md: d ? String(month).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0') : '', month, year: d ? d.getUTCFullYear() : 0,
       season: d ? seasonOfMonth(month) : p.season as Season, lat, lon, approx, ar: p.ar || 1.5, sw: p.sw || '#888', mood: p.mood,
       cam: p.cam, set: set || undefined, cap: p.cap || undefined,
-      thumb: `gallery/thumb/${p.id}.jpg`, mid: `gallery/mid/${p.id}`, full: `gallery/full/${p.id}`, avif,
+      thumb: `gallery/thumb/${p.id}`, mid: `gallery/mid/${p.id}`, full: `gallery/full/${p.id}`, avif,
     } satisfies Photo;
   }).sort((a, b) => (a.time ?? 9e15) - (b.time ?? 9e15));
   return cache;

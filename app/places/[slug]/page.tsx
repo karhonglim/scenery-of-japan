@@ -47,7 +47,7 @@ function Guide({ items }: { items: ReturnType<typeof guide> }) {
       {items.map(({ name, p, a }) => (
         <li key={p.id}>
           <button type="button" {...tileData(p)} aria-label={`Open ${name}`} style={{ '--c': p.sw } as React.CSSProperties}>
-            <img src={`${B}/${p.thumb}`} alt="" loading="lazy" decoding="async" />
+            <picture>{p.avif && <source type="image/avif" srcSet={`${B}/${p.thumb}.avif`} />}<img src={`${B}/${p.thumb}.jpg`} alt="" loading="lazy" decoding="async" /></picture>
           </button>
           <div>
             <h3>{name}</h3>

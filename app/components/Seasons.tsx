@@ -22,6 +22,7 @@ export function Collage() {
             <picture>
               <source type="image/avif" media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhk08ikhg6x.avif" />
               <source media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhk08ikhg6x.jpg" />
+              <source type="image/avif" data-srcset="/scenery-of-japan/gallery/thumb/pmxuhk08ikhg6x.avif" />
               <img data-src="/scenery-of-japan/gallery/thumb/pmxuhk08ikhg6x.jpg" alt="Cherry blossom over the red gate of Senso-ji" decoding="async" />
             </picture>
           </button>
@@ -36,6 +37,7 @@ export function Collage() {
             <picture>
               <source type="image/avif" media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhl5ehp4vs0.avif" />
               <source media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhl5ehp4vs0.jpg" />
+              <source type="image/avif" data-srcset="/scenery-of-japan/gallery/thumb/pmxuhl5ehp4vs0.avif" />
               <img data-src="/scenery-of-japan/gallery/thumb/pmxuhl5ehp4vs0.jpg" alt="Mount Fuji above a hill of pink cherry blossom" decoding="async" />
             </picture>
           </button>
@@ -50,6 +52,7 @@ export function Collage() {
             <picture>
               <source type="image/avif" media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhl8yig8a7w.avif" />
               <source media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhl8yig8a7w.jpg" />
+              <source type="image/avif" data-srcset="/scenery-of-japan/gallery/thumb/pmxuhl8yig8a7w.avif" />
               <img data-src="/scenery-of-japan/gallery/thumb/pmxuhl8yig8a7w.jpg" alt="Red lanterns lining the stone steps of Kifune Shrine" decoding="async" />
             </picture>
           </button>
@@ -64,6 +67,7 @@ export function Collage() {
             <picture>
               <source type="image/avif" media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhipca902lu.avif" />
               <source media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhipca902lu.jpg" />
+              <source type="image/avif" data-srcset="/scenery-of-japan/gallery/thumb/pmxuhipca902lu.avif" />
               <img data-src="/scenery-of-japan/gallery/thumb/pmxuhipca902lu.jpg" alt="Blue hydrangeas along the steps of Meigetsu-in" decoding="async" />
             </picture>
           </button>
@@ -78,6 +82,7 @@ export function Collage() {
             <picture>
               <source type="image/avif" media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhls14d0ukl.avif" />
               <source media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhls14d0ukl.jpg" />
+              <source type="image/avif" data-srcset="/scenery-of-japan/gallery/thumb/pmxuhls14d0ukl.avif" />
               <img data-src="/scenery-of-japan/gallery/thumb/pmxuhls14d0ukl.jpg" alt="Hills of red kochia at Hitachi Seaside Park" decoding="async" />
             </picture>
           </button>
@@ -92,6 +97,7 @@ export function Collage() {
             <picture>
               <source type="image/avif" media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhkz8x0vp3x.avif" />
               <source media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhkz8x0vp3x.jpg" />
+              <source type="image/avif" data-srcset="/scenery-of-japan/gallery/thumb/pmxuhkz8x0vp3x.avif" />
               <img data-src="/scenery-of-japan/gallery/thumb/pmxuhkz8x0vp3x.jpg" alt="Mount Fuji through a red torii and autumn leaves" decoding="async" />
             </picture>
           </button>
@@ -106,6 +112,7 @@ export function Collage() {
             <picture>
               <source type="image/avif" media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhma50bnp0m.avif" />
               <source media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhma50bnp0m.jpg" />
+              <source type="image/avif" data-srcset="/scenery-of-japan/gallery/thumb/pmxuhma50bnp0m.avif" />
               <img data-src="/scenery-of-japan/gallery/thumb/pmxuhma50bnp0m.jpg" alt="Snow falling on the lit inns of Ginzan Onsen" decoding="async" />
             </picture>
           </button>
@@ -120,6 +127,7 @@ export function Collage() {
             <picture>
               <source type="image/avif" media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhjsbx4kohg.avif" />
               <source media="(min-width: 641px)" data-srcset="/scenery-of-japan/gallery/mid/pmxuhjsbx4kohg.jpg" />
+              <source type="image/avif" data-srcset="/scenery-of-japan/gallery/thumb/pmxuhjsbx4kohg.avif" />
               <img data-src="/scenery-of-japan/gallery/thumb/pmxuhjsbx4kohg.jpg" alt="A snow monkey sitting in falling snow" decoding="async" />
             </picture>
           </button>

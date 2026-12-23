@@ -187,6 +187,18 @@ const page = async (c, errs) => {
     ok('no view transitions: no errors', !errs.length, errs.join(' | '));
     await c.close();
   }
+  // a link to one photo fetches that photo first; the cover behind it waits for it, and still arrives if the photo is gone
+  for (const [hash, id] of [['#photo-pmxuhjhfrsyrg7', 'pmxuhjhfrsyrg7'], ['#s-autumn-2-kiyomizu-light-up', 'coverkiyomizu'], ['#photo-gone', null]]) {
+    const c = await b.newContext({ ...devices['iPhone 13'] }), p = await c.newPage(), asked = [], errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    p.on('request', r => { const m = /\/(gallery\/full\/\w+|photos\/\w+\/[\w-]+)\.(avif|jpg)$/.exec(r.url()); if (m && !/-first$/.test(m[1])) asked.push(m[1]); });
+    await p.goto(SITE + hash);
+    if (id) await p.waitForSelector('#lbimg.ok');
+    const cover = await p.waitForSelector('#year .slide img.in', { state: 'attached', timeout: 8000 }).then(() => true, () => false);
+    const open = await p.evaluate(() => document.getElementById('lb').open && document.getElementById('lbimg').currentSrc);
+    ok(`${hash}: the photo is asked for first, then the cover`, asked[0] === 'gallery/full/' + (id || 'gone') && cover && (id ? open.includes(id) : !open) && !errs.length, asked.slice(0, 3) + ' ' + cover + ' ' + open + ' ' + errs);
+    await c.close();
+  }
   // a photo's date and time are Japan's, whatever the visitor's time zone (taken 31 Dec 2025, 12:54 in Japan)
   {
     const c = await b.newContext({ ...devices['iPhone 13'], timezoneId: 'America/Los_Angeles', locale: 'en-GB' }), errs = [], p = await page(c, errs);

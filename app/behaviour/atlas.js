@@ -666,8 +666,8 @@ async function upgrade(p){
     if(here('ttl')&&pub.title&&pub.title.trim()!=='Scenery of Japan'){$('ttl').textContent=pub.title;document.title=pub.title}
     $('intro').textContent=pub.intro||'';
     const mids=Array.isArray(pub.sizes)&&pub.sizes.includes('mid');
-    const ext=pub.avif===true&&await window.avifOk.catch(()=>false)?'.avif':'.jpg';  /* tools/avif.py makes the copies and sets pub.avif; thumbnails stay JPEG */
-    photos=pub.photos.filter(p=>!(p.id in SIMILAR)&&/^[a-z0-9]+$/i.test(p.id)&&Number.isFinite(p.h)).map(p=>({...p,fav:false,turl:B+'/gallery/thumb/'+p.id+'.jpg',murl:mids?B+'/gallery/mid/'+p.id+ext:null,full:B+'/gallery/full/'+p.id+ext}));
+    const ext=pub.avif===true&&await window.avifOk.catch(()=>false)?'.avif':'.jpg';  /* tools/avif.py makes the copies and sets pub.avif */
+    photos=pub.photos.filter(p=>!(p.id in SIMILAR)&&/^[a-z0-9]+$/i.test(p.id)&&Number.isFinite(p.h)).map(p=>({...p,fav:false,turl:B+'/gallery/thumb/'+p.id+ext,murl:mids?B+'/gallery/mid/'+p.id+ext:null,full:B+'/gallery/full/'+p.id+ext}));
     if(typeof pub.cover==='string')coverId=pub.cover;
     {const placed=photos.filter(p=>p.lat!=null).sort((a,b)=>(a.time??9e15)-(b.time??9e15)),fuji=placed.filter(p=>/fujifilm/i.test(p.cam||''));const c=fuji.find(p=>p.id===coverId)||fuji[0]||placed.find(p=>p.id===coverId)||placed[0];if(c)sel=c.id}
     notes=pub.notes&&typeof pub.notes==='object'?pub.notes:{};
