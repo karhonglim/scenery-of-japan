@@ -88,13 +88,13 @@ export function Tile({ p, phone, wide }: { p: Photo; phone: Row; wide: Row }) {
 }
 
 /** A part of a page that opens like a chapter: its name set large, one photo to the edge of the page, then the rest in
- *  rows. An upright photo faces the name on wide screens, as two pages of a book; a wide one runs from edge to edge. */
+ *  rows. The photo's tiny copy (gallery/first/, tools/avif.py) shows behind it until it has arrived. An upright photo faces the name on wide screens, as two pages of a book; a wide one runs from edge to edge. */
 export function Chapter({ list, skip, id, title, count, children }: { list: Photo[]; skip?: string[]; id?: string; title: string; count: string; children?: React.ReactNode }) {
   const p = openerOf(list, skip), rest = list.filter(x => x !== p);
   return (
     <section className={`pg-sec pg-chap ${p.ar < 1 ? 'up' : 'across'}`} id={id} style={{ '--ar': p.ar.toFixed(3) } as React.CSSProperties}>
       <div className="pg-sechead"><h2 className="pg-h2">{title}</h2><span>{count}</span>{children}</div>
-      <button type="button" className="pg-open" {...tileData(p)} aria-label={nameOf(p)} style={{ '--c': p.sw } as React.CSSProperties}>
+      <button type="button" className="pg-open" {...tileData(p)} aria-label={nameOf(p)} style={{ '--c': p.sw, '--first': `url(${B}/gallery/first/${p.id}.avif)` } as React.CSSProperties}>
         <Pic p={p} size="hero" sizes={p.ar < 1 ? '(max-width: 820px) 100vw, 50vw' : '100vw'} />
       </button>
       {rest.length > 0 && <Tiles list={rest} />}

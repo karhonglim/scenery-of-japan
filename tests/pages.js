@@ -187,6 +187,35 @@ const page = async (c, errs) => {
     ok('no view transitions: no errors', !errs.length, errs.join(' | '));
     await c.close();
   }
+  // the season titles take as many lines before the font has arrived as after, so nothing moves
+  for (const w of [360, 390, 1280]) {
+    const lines = {};
+    for (const font of [true, false]) {
+      const c = await b.newContext({ viewport: { width: w, height: 844 } }), p = await c.newPage();
+      if (!font) await p.route(/\.woff2/, r => r.abort());
+      for (const s of ['spring', 'summer', 'autumn', 'winter']) {
+        await p.goto(SITE + `seasons/${s}/`);
+        (lines[font] ??= []).push(await p.evaluate(() => { const h = document.querySelector('.pg-hero h1'); return Math.round(h.clientHeight / parseFloat(getComputedStyle(h).lineHeight)); }));
+      }
+      await c.close();
+    }
+    ok(`${w} px: season titles take the same lines with and without the font`, `${lines[true]}` === `${lines[false]}`, JSON.stringify(lines));
+  }
+  // the large photo that opens a month shows its tiny copy until it has arrived
+  {
+    const c = await b.newContext({ ...devices['iPhone 13'] }), p = await c.newPage();
+    await p.goto(SITE + 'seasons/winter/'); await p.waitForFunction(() => !('hold' in document.documentElement.dataset));
+    const bad = await p.evaluate(async () => {
+      const load = u => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = u; }), out = [];
+      for (const e of document.querySelectorAll('.pg-open')) {
+        const u = /url\("(.+)"\)/.exec(getComputedStyle(e).backgroundImage)?.[1] || '';
+        if (!u.includes('/first/' + e.dataset.ph) || !await load(u)) out.push(e.dataset.ph + ' ' + u);
+      }
+      return document.querySelector('.pg-open') ? out : ['no large photos'];
+    });
+    ok('large month photos have their tiny copy behind them', !bad.length, bad.join(' | '));
+    await c.close();
+  }
   // a link to one photo fetches that photo first; the cover behind it waits for it, and still arrives if the photo is gone
   for (const [hash, id] of [['#photo-pmxuhjhfrsyrg7', 'pmxuhjhfrsyrg7'], ['#s-autumn-2-kiyomizu-light-up', 'coverkiyomizu'], ['#photo-gone', null]]) {
     const c = await b.newContext({ ...devices['iPhone 13'] }), p = await c.newPage(), asked = [], errs = [];
