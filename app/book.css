@@ -106,3 +106,26 @@ body.ready::before{display:none}
 
 /* phones: the line on /album/ starts at the margin, like every other heading */
 @media (max-width:640px){.cl-say{margin-inline:0;padding-top:12px;text-align:left}.cl-by{margin-inline:0;text-wrap:balance}.cl-follow{display:block;width:fit-content;margin-left:0}}
+
+/* the place and season pages: empty paper between the parts instead of ruled lines */
+.pg-sec{border-top:0;padding-block:clamp(36px,5vw,72px)}
+.pg-facts{padding-block:clamp(48px,6vw,88px) clamp(36px,5vw,72px)}
+
+/* a chapter (Chapter in components/sub/Tiles.tsx): a month, or a season of a place. Only its name is set this large */
+.pg .pg-chap{padding-block:clamp(56px,8vw,120px) clamp(36px,5vw,72px)}
+.pg .pg-chap .pg-h2:not(#_){font-size:clamp(46px,6vw,88px);line-height:1.04}
+.pg-chap .pg-sechead{margin-bottom:22px}
+.pg-chap .pg-sechead p{margin-top:0}
+.pg-open{position:relative;display:block;box-sizing:border-box;width:100vw;margin:0 calc(50% - 50vw) max(5vw,16px);padding:0;border:0;border-radius:0;aspect-ratio:var(--ar);overflow:hidden;background:var(--c,#999);cursor:zoom-in}
+.pg-open img{display:block;width:100%;height:100%;object-fit:cover}
+.pg-open:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+@media (min-width:821px){
+  .pg-open{margin-bottom:clamp(24px,3vw,40px)}
+  .across .pg-open{max-height:calc(100vh - 56px)}
+  /* the photo is the left page, out to the edge of the screen, whole and never taller than it; the name is on the right one */
+  .pg-chap.up{--w:min(50vw,max(480px,100vh - 56px)*var(--ar));--out:max(5vw,16px,50vw - var(--max)/2);
+    display:grid;grid-template-columns:calc(var(--w) - var(--out)) minmax(0,1fr);column-gap:clamp(32px,5vw,80px)}
+  .up .pg-open{grid-area:1/1;align-self:start;width:var(--w);margin-inline:calc(-1*var(--out)) 0}
+  .up .pg-sechead{grid-area:1/2;align-self:end;margin-bottom:clamp(24px,3vw,40px)}
+  .up .pg-tiles{grid-column:1/-1}
+}

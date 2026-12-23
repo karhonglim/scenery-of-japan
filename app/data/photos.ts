@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AREAS, type Area } from './areas';
 import { prefectureOf } from './prefecture';
+import { BOOKS, OPENERS } from './books';
 import similar from './similar.json';   // photos kept off the site: a very similar one is shown instead
 import alts from './alts.json';         // what can be seen in each photo
 import { MOMENTS, SEASONS, inWindow, seasonOfMonth, type Season } from './moments';
@@ -69,6 +70,15 @@ export function heroOf(list: Photo[], prefer: string[] = []) {
   const raw = json('gallery/photos.json').photos as any[];
   const score = (p: Photo) => { const r = raw.find(x => x.id === p.id) || {}; const l = r.l ?? .5; return (r.c ?? 0) * (l > .18 && l < .8 ? 1 : .3) * (p.ar >= 1.3 ? 1 : .55); };
   return [...list].sort((a, b) => score(b) - score(a))[0];
+}
+
+// The photo that opens a chapter (a month, or a season of a place): one named in OPENERS, else one from the season books, which are chosen by
+// hand, else the most colourful; upright ones first, because they fill a phone. skip: photos already shown large on the page.
+export function openerOf(list: Photo[], skip: string[] = []) {
+  const named = list.find(p => OPENERS.includes(p.id));
+  if (named) return named;
+  const fresh = list.filter(p => !skip.includes(p.id)), l = fresh.length ? fresh : list, up = l.filter(p => p.ar < 1), books = Object.values(BOOKS).flat();
+  return heroOf(up.length ? up : l, books);
 }
 
 // The photo in words, for search engines and screen readers: what can be seen (alts.json), then where
