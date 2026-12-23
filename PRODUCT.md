@@ -228,3 +228,6 @@ Kar Hong asked for any improvement "no matter how small" and chose all ten.
 
 ## One bar on every page (23 Dec 2026)
 The home page had tabs at the foot (Explore, Map, When to go, Menu) and the other pages a different bar at the top (Places, Plan a trip), and the cover showed no way in until it was tapped. Now every page has the same bar: Places, Map, Seasons, Menu, Follow. On phones it is always in thumb reach, under the cover photo rather than on it. The page being looked at is marked, and the Menu sorts the rest into three groups.
+
+## Colour wheel made of the photos (23 Dec 2026)
+The dots on the colour wheel piled up on each other, were too small to tap and left half the circle empty. Now each vertical photo is a petal in its own colour, in rainbow order, with the chosen photo in the middle. Going round the wheel turns through the photos, and a mood folds the other petals away. Scrolling up and down always stays with the page.

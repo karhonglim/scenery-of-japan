@@ -47,13 +47,17 @@ export function Mood() {
         <h2>Colour and mood</h2>
         {' '}
         <p className="lead">
-          Each dot is a vertical photo, placed by its main colour. Pick a mood to filter the wheel and the grid.
+          Every vertical photo, in the order of its colour. Go round the wheel to see them, or pick a mood.
         </p>
         {' '}
         <div className="mgrid">
           <div className="wheel">
-            <div className="ring" />
-            <svg id="wheel" viewBox="-100 -100 200 200" aria-label="Colour wheel of photos" />
+            {/* a petal for each photo, and the photo chosen in the middle: app/behaviour/wheel.js */}
+            <div className="wh-dial">
+              <svg id="wheel" viewBox="-100 -100 200 200" role="slider" tabIndex={0} aria-label="Photos by colour" aria-valuemin={1} aria-valuemax={1} aria-valuenow={1} />
+              <button id="whpic" type="button" hidden><img alt="" decoding="async" draggable={false} /></button>
+            </div>
+            <p id="whcap" />
           </div>
           {' '}
           <div>

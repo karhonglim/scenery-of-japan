@@ -47,6 +47,11 @@ On phones it is at the foot of the screen, also under the cover photo, where Fol
 the top, and on the home page it slides in once the cover is scrolled away. The page or part being looked at is marked. The Menu's links, in
 three groups, are `MENU` in `app/data/site.ts`.
 
+## Colour wheel (`/album/#mood`)
+`app/behaviour/wheel.js`: one petal for each vertical photo, in the photo's own colour (`petal()`), in the order of the rainbow, greys last. The
+more vivid the colour, the longer the petal. Tap a petal, drag sideways or use the arrow keys to go round; the photo in the middle opens full
+screen. A mood folds the other petals away. The grid's "by colour" is the same order. New photos join by themselves. Check: `tests/wheel.js`.
+
 ## Slideshow
 Photos advance on their own (2 s each; the end card 7 s, then back to the first photo). On phones, double-tap likes a photo and the share button opens the share sheet.
 To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behaviour/year.js`.
