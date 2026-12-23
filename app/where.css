@@ -2,7 +2,7 @@
    season. Paper and ink come from book.css (html[data-now], set by Where.tsx). */
 .wh{padding-top:clamp(14px,3vw,40px)}
 .pg:has(.wh){transition:background-color .5s,color .5s}
-.wh h1{margin:0 0 4px;font-size:clamp(30px,4.6vw,60px);line-height:1.1}
+.wh h1{margin:0 0 10px;font-size:clamp(30px,4.6vw,60px);line-height:1.1}
 .wh-ask button{position:relative;min-width:0;min-height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
 .wh-months{display:grid;grid-template-columns:repeat(6,1fr)}
 .wh-months button{font:500 20px/1 var(--book)}
@@ -47,7 +47,7 @@
   .wh-moods{gap:20px;margin:12px 0 0;padding-inline:0}
   .wh-moods button{width:112px;font-size:15px}
   .wh-moods img{height:84px}
-  .wh-three{margin:22px 0 0;padding:0;gap:clamp(16px,2.4vw,32px);overflow:visible}
+  .wh-three{justify-content:space-between;margin:22px 0 0;padding:0;gap:clamp(16px,2.4vw,32px);overflow:visible}
   .wh-three li{--h:clamp(300px,calc(100svh - 440px),620px);width:auto;flex:0 1 calc(var(--h) * var(--ar))}
   #wh.wh .wh-three .wh-name{font-size:24px}
 }

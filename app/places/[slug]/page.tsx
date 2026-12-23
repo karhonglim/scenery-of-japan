@@ -1,10 +1,11 @@
 // One page per place (/places/tokyo/ ...), made at build time from the atlas photos: the cover, when the
-// photos were taken, a small map, the places within it, the photos by season and a follow band.
+// photos were taken, a small map, the places within it, the photos by season and the places nearby.
 import { Hero } from '../../components/sub/Hero';
 import type { Metadata } from 'next';
 import { altOf, areas, MOMENTS, MONTHS, MONTHS_LONG, SEASONS, spots, type Photo } from '../../data/photos';
-import { Page, FollowBand, B } from '../../components/sub/Shell';
+import { Page, B } from '../../components/sub/Shell';
 import { Tiles, Pic, when, tileData } from '../../components/sub/Tiles';
+import { MonthLetters, Year } from '../../components/sub/Year';
 import { MiniMap } from '../../components/sub/MiniMap';
 import { PlaceCard, placeHero, placeVt } from '../../components/sub/Cards';
 import { answerFor } from '../../data/visit';
@@ -64,44 +65,39 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const list = a.photos, hero = placeHero(a);
   const per = MONTHS.map((_, m) => list.filter(p => p.month === m + 1).length), top = Math.max(...per);
   const moments = MOMENTS.filter(m => m.ids.some(id => list.some(p => p.id === id)));
-  const years = [...new Set(list.map(p => p.year).filter(Boolean))].sort();
   // seasons of photos whose date isn't known, unless a dated photo already covers that season
   const undated = SEASONS.filter(s => list.some(p => !p.month && p.season === s.key) && !list.some(p => p.month && p.season === s.key)).map(s => s.name.toLowerCase());
-  const others = areas().filter(x => x.slug !== a.slug);
+  // the five places nearest to this one: the middle of the photos taken there
+  const mid = (l: Photo[]) => { const c = l.filter(p => p.lat != null), n = c.length || 1; return [c.reduce((s, p) => s + p.lat!, 0) / n, c.reduce((s, p) => s + p.lon!, 0) / n]; };
+  const here = mid(list), far = (x: { photos: Photo[] }) => { const m = mid(x.photos); return Math.hypot(m[0] - here[0], (m[1] - here[1]) * .81); };
+  const others = areas().filter(x => x.slug !== a.slug).sort((x, y) => far(x) - far(y)).slice(0, 5);
   const go = guide(list), SHOW = 4, checked = go.map(g => g.a.checked).sort()[0];
   const rest = spots(list).map(([n]) => n).filter(n => n !== a.name && !go.some(g => g.name === n));
   const bySeason = (k: string) => list.filter(p => p.season === k);
-  const seasons = new Set(list.map(p => p.season));
   const few = list.filter(p => bySeason(p.season).length < 3);
   return (
-    <Page here="places">
+    <Page here="places" end={{ title: `See ${a.name} each season as it arrives`, line: 'I post Japan as the seasons change: sakura, summer fireworks, autumn leaves and snow.', where: `place-${a.slug}` }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(placeLd(a, hero)) }} />
       <Hero first={`gallery/first/${hero.id}.avif`} color={hero.sw} pos={a.heroPos}>
         <Pic p={hero} size="hero" eager alt={`${altOf(hero)}, ${when(hero)}`} vt={placeVt(a.slug)} pos={a.heroPos} />
         <div className="pg-in">
-          <div className="pg-kick">Place · {list.length} photos · {years[0]}{years.length > 1 ? `–${years.at(-1)}` : ''}</div>
           <h1>{a.name}</h1>
           <p>{a.lead}</p>
         </div>
-        <div className="pg-cred">{hero.label.split(',')[0]}<br />{when(hero)}</div>
+        <span className="pg-char" lang="ja" aria-hidden="true">{a.kanji}</span>
       </Hero>
 
       <div className="pg-in" data-group="place">
         <div className="pg-facts">
           <div>
             <h2 className="pg-h2">When to go</h2>
-            <p className="pg-sub">The months I photographed {a.name}. {seasons.size > 1 && 'Every season looks different here, so pick the one you want to see.'}</p>
+            <p className="pg-sub">The months I photographed {a.name}{moments.length > 0 && ', and what is in season when'}.</p>
             <div className="pg-months" aria-hidden="true">
-              {per.map((n, m) => <i key={m} className={n ? 'on' : ''} style={{ height: `${n ? 14 + 86 * n / top : 6}%` }} />)}
+              {per.map((n, m) => <i key={m} className={n ? 'on' : ''} style={{ height: `${n ? 18 + 82 * n / top : 4}%` }} />)}
             </div>
-            <div className="pg-mlab" aria-hidden="true">{MONTHS.map((m, i) => per[i] ? <b key={m}>{m[0]}</b> : <span key={m}>{m[0]}</span>)}</div>
-            <p className="pg-best">Photographed in <b>{monthList(list)}</b>{undated.length > 0 && <>, and in <b>{undated.join(' and ')}</b></>}.</p>
-            {moments.length > 0 && <>
-              <p className="pg-sub" style={{ margin: '18px 0 10px' }}>Seasonal moments here:</p>
-              <ul className="pg-chips">
-                {moments.map(m => <li key={m.key}><a href={`${B}/seasons/${m.season}/#${m.key}`}>{m.name} <b>{m.when}</b></a></li>)}
-              </ul>
-            </>}
+            <MonthLetters on={per.map(Boolean)} />
+            <p className="pg-say">Photographed in <b>{monthList(list)}</b>{undated.length > 0 && <>, and in <b>{undated.join(' and ')}</b></>}.</p>
+            {moments.length > 0 && <Year moments={moments} href={m => `${B}/seasons/${m.season}/#${m.key}`} />}
           </div>
           <MiniMap list={list} label={`Map of the places photographed around ${a.name}`} link={{ href: `#place-${a.q[0]}`, text: 'Open on the big map' }} />
         </div>
@@ -136,11 +132,9 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           <Tiles list={few} />
         </section>}
 
-        <FollowBand title={`See ${a.name} each season as it arrives`} line="I post Japan as the seasons change: sakura, summer fireworks, autumn leaves and snow." where={`place-${a.slug}`} />
-
         <section className="pg-sec">
-          <div className="pg-sechead"><h2 className="pg-h2">More places</h2></div>
-          <div className="pg-cards">{others.map(x => <PlaceCard key={x.slug} a={x} />)}</div>
+          <div className="pg-sechead"><h2 className="pg-h2">Places nearby</h2><p><a href={`${B}/places/`}>All {areas().length} places</a></p></div>
+          <div className="pg-cards pg-five">{others.map(x => <PlaceCard key={x.slug} a={x} />)}</div>
         </section>
       </div>
     </Page>

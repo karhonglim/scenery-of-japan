@@ -1,7 +1,7 @@
 // /places/: every place and season page, and the planner, from one map.
 import type { Metadata } from 'next';
 import { areas, photos, SEASONS } from '../data/photos';
-import { Page, FollowBand, B } from '../components/sub/Shell';
+import { Page, B } from '../components/sub/Shell';
 import { PlaceCard, SeasonCard } from '../components/sub/Cards';
 import { MiniMap } from '../components/sub/MiniMap';
 import { ogImage, SITE } from '../components/sub/meta';
@@ -17,12 +17,11 @@ export const metadata: Metadata = {
 export default function Places() {
   const all = photos().filter(p => p.lat != null);
   return (
-    <Page here="places">
+    <Page here="places" end={{ title: 'See Japan each season as it arrives', line: 'Sakura, summer fireworks, autumn leaves and snow, as they happen.', where: 'places' }}>
       <div className="pg-in">
         <div className="pg-facts" style={{ alignItems: 'center' }}>
           <div>
-            <div className="pg-kick">{areas().length} places · {photos().length} photos</div>
-            <h1 className="pg-h2" style={{ fontSize: 'clamp(36px,6vw,72px)', margin: '10px 0 14px', lineHeight: 1 }}>Japan, place by place</h1>
+            <h1 className="pg-h2" style={{ marginBottom: 14 }}>Japan, place by place</h1>
             <p className="pg-sub">Where I took my photos, when I was there and what each season looks like. Pick a place, a season, or <a href={`${B}/plan/`}>plan a trip by your dates</a>.</p>
           </div>
           <MiniMap list={all} label="Map of Japan with a dot for each photo's place" minSpan={700} link={{ href: '#atlas', text: 'Open the big map' }} />
@@ -35,7 +34,6 @@ export default function Places() {
           <div className="pg-sechead"><h2 className="pg-h2">Seasons</h2></div>
           <div className="pg-cards">{SEASONS.map(s => <SeasonCard key={s.key} s={s} />)}</div>
         </section>
-        <FollowBand title="See Japan each season as it arrives" line="Sakura, summer fireworks, autumn leaves and snow, as they happen." where="places" />
       </div>
     </Page>
   );

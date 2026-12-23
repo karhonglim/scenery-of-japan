@@ -8,7 +8,7 @@ import pictures from '../../data/pictures.json';
 import { fits, order, type Pick } from '../../data/where';
 import { seasonOfMonth } from '../../data/moments';
 
-const B = '/scenery-of-japan', IG = 'https://www.instagram.com/lim.karhong/';
+const B = '/scenery-of-japan';
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MOODS = Object.entries(MOOD_NAMES) as [Mood, string][];
@@ -89,11 +89,6 @@ export function Where({ picks }: { picks: Pick[] }) {
         {pages > 1 && <button type="button" className="plan-btn" onClick={() => { setPage((page + 1) % pages); setStill(false); track('where-more'); }}>{page + 1 < pages ? 'Show me others' : 'Back to the first three'}</button>}
         {month > 0 && <a className="wh-plan" href={`${B}/plan/?${planDates(month)}`}>Plan a trip in {LONG[month - 1]}</a>}
       </div>
-
-      <section className="pg-cta" aria-label="Follow on Instagram">
-        <div><h2>See more before you go</h2><p>I post Japan as each season arrives.</p></div>
-        <a className="pg-follow" data-where="where" href={IG}>Follow @lim.karhong</a>
-      </section>
     </div>
   );
 }

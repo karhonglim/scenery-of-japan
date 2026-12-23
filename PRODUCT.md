@@ -232,5 +232,13 @@ The home page had tabs at the foot (Explore, Map, When to go, Menu) and the othe
 ## Colour wheel made of the photos (23 Dec 2026)
 The dots on the colour wheel piled up on each other, were too small to tap and left half the circle empty. Now each vertical photo is a petal in its own colour, in rainbow order, with the chosen photo in the middle. Going round the wheel turns through the photos, and a mood folds the other petals away. Scrolling up and down always stays with the page.
 
+## Place, season, planner and album pages polished (23 Dec 2026)
+The cover and home page were the strongest part; the pages behind them looked more like a website than the photo book.
+- **Photos clear:** no place names printed over the small photos on phones; a tap shows them. Place and season pages open with their name in Japanese, written down the corner as on the cover.
+- **The year as lines:** what is in season is a line under the months it lasts, on place pages and in the planner, in place of rows of buttons.
+- **No boxes:** the season's moments sit straight on the paper.
+- **One last page:** every page ends like the home page, in place of a Follow box and a long list of links. A place shows its five nearest places, not all fifteen.
+- **One margin:** on laptops these pages line up with the bar and the home page.
+
 ## Spot tips off the place pages (23 Dec 2026)
-Kar Hong asked to remove the "Where I stood" section. Place pages now go from the photos to the Follow band. The tips stay in `chapters.json` for the trip chapters.
+Kar Hong asked to remove the "Where I stood" section. Place pages now go from the photos to the places nearby. The tips stay in `chapters.json` for the trip chapters.

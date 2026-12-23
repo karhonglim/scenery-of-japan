@@ -43,7 +43,7 @@ const page = async (c, errs) => {
       first: [...new Set([...document.querySelectorAll('link[rel=preload][as=image]')].map(l => l.href.split('/scenery-of-japan/')[1]))].join(),
       behind: getComputedStyle(document.querySelector('.pg-hero')).backgroundImage, held: 'hold' in document.documentElement.dataset,
     }));
-    ok(`${tag}: Tokyo page`, tk.h1 === 'Tokyo' && tk.tiles >= 20 && tk.months >= 5 && tk.pins > 3 && tk.follow >= 3, JSON.stringify(tk));
+    ok(`${tag}: Tokyo page`, tk.h1 === 'Tokyo' && tk.tiles >= 20 && tk.months >= 5 && tk.pins > 3 && tk.follow >= 2, JSON.stringify(tk));
     ok(`${tag}: Tokyo page address and share image`, tk.canon === 'https://karhonglim.github.io/scenery-of-japan/places/tokyo/' && /og\/places-tokyo\.jpg$/.test(tk.og || ''), tk.canon + ' ' + tk.og);
     ok(`${tag}: no home cover preload on other pages`, tk.cover, tk.first);
     ok(`${tag}: the big photo's tiny copy is preloaded and behind it, and the rows are let go`, /^gallery\/first\/\w+\.avif$/.test(tk.first) && tk.behind.includes(tk.first) && !tk.held, tk.first + ' ' + tk.behind + ' ' + tk.held);
@@ -95,7 +95,12 @@ const page = async (c, errs) => {
     }
 
     // every place and season page and the index answer with a title and photos
-    const links = await p.evaluate(() => [...document.querySelectorAll('.pg-foot a')].map(a => a.href).filter(h => /\/(places|seasons)\//.test(h)));
+    // a place page: the year's moments lead to their season, nothing is written on the photos on a phone, and it ends like every page
+    const pp = await p.evaluate(() => ({ year: [...document.querySelectorAll('.pg-year a')].every(a => /\/seasons\/\w+\/#/.test(a.href)) && document.querySelectorAll('.pg-year a').length,
+      words: getComputedStyle(document.querySelector('.pg-tile span')).display, near: document.querySelectorAll('.pg-five .pg-card').length, end: document.querySelectorAll('#end nav a').length }));
+    ok(`${tag}: the year, clear photos, places nearby and the last page`, pp.year >= 5 && (pp.words === 'none') === phone && pp.near === 5 && pp.end >= 6, JSON.stringify(pp));
+    await p.goto(SITE + 'places/', { waitUntil: 'load' });
+    const links = await p.evaluate(() => [...document.querySelectorAll('.pg-card')].map(a => a.href));
     let bad = [];
     for (const u of links) {
       const r = await p.goto(u, { waitUntil: 'domcontentloaded' });
@@ -117,6 +122,10 @@ const page = async (c, errs) => {
     await p.waitForTimeout(600);
     const pl = await p.evaluate(() => ({ head: document.querySelector('.plan-head h2')?.textContent, on: document.querySelector('.plan-head .pg-sub b')?.textContent, stops: document.querySelectorAll('.plan-stops li').length, trip: document.querySelector('.plan-acts a')?.getAttribute('href'), gm: document.querySelector('.plan-acts a[href*="google.com/maps/dir"]')?.href }));
     ok(`${tag}: planner by dates`, /24 Mar/.test(pl.head || '') && /Cherry blossom/.test(pl.on || '') && pl.stops >= 3 && /#trip-[a-z0-9.]+$/.test(pl.trip || '') && !!pl.gm, JSON.stringify(pl));
+    await p.goto(SITE + 'plan/', { waitUntil: 'load' }); await p.waitForTimeout(500);
+    await p.locator('.pg-year button', { hasText: 'Wisteria' }).click(); await p.waitForTimeout(400);
+    const py = await p.evaluate(() => ({ on: document.querySelector('.plan-head .pg-sub b')?.textContent, list: !!document.querySelector('.pg-year'), y: scrollY }));
+    ok(`${tag}: a moment picked from the year fills in the plan`, /Wisteria/.test(py.on || '') && !py.list && py.y === 0, JSON.stringify(py));
     await p.goto(SITE + 'plan/?m=leaves', { waitUntil: 'load' }); await p.waitForTimeout(500);
     const pm = await p.evaluate(() => document.querySelector('.plan-head .pg-sub b')?.textContent);
     ok(`${tag}: planner from a moment`, /Autumn leaves/.test(pm || ''), pm);
@@ -133,8 +142,9 @@ const page = async (c, errs) => {
     // links to sections that have moved
     for (const [h, id, at] of [['chapters', 'chapters', 'album/'], ['months', 'months', 'album/'], ['mood', 'mood', 'album/'], ['about', 'about', 'album/'], ['collage', 'collage', 'album/'], ['go', 'where', '']]) {
       await p.goto('about:blank'); await p.goto(SITE + '#' + h, { waitUntil: 'load' }); await p.waitForTimeout(2500);
-      const m = await p.evaluate(id => ({ path: location.pathname, top: Math.round(document.getElementById(id)?.getBoundingClientRect().top ?? 1e4) }), id);
-      ok(`${tag}: old link #${h} still lands on its section`, m.path === '/scenery-of-japan/' + at && Math.abs(m.top) < 90, JSON.stringify(m));
+      const m = await p.evaluate(id => ({ path: location.pathname, top: Math.round(document.getElementById(id)?.getBoundingClientRect().top ?? 1e4), end: scrollY + innerHeight >= document.documentElement.scrollHeight - 2 }), id);
+      ok(`${tag}: old link #${h} still lands on its section`, m.path === '/scenery-of-japan/' + at && (Math.abs(m.top) < 90 || (m.end && m.top > 0 && m.top < 300)),   // the last section can sit lower: the page ends there
+        JSON.stringify(m));
     }
     // the menu: opens, closes on a tap outside, and its links work
     await p.goto(SITE, { waitUntil: 'load' }); await p.waitForTimeout(1500);

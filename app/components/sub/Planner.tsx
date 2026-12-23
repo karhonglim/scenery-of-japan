@@ -4,10 +4,11 @@
 // Everything happens in the browser from data the page was built with (app/plan/page.tsx).
 import { useEffect, useMemo, useState } from 'react';
 import { inWindow, type Moment } from '../../data/moments';
+import { MonthLetters, Year } from './Year';
 import { LAND, X, Y } from '../../data/land';
 
 export type PPhoto = { id: string; l: string; a?: string; an?: string; md: string; lat: number | null; lon: number | null; sw: string; ar: number; mid: string; avif: boolean; when: string; set: string; gm?: string; full: string };
-const B = '/scenery-of-japan', IG = 'https://www.instagram.com/lim.karhong/';
+const B = '/scenery-of-japan';
 const DAY = 864e5, PAD = 10;   // photos taken up to 10 days either side of the dates (in any year) count
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -32,7 +33,7 @@ function momentDates(m: Moment) {
 
 export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment[] }) {
   const [from, setFrom] = useState<Date | null>(null), [to, setTo] = useState<Date | null>(null);
-  const [ready, setReady] = useState(false), [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   // dates from the address: ?from=2027-03-25&to=2027-04-02, or ?m=sakura for the next time a moment comes round
   useEffect(() => {
@@ -42,7 +43,7 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
     if ((!f || !t) && m) [f, t] = momentDates(m) || [null, null];
     if (f && t && t < f) [f, t] = [t, f];
     if (f && t && t.getTime() - f.getTime() > 120 * DAY) t = new Date(f.getTime() + 120 * DAY);
-    setFrom(f); setTo(t); setReady(true);
+    setFrom(f); setTo(t);
     if (f && t) track('plan');
   }, [moments]);
 
@@ -52,6 +53,14 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
     setFrom(f); setTo(t);
     history.replaceState(history.state, '', `${location.pathname}?from=${iso(f)}&to=${iso(t)}`);
     track('plan');
+  }
+
+  const half = Math.ceil(moments.length / 2);
+  function start(m: Moment) {
+    const d = momentDates(m);
+    if (d) go(d[0], d[1]);
+    track('plan-moment');
+    scrollTo({ top: 0, behavior: 'instant' });   // the list gives way to the plan
   }
 
   const plan = useMemo(() => {
@@ -97,21 +106,21 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
   return (
     <>
       <form className="plan-form plan-wide" onSubmit={e => { e.preventDefault(); const f = new FormData(e.currentTarget); go(parse(f.get('from') as string), parse(f.get('to') as string)); }}>
-        <div className="plan-q"><b>When are you going to Japan?</b><span>Pick your dates, or start from a moment below.</span></div>
         <label><span>From</span><input type="date" name="from" required key={'f' + (from ? iso(from) : '')} defaultValue={from ? iso(from) : ''} /></label>
         <label><span>To</span><input type="date" name="to" required key={'t' + (to ? iso(to) : '')} defaultValue={to ? iso(to) : ''} /></label>
         <button type="submit">{plan ? 'Update my plan' : 'Plan my trip'}</button>
       </form>
-      <ul className="pg-chips plan-moments" aria-label="Start from a moment">
-        {moments.map(m => <li key={m.key}><button type="button" onClick={() => { const d = momentDates(m); if (d) go(d[0], d[1]); track('plan-moment'); }}>{m.name} <b>{m.when}</b></button></li>)}
-      </ul>
-
-      {ready && !plan && <p className="plan-empty">Your plan appears here: what will be in season, the places I photographed at that time of year, and a route between them.</p>}
+      {/* no dates yet: the whole year to pick from */}
+      {!plan && <section className="plan-year" aria-labelledby="plany">
+        <h2 id="plany">Or start from a moment</h2>
+        <div>
+          {[moments.slice(0, half), moments.slice(half)].map((l, i) => <div key={i}><MonthLetters /><Year moments={l} pick={start} /></div>)}
+        </div>
+      </section>}
 
       {plan && from && to && (
         <div className="plan-out" aria-live="polite">
           <div className="plan-head">
-            <div className="pg-kick">{plan.days} day{plan.days === 1 ? '' : 's'} · {plan.places.length} place{plan.places.length === 1 ? '' : 's'}</div>
             <h2 className="pg-h2">{nice(from, from.getFullYear() !== to.getFullYear())} – {nice(to)}</h2>
             <p className="pg-sub">{plan.on.length ? <>In season: <b>{plan.on.map(m => m.name).join(', ')}</b>. </> : 'No big seasonal moment falls in these dates, so here is what I photographed around this time of year. '}
               Dates are typical: blossom and leaves move a week or two from year to year.</p>
@@ -124,7 +133,7 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
                 return (
                   <article className="pg-moment" key={m.key}>
                     {ph.length > 0 && <div className="pg-mph">{ph.map(p => <Thumb key={p.id} p={p} />)}</div>}
-                    <div><div className="pg-kick">{m.when}</div><h3>{m.name}</h3><p>{m.line}</p></div>
+                    <div><h3>{m.name}</h3><p className="pg-when">{m.when[0].toUpperCase() + m.when.slice(1)}</p><p>{m.line}</p></div>
                   </article>
                 );
               })}
@@ -157,12 +166,7 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
               {gmaps && <a className="plan-btn" href={gmaps} target="_blank" rel="noopener" onClick={() => track('plan-route')}>Route in Google Maps</a>}
               <button type="button" className="plan-btn" onClick={share}>{copied ? 'Link copied' : 'Share this plan'}</button>
             </div>
-          </section> : <p className="plan-empty">I haven't photographed Japan at this time of year yet. Try dates a little earlier or later, or start from a moment above.</p>}
-
-          <section className="pg-cta" aria-label="Follow on Instagram">
-            <div><h2>See these places this season</h2><p>I post Japan as each season arrives. Follow to see what it looks like before you go.</p></div>
-            <a className="pg-follow" data-where="plan" href={IG}>Follow @lim.karhong</a>
-          </section>
+          </section> : <p className="plan-empty">I haven't photographed Japan at this time of year yet. Try dates a little earlier or later.</p>}
         </div>
       )}
     </>
