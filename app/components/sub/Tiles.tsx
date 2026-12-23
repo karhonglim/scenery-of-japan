@@ -9,18 +9,17 @@ const src = (p: Photo, size: 'mid' | 'full') => `${B}/${p[size]}`;
 // <picture> with the AVIF copy first; the JPEG for browsers without AVIF
 export function Pic({ p, size = 'mid', sizes, alt = altOf(p), eager, vt, defer, pos }: { p: Photo; size?: 'mid' | 'full' | 'hero' | 'card'; sizes?: string; alt?: string; eager?: boolean; vt?: string; defer?: boolean; pos?: string }) {
   const style = vt || pos ? { viewTransitionName: vt, objectPosition: pos } as React.CSSProperties : undefined;
-  // cards: the 400 px thumbnail is enough for most screens, the 800 px copy for wide or sharp ones (as AVIF
-  // where the browser reads it; thumbnails are JPEG only, so that list holds both)
+  // cards: the 400 px thumbnail is enough for most screens, the 800 px copy for wide or sharp ones
   // defer: the home page's Explore row; its script (app/behaviour/explore.js) sets the addresses, so these
   // never hold up the cover
   if (size === 'card') {
     const z = sizes || '(max-width: 640px) 46vw, 300px', thumb = `${B}/${p.thumb}`;
-    const both = (ext: string) => `${thumb} 400w, ${src(p, 'mid')}${ext} 800w`;
+    const both = (ext: string) => `${thumb}${ext} 400w, ${src(p, 'mid')}${ext} 800w`;
     return (
       <picture>
         {p.avif && (defer ? <source type="image/avif" data-srcset={both('.avif')} sizes={z} /> : <source type="image/avif" srcSet={both('.avif')} sizes={z} />)}
-        {defer ? <img data-src={thumb} data-srcset={both('.jpg')} sizes={z} alt={alt} decoding="async" style={style} />
-          : <img src={thumb} srcSet={both('.jpg')} sizes={z} alt={alt} loading="lazy" decoding="async" style={style} />}
+        {defer ? <img data-src={`${thumb}.jpg`} data-srcset={both('.jpg')} sizes={z} alt={alt} decoding="async" style={style} />
+          : <img src={`${thumb}.jpg`} srcSet={both('.jpg')} sizes={z} alt={alt} loading="lazy" decoding="async" style={style} />}
       </picture>
     );
   }

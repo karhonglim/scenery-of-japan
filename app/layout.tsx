@@ -31,9 +31,12 @@ const first = Object.fromEntries(['spring', 'summer', 'autumn', 'winter'].flatMa
 }));
 // The season it is now in Japan, for the paper and ink of the whole page (book.css).
 const NOW = `document.documentElement.dataset.now=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()]`;
-const COVER = `(()=>{if(/^#s-/.test(location.hash)||!['${BASE}','${BASE}/'].includes(location.pathname))return;const s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()],
+// A link to one photo (#photo-<id>) fetches that photo instead, and the cover waits for it (window.__photo1st, Slideshow.tsx).
+const COVER = `(()=>{if(!['${BASE}','${BASE}/'].includes(location.pathname))return;
+window.__share=id=>{window.__photo1st=new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.fetchPriority='high';i.src='${BASE}/gallery/full/'+id+'.avif'})};
+const h=/^#photo-([a-z0-9]+)$/i.exec(location.hash);if(h)__share(h[1]);if(/^#s-/.test(location.hash))return;const s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()],
   f=${JSON.stringify(first)}[s];if(!f)return;
-  for(const e of ['${FIRST}',(matchMedia(${JSON.stringify(SMALL_COVER)}).matches?'-1080':'')+'.avif']){const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.href='photos/'+f+e;l.fetchPriority='high';document.head.appendChild(l)}})();`;
+  for(const e of ['${FIRST}',...h?[]:[(matchMedia(${JSON.stringify(SMALL_COVER)}).matches?'-1080':'')+'.avif']]){const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.href='photos/'+f+e;l.fetchPriority='high';document.head.appendChild(l)}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

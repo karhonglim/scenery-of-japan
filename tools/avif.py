@@ -7,7 +7,6 @@ Browsers that read AVIF (nearly all today) load the .avif; the rest load the .jp
 Every copy is saved at AVIF quality 55 ("Smaller" in the Dec 2026 side-by-side test:
 about a quarter lighter than the old near-lossless copies, with no visible difference
 on a phone), except the few in QUALITY_FOR, and never larger than the JPEG.
-Thumbnails stay JPEG.
 Needs Pillow 11.3 or later (AVIF built in).
 """
 import os, sys, io, glob, json, hashlib
@@ -15,8 +14,7 @@ from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public')   # the files the site serves
-# Thumbnails stay JPEG: at 300 px AVIF saves almost nothing and is sometimes larger.
-GLOBS = ['photos/*/*.jpg', 'gallery/mid/*.jpg', 'gallery/full/*.jpg']
+GLOBS = ['photos/*/*.jpg', 'gallery/thumb/*.jpg', 'gallery/mid/*.jpg', 'gallery/full/*.jpg']
 QUALITY = 55
 # Photos with their own quality. The falling snow makes this one far heavier than the rest, and it opens the site in winter.
 QUALITY_FOR = {'photos/winter/2-thatched-house-snowfall.jpg': 45, 'photos/winter/2-thatched-house-snowfall-600.jpg': 45}
@@ -132,7 +130,7 @@ def mark_gallery():
     with open(pj, encoding='utf-8') as f:
         data = json.load(f)
     ok = all(os.path.exists(os.path.join(ROOT, 'gallery', size, p['id'] + '.avif'))
-             for p in data.get('photos', []) for size in ('mid', 'full'))
+             for p in data.get('photos', []) for size in ('thumb', 'mid', 'full'))
     if data.get('avif') == ok:
         return
     data['avif'] = ok

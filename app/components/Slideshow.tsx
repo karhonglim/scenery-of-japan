@@ -37,20 +37,21 @@ const SeasonMark = ({ season }: { season: string }) => (
 // (app/behaviour/year.js picks up from here). Same choice of photo as year.js: the one a shared
 // link names (#s-<season>-<file>), otherwise the first photo of the season it is now in Japan.
 // A link to a photo that used to be on the cover (app/former-slides.json) opens it full screen from the atlas instead.
+// When a link opens one photo (#photo-<id>), the cover behind it waits until that photo has arrived (app/layout.tsx).
 // It only sets image addresses, classes, the slides' order and the scroll position, so React can take over the page
 // afterwards without redrawing it.
 const BOOT = `(()=>{const y=document.getElementById('year'),m=/^#s-([a-z0-9-]+)$/.exec(location.hash),slug=s=>(s.querySelector('img')?.dataset.src||'').replace(/^photos\\//,'').replace(/\\.jpg$/,'').replace('/','-'),
 now=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()];
-const f=m&&${JSON.stringify(former)}[m[1]];if(f)history.replaceState(history.state,'','#photo-'+f);
+const f=m&&${JSON.stringify(former)}[m[1]];if(f){history.replaceState(history.state,'','#photo-'+f);window.__share&&__share(f)}
 const O=['spring','summer','autumn','winter'];[...y.children].forEach(s=>{s.style.order=s.dataset.season?(O.indexOf(s.dataset.season)-O.indexOf(now)+4)%4:4});
 const sl=window.__pnl.S();let i=m?sl.findIndex(s=>slug(s)===m[1]):-1;if(i<0)i=Math.max(0,sl.findIndex(s=>s.dataset.season===now));
 const s=sl[i],im=s&&s.querySelector('img');if(!im)return;
 s.dataset.loaded='1';im.fetchPriority='high';
 window.__pnl.F(s);
-s.querySelectorAll('source').forEach(x=>{x.srcset=x.dataset.srcset});
 im.addEventListener('load',()=>{im.classList.add('in');s.style.setProperty('--photo','url("'+im.currentSrc+'")');window.__pnl&&window.__pnl.load()},{once:true});
 im.addEventListener('error',function f(){if(/\\.avif$/.test(im.currentSrc)&&s.querySelector('source[type="image/avif"]')){s.querySelectorAll('source[type="image/avif"]').forEach(x=>x.remove());im.src=im.dataset.src+'#jpg';return}im.removeEventListener('error',f)});
-im.src=im.dataset.src;window.__pnl&&window.__pnl.L(i);y.scrollLeft=i*y.clientWidth})()`;
+const go=()=>{s.querySelectorAll('source').forEach(x=>{x.srcset=x.dataset.srcset});im.src=im.dataset.src};
+if(window.__photo1st)window.__photo1st.then(go);else go();window.__pnl&&window.__pnl.L(i);y.scrollLeft=i*y.clientWidth})()`;
 
 // Wide screens (1000 px and wider, landscape): the four seasons side by side. The season on show gets
 // 40% of the width and is the slideshow itself (#year moves to its place); the others share the rest.
