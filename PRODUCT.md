@@ -225,3 +225,6 @@ Kar Hong asked for any improvement "no matter how small" and chose all ten.
 - **Place pages:** each place shows when to go, with how to get there one tap away. A full-screen photo has Save to trip, Google Maps, Share and Story there too.
 - **No photo twice on one page:** summer on the home page is the Enoden with hydrangeas, Saitama's cover is the red spider lilies of Kinchakuda.
 - **Follower count** from Instagram, each night.
+
+## One bar on every page (23 Dec 2026)
+The home page had tabs at the foot (Explore, Map, When to go, Menu) and the other pages a different bar at the top (Places, Plan a trip), and the cover showed no way in until it was tapped. Now every page has the same bar: Places, Map, Seasons, Menu, Follow. On phones it is always in thumb reach, under the cover photo rather than on it. The page being looked at is marked, and the Menu sorts the rest into three groups.

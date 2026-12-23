@@ -21,7 +21,7 @@ export default function Plan() {
     return { id: p.id, l: p.label, a: a?.slug, an: a?.name, md: p.md, lat: p.lat, lon: p.lon, sw: p.sw, ar: +p.ar.toFixed(3), mid: p.mid, full: p.full, avif: p.avif, when: when(p), gm: mapsQuery(p), set: [p.cam, p.set].filter(Boolean).join(' · ') };
   });
   return (
-    <Page here="plan">
+    <Page>
       <div className="pg-in plan">
         <header className="plan-top">
           <div className="pg-kick">Trip planner</div>

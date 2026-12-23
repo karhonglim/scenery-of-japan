@@ -316,7 +316,7 @@ firstImg.complete && firstImg.naturalWidth ? hintOnce() : firstImg.addEventListe
 
 })();
 
-// Phone tab bar: mark the section being read.
+// The bar: mark the section being read.
 (() => {
   const links = [...document.querySelectorAll('.bar-links a[href^="#"]')];
   const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -325,8 +325,8 @@ firstImg.complete && firstImg.naturalWidth ? hintOnce() : firstImg.addEventListe
     es.forEach(en => seen.set(en.target, en.isIntersecting ? en.intersectionRect.height : 0));
     let best = null, h = 0;
     seen.forEach((v, k) => { if (v > h) { h = v; best = k; } });
-    links.forEach(a => a.toggleAttribute('aria-current', !!best && a.getAttribute('href') === '#' + best.id));
-  }, { threshold: [0, .1, .25, .5, .75, 1] });
+    links.forEach(a => best && a.getAttribute('href') === '#' + best.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }, { threshold: [0, .1, .25, .5, .75, 1], rootMargin: '0px 0px -25% 0px' }   /* not what only peeks out under the cover */);
   secs.forEach(s => io.observe(s));
 })();
 }

@@ -21,7 +21,7 @@ body.ready::before{display:none}
 :is(#chapters,#months,#mood,#wallpapers,#edits,#explore){padding-block:clamp(44px,6vw,88px)}
 
 /* type */
-:is(#site,.pg) :is(h2,h3):not(.pg-foot h2,.pmap h2),.pg h1,.plan-q b,.bar-name,.pg-home b,.pg-card b,.wname,.trip h2{
+:is(#site,.pg) :is(h2,h3):not(.pg-foot h2,.pmap h2),.pg h1,.plan-q b,.bar-name,.pg-card b,.wname,.trip h2{
   font-family:var(--book);font-weight:500;letter-spacing:0}
 :is(#site,.pg) :is(h2,.pg-h2):not(.pg-foot h2,.pg-vbar h2,.lbc h2,.triptop h2,.pmap h2,.ask h2){font-size:clamp(30px,3.9vw,50px);line-height:1.15}
 .cl-ph figcaption,.pg-card small,.chs,.chpos,.about .ab-stats,.pg-kick,.pg-sechead span,.pg-mlab,.pg-chips b,.pg-tile span time,.plan-form label,.plan-when,.pg-hero .pg-cred{

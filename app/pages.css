@@ -18,23 +18,9 @@
 .pg-in{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
 .pg-kick{font:13px/1.2 var(--dot);letter-spacing:.08em;text-transform:uppercase;color:var(--stamp-ink)}
 
-/* top bar */
-.pg-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:10px var(--pad);
-  background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);   /* this order: the build drops the second of the two when it is the prefixed one */
-  border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
-.pg-home{display:flex;flex-direction:column;text-decoration:none;margin-right:auto;line-height:1.15}
-.pg-home b{font-weight:800;font-size:16px;letter-spacing:-.01em}
-.pg-home span{font-size:12px;color:var(--mute)}
-.pg-nav{display:flex;gap:2px}.pg-nav i{font-style:normal;white-space:pre}
-.pg-nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--mute)}
-.pg-nav a:hover,.pg-nav a[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .pg-follow{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg)!important;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 .pg-follow:hover{filter:brightness(1.15)}
-@media (max-width:640px){.pg-nav a.pg-opt,.pg-home span{display:none}.pg-nav a{padding:8px 9px;white-space:nowrap}.pg-follow{padding:0 14px}.pg-bar{gap:2px}}
-/* narrow phones: the name stays on one line, and on the smallest "Plan a trip" is just "Plan" */
-.pg-home{white-space:nowrap}
-@media (max-width:389px){.pg-nav a{padding:8px 5px}.pg-follow{padding:0 12px}}
-@media (max-width:349px){.pg-nav i{display:none}}
+@media (max-width:640px){.pg-follow{padding:0 14px}}
 
 /* cover photo with the title on it */
 .pg-hero{position:relative;height:min(74vh,760px);min-height:420px;overflow:hidden;background:var(--hero-c,#333) center/cover no-repeat;color:#fff}

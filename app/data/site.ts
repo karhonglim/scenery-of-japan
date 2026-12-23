@@ -3,7 +3,7 @@
 // Off since 22 December 2026. Change to true to bring everything back; the files are still in public/wallpapers/.
 export const WALLPAPERS: boolean = false;
 
-// What the home page leaves out, in the menu and at the foot of the page: name and address.
+// What the home page leaves out, at the foot of the page: name and address.
 export const MORE: [string, string][] = [
   ['The trip', 'album/#chapters'],
   ['Japan by month', 'album/#months'],
@@ -12,4 +12,12 @@ export const MORE: [string, string][] = [
   ['All places', 'places/'],
   ['Plan a trip by date', 'plan/'],
   ['About me', 'album/#about'],
+];
+
+// The menu in the bar, on every page (app/components/Nav.tsx), in groups. Places, Map and Seasons are in the bar itself.
+export const MENU: [string, [string, string][]][] = [
+  ['Plan a visit', [['Where should I go?', 'where/'], ['Plan a trip by date', 'plan/']]],
+  ['More photos', [['The trip', 'album/#chapters'], ['Japan by month', 'album/#months'], ['Colour and mood', 'album/#mood'],
+    ...(WALLPAPERS ? [['Phone wallpapers', 'album/#wallpapers'] as [string, string]] : [])]],
+  ['Lim Kar Hong', [['The cover', ''], ['About me', 'album/#about']]],
 ];

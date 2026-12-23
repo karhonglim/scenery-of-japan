@@ -1,4 +1,4 @@
-// The menu: a sheet with the rest of the site (SiteMenu in app/components/Atlas.tsx), opened from the bar.
+// The menu: a sheet with the rest of the site (SiteMenu in app/components/Nav.tsx), opened from the bar.
 let started = false;
 export function start() {
   if (started) return; started = true;

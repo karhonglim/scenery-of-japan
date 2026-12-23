@@ -20,6 +20,7 @@ const PAGES = {
   album: [count, atlas, extras, trip,
     () => import('../behaviour/chapters'), // phones: the trip's sideways row, its position and first nudge
     () => import('../behaviour/seasons'),  // the collage
+    () => import('../behaviour/menu'),
   ],
 };
 let started = false;

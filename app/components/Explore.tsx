@@ -12,7 +12,7 @@ export function Explore() {
   return (
     <section className="band explore" id="explore" aria-labelledby="exh">
       <div className="ex-in">
-        <h2 id="exh">Explore Japan</h2>
+        <h2 id="exh">Japan, place by place</h2>
         {' '}
         <p className="lead">Every place I photographed, when to go, and what each season looks like.</p>
         <div className="ex-rail" role="list" aria-label="Places">
@@ -28,7 +28,7 @@ export function Months() {
     <section className="yr" id="where" aria-labelledby="yrh">
       <div className="yr-top">
         <h2 id="yrh">Where should I go?</h2>
-        <p className="lead">Pick the month you’re travelling. I’ll show you three places.</p>
+        <p className="lead">Pick a season to see it, or your month for three places to go.</p>
       </div>
       <div className="yr-year">
         {SEASONS.map(s => {
