@@ -21,7 +21,7 @@ const U = process.argv[2] || 'http://localhost:8811/';
     for (const f of sh) { fs.writeFileSync(S + 'story-' + tag + '.jpg', Buffer.from(f.b64, 'base64')); console.log('  shared', f.name, f.type, Math.round(f.b64.length * 0.75 / 1024) + ' KB'); }
     return sh.length;
   };
-  await p.goto(U + '#s-winter-2-thatched-house-snowfall', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+  await p.goto(U + '#s-winter-1-onsen-town-snowfall', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
   await p.evaluate(() => { window.track = x => window.__ev.push(x); });
   await p.screenshot({ path: S + 'st-hero.png' });
   console.log('hero buttons:', await p.evaluate(() => ['.story', '.share', '.play'].map(s => { const r = document.querySelector('#hero ' + s).getBoundingClientRect(); return s + '@' + Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width); }).join(' | ')));

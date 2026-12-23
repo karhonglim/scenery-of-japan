@@ -253,7 +253,7 @@ shows up on its place's page, its season's page and in the planner by itself.
   which share a row, once for phones and once for wider screens.
   Each page has: when to go (photos per month, and under it a line for each seasonal moment, `app/components/sub/Year.tsx`), a small map, its places with when to go and how to get
   there (`app/data/visit.json`, four and a button for the rest), the photos by season
-  (tap for full screen), the spot tips from `chapters.json` and the five nearest places.
+  (tap for full screen) and the five nearest places.
   On a phone nothing is written on the photos in the rows: a tap shows the place and date. With a mouse they show on hover.
 - **The last page** (`Footer` in `app/components/About.tsx`) is the same on every page. Each page says what to follow for in `end` (`Page` in `app/components/sub/Shell.tsx`).
 - **Seasons** (`app/seasons/[season]/page.tsx`): the season's slideshow photo, its moments, where I went and

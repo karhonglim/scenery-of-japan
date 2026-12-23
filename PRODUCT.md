@@ -51,7 +51,7 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - Whether to add an about or contact section
 
 ## Photos so far (21 Dec 2026)
-Since 22 Dec 2026 the cover shows one photo per season, chosen by the owner because few visitors wait for all of them: Sakitama Kofun, Tsurugaoka Hachiman-gu, Narai-juku and Ainokura. It opens on the current season and goes on through the ones that follow. The other photos stay in the atlas, and links to them open there (`app/former-slides.json`).
+Since 22 Dec 2026 the cover shows one photo per season, chosen by the owner because few visitors wait for all of them: Sakitama Kofun, Tsurugaoka Hachiman-gu, Narai-juku and Ainokura. On 23 Dec 2026 the owner replaced the winter one with Ginzan Onsen. It opens on the current season and goes on through the ones that follow. The other photos stay in the atlas, and links to them open there (`app/former-slides.json`).
 
 The full cover set chosen by the owner (folder "cover page"), four per season:
 - Spring: Sakura at Sakitama Kofun, Saitama · White-eyes in the blossom, Atami · Sakura at the level crossing, Nakano · Blossom at Jufuku-ji, Meguro
@@ -236,6 +236,9 @@ The dots on the colour wheel piled up on each other, were too small to tap and l
 The cover and home page were the strongest part; the pages behind them looked more like a website than the photo book.
 - **Photos clear:** no place names printed over the small photos on phones; a tap shows them. Place and season pages open with their name in Japanese, written down the corner as on the cover.
 - **The year as lines:** what is in season is a line under the months it lasts, on place pages and in the planner, in place of rows of buttons.
-- **No boxes:** the season's moments and the spot tips sit straight on the paper.
+- **No boxes:** the season's moments sit straight on the paper.
 - **One last page:** every page ends like the home page, in place of a Follow box and a long list of links. A place shows its five nearest places, not all fifteen.
 - **One margin:** on laptops these pages line up with the bar and the home page.
+
+## Spot tips off the place pages (23 Dec 2026)
+Kar Hong asked to remove the "Where I stood" section. Place pages now go from the photos to the places nearby. The tips stay in `chapters.json` for the trip chapters.
