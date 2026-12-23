@@ -1,6 +1,6 @@
 import { areas } from '../data/photos';
-// The photo map: Japan in the colours of the season, with a small photo for each place set in the sea around it.
-// Hovering over one, or tapping it, enlarges it; the large one leads to its area, where swiping the photos moves the map. Behaviour: app/behaviour/map.js
+// The photo map: Japan in the colours of the season, with a print for each area set in the sea around it.
+// A press enlarges one; a press on the large one goes to that area, where swiping the photos moves the map. Behaviour: app/behaviour/map.js
 // (the map) and atlas.js (search). Styles: app/map.css. Areas and their photos: app/data/map-areas.json.
 
 const SEASONS: [string, string, string][] = [['spring', '春', 'Spring'], ['summer', '夏', 'Summer'], ['autumn', '秋', 'Autumn'], ['winter', '冬', 'Winter']];
@@ -48,7 +48,7 @@ export function PhotoMap() {
         </svg>
         <div id="pmpoints" />
         <div id="pmprints" />
-        <button className="pm-peek" id="pmpeek" type="button" tabIndex={-1} aria-hidden="true">
+        <button className="pm-peek" id="pmpeek" type="button">
           <img alt="" />
           <span><b /><small /></span>
         </button>

@@ -243,9 +243,8 @@ The cover and home page were the strongest part; the pages behind them looked mo
 ## Spot tips off the place pages (23 Dec 2026)
 Kar Hong asked to remove the "Where I stood" section. Place pages now go from the photos to the places nearby. The tips stay in `chapters.json` for the trip chapters.
 
-## Smaller photos on the map, enlarged on hover (23 Dec 2026)
+## Map photos enlarge when pressed (23 Dec 2026)
 
-The owner asked to hover over a map photo to enlarge it, with smaller photos so that more places can be pinned.
-- The map holds up to 48 small photos instead of 11 area prints; every season shows all or nearly all its places.
-- Resting the mouse on a photo enlarges it with its place's name. Phones have no hover, so a tap does it; tapping the large photo opens the area.
-- The area names no longer sit under the photos: the place name is on the large photo.
+The owner tried a version with up to 48 small photos that enlarged on hover, and chose to keep today's number of photos and enlarge one when it is pressed.
+- One photo per area as before, about a fifth smaller, with its name under it.
+- A press enlarges the photo with its place's name; a press on the large photo opens the area.

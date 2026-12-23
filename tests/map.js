@@ -1,4 +1,4 @@
-// The photo map: small photos, enlarging one, areas, swiping, full screen, seasons, replay and the mood filter, on a phone and a laptop.
+// The photo map: enlarging a photo, areas, swiping, full screen, seasons, replay and the mood filter, on a phone and a laptop.
 const { chromium, devices } = require('playwright');
 const S = process.env.OUT || '/tmp/';
 const U = process.argv[2] || 'http://localhost:8811/';
@@ -18,37 +18,36 @@ const run = async (b, n, o) => {
   await season('all');
   const pins = await p.$$eval('.pm-print', l => l.map(e => { const r = e.getBoundingClientRect(); return { a: e.dataset.a, x: r.x, y: r.y, w: r.width, h: r.height }; }));
   const areas = [...new Set(pins.map(q => q.a))], w = await p.evaluate(() => innerWidth);
-  ok(`${n}: many places, in every area`, pins.length >= 40 && areas.length === 12, pins.length + ' ' + areas.join());
-  ok(`${n}: photos are on screen, apart, and large enough to tap`, pins.every((q, i) => q.x >= -1 && q.x + q.w <= w + 1 && q.w >= 36 && q.h >= 44
-    && pins.every((r, j) => i === j || Math.abs(q.x - r.x) > q.w - 1 || Math.abs(q.y - r.y) > q.h - 1)), JSON.stringify(pins[0]));
+  ok(`${n}: a print for every area`, pins.length === 11 && areas.length === 11, pins.length + ' ' + areas.join());
+  ok(`${n}: photos are on screen and large enough to tap`, pins.every((q, i) => q.x >= -1 && q.x + q.w <= w + 1 && q.w >= 43 && q.h >= 53), JSON.stringify(pins[0]));
   // each photo enlarges whole: inside the map, clear of the bars, with its place named; a finger's second tap opens the area
   await p.evaluate(() => { document.getElementById('atlas').scrollIntoView({ behavior: 'instant' }); }); await p.waitForTimeout(300);
   const peek = () => p.evaluate(() => { const e = document.getElementById('pmpeek'), m = document.getElementById('pm').getBoundingClientRect(), r = e.getBoundingClientRect();
     return { open: e.classList.contains('open'), text: e.textContent, img: e.querySelector('img').complete && /thumb|mid/.test(e.querySelector('img').currentSrc), w: r.width, in: r.left >= 0 && r.right <= innerWidth && r.top >= Math.max(0, m.top) && r.bottom <= innerHeight - (innerWidth < 900 ? 68 : 0) }; });
-  const at = q => o.hasTouch ? p.touchscreen.tap(q.x + q.w / 2, q.y + q.h / 2) : p.mouse.move(q.x + q.w / 2, q.y + q.h / 2);
-  const wrong = [], now = await p.$$eval('.pm-print', l => l.map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, name: e.getAttribute('aria-label').replace(/, \d+ photos$/, '') }; }));
+  const at = q => o.hasTouch ? p.touchscreen.tap(q.x + q.w / 2, q.y + q.h / 2) : p.mouse.click(q.x + q.w / 2, q.y + q.h / 2);
+  const wrong = [], now = await p.$$eval('.pm-print', l => l.map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, name: window.atlasData.label(window.atlasData.photos.find(p => p.id === e.dataset.id)) }; }));
   const bar = await p.evaluate(() => innerHeight - (innerWidth < 900 ? 76 : 0));
   for (const q of now.filter(q => q.y + q.h / 2 < bar)) {
     await at(q); await p.waitForTimeout(340); const k = await peek();
     if (!k.open || !k.in || k.w < 150 || !k.text.includes(q.name)) wrong.push(q.name + JSON.stringify(k));
-    if (o.hasTouch) { await p.touchscreen.tap(w / 2, 20); await p.waitForTimeout(60); if ((await peek()).open) wrong.push('stays open: ' + q.name); }
+    await (o.hasTouch ? p.touchscreen.tap(w / 2, 20) : p.mouse.click(20, 700)); await p.waitForTimeout(60); if ((await peek()).open) wrong.push('stays open: ' + q.name);
   }
   ok(`${n}: every photo enlarges`, !wrong.length, wrong.join(' | '));
-  if (!o.hasTouch) { await p.mouse.move(100, 700); await p.waitForTimeout(60); ok(`${n}: moving off closes it`, !(await peek()).open); }
+  if (!o.hasTouch) { await p.mouse.move(now[4].x + 20, now[4].y + 20); await p.waitForTimeout(400); ok(`${n}: resting the mouse does not enlarge`, !(await peek()).open); }
   await at(now[4]); await p.waitForTimeout(700); ok(`${n}: the large photo loads`, (await peek()).img, JSON.stringify(await peek()));
   await p.screenshot({ path: S + 'map-peek-' + n + '.png' });
-  if (o.hasTouch) { const r = await p.locator('#pmpeek').boundingBox(); await p.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); } else await p.mouse.down().then(() => p.mouse.up());
+  const r = await p.locator('#pmpeek').boundingBox(), c = [r.x + r.width / 2, r.y + r.height / 2]; await (o.hasTouch ? p.touchscreen.tap(...c) : p.mouse.click(...c));
   await p.waitForTimeout(900);
   ok(`${n}: then opens its area at that photo`, await p.evaluate(t => document.getElementById('atlas').classList.contains('near') && document.querySelector('#pmcap p').textContent === t && !document.getElementById('pmpeek').classList.contains('open'), now[4].name));
   await p.click('#pmback'); await p.waitForTimeout(750);
   let s, blank = [];
   for (const a of areas) {
-    await p.evaluate(a => document.querySelector(`.pm-print[data-a=${a}]`).click(), a); await p.waitForTimeout(900);
+    await p.evaluate(a => document.querySelector(`.pm-print[data-a=${a}]`).click(), a); await p.click('#pmpeek'); await p.waitForTimeout(900);
     s = await st(); if (!s.near || !s.strip || !s.cap) blank.push(a);
     await p.click('#pmback'); await p.waitForTimeout(750);
   }
   ok(`${n}: every area opens with photos and a caption`, !blank.length, blank.join());
-  await p.evaluate(() => document.querySelector('.pm-print[data-a=tokyo]').click()); await p.waitForTimeout(1000);
+  await p.evaluate(() => document.querySelector('.pm-print[data-a=tokyo]').click()); await p.click('#pmpeek'); await p.waitForTimeout(1000);
   const c1 = (await st()).cap;
   await p.evaluate(() => document.getElementById('pmstrip').scrollBy({ left: 500, behavior: 'instant' })); await p.waitForTimeout(900);
   const c2 = (await st()).cap; ok(`${n}: swiping changes the photo`, c1 !== c2, c1);
