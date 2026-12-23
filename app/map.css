@@ -52,21 +52,24 @@
 /* home: one print per area, set in the sea */
 .pmap .pm-print{position:absolute;left:0;top:0;display:block;width:var(--w);margin-left:calc(var(--w)/-2);text-align:center;transition:opacity .35s,visibility .35s}
 .pm-print img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;transition:transform .3s}
-.pm-print:active img{transform:scale(.95)}
 @media (hover:hover){.pm-print:hover img{transform:scale(1.05)}}
 .pm-print span{display:block;margin:5px -14px 0;font:500 14px/1.15 var(--book);text-shadow:0 0 4px var(--sea),0 0 4px var(--sea)}
 .near .pm-print{opacity:0;visibility:hidden}
-/* the photo pressed, enlarged from its place on the map */
+/* the photo held, enlarged from its place on the map */
 .peeking .pm-print:not(.on){opacity:.4}
 .peeking #pmsvg line:not(.on),.peeking #pmpoints i:not(.on){opacity:.15}
 #pmsvg line.on{stroke-width:2;opacity:1}
 #pmpoints i.on{box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--sea)}
-.pmap .pm-peek{display:block;position:absolute;z-index:3;visibility:hidden;opacity:0;transform:scale(var(--from,.2));text-align:left;background:var(--ink);color:var(--sea);border-radius:3px;box-shadow:0 10px 40px rgb(0 0 0/.45);overflow:hidden}
-.pmap .pm-peek.open{visibility:visible;opacity:1;transform:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .12s}
+.pmap .pm-print{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pm-print img{pointer-events:none}
+.pmap .pm-peek{pointer-events:none;transition:transform .2s ease-in,opacity .2s ease-in,visibility .2s;position:absolute;z-index:3;visibility:hidden;opacity:0;transform:scale(var(--from,.2));text-align:left;background:var(--ink);color:var(--sea);border-radius:3px;box-shadow:0 10px 40px rgb(0 0 0/.45);overflow:hidden}
+.pmap .pm-peek.open{visibility:visible;opacity:1;transform:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .12s,visibility 0s}
+.pm-peek.name-first{display:flex;flex-direction:column-reverse}
 .pm-peek img{display:block;width:100%;object-fit:cover}
 .pm-peek span{display:block;padding:10px 14px 12px}
 .pm-peek b{display:block;font:500 17px/1.25 var(--book);text-wrap:balance}
-.pm-peek small{display:block;margin-top:6px;font:500 14px/1.3 var(--font);text-decoration:underline;text-underline-offset:3px}
+.pm-peek small{display:block;margin-top:6px;font:500 14px/1.3 var(--font)}
+.pm-peek small:empty{display:none}
 /* up close: a mark for every place, the one on show larger */
 .pmap .pm-dot{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;display:grid;place-items:center;visibility:hidden}
 .near .pm-dot{visibility:visible}
@@ -104,13 +107,13 @@
 
 /* under the map: how many photos, and the trip replay */
 .pm-foot{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px var(--pad) calc(28px + env(safe-area-inset-bottom))}
-.pmap #pmcount{margin:0;font-size:14px;opacity:.88}
+.pmap :is(#pmcount,.pm-hint){margin:0;font-size:14px;opacity:.88}
 .pm-replay{display:flex;align-items:center;gap:16px;flex:0 1 auto}
 .replaying .pm-replay{flex:1 1 100%}
 .pmap #play{min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;font:700 14px/1 var(--font);white-space:nowrap}
 .pmap #play:disabled{display:none}
 #day{flex:1;height:44px;accent-color:var(--ink)}
-.replaying #pmcount{display:none}
+.replaying #pmcount,.near .pm-hint{display:none}
 .pm-own{padding:16px var(--pad) 32px;display:grid;gap:12px}
 .pmap .pm-own button{min-height:44px;padding:0 14px;border:1px solid currentColor;border-radius:6px}
 

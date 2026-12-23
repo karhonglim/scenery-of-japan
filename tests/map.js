@@ -24,30 +24,41 @@ const run = async (b, n, o) => {
   await p.evaluate(() => { document.getElementById('atlas').scrollIntoView({ behavior: 'instant' }); }); await p.waitForTimeout(300);
   const peek = () => p.evaluate(() => { const e = document.getElementById('pmpeek'), m = document.getElementById('pm').getBoundingClientRect(), r = e.getBoundingClientRect();
     return { open: e.classList.contains('open'), text: e.textContent, img: e.querySelector('img').complete && /thumb|mid/.test(e.querySelector('img').currentSrc), w: r.width, in: r.left >= 0 && r.right <= innerWidth && r.top >= Math.max(0, m.top) && r.bottom <= innerHeight - (innerWidth < 900 ? 68 : 0) }; });
-  const at = q => o.hasTouch ? p.touchscreen.tap(q.x + q.w / 2, q.y + q.h / 2) : p.mouse.click(q.x + q.w / 2, q.y + q.h / 2);
+  // a real press, held until up(): touches go through the browser's own input, as a finger's do
+  const cdp = await ctx.newCDPSession(p), touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  const down = async q => { const x = q.x + q.w / 2, y = q.y + q.h / 2; if (o.hasTouch) return touch('touchStart', x, y); await p.mouse.move(x, y); await p.mouse.down(); };
+  const up = () => o.hasTouch ? touch('touchEnd') : p.mouse.up();
+  const near = () => p.evaluate(() => document.getElementById('atlas').classList.contains('near'));
   const wrong = [], now = await p.$$eval('.pm-print', l => l.map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, name: window.atlasData.label(window.atlasData.photos.find(p => p.id === e.dataset.id)) }; }));
   const bar = await p.evaluate(() => innerHeight - (innerWidth < 900 ? 76 : 0));
   for (const q of now.filter(q => q.y + q.h / 2 < bar)) {
-    await at(q); await p.waitForTimeout(340); const k = await peek();
+    await down(q); await p.waitForTimeout(560); const k = await peek();
     if (!k.open || !k.in || k.w < 150 || !k.text.includes(q.name)) wrong.push(q.name + JSON.stringify(k));
-    await (o.hasTouch ? p.touchscreen.tap(w / 2, 20) : p.mouse.click(20, 700)); await p.waitForTimeout(60); if ((await peek()).open) wrong.push('stays open: ' + q.name);
+    await up(); await p.waitForTimeout(60); if ((await peek()).open || await near()) wrong.push('not back to normal: ' + q.name);
   }
   ok(`${n}: every photo enlarges`, !wrong.length, wrong.join(' | '));
   if (!o.hasTouch) { await p.mouse.move(now[4].x + 20, now[4].y + 20); await p.waitForTimeout(400); ok(`${n}: resting the mouse does not enlarge`, !(await peek()).open); }
-  await at(now[4]); await p.waitForTimeout(700); ok(`${n}: the large photo loads`, (await peek()).img, JSON.stringify(await peek()));
+  await down(now[4]); await p.waitForTimeout(900); ok(`${n}: the large photo loads`, (await peek()).img, JSON.stringify(await peek()));
   await p.screenshot({ path: S + 'map-peek-' + n + '.png' });
-  const r = await p.locator('#pmpeek').boundingBox(), c = [r.x + r.width / 2, r.y + r.height / 2]; await (o.hasTouch ? p.touchscreen.tap(...c) : p.mouse.click(...c));
-  await p.waitForTimeout(900);
-  ok(`${n}: then opens its area at that photo`, await p.evaluate(t => document.getElementById('atlas').classList.contains('near') && document.querySelector('#pmcap p').textContent === t && !document.getElementById('pmpeek').classList.contains('open'), now[4].name));
+  if (o.hasTouch) {
+    const y0 = await p.evaluate(() => scrollY); await touch('touchMove', now[4].x + 20, now[4].y - 40); await touch('touchMove', now[4].x + 20, now[4].y - 120); await p.waitForTimeout(100);
+    ok(`${n}: a finger that moves keeps the photo`, (await peek()).open && await p.evaluate(y => scrollY === y, y0)); await up(); await p.waitForTimeout(300);
+    const m = now[4]; await touch('touchStart', m.x + 20, m.y + 20); for (let i = 1; i <= 8; i++) await touch('touchMove', m.x + 20, m.y + 20 - i * 15); await p.waitForTimeout(400);
+    ok(`${n}: a swipe on a photo scrolls the page`, !(await peek()).open && await p.evaluate(y => scrollY > y, y0)); await up(); await p.waitForTimeout(700);
+    await p.evaluate(() => document.getElementById('atlas').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(300);
+  } else await up();
+  await p.waitForTimeout(300);
+  await down(now[4]); await p.waitForTimeout(60); await up(); await p.waitForTimeout(900);
+  ok(`${n}: a quick tap opens the area`, await near() && !(await peek()).open);
   await p.click('#pmback'); await p.waitForTimeout(750);
   let s, blank = [];
   for (const a of areas) {
-    await p.evaluate(a => document.querySelector(`.pm-print[data-a=${a}]`).click(), a); await p.click('#pmpeek'); await p.waitForTimeout(900);
+    await p.evaluate(a => document.querySelector(`.pm-print[data-a=${a}]`).click(), a); await p.waitForTimeout(900);
     s = await st(); if (!s.near || !s.strip || !s.cap) blank.push(a);
     await p.click('#pmback'); await p.waitForTimeout(750);
   }
   ok(`${n}: every area opens with photos and a caption`, !blank.length, blank.join());
-  await p.evaluate(() => document.querySelector('.pm-print[data-a=tokyo]').click()); await p.click('#pmpeek'); await p.waitForTimeout(1000);
+  await p.evaluate(() => document.querySelector('.pm-print[data-a=tokyo]').click()); await p.waitForTimeout(1000);
   const c1 = (await st()).cap;
   await p.evaluate(() => document.getElementById('pmstrip').scrollBy({ left: 500, behavior: 'instant' })); await p.waitForTimeout(900);
   const c2 = (await st()).cap; ok(`${n}: swiping changes the photo`, c1 !== c2, c1);

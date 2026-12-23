@@ -9,7 +9,7 @@ const U = process.argv[2] || 'http://localhost:8811/';
     await p.goto(U, { waitUntil: 'load' }); await p.waitForTimeout(1200);
     const st = () => p.evaluate(() => ({ pill: !document.getElementById('trippill').hidden, n: document.getElementById('tripn').textContent, v: document.querySelector('.pm-save').textContent, vh: document.querySelector('.pm-save').hidden, saved: localStorage.getItem('trip-list') }));
     await p.evaluate(() => document.getElementById('atlas').scrollIntoView({ behavior: 'instant' })); await p.waitForSelector('.pm-print');
-    await p.click('.pm-print[data-a=toyama]'); await p.click('#pmpeek'); await p.waitForTimeout(1200);   // an area opens; its photo can be saved
+    await p.click('.pm-print[data-a=toyama]'); await p.waitForTimeout(1200);   // an area opens; its photo can be saved
     console.log(n, 'before', await st());
     await p.click('.pm-save'); await p.waitForTimeout(300);
     console.log(n, 'after map save', await st());

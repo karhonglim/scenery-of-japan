@@ -3,7 +3,7 @@
 //
 // It is always in one of four modes:
 //   home    all of Japan, one print per area (app/data/map-areas.json), each with a line to its place;
-//           pressing one enlarges it, pressing the large one goes to the area
+//           holding one enlarges it until it is let go, a tap goes to the area
 //   area    one area's photos: the strip and the camera move together
 //   search  the photos a place search found, shown the same way
 //   replay  one photo per day of travel, in order, with the route drawn between them
@@ -153,7 +153,7 @@ export function makeMap(A) {
       + `<img loading="lazy" decoding="async" src="${p.id === own && !p.sample ? `gallery/print/${esc(p.id)}.webp` : esc(p.turl)}" alt="" style="background:${esc(p.sw)}"><span>${esc(AREAS[a].name)}</span></button>`).join('');
   }
   /* ---------- a photo on the map, enlarged ---------- */
-  const peek = $('pmpeek');            // the first press on a photo; a press on the large one opens its area
+  const peek = $('pmpeek');
   let peeked = null;
   function unpeek() {
     if (!peeked) return;
@@ -161,7 +161,7 @@ export function makeMap(A) {
     for (const id of ['pml-', 'pmp-']) $(id + peeked.dataset.a)?.classList.remove('on');
     peeked = null; peek.classList.remove('open'); section.classList.remove('peeking');
   }
-  function enlarge(b) {
+  function enlarge(b, touch) {
     if (b === peeked || mode !== 'home') return;
     unpeek();
     const { at, print: slot } = AREAS[b.dataset.a], p = A.photos().find(q => q.id === b.dataset.id), w = map.clientWidth, img = peek.querySelector('img');
@@ -176,13 +176,17 @@ export function makeMap(A) {
     const [name, more] = peek.querySelector('span').children;
     name.textContent = A.label(p);
     const all = onMap().filter(q => inSeason(q) && areaOf(q) === b.dataset.a).length;
-    more.textContent = all > 1 ? `See ${all} photos around here` : 'See this photo';
+    more.textContent = all > 1 ? `${touch ? 'Tap' : 'Click'} for ${all} photos` : '';
     let h = peek.offsetHeight;
     if (h > foot - top) { pw = Math.max(110, pw - (h - foot + top + 24) * ar); ph = pw / ar; peek.style.width = pw + 'px'; h = peek.offsetHeight; }   // a long name on a small phone
     const v = view, px = ([x, y]) => [(x - v.x) * v.k + w / 2, (y - v.y) * v.k + map.clientHeight / 2];
     const [bx, by] = px(slot), [ax, ay] = px(at);
     const clamp = (x, a, z) => Math.max(a, Math.min(z, x));
-    const y = clamp(by - ph / 2, top, Math.max(top, foot - h));
+    // clear of the finger holding it, above or below, where there is room
+    const over = by - h - 34, under = by + 40;
+    const below = over < top && under + h <= foot;
+    const y = clamp(!touch ? by - ph / 2 : below ? under : over, top, Math.max(top, foot - h));
+    peek.classList.toggle('name-first', !!touch && !below);           // the finger is at its foot, so the name goes on top
     let x = clamp(bx - pw / 2, 10, w - pw - 10);
     if (ax > x - 14 && ax < x + pw + 14 && ay > y - 14 && ay < y + h + 14) {   // step aside to leave the place itself in view, where there is room
       const aside = bx > ax ? ax + 16 : ax - 16 - pw;
@@ -191,7 +195,7 @@ export function makeMap(A) {
     peek.style.left = x + 'px'; peek.style.top = y + 'px';
     peek.style.transformOrigin = `${bx - x}px ${by - y}px`;
     peek.style.setProperty('--from', (HOME.print * v.k / pw).toFixed(3));
-    peek.classList.remove('open'); void peek.offsetWidth;             // start again from the small photo
+    peek.style.transition = 'none'; peek.classList.remove('open'); void peek.offsetWidth; peek.style.transition = '';             // start again from the small photo
     peeked = b; b.classList.add('on'); peek.classList.add('open'); section.classList.add('peeking');
     for (const id of ['pml-', 'pmp-']) $(id + b.dataset.a).classList.add('on');
   }
@@ -314,14 +318,27 @@ export function makeMap(A) {
   dots.addEventListener('click', e => { const d = e.target.closest('.pm-dot'); if (d) { taken(); pick(d.dataset.ids.split(' ')[0]); } });
   $('pmprints').addEventListener('click', e => {
     const b = e.target.closest('.pm-print');
-    if (!b) return;
-    if (b === peeked) return unpeek();
-    navigator.vibrate?.(8); window.track?.('map-enlarge'); enlarge(b);
-    if (!e.detail) peek.focus();                                       // pressed with a key: Enter again opens the area
+    if (b && !held) { navigator.vibrate?.(8); window.track?.('map-' + b.dataset.a); openArea(b.dataset.a); }
+    held = false;
   });
-  peek.addEventListener('click', () => { const { a, id } = peeked.dataset; window.track?.('map-' + a); openArea(a, id); });
-  document.addEventListener('pointerdown', e => { if (peeked && !e.target.closest?.('.pm-print,#pmpeek')) unpeek(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && peeked) { const b = peeked; unpeek(); b.focus(); } });
+  // press and hold: the photo is large for as long as it is held; a quick tap opens the area (above)
+  const prints = $('pmprints');
+  let hold = 0, held = false, since = 0;
+  const release = () => { clearTimeout(hold); hold = 0; unpeek(); };
+  prints.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.pm-print');
+    release(); held = false;
+    if (!b || !e.isPrimary || e.button) return;
+    const touch = e.pointerType !== 'mouse';
+    since = performance.now();
+    hold = setTimeout(() => { hold = 0; navigator.vibrate?.(8); window.track?.('map-enlarge'); enlarge(b, touch); }, 180);
+  });
+  addEventListener('pointerup', () => { held = !!peeked && performance.now() - since > 300; release(); setTimeout(() => { held = false; }, 60); });   // a slightly slow tap is still a tap
+  addEventListener('pointercancel', release);                          // the finger scrolls the page
+  addEventListener('blur', release);
+  prints.addEventListener('touchmove', e => { if (peeked) e.preventDefault(); }, { passive: false });   // a held photo stays put
+  prints.addEventListener('contextmenu', e => { if (hold || peeked) e.preventDefault(); });
+  prints.addEventListener('dragstart', e => e.preventDefault());
   $('pmseasons').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;

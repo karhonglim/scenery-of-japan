@@ -1,6 +1,6 @@
 import { areas } from '../data/photos';
 // The photo map: Japan in the colours of the season, with a print for each area set in the sea around it.
-// A press enlarges one; a press on the large one goes to that area, where swiping the photos moves the map. Behaviour: app/behaviour/map.js
+// Holding one enlarges it until it is let go; a tap goes to that area, where swiping the photos moves the map. Behaviour: app/behaviour/map.js
 // (the map) and atlas.js (search). Styles: app/map.css. Areas and their photos: app/data/map-areas.json.
 
 const SEASONS: [string, string, string][] = [['spring', '春', 'Spring'], ['summer', '夏', 'Summer'], ['autumn', '秋', 'Autumn'], ['winter', '冬', 'Winter']];
@@ -48,10 +48,10 @@ export function PhotoMap() {
         </svg>
         <div id="pmpoints" />
         <div id="pmprints" />
-        <button className="pm-peek" id="pmpeek" type="button">
+        <div className="pm-peek" id="pmpeek" aria-hidden="true">
           <img alt="" />
           <span><b /><small /></span>
-        </button>
+        </div>
         <div className="pm-fuji" id="pmfuji" aria-hidden="true">
           <svg viewBox="0 0 44 22">
             <path d="M1 21 16 3q6-4 12 0l15 18z" />
@@ -76,6 +76,7 @@ export function PhotoMap() {
       </div>
       <div className="pm-foot">
         <p id="pmcount" />
+        <p className="pm-hint">Press and hold a photo to enlarge it.</p>
         <div className="pm-replay">
           <button id="play" type="button" disabled>Replay my trips</button>
           <input id="day" type="range" min="0" max="0" defaultValue="0" step="1" aria-label="Day" hidden />

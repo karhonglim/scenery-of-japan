@@ -208,8 +208,8 @@ Trip chapters use only GPS photos, so their hand-written names and tips stay wit
 
 - **Areas:** `app/data/map-areas.json` lists each area: its `name`, where it is (`at`), where its print sits in the sea (`print`), both in map units, and the photo it shows for each season (`photo`, with `all` for All Year). The photo must really be from the place named. After changing a photo, run `python3 tools/map_prints.py`; it makes the small prints in `gallery/print/`.
 - **Seasons:** 春夏秋冬 and All Year choose the photos and the map's colours (in `app/map.css`). The map opens on the season it is in Japan.
-- **Enlarging:** pressing a print enlarges its photo whole, with its place's name and its spot on the map marked. A press elsewhere closes it.
-- **An area:** pressing the enlarged photo moves the map there and shows the area's photos in a strip. Swiping the strip moves the marker; tapping the photo in the middle opens it full screen.
+- **Enlarging:** holding a print enlarges its photo whole, with its place's name and its spot on the map marked, until it is let go.
+- **An area:** tapping a print moves the map there and shows the area's photos in a strip. Swiping the strip moves the marker; tapping the photo in the middle opens it full screen.
 - **Replay my trips** shows one photo per day for 1.5 seconds each, in the colours of its season. The slider goes to any day.
 - **Outline:** `app/behaviour/outline.js` holds the coast (Natural Earth, public domain) and the prefecture borders (jpn-atlas, from Geospatial Information Authority of Japan data; licence in `public/licences/jpn-atlas.txt`). It loads when the visitor gets close to the map.
 - GoatCounter counts `map-enlarge`, `map-<area>`, `map-<season>` and `map-replay`.
