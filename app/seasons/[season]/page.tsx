@@ -40,7 +40,7 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
       <Hero first={`photos/${key}/${sl.file}${FIRST}`} color={sl.color}>
         <SlidePic s={key} file={sl.file} eager vt={seasonVt(key)} sizes="100vw" alt={sl.alt} />
         <div className="pg-in">
-          <h1>{s.name} in Japan</h1>
+          <h1 className={key === 'summer' || key === 'autumn' ? 'two' : undefined}>{s.name} <span>in Japan</span></h1>
           <p>{s.line}</p>
         </div>
         <span className="pg-char pg-one" lang="ja" aria-hidden="true">{KANJI[key]}</span>

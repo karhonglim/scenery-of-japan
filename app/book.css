@@ -97,6 +97,11 @@ body.ready::before{display:none}
 .about .ab-stats{font-size:15px;color:var(--mute)}
 
 .pg-hero h1{letter-spacing:0;line-height:1.05}
+/* the season titles break where the book's font breaks them, so nothing moves when that font arrives after the stand-in:
+   Summer and Autumn always take two lines, Spring and Winter only on the narrowest phones */
+.pg-hero h1 span{white-space:nowrap}
+.pg-hero h1.two span{display:block}
+@media (max-width:373px){.pg-hero h1 span{display:block}}
 
 /* photo buttons hold only a photo: as a flex box each left an 8 px strip beside it */
 .pg-tile,.pg-moment .pg-mph button,.plan-th{display:block}
@@ -117,6 +122,8 @@ body.ready::before{display:none}
 .pg-chap .pg-sechead{margin-bottom:22px}
 .pg-chap .pg-sechead p{margin-top:0}
 .pg-open{position:relative;display:block;box-sizing:border-box;width:100vw;margin:0 calc(50% - 50vw) max(5vw,16px);padding:0;border:0;border-radius:0;aspect-ratio:var(--ar);overflow:hidden;background:var(--c,#999);cursor:zoom-in}
+/* its tiny copy, once the photo at the top has arrived (data-hold: components/sub/Hero.tsx) */
+:root:not([data-hold]) .pg-open{background:var(--c,#999) var(--first) center/cover no-repeat}
 .pg-open img{display:block;width:100%;height:100%;object-fit:cover}
 .pg-open:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
 @media (min-width:821px){
