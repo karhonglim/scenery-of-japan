@@ -9,7 +9,8 @@ import { Edits, Months } from '../components/Extras';
 import { Collage } from '../components/Seasons';
 import { TripList, TripPill } from '../components/Trip';
 import { Wallpapers } from '../components/Wallpapers';
-import { Bar, Foot } from '../components/sub/Shell';
+import { SiteBar, SiteMenu } from '../components/Nav';
+import { Foot } from '../components/sub/Shell';
 import { ogImage, SITE } from '../components/sub/meta';
 import { WALLPAPERS } from '../data/site';
 
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 export default function Album() {
   return (
     <div className="pg">
-      <Bar />
+      <SiteBar />
       <main id="site">
         <Collage />
         <Chapters />
@@ -39,6 +40,7 @@ export default function Album() {
         <TripList />
       </main>
       <Foot />
+      <SiteMenu />
       <Behaviour page="album" />
     </div>
   );

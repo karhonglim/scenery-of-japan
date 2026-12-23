@@ -87,7 +87,7 @@ export function Slideshow() {
         {SEASON_ORDER.map(season => <SeasonMark key={season} season={season} />)}
       </div>
       {' '}
-      <main className="year" id="year" tabIndex={-1} aria-label="Photos, playing as a slideshow. Swipe for the next photo. Tap for the seasons, sharing and the map. Touch and hold to pause and hide the text.">
+      <main className="year" id="year" tabIndex={-1} aria-label="Photos, playing as a slideshow. Swipe for the next photo. Tap for the seasons and sharing. Touch and hold to pause and hide the text.">
         {slides.map(s => (
           <section key={s.file} className="slide" data-season={s.season} data-motion={s.motion} style={colours(s)}>
             <picture>
@@ -149,7 +149,7 @@ export function Slideshow() {
       {' '}
       <button className="nav next" type="button" aria-label="Next photo" />
       {' '}
-      <p className="hint" aria-hidden="true">Swipe for more, tap for the menu</p>
+      <p className="hint" aria-hidden="true">Swipe for the next season</p>
       {' '}
       {/* out of the way until the photo is tapped (or the mouse moves, or they get keyboard focus): year.js */}
       <nav className="seasons" aria-label="Choose a season">

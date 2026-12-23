@@ -35,11 +35,17 @@ Map, and pauses the slideshow until the next tap. With a mouse those buttons sho
 to the next photo (left third: back).
 The site opens on the season it currently is in Japan and goes on through the seasons that follow.
 
-The home page has four parts: the cover, Explore Japan, the map and "Where should I go?" (the seasons and months, in
+The home page has four parts: the cover, Japan, place by place (Explore), the map and "Where should I go?" (the seasons and months, in
 `Months` in `app/components/Explore.tsx`), then the latest Instagram posts and a short foot. The rest is on `/album/` (`app/album/page.tsx`): the seasons
 collage, the trip chapters, Japan by month, Colour and mood, before and after, and About. The Menu in the bar
-(`SiteMenu` in `app/components/Atlas.tsx`, links in `MORE` in `app/data/site.ts`) and the foot lead there. Links shared
+and the foot (`MORE` in `app/data/site.ts`) lead there. Links shared
 before the move (`#chapters`, `#months`, `#mood`, `#about`, `#collage`, `#go`) are sent on by a small script in `app/page.tsx`.
+
+## The bar (every page)
+Places, Map, Seasons, Menu and Follow, the same words in the same order on every page except the season books: `app/components/Nav.tsx`.
+On phones it is at the foot of the screen, also under the cover photo, where Follow is left to the cover's own button. On wider screens it is at
+the top, and on the home page it slides in once the cover is scrolled away. The page or part being looked at is marked. The Menu's links, in
+three groups, are `MENU` in `app/data/site.ts`.
 
 ## Slideshow
 Photos advance on their own (2 s each; the end card 7 s, then back to the first photo). On phones, double-tap likes a photo and the share button opens the share sheet.

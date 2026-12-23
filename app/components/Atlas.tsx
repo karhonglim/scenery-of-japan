@@ -1,62 +1,7 @@
-// The photo atlas: the site bar, the atlas tool's own cover (hidden on the published site), colour and mood, the trip chapters, the publish panel,
+// The photo atlas: the atlas tool's own cover (hidden on the published site), colour and mood, the trip chapters, the publish panel,
 // the drop zone, the full-screen viewer and the toast. Behaviour: app/behaviour/atlas.js.
 // The map between the cover and these is PhotoMap.tsx.
-import { MORE, WALLPAPERS } from '../data/site';
-
-export function SiteBar() {
-  return (
-    <nav className="bar" id="bar" aria-label="Site">
-      <a className="bar-name" href="#hero">Lim Kar Hong</a>
-      {' '}
-      <div className="bar-links">
-        <a href="#explore">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="8.5" />
-            <path d="M15.5 8.5l-2 5-5 2 2-5z" />
-          </svg>
-          <span>Explore</span>
-        </a>
-        <a href="#atlas">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z" />
-            <circle cx="12" cy="10" r="2.4" />
-          </svg>
-          <span>Map</span>
-        </a>
-        <a href="#where">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3.5" y="5" width="17" height="15" rx="2" />
-            <path d="M3.5 10h17M8 3v4M16 3v4" />
-          </svg>
-          <span>When to go</span>
-        </a>
-        {/* the rest of the site, on a sheet: SiteMenu, app/behaviour/menu.js */}
-        <button id="menuopen" type="button" aria-haspopup="dialog" aria-controls="menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 8h16M4 16h16" />
-          </svg>
-          <span>Menu</span>
-        </button>
-      </div>
-      {' '}
-      <a className="bar-follow" data-where="bar" href="https://www.instagram.com/lim.karhong/">Follow</a>
-    </nav>
-  );
-}
-
-export function SiteMenu() {
-  return (
-    <dialog className="ask menu" id="menu" aria-labelledby="menuh">
-      <button className="ask-x" type="button" aria-label="Close">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>
-      </button>
-      <div tabIndex={-1}>
-        <h2 id="menuh">Menu</h2>
-        <nav aria-label="More">{MORE.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav>
-      </div>
-    </dialog>
-  );
-}
+import { WALLPAPERS } from '../data/site';
 
 export function AtlasCover() {
   return (

@@ -103,7 +103,7 @@ body.at-end #hero .nav.next{opacity:0;pointer-events:none}
 
 /* polish: one type family top to bottom, and the page ends on the follow */
 
-/* slim bar once the slideshow is scrolled away: name, sections, follow */
+/* the site's bar (app/components/Nav.tsx). Wide screens: slim, at the top; on the home page once the slideshow is scrolled away */
 .bar{position:fixed;z-index:50;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:28px;padding:0 max(5vw,16px,calc((100% - 1240px) / 2));
   background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   border-bottom:1px solid var(--line);font-family:var(--font);transform:translateY(-100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
@@ -111,8 +111,11 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 .bar a{color:var(--ink);text-decoration:none}
 .bar-name{font-weight:800;font-size:17px;letter-spacing:-.02em;margin-right:auto}
 .bar-links{display:flex;gap:24px;font-size:15px;font-weight:500}
-.bar-links a{color:var(--mute)}
-.bar-links a:hover,.bar-links a[aria-current]{color:var(--ink)}
+.bar .bar-links a{color:var(--mute)}
+.bar .bar-links :is(a:hover,a[aria-current]){color:var(--ink)}
+.bar-links a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.pg .bar{position:sticky;transform:none;visibility:visible}
+.pg-top{display:none}
 .bar-follow{font-weight:700;font-size:14px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg)!important}
 .bar-follow:hover{opacity:.88}
 @media (prefers-reduced-motion:reduce){.bar,body.past-hero .bar{transition:none}}
@@ -135,14 +138,26 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 .bar-links svg{display:none}
 @media (prefers-reduced-motion:reduce){#hero .heart{animation-duration:.01s;animation-delay:.6s;animation-fill-mode:both;opacity:1}#hero .follow.nudge{animation:none}.toast{transition:none}}
 
-/* phones: the site bar becomes a tab bar in thumb reach */
+/* phones: the bar is at the foot of the screen, in thumb reach, on every page. On the cover it sits under the photo,
+   not on it, and leaves Follow to the cover's own button */
 @media (max-width:640px){
-  .bar{top:auto;bottom:0;height:auto;gap:4px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));transform:translateY(100%);border-bottom:0;border-top:1px solid var(--line)}
-  .bar-name{display:none}
-  .bar-links{display:flex;flex:1;justify-content:space-around;gap:0}
-  .bar-links a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;min-height:48px;justify-content:center;padding:4px 0;font-size:12.5px;font-weight:600;-webkit-tap-highlight-color:transparent}
+  :root{--tabs:calc(68px + env(safe-area-inset-bottom))}
+  #hero{height:calc(100vh - var(--tabs));height:calc(100svh - var(--tabs))}
+  #hero .acts .tomap{display:none}
+  .pg{padding-bottom:var(--tabs)}
+  .pg-top{display:flex;align-items:center;height:52px;padding:0 var(--pad)}
+  .pg-top .bar-name{display:flex;align-items:center;min-height:44px;text-decoration:none}
+  .bar{box-sizing:border-box;top:auto;bottom:0;height:var(--tabs);gap:4px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));border-bottom:0;border-top:1px solid var(--line)}
+  .bar,.pg .bar{position:fixed;transform:none;visibility:visible}
+  .bar .bar-name{display:none}
+  .bar-links{flex:1;gap:0}
+  .bar-links>*{flex:1 1 0;min-width:0}
+  .bar-links a{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;min-height:48px;justify-content:center;padding:4px 0;font-size:12.5px;font-weight:600;-webkit-tap-highlight-color:transparent}
   .bar-links svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-  .bar-follow{padding:15px 10px 18px}
+  .bar-links a[aria-current]{text-decoration:none}
+  .bar-links a[aria-current]::before{content:"";position:absolute;top:-7px;left:50%;width:28px;height:2px;margin-left:-14px;background:currentColor}
+  .bar-follow{padding:0 14px;overflow:hidden;white-space:nowrap;max-width:90px;transition:max-width .3s,padding .3s,opacity .2s}
+  body:has(#hero):not(.past-hero) .bar-follow{max-width:0;padding-inline:0;opacity:0;visibility:hidden}
   #atlas{scroll-margin-top:0}
 }
 
@@ -507,6 +522,7 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 body.clean #hero :is(.top,.cap,.into,.spine,.mark,.seasons,.acts,.follow,.hint,.pn-go),
 body.at-end #hero :is(.spine,.seasons,.acts,.follow){opacity:0;pointer-events:none}
 
+@media (max-width:640px){#hero{--foot:20px}}   /* the bar is under it, not the edge of the screen */
 @media (min-width:800px){
   #hero{--in:48px;--foot:40px;--ktop:36px}
   #hero .top{top:36px}#hero .name{font-size:24px}

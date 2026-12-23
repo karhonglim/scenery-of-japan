@@ -68,7 +68,7 @@ const page = async (c, errs) => {
     ok(`${tag}: More saves, maps, shares and makes a Story`, /In your trip/.test(ac.save) && ac.kept === 1 && /google\.com\/maps/.test(ac.maps) && ac.rows, JSON.stringify(ac));
     await p.locator('.ask .vsave').click();
     ok(`${tag}: a second tap takes it out again`, await p.evaluate(() => localStorage.getItem('trip-list') === '[]' && document.querySelector('.vtrip').hidden));
-    await p.locator('.ask .ask-x').click();
+    await p.locator('.ask:not(#menu) .ask-x').click();
     await p.keyboard.press('Escape'); await p.waitForTimeout(800);
     const closed = await p.evaluate(() => ({ open: document.querySelector('dialog.pg-view')?.open, vt: window.__vt }));
     ok(`${tag}: Esc closes the viewer (morphs back)`, closed.open === false && closed.vt > v.vt, JSON.stringify(closed));
@@ -82,12 +82,16 @@ const page = async (c, errs) => {
       const was = p.viewportSize(), bad = [];
       for (const width of [320, 344, 360, 375, 390]) {
         await p.setViewportSize({ width, height: 700 });
-        const r = await p.evaluate(() => { const k = [document.querySelector('.pg-home b'), ...[...document.querySelectorAll('.pg-nav a')].filter(e => e.offsetWidth), document.querySelector('.pg-bar .pg-follow')].map(e => e.getBoundingClientRect());
-          return k.every((x, i) => !i || x.left >= k[i - 1].right) && k[0].height < 26 && k.at(-1).right <= innerWidth && /blur/.test(getComputedStyle(document.querySelector('.pg-bar')).backdropFilter); });
+        const r = await p.evaluate(() => { const k = [...document.querySelectorAll('.bar-links > *'), document.querySelector('.bar-follow')].map(e => e.getBoundingClientRect());
+          return k.every((x, i) => !i || x.left >= k[i - 1].right - .5) && [...document.querySelectorAll('.bar-links span')].every(e => e.offsetWidth <= e.parentElement.clientWidth && e.offsetHeight < 26) && k.at(-1).right <= innerWidth && /blur/.test(getComputedStyle(document.querySelector('.bar')).backdropFilter); });
         if (!r) bad.push(width);
       }
-      ok('phone: the top bar fits', !bad.length, bad.join());
+      ok('phone: the tab bar fits', !bad.length, bad.join());
       await p.setViewportSize(was);
+      // the menu is on every page
+      await p.tap('#menuopen'); await p.waitForTimeout(400);
+      ok('phone: the menu opens here too', await p.evaluate(() => document.getElementById('menu').open && document.querySelectorAll('#menu nav a').length === 7));
+      await p.tap('#menu .ask-x');
     }
 
     // every place and season page and the index answer with a title and photos

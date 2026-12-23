@@ -16,7 +16,7 @@ const cap=p=>p.evaluate(()=>{const y=document.getElementById('year');return wind
 const foot=async n=>{await p.evaluate(()=>scrollTo({top:1e7,behavior:'instant'}));await p.waitForTimeout(800);ok(n+': footer Follow not hidden behind tab bar',await p.evaluate(()=>{const f=document.querySelector('#end .pg-follow, .ffollow').getBoundingClientRect(),b=document.getElementById('bar').getBoundingClientRect();return f.height>0&&(b.top<50||f.bottom<=b.top)}))};
 // ---------- iPhone ----------
 let p=await open({...devices['iPhone 13']});
-ok('phone: hero fills screen',await p.evaluate(()=>document.getElementById('hero').offsetHeight===innerHeight),await p.evaluate(()=>document.getElementById('hero').offsetHeight+' vs '+innerHeight));
+ok('phone: hero and tab bar fill the screen',await p.evaluate(()=>document.getElementById('hero').offsetHeight+document.getElementById('bar').offsetHeight===innerHeight),await p.evaluate(()=>document.getElementById('hero').offsetHeight+' vs '+innerHeight));
 ok('phone: opens on current season (winter)',p.first.season==='winter',p.first.season);
 const c0=await cap(p);await p.waitForTimeout(5000);const c1=await cap(p);ok('phone: auto-advances within ~4s',c0!==c1,c0+' -> '+c1);
 const menu=async()=>{if(!await p.evaluate(()=>document.getElementById('hero').classList.contains('open'))){await p.tap('#year',{position:{x:120,y:330}});await p.waitForTimeout(800)}};   // a tap on the photo opens the menu
@@ -42,15 +42,15 @@ await p.tap('.again');await p.waitForTimeout(1000);ok('phone: again goes back to
 // overlap check top controls
 const ov=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();const rg=document.createRange();rg.selectNodeContents(document.querySelector('#hero .name'));const a=rg.getBoundingClientRect(),m=r('#hero .spine'),s=r('#hero .share'),pl=r('#hero .play');return a.right<m.left&&a.bottom<s.top&&s.right<=pl.left});ok('phone: name/share/play do not overlap',ov);
 // broken slideshow images
-ok('phone: tab bar hidden on cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='hidden');
+ok('phone: tab bar on the cover, none marked, Follow left to the cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility==='visible'&&!document.querySelector('.bar-links a[aria-current]')&&getComputedStyle(document.querySelector('.bar-follow')).visibility==='hidden'));
 await p.evaluate(()=>scrollTo(0,document.getElementById('atlas').offsetTop+50));await p.waitForTimeout(900);
-ok('phone: tab bar shows below cover',await p.evaluate(()=>getComputedStyle(document.getElementById('bar')).visibility)==='visible');
+ok('phone: tab bar has Follow below the cover',await p.evaluate(()=>getComputedStyle(document.querySelector('.bar-follow')).visibility)==='visible');
 ok('phone: Map tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Map');
 ok('phone: slideshow paused while away',await (async()=>{const a=await cap(p);await p.waitForTimeout(2500);return a===await cap(p)})());
 ok('phone: map has a print per area, all loaded',await p.evaluate(()=>{const i=[...document.querySelectorAll('.pm-print img')];return i.length>=4&&i.every(x=>x.naturalWidth>0)}));
 ok('phone: photo shown has a place',!/Unplaced/.test(await p.evaluate(()=>document.getElementById('viewer')?.innerText||'')),await p.evaluate(()=>(document.getElementById('viewer')?.innerText||'').split('\n')[0]));
-await p.tap('.bar-links a[href="#explore"]');await p.waitForTimeout(1500);ok('phone: Explore tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Explore');
-await p.tap('.bar-links a[href="#where"]');await p.waitForTimeout(1500);ok('phone: When to go tab scrolls there',Math.abs(await p.evaluate(()=>document.getElementById('where').getBoundingClientRect().top))<30,await p.evaluate(()=>document.getElementById('where').getBoundingClientRect().top));
+await p.tap('.bar-links a[href="#explore"]');await p.waitForTimeout(1500);ok('phone: Places tab marked',await p.evaluate(()=>document.querySelector('.bar-links a[aria-current]')?.textContent)==='Places');
+await p.tap('.bar-links a[href="#where"]');await p.waitForTimeout(1500);ok('phone: Seasons tab scrolls there',Math.abs(await p.evaluate(()=>document.getElementById('where').getBoundingClientRect().top))<30,await p.evaluate(()=>document.getElementById('where').getBoundingClientRect().top));
 await foot('phone');
 // the trip, months and colours are on their own page
 const album=async()=>{await p.goto(U.replace('?v=','album/?v='),{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500)};

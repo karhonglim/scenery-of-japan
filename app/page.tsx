@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE } from './components/sub/meta';
-import { SiteBar, SiteMenu, AtlasCover, Publish, Drop, Viewer, Toast } from './components/Atlas';
+import { SiteBar, SiteMenu } from './components/Nav';
+import { AtlasCover, Publish, Drop, Viewer, Toast } from './components/Atlas';
 import { PhotoMap } from './components/PhotoMap';
 import { Slideshow } from './components/Slideshow';
 import { Instagram } from './components/Instagram';
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE },
 };
 
-// The home page, in four parts: the cover, Explore Japan, the map and "Where should I go?", then the latest Instagram posts and the foot. Everything else is on
+// The home page, in four parts: the cover, Japan place by place, the map and "Where should I go?", then the latest Instagram posts and the foot. Everything else is on
 // /album/ (app/album/page.tsx) and the other pages, one tap away in the menu. The scripts that bring each part to
 // life are loaded after it.
 export default function Home() {
@@ -30,7 +31,7 @@ export default function Home() {
     <>
       <script dangerouslySetInnerHTML={{ __html: MOVED + ';' + SHUT }} />
       <div id="site" style={{ display: 'contents' }}>
-        <SiteBar />
+        <SiteBar home />
         <Slideshow />
         <AtlasCover />
         <Explore />
@@ -42,7 +43,7 @@ export default function Home() {
         <Drop />
         <Viewer />
         <Toast />
-        <SiteMenu />
+        <SiteMenu home />
         <TripPill />
         <TripList />
       </div>

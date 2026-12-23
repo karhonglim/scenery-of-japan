@@ -1,4 +1,4 @@
-/* What only the home page has: the year under the map, the menu's button in the bar, and the foot of the page. */
+/* What only the home page has: the year under the map and the foot of the page. And the menu's button in the bar, on every page. */
 
 /* "Where should I go?": one photo for each season, edge to edge, with its name and three months on it */
 .yr{scroll-margin-top:56px}
@@ -29,7 +29,7 @@
 @media (max-width:640px){
   .yr{scroll-margin-top:0}
   .bar-links :is(a,button){white-space:nowrap}
-  #menuopen{flex-direction:column;justify-content:center;gap:3px;min-width:60px;min-height:48px;padding:4px 0;font-size:12.5px;font-weight:600}
+  #menuopen{flex-direction:column;justify-content:center;gap:3px;min-height:48px;padding:4px 0;font-size:12.5px;font-weight:600}
 }
 
 /* the latest Instagram posts: a row to swipe on phones, six across on wider screens */
