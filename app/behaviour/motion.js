@@ -1,5 +1,5 @@
 // Moving snow, petals, leaves and water over the cover photos.
-// A slide asks for one with "motion" in app/slides.json (snow, petals, leaves or water); it is drawn on a canvas
+// A slide asks for one with "motion" in app/slides.json (snow, flurry, petals, leaves or water); it is drawn on a canvas
 // between the photo and the type. It starts once the photo is showing, runs only while the slide is on
 // screen, fades out while the photo is held, and never starts for people who ask for less motion.
 // Every flake's place is worked out from the clock alone, so a scene is already in full flow when it appears.
@@ -99,6 +99,15 @@ const SCENES = {
       p.x = mix(-40, v.w + 40 + 14 * p.depth * life, p.r(n, 1)) - 14 * p.depth * age + breeze(v.t) * p.depth
         + p.sway * sin(age * p.w + p.ph);
     },
+  },
+  // for a photo that already has large flakes in it: only small ones move, so the photo's own stay the big ones
+  flurry: {
+    make: () => SCENES.snow.make(),
+    layers: [
+      { n: 120, size: [2, 3.6], speed: [30, 50], sway: 5, depth: 0.4, alpha: [0.45, 0.8], art: 'crisp' },
+      { n: 36, size: [4.5, 7.5], speed: [54, 84], sway: 9, depth: 0.8, alpha: [0.6, 0.85], art: 'crisp' },
+    ],
+    draw: (p, v) => SCENES.snow.draw(p, v),
   },
   petals: {
     make: () => {

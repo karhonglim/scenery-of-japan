@@ -34,13 +34,13 @@
  },
  {
   "season": "winter",
-  "file": "2-thatched-house-snowfall",
-  "motion": "snow",
-  "color": "#73747c",
-  "text": "#e6ebf4",
-  "shade": "#262b3a",
-  "alt": "A thatched farmhouse in heavy falling snow",
-  "caption": "Snowfall in Ainokura",
-  "place": "toyama"
+  "file": "1-onsen-town-snowfall",
+  "motion": "flurry",
+  "color": "#434c5f",
+  "text": "#ffeedd",
+  "shade": "#141b2b",
+  "alt": "Snow falling at dusk on the lit wooden inns and the bridge of a hot spring town",
+  "position": "62% 50%",
+  "caption": "Snowfall in Ginzan Onsen"
  }
 ]

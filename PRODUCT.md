@@ -51,7 +51,7 @@ Mostly people on phones, arriving from the Instagram bio link or a shared post. 
 - Whether to add an about or contact section
 
 ## Photos so far (21 Dec 2026)
-Since 22 Dec 2026 the cover shows one photo per season, chosen by the owner because few visitors wait for all of them: Sakitama Kofun, Tsurugaoka Hachiman-gu, Narai-juku and Ainokura. It opens on the current season and goes on through the ones that follow. The other photos stay in the atlas, and links to them open there (`app/former-slides.json`).
+Since 22 Dec 2026 the cover shows one photo per season, chosen by the owner because few visitors wait for all of them: Sakitama Kofun, Tsurugaoka Hachiman-gu, Narai-juku and Ainokura. On 23 Dec 2026 the owner replaced the winter one with Ginzan Onsen. It opens on the current season and goes on through the ones that follow. The other photos stay in the atlas, and links to them open there (`app/former-slides.json`).
 
 The full cover set chosen by the owner (folder "cover page"), four per season:
 - Spring: Sakura at Sakitama Kofun, Saitama · White-eyes in the blossom, Atami · Sakura at the level crossing, Nakano · Blossom at Jufuku-ji, Meguro
