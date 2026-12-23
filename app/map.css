@@ -103,7 +103,7 @@
 .pm-own{padding:16px var(--pad) 32px;display:grid;gap:12px}
 .pmap .pm-own button{min-height:44px;padding:0 14px;border:1px solid currentColor;border-radius:6px}
 
-@media (max-width:640px){.pm-foot{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media (max-width:640px){.pm-foot{padding-bottom:calc(56px + env(safe-area-inset-bottom))}}
 @media (min-width:900px){
   .pmap{display:grid;grid-template-columns:minmax(270px,25vw) minmax(0,1fr);grid-template-rows:minmax(max(560px,calc(100svh - 56px - 72px)),1fr) auto}
   .pm-head{align-content:start;align-self:start;padding:clamp(32px,7vh,76px) 0 0 max(5vw,calc((100vw - 1240px)/2))}

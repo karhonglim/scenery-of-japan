@@ -251,16 +251,18 @@ shows up on its place's page, its season's page and in the planner by itself.
   (otherwise the most colourful wide photo is picked). A place needs at least 3 photos to get a page.
   Photos stand in rows of one height that fill the width; `rows` in `app/components/sub/Tiles.tsx` picks
   which share a row, once for phones and once for wider screens.
-  Each page has: when to go (photos per month), what's in season there, a small map, its places with when to go and how to get
+  Each page has: when to go (photos per month, and under it a line for each seasonal moment, `app/components/sub/Year.tsx`), a small map, its places with when to go and how to get
   there (`app/data/visit.json`, four and a button for the rest), the photos by season
-  (tap for full screen), the spot tips from `chapters.json`, a Follow band and other places.
+  (tap for full screen), the spot tips from `chapters.json` and the five nearest places.
+  On a phone nothing is written on the photos in the rows: a tap shows the place and date. With a mouse they show on hover.
+- **The last page** (`Footer` in `app/components/About.tsx`) is the same on every page. Each page says what to follow for in `end` (`Page` in `app/components/sub/Shell.tsx`).
 - **Seasons** (`app/seasons/[season]/page.tsx`): the season's slideshow photo, its moments, where I went and
   the photos month by month.
 - **Moments** (`app/data/moments.ts`): sakura, wisteria, red leaves, snow and so on, each with typical dates
   (`from`/`to` as month-day; they are typical years, not forecasts) and the photos that show it. Used by the
   season pages, the place pages and the planner.
-- **Planner** (`/plan/`, `app/components/sub/Planner.tsx`): a visitor picks dates (or taps "Plan a trip for
-  sakura" on a season page, `?m=sakura`) and sees what is in season, the places photographed within 10 days of
+- **Planner** (`/plan/`, `app/components/sub/Planner.tsx`): a visitor picks dates (or a moment from the list of the year, or taps "Plan a trip for
+  cherry blossom" on a season page, `?m=sakura`) and sees what is in season, the places photographed within 10 days of
   those dates in any year, a route starting from Tokyo, and buttons to open it as a trip list on the map, to get
   Google Maps directions (first 10 stops) and to share the plan. The menu and the picker below lead to it.
 - **Where should I go?** (`/where/`, `app/where/page.tsx`, `app/components/sub/Where.tsx`): a visitor taps a month and a mood

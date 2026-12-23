@@ -21,12 +21,11 @@ body.ready::before{display:none}
 :is(#chapters,#months,#mood,#wallpapers,#edits,#explore){padding-block:clamp(44px,6vw,88px)}
 
 /* type */
-:is(#site,.pg) :is(h2,h3):not(.pg-foot h2,.pmap h2),.pg h1,.plan-q b,.bar-name,.pg-card b,.wname,.trip h2{
+:is(#site,.pg) :is(h2,h3):not(.pmap h2),.pg h1,.bar-name,.pg-card b,.wname,.trip h2{
   font-family:var(--book);font-weight:500;letter-spacing:0}
-:is(#site,.pg) :is(h2,.pg-h2):not(.pg-foot h2,.pg-vbar h2,.lbc h2,.triptop h2,.pmap h2,.ask h2){font-size:clamp(30px,3.9vw,50px);line-height:1.15}
-.cl-ph figcaption,.pg-card small,.chs,.chpos,.about .ab-stats,.pg-kick,.pg-sechead span,.pg-mlab,.pg-chips b,.pg-tile span time,.plan-form label,.plan-when,.pg-hero .pg-cred{
+:is(#site,.pg) :is(h2,.pg-h2):not(.pg-vbar h2,.lbc h2,.triptop h2,.pmap h2,.ask h2){font-size:clamp(30px,3.9vw,50px);line-height:1.15}
+.cl-ph figcaption,.pg-card small,.chs,.chpos,.about .ab-stats,.pg-sechead span,.pg-mlab,.pg-chips b,.pg-tile span time,.plan-form label,.plan-when{
   font-family:var(--font)!important;letter-spacing:0;text-transform:none}
-.pg-foot h2{font:500 18px/1.3 var(--book);letter-spacing:0;text-transform:none;color:var(--ink)}
 
 /* buttons: outlined like a page's margin note; the one that matters is filled, as Follow is on the cover */
 #site :is(.gtop button,#more,#chmore),.wreqd>summary{border-radius:999px;background:none;border-color:var(--line);font-weight:600;padding-inline:20px}
@@ -64,7 +63,7 @@ body.ready::before{display:none}
 #grid i{left:0;right:0;bottom:0}
 
 /* cards: square corners like the other prints; a season carries its character, as on the cover */
-.pg-card,.pg-moment,.pg-tile,.pg-tip,.pg-tip button,.pg-map,.plan-stops li,.plan-th{border-radius:2px}
+.pg-card,.pg-tile,.pg-tip,.pg-tip button,.pg-map,.plan-stops li,.plan-th{border-radius:2px}
 .pg-card b{font-size:21px;line-height:1.2}
 .pg-card small,.pg-tile span time{color:inherit;font-size:13px;opacity:.9}
 .pg-card .sc-char{position:absolute;left:auto;right:12px;top:12px;bottom:auto;font:500 clamp(40px,4.4vw,60px)/1 var(--book);color:var(--ct);text-shadow:0 0 10px var(--cs),0 0 22px var(--cs)}
@@ -78,8 +77,7 @@ body.ready::before{display:none}
 @media (min-width:1379px){.ex-rail{margin-inline:0;padding-inline:0;scroll-padding-inline:0}}
 
 /* the planner's form: the page's one block of ink */
-.plan-form{border-radius:2px;padding:clamp(20px,2.6vw,30px)}
-.plan-q b{font-size:clamp(24px,2.6vw,32px);line-height:1.2}
+.plan-form{border-radius:2px;padding:clamp(16px,2vw,24px)}
 .plan-form label{font-size:14px;opacity:1}
 .plan-form input{border-radius:2px}
 .plan-form button{background:var(--bg);color:var(--ink);font-weight:700;justify-content:center}
@@ -94,13 +92,10 @@ body.ready::before{display:none}
 .wreq textarea{border-radius:2px;background:var(--sheet)}
 
 /* the last page, on the season's dark ink */
-#about{background:var(--deep);color:var(--pale);--ink:var(--pale);--bg:var(--deep);--mute:color-mix(in srgb,var(--pale) 80%,var(--deep));padding-block:clamp(64px,9vw,128px)}
-#about .about-in{justify-content:center;text-align:center;align-items:center}
-#about p{margin-inline:auto}
+#about{background:var(--deep);color:var(--pale);--ink:var(--pale);--bg:var(--deep);--mute:color-mix(in srgb,var(--pale) 80%,var(--deep));padding-block:clamp(56px,8vw,112px) clamp(40px,5vw,72px)}
 #site #about h2{font-size:clamp(36px,5vw,64px);margin-bottom:14px}
 .about .ab-stats{font-size:15px;color:var(--mute)}
 
-.pg-cta{border-radius:2px}
 .pg-hero h1{letter-spacing:0;line-height:1.05}
 
 /* photo buttons hold only a photo: as a flex box each left an 8 px strip beside it */
@@ -108,3 +103,6 @@ body.ready::before{display:none}
 /* the small maps on the place pages, in the season's inks */
 :root,[data-now]{--sea:color-mix(in srgb,var(--ink) 26%,var(--bg));--land:var(--sheet);--coast:transparent}
 .chips b{opacity:1;color:var(--mute)}
+
+/* phones: the line on /album/ starts at the margin, like every other heading */
+@media (max-width:640px){.cl-say{margin-inline:0;padding-top:12px;text-align:left}.cl-by{margin-inline:0;text-wrap:balance}.cl-follow{display:block;width:fit-content;margin-left:0}}

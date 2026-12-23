@@ -21,12 +21,11 @@ export default function Plan() {
     return { id: p.id, l: p.label, a: a?.slug, an: a?.name, md: p.md, lat: p.lat, lon: p.lon, sw: p.sw, ar: +p.ar.toFixed(3), mid: p.mid, full: p.full, avif: p.avif, when: when(p), gm: mapsQuery(p), set: [p.cam, p.set].filter(Boolean).join(' · ') };
   });
   return (
-    <Page>
+    <Page end={{ title: 'See these places as the season arrives', line: 'I post Japan as each season arrives. Follow to see what it looks like before you go.', where: 'plan' }}>
       <div className="pg-in plan">
         <header className="plan-top">
-          <div className="pg-kick">Trip planner</div>
           <h1>What will be in season on your trip?</h1>
-          <p className="pg-sub">Put in your dates. You’ll see what’s usually in season then, the places I photographed at that time of year, and a route between them that you can keep as a trip list or open in Google Maps.</p>
+          <p className="pg-sub">Put in your dates for what is usually in season, the places I photographed at that time of year, and a route between them.</p>
         </header>
         <Planner photos={list} moments={MOMENTS} />
       </div>

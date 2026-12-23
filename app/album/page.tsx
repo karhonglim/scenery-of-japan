@@ -3,14 +3,14 @@
 // It runs the home page's own scripts (Behaviour, page="album"): the same photos, full-screen view and trip list.
 import type { Metadata } from 'next';
 import { Chapters, Mood, Toast, Viewer } from '../components/Atlas';
-import { About } from '../components/About';
+import { About, Footer } from '../components/About';
 import { Behaviour } from '../components/Behaviour';
 import { Edits, Months } from '../components/Extras';
 import { Collage } from '../components/Seasons';
 import { TripList, TripPill } from '../components/Trip';
 import { Wallpapers } from '../components/Wallpapers';
 import { SiteBar, SiteMenu } from '../components/Nav';
-import { Foot } from '../components/sub/Shell';
+import { B } from '../components/sub/Shell';
 import { ogImage, SITE } from '../components/sub/meta';
 import { WALLPAPERS } from '../data/site';
 
@@ -39,7 +39,7 @@ export default function Album() {
         <TripPill />
         <TripList />
       </main>
-      <Foot />
+      <Footer bare base={`${B}/`} />
       <SiteMenu />
       <Behaviour page="album" />
     </div>

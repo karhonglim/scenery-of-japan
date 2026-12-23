@@ -31,17 +31,20 @@ export function About() {
   );
 }
 
-// The last page of the home page: who took the photos, Follow, and the way to everything the home page leaves out.
-export function Footer() {
+// The last page, the same on every page: a line, Follow, and the way to the rest. The home page signs off with who took the
+// photos; the place, season and planner pages say what to follow for. On /album/ About comes right before it, so there it holds only the links.
+export function Footer({ title = 'I’m Kar Hong.', line = 'I photograph Japan through its seasons, from the first sakura to the deepest snow.', where = 'footer', base = '', bare }: {
+  title?: string; line?: string; where?: string; base?: string; bare?: boolean;
+}) {
   return (
-    <footer className="band endfoot" id="end">
+    <footer className={bare ? 'band endfoot end-bare' : 'band endfoot'} id="end">
       <div className="end-page">
-        <div>
-          <h2>I’m Kar Hong.</h2>
-          <p>I photograph Japan through its seasons, from the first sakura to the deepest snow.</p>
-          <a className="ffollow" data-where="footer" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
-        </div>
-        <nav aria-label="More">{MORE.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</nav>
+        {!bare && <div>
+          <h2>{title}</h2>
+          <p>{line}</p>
+          <a className="ffollow" data-where={where} href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
+        </div>}
+        <nav aria-label="More">{MORE.map(([name, href]) => <a key={href} href={base + href}>{name}</a>)}</nav>
         <small>© {new Date().getFullYear()} Lim Kar Hong. Map: Natural Earth and Geospatial Information Authority of Japan.</small>
       </div>
     </footer>
