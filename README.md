@@ -153,7 +153,7 @@ The trip chapters take their names from `chapters.json`, keyed by the id of any 
 - **Before and after** appears once `edits.json` lists a pair; see `edits/README.md`.
 - **About**: the text is in `app/components/About.tsx`. To add a portrait, save it as `public/me.jpg` and follow the comment there.
 - **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. After adding slideshow photos or a new atlas export, run `python3 tools/share_pages.py`.
-- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `goatcounter` under `other` in `app/layout.tsx` (it becomes `<meta name="goatcounter" content="xxx">`). Events counted: `follow-slideshow`, `follow-end-card` (the cover's last page), `follow-photo-top` (above a full-screen photo), `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `wallpaper-request-photo`, `story-slideshow`, `story-photo`, `peek`, `before-after`, `place-…` (a place chip, e.g. `place-fuji`), `search` (typed a place).
+- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `goatcounter` under `other` in `app/layout.tsx` (it becomes `<meta name="goatcounter" content="xxx">`). Events counted: `follow-slideshow`, `follow-end-card` (the cover's last page), `follow-photo-top` (above a full-screen photo), `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `wallpaper-request-photo`, `story-slideshow`, `story-photo`, `story-in-app` (Story tapped inside Instagram), `story-open-browser`, `peek`, `before-after`, `place-…` (a place chip, e.g. `place-fuji`), `search` (typed a place).
 
 ## Spot tips
 
@@ -193,7 +193,7 @@ The script also makes a tiny copy (300 px, about 12 KB) of each cover photo in `
 
 ## Story images, wallpaper requests and the countdown
 
-- **Story**: the slideshow (the icon left of share) and every full-screen photo (under More) have a Story button. It makes a 1080 × 1920 image: the photo on a blurred copy of itself, its name and date, and @lim.karhong. On phones the share sheet opens (Instagram Stories is one of the choices); on laptops the image downloads. The code is in `app/behaviour/extras.js` (search for `storyCard`).
+- **Story**: the slideshow (the icon left of share) and every full-screen photo (under More) have a Story button. It makes a 1080 × 1920 image: the photo on a blurred copy of itself, its name and date, and @lim.karhong. On phones the share sheet opens (Instagram Stories is one of the choices); on laptops the image downloads. Instagram's own browser on Android can do neither, so there Story opens a small sheet that offers the same photo in the phone's browser. The code is in `app/behaviour/story.js`.
 - **Ask for wallpaper**: every full-screen photo has this button. It copies a message with the photo's link and opens an Instagram chat with you, like the box under the wallpapers.
 - **Countdown**: the last page of the cover counts down to the next big moment of Japan's year: sakura (25 March), summer fireworks (26 July), autumn leaves (15 November) and snow (10 December). These are rough Tokyo dates; change them in `app/data/next.ts`.
 
