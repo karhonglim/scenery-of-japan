@@ -19,7 +19,9 @@ One at a time:
     node tests/map.js   <url>     # the photo map: areas, swiping, seasons, replay
     node tests/search.js <url>    # place search ("kyoto", "fuji", no match, clear)
     node tests/seasons.js <url>   # seasons collage, next-season card, page colour
-    node tests/pages.js <url>     # place, season and planner pages, morphs, Explore section
+    node tests/pages.js <url>     # place, season and planner pages: every photo once and whole, chapters, links; morphs, Explore section
+    node tests/book.js  <url>     # the photo books: stories, turning, the cross, small windows
+    node tests/wheel.js <url>     # the colour wheel
     node tests/ask.js   <url>     # Ask about this photo: the link, the sheet, keys, Back, no answer
     node tests/swipe.js <url>     # full-screen photos follow the finger, zoom, close; the cover turns into the book
     node tests/where.js <url>     # Where should I go?: every month and mood, others, shared address, links

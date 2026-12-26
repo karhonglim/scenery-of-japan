@@ -1,10 +1,11 @@
-// One page per place (/places/tokyo/ ...), made at build time from the atlas photos: the cover, a line of contents, the photos
-// by season, then when to go with a small map, the places within it and how to get there, and the places nearby.
+// One page per place (/places/tokyo/ ...), made at build time from the atlas photos: the top photo with a line of contents, the
+// other photos by season, then when to go with a small map, the places within it and how to get there, and the places nearby.
 import { Hero } from '../../components/sub/Hero';
 import type { Metadata } from 'next';
-import { altOf, areas, MOMENTS, MONTHS, MONTHS_LONG, SEASONS, spots, type Photo } from '../../data/photos';
+import { altOf, areas, MOMENTS, MONTHS, MONTHS_LONG, openerOf, SEASONS, spots, type Photo } from '../../data/photos';
+import { STRONG } from '../../data/season-pages';
 import { Page, B } from '../../components/sub/Shell';
-import { Chapter, Tiles, Pic, when, tileData } from '../../components/sub/Tiles';
+import { Chapter, phoneRows, Pic, when, tileData } from '../../components/sub/Tiles';
 import { MonthLetters, Year } from '../../components/sub/Year';
 import { MiniMap } from '../../components/sub/MiniMap';
 import { PlaceCard, placeHero, placeVt } from '../../components/sub/Cards';
@@ -32,6 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: { type: 'article', url, title: `${a.name}, season by season`, description: a.lead, images: [ogImage(`places-${a.slug}`)] },
     twitter: { card: 'summary_large_image' },
   };
+}
+
+// A part of the page: its opening photo, then the others. A long one shows eight more, the strongest, and keeps the rest behind a button.
+function parts(list: Photo[]) {
+  const first = openerOf(list), rest = list.filter(p => p !== first);
+  const best = rest.length > 10 ? [...rest.filter(p => STRONG.has(p.id)), ...rest.filter(p => !STRONG.has(p.id))].slice(0, 8) : rest;
+  return { rows: [[first], ...phoneRows(rest.filter(p => best.includes(p)))], more: phoneRows(rest.filter(p => !best.includes(p))) };
 }
 
 // "Getting there": the places here that have an answer (app/data/visit.json), the most photographed first
@@ -62,7 +70,7 @@ function Guide({ items }: { items: ReturnType<typeof guide> }) {
 
 export default async function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
   const a = find((await params).slug);
-  const list = a.photos, hero = placeHero(a);
+  const list = a.photos, hero = placeHero(a), below = list.filter(p => p !== hero);   // the top photo is not shown again
   const on = MONTHS.map((_, m) => list.some(p => p.month === m + 1));
   const moments = MOMENTS.filter(m => m.ids.some(id => list.some(p => p.id === id)));
   // seasons of photos whose date isn't known, unless a dated photo already covers that season
@@ -72,47 +80,40 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const here = mid(list), far = (x: { photos: Photo[] }) => { const m = mid(x.photos); return Math.hypot(m[0] - here[0], (m[1] - here[1]) * .81); };
   const others = areas().filter(x => x.slug !== a.slug).sort((x, y) => far(x) - far(y)).slice(0, 5);
   const go = guide(list), SHOW = 4, checked = go.map(g => g.a.checked).sort()[0];
-  const rest = spots(list).map(([n]) => n).filter(n => n !== a.name && !go.some(g => g.name === n));
-  const bySeason = (k: string) => list.filter(p => p.season === k);
-  const few = list.filter(p => bySeason(p.season).length < 3);
+  const also = spots(list).map(([n]) => n).filter(n => n !== a.name && !go.some(g => g.name === n));
+  const bySeason = (k: string) => below.filter(p => p.season === k);
+  const few = below.filter(p => bySeason(p.season).length < 3);
   // with all the photos in one part there is nothing to choose between
-  const seasons = few.length === list.length ? [] : SEASONS.filter(s => bySeason(s.key).length);
+  const seasons = few.length === below.length ? [] : SEASONS.filter(s => bySeason(s.key).length);
   return (
     <Page here="places" end={{ title: `See ${a.name} each season as it arrives`, line: 'New photos go up on Instagram first: sakura, fireworks, autumn leaves and snow.', where: `place-${a.slug}` }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(placeLd(a, hero)) }} />
-      <Hero first={`gallery/first/${hero.id}.avif`} color={hero.sw} pos={a.heroPos}>
-        <Pic p={hero} size="hero" eager alt={`${altOf(hero)}, ${when(hero)}`} vt={placeVt(a.slug)} pos={a.heroPos} />
-        <div className="pg-in">
-          <h1>{a.name}</h1>
-          <p>{a.lead}</p>
-        </div>
-        <span className="pg-char" lang="ja" aria-hidden="true">{a.kanji}</span>
-      </Hero>
-
-      <div className="pg-in" data-group="place">
+      <div data-group="place">
+      {/* links to a season whose only photo here is the top one */}
+      {SEASONS.filter(s => hero.season === s.key && !bySeason(s.key).length).map(s => <span key={s.key} id={s.key} />)}
+      <Hero photo={<Pic p={hero} size="hero" sizes="(max-width: 640px) 100vw, 50vw" eager alt={`${altOf(hero)}, ${when(hero)}`} />} ar={hero.ar} first={`gallery/first/${hero.id}.avif`} color={hero.sw}
+        open={{ ...tileData(hero), 'aria-label': `Open ${hero.label}, ${when(hero)}` }} vt={placeVt(a.slug)} title={<h1>{a.name}</h1>} char={a.kanji} left={a.charLeft}>
+        <p>{a.lead}</p>
         <nav className="pg-toc" aria-label="On this page">
           {seasons.length > 0 && <div>{seasons.map(s => <a key={s.key} href={`#${s.key}`}>{s.name}</a>)}</div>}
           <div><a href="#when">When to go</a>{go.length > 0 && <a href="#go">How to get there</a>}</div>
         </nav>
+      </Hero>
 
+      <div className="pg-in">
         {SEASONS.filter(s => bySeason(s.key).length >= 3).map(s => {
           const l = bySeason(s.key);
           return (
-            <Chapter key={s.key} id={s.key} title={`${s.name} in ${a.name}`} count={`${l.length} photos`} list={l} skip={[hero.id]}>
-              <p>{l.every(p => p.month) && <>Taken in {monthList(l)}. </>}<a href={`${B}/seasons/${s.key}/`}>All of {s.name.toLowerCase()} in Japan</a></p>
+            <Chapter key={s.key} id={s.key} title={`${s.name} in ${a.name}`} {...parts(l)} local>
+              <p>{l.every(p => p.month) && <>Taken in {monthList(l)}. </>}<a href={`${B}/seasons/${s.key}/`}>{s.name} in Japan</a></p>
             </Chapter>
           );
         })}
-        {/* seasons with only one or two photos here share one section */}
-        {few.length > 0 && <section className="pg-sec">
-          {/* links to a season of this place land here (the season books have some) */}
-          {SEASONS.filter(s => few.some(p => p.season === s.key)).map(s => <span key={s.key} id={s.key} />)}
-          <div className="pg-sechead">
-            <h2 className="pg-h2">{few.length === list.length ? `Photos of ${a.name}` : `More of ${a.name}`}</h2><span>{few.length} photo{few.length === 1 ? '' : 's'}</span>
-            {few.every(p => p.month) && <p>Taken in {monthList(few)}.</p>}
-          </div>
-          <Tiles list={few} />
-        </section>}
+        {/* links to one of the seasons with only one or two photos here land on the part they share (the season books have some) */}
+        {SEASONS.filter(s => few.some(p => p.season === s.key)).map(s => <span key={s.key} id={s.key} />)}
+        {few.length > 0 && <Chapter title={few.length === below.length ? `Photos of ${a.name}` : `More of ${a.name}`} {...parts(few)} local>
+          {few.every(p => p.month) && <p>Taken in {monthList(few)}.</p>}
+        </Chapter>}
 
         <div className="pg-facts" id="when">
           <div>
@@ -127,13 +128,14 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           <div className="pg-sechead"><h2 className="pg-h2">Places in {a.name}</h2><p>When to go, and how to get there.</p></div>
           <Guide items={go.slice(0, SHOW)} />
           {go.length > SHOW && <details className="pg-rest"><summary>Show {go.length - SHOW} more</summary><Guide items={go.slice(SHOW)} /></details>}
-          <p className="pg-small">{rest.length > 0 && <>Also photographed: {rest.join(', ')}. </>}Checked in {MONTHS_LONG[+checked.slice(5) - 1]} {checked.slice(0, 4)}. Times and dates can change.</p>
+          <p className="pg-small">{also.length > 0 && <>Also photographed: {also.join(', ')}. </>}Checked in {MONTHS_LONG[+checked.slice(5) - 1]} {checked.slice(0, 4)}. Times and dates can change.</p>
         </section>}
 
         <section className="pg-sec">
           <div className="pg-sechead"><h2 className="pg-h2">Places nearby</h2><p><a href={`${B}/places/`}>All {areas().length} places</a></p></div>
           <div className="pg-cards pg-five">{others.map(x => <PlaceCard key={x.slug} a={x} />)}</div>
         </section>
+      </div>
       </div>
     </Page>
   );

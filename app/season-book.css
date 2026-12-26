@@ -1,6 +1,6 @@
-/* A season's book (app/book/[season]/page.tsx): prints on the season's paper, nothing on top of them, and the
+/* A photo book (app/components/sub/Book.tsx): prints on the season's paper, nothing on top of them, and the
    next one showing at the edge. Paper and ink come from book.css (data-now). */
-.bk{--in:5vw;--gap:4vw;--head:56px;--foot:132px;--w:84vw;
+.bk{--in:5vw;--gap:4vw;--head:56px;--foot:152px;--w:84vw;
   --h:calc(100dvh - var(--head) - var(--foot) - env(safe-area-inset-bottom) - env(safe-area-inset-top));
   --box:min(var(--h),var(--w)/.75);--top:calc((var(--h) - var(--box))*.42);
   position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font)}
@@ -8,7 +8,7 @@
 .bk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 .bk-head{position:absolute;z-index:2;inset:env(safe-area-inset-top) 0 auto;height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-inline:calc(var(--in) - 11px) var(--in)}
-.bk-head h1{margin:0;font:500 19px/1 var(--book);letter-spacing:0}
+.bk-head h1{margin:0;font:500 min(19px,4.7vw)/1 var(--book);letter-spacing:0;white-space:nowrap}
 .bk-head h1 span{font-size:24px;margin-right:4px;vertical-align:-2px}
 .bk-x,.bk-shut{display:grid;place-items:center;width:44px;height:44px;color:inherit;border:0;background:none;cursor:pointer}
 .bk-n{margin:0;justify-self:end;font:400 14px/1 var(--font);color:var(--mute);font-variant-numeric:tabular-nums}
@@ -31,10 +31,12 @@
 .bk-cap h2{margin:0;font:500 22px/1.25 var(--book);text-wrap:balance}
 .bk-cap p{margin:5px 0 0;font-size:14px;line-height:1.45;color:var(--mute)}
 .bk-cap p span{display:block}.bk-cap a{color:inherit}
+.bk-cap .bk-say{color:var(--ink);font-size:15px;text-wrap:pretty}
 .bk-more{position:absolute;right:0;bottom:-12px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 14px/1 var(--font);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;cursor:pointer}
 
-.bk-end .bk-print>span{position:absolute;right:16px;top:14px;font:500 min(26vw,130px)/1 var(--book);color:var(--ct);text-shadow:0 0 12px var(--cs),0 0 28px var(--cs)}
+.bk-end .bk-print>span{position:absolute;right:16px;top:14px;font:500 var(--k,min(26vw,130px))/1 var(--book);color:var(--ct);text-shadow:0 0 12px var(--cs),0 0 28px var(--cs)}
 .bk-end h2 a{text-decoration:none}
+.bk-end[data-now=spring]{--k:min(18vw,88px)}   /* in the sky, clear of the cherry tree */
 .bk-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
 .bk-follow{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 .bk-cap .bk-follow{color:var(--bg)}
@@ -65,7 +67,7 @@
 
 /* wide screens: the photo in the middle, its neighbours on both sides */
 @media (min-width:800px){
-  .bk{--in:36px;--gap:6vw;--head:84px;--foot:150px;--w:64vw;--box:var(--h);--top:0px}
+  .bk{--in:36px;--gap:6vw;--head:84px;--foot:168px;--w:64vw;--box:var(--h);--top:0px}
   .bk-head h1{font-size:23px}.bk-head h1 span{font-size:30px}
   .bk-page{width:auto;scroll-snap-align:center}
   .bk-strip{padding-inline:calc(50vw - min(32vw,var(--h)*.375))}
@@ -73,16 +75,18 @@
   .bk-sheet{width:420px;margin:auto;padding:32px 36px}.bk-shut{right:24px;top:24px}
 }
 @media (min-width:800px) and (hover:hover){.bk-nav{display:grid}.bk-n{width:92px;margin-right:36px;text-align:center}}
+/* short screens: the photo needs the room more than its story does */
+@media (max-height:599px) and (max-width:799px){.bk{--foot:112px}.bk-cap .bk-say{display:none}}
 /* phones held sideways */
 @media (max-height:500px) and (orientation:landscape){
   .bk{--in:24px;--head:44px;--foot:78px;--w:64vw;--gap:40px;--box:var(--h);--top:0px}
   .bk-page{width:auto;min-width:360px;scroll-snap-align:center}
   .bk-strip{padding-inline:calc(50vw - 180px)}
-  .bk-cap{padding-top:8px}.bk-cap h2{font-size:18px}.bk-cap p{margin:0}.bk-cap p span{display:inline-block;margin-right:10px}
+  .bk-cap{padding-top:8px}.bk-cap h2{font-size:18px}.bk-cap p{margin:0}.bk-cap p span{display:inline-block;margin-right:10px}.bk-cap .bk-say{display:none}
   .bk-page:not(.bk-end) .bk-cap p{padding-right:120px}   /* clear of "When and where" */
   .bk-more{bottom:-13px}
   .bk-row{margin-top:0}
-  .bk-end .bk-print>span{font-size:64px}
+  .bk-end .bk-print>span{font-size:min(var(--k,64px),64px)}
   .bk-sheet{width:420px;max-height:92dvh;margin:auto;padding:20px 24px}.bk-shut{top:10px;right:12px}
 }
 @media (prefers-reduced-motion:reduce){.bk-cap{transition:none}.bk-sheet[open]{animation:none}}

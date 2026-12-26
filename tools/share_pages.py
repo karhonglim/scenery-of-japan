@@ -84,10 +84,6 @@ def main():
     gal = root / 'gallery' / 'photos.json'
     if gal.exists():
         places = json.loads((root / 'places.json').read_text())   # place names given by hand; those in _check are guesses
-        names = {}
-        ch = root / 'chapters.json'
-        if ch.exists():
-            names = {k: (v if isinstance(v, str) else v.get('name', '')) for k, v in json.loads(ch.read_text()).items() if not k.startswith('_')}
         for p in json.loads(gal.read_text())['photos']:
             pid = p['id']
             if not re.fullmatch(r'[a-z0-9]+', pid, re.I):
@@ -100,7 +96,7 @@ def main():
             when = ''
             if p.get('time') and not p.get('timeGuess'):
                 when = datetime.fromtimestamp(p['time'] / 1000, JST).strftime('%-d %b %Y')
-            title = names.get(pid) or ', '.join(x for x in (place or 'Japan', when) if x)
+            title = ', '.join(x for x in (place or 'Japan', when) if x)
             (out / pid).mkdir(parents=True, exist_ok=True)
             (out / pid / 'index.html').write_text(page(pid, title, ' '.join(x for x in (p.get('cap'), desc) if x), image, f'#photo-{pid}'))
             n += 1

@@ -1,6 +1,7 @@
-// Photo tiles for the place and season pages. Each tile carries what the full-screen viewer needs
-// (SubBehaviour.tsx reads it from the tile), so the page needs no extra data.
-import { altOf, areaOf, MONTHS_LONG, openerOf, type Photo } from '../../data/photos';
+// The photos of the place and season pages: each shown whole, with its place and its story under it. Each one carries what the
+// full-screen viewer needs (app/behaviour/viewer.js reads it from the button), so the page needs no extra data.
+import { altOf, areaOf, MONTHS_LONG, type Photo } from '../../data/photos';
+import { ALONE } from '../../data/season-pages';
 import { B } from './Shell';
 
 export const when = (p: Photo) => p.month ? `${MONTHS_LONG[p.month - 1]} ${p.year}` : p.season[0].toUpperCase() + p.season.slice(1);
@@ -49,60 +50,104 @@ export function tileData(p: Photo) {
   };
 }
 
-// rounded as it is written into the page, so that a row never adds up to a hair more than its width
-const shape = (p: Photo) => +Math.min(Math.max(p.ar, .6), 2.2).toFixed(3);
+type Row = { sum: number; gaps: number };
+const shape = (p: Photo) => +p.ar.toFixed(3);   // rounded as it is written into the page, so that a row never adds up to a hair more than its width
+const total = (list: Photo[]) => list.reduce((n, p) => n + shape(p), 0);
 
 // Splits the photos, in order, into rows that each fill the page's width: a row of photos of one height is as
 // wide as their shapes (width / height) added up. `ideal` is the total that gives a good height; of all ways to
 // split, this picks the one whose rows come closest. A row that adds up to less than `least` stays narrower
-// than the page rather than growing too tall, and no row has more than `most` photos. Returns, for each photo, its row's total and its gaps.
-function rows(list: Photo[], ideal: number, least: number, most: number) {
-  const ars = list.map(shape), best = [{ cost: 0, from: 0 }];
-  for (let end = 1; end <= ars.length; end++) {
+// than the page rather than growing too tall, and no row has more than `most` photos. Returns each photo's row.
+function split(list: Photo[], ideal: number, least: number, most: number) {
+  const best = [{ cost: 0, from: 0 }];
+  for (let end = 1; end <= list.length; end++) {
     best[end] = { cost: Infinity, from: 0 };
-    for (let from = end - 1, sum = 0; from >= 0 && end - from <= most; from--) {
-      sum += ars[from];
-      const cost = best[from].cost + (Math.log(sum / ideal)) ** 2;
+    for (let from = end - 1; from >= 0 && end - from <= most; from--) {
+      const cost = best[from].cost + (Math.log(total(list.slice(from, end)) / ideal)) ** 2;
       if (cost < best[end].cost) best[end] = { cost, from };
     }
   }
-  const out: { sum: number; gaps: number }[] = [];
-  for (let end = ars.length; end > 0; end = best[end].from) {
-    const { from } = best[end], sum = Math.max(least, ars.slice(from, end).reduce((a, b) => a + b, 0));
-    for (let i = from; i < end; i++) out[i] = { sum, gaps: end - from - 1 };
+  const out: Row[] = [];
+  for (let end = list.length; end > 0; end = best[end].from) {
+    const { from } = best[end], row = { sum: Math.max(least, total(list.slice(from, end))), gaps: end - from - 1 };
+    for (let i = from; i < end; i++) out[i] = row;
   }
   return out;
 }
 
-type Row = ReturnType<typeof rows>[number];
+/** The rows of a list on phones: upright photos in pairs, except the strong ones (season-pages.ts), which have a row of their own, as wide ones do. */
+export function phoneRows(list: Photo[]) {
+  const left = [...list], out: Photo[][] = [], half = (p: Photo) => p.ar < 1 && !ALONE.has(p.id);
+  while (left.length) {
+    const p = left.shift()!, other = half(p) ? left.findIndex(half) : -1;
+    out.push(other < 0 ? [p] : [p, ...left.splice(other, 1)]);
+  }
+  return out;
+}
+
 const nameOf = (p: Photo) => `Open ${p.placed ? p.label : 'photo'}, ${when(p)}`;
-export function Tile({ p, phone, wide }: { p: Photo; phone: Row; wide: Row }) {
-  const ar = shape(p);
+
+/** A photo's place, and where that is: the last part of its name, unless the place says it already ("Tokyo Skytree", "... and Mount Fuji"). */
+export function placeOf(p: Photo) {
+  const parts = p.placed ? p.label.split(', ') : ['Japan'], place = parts[0], last = parts.at(-1)!;
+  return { place, where: place.includes(last) || (place.includes('Mount Fuji') && last.startsWith('Fuji')) ? '' : last };
+}
+
+/** A photo's place and its story, under it. local: on the page of its own area, where the town or the prefecture goes without saying. */
+function Words({ p, local }: { p: Photo; local?: boolean }) {
+  const { place, where } = placeOf(p);
   return (
-    <button type="button" className="pg-tile" {...tileData(p)} aria-label={nameOf(p)}
-      style={{ '--ar': ar.toFixed(3), '--c': p.sw, '--ps': phone.sum.toFixed(3), '--pg': phone.gaps, '--ws': wide.sum.toFixed(3), '--wg': wide.gaps } as React.CSSProperties}>
-      <Pic p={p} />
-      <span>{p.placed ? p.label.split(',')[0] : 'Japan'}<time>{when(p)}</time></span>
-    </button>
+    <figcaption>
+      {p.placed && <b>{place}{where && !local && <small>, {where}</small>}</b>}
+      {p.cap && <span>{p.cap}</span>}
+    </figcaption>
+  );
+}
+
+/** Photos in rows. rows: as phones show them, one or two to a row; wider screens split the same photos anew.
+ *  side: they stand under a chapter's name, in the right half of the page. */
+export function Rows({ rows, side, local }: { rows: Photo[][]; side?: boolean; local?: boolean }) {
+  const list = rows.flat(), wide = side ? split(list, 1.6, 1.3, 3) : split(list, 2.3, 1.8, 3);
+  return (
+    <div className={side ? 'pg-tiles pg-side' : 'pg-tiles'}>
+      {rows.flatMap(row => row.map((p, i) => {
+        // two photos of one place side by side on a phone: its name once, under the first
+        const twin = row.length === 2 && p.placed && row[0].label === row[1].label ? (i ? ' again' : ' both') : '';
+        const w = wide[list.indexOf(p)], phone = shape(p) / total(row), part = shape(p) / w.sum * (side ? .6 : 1);
+        return (
+          <figure key={p.id} className={`pg-fig${row.length > 1 ? ` half${twin}` : p.ar > 1 ? ' full' : ''}`}
+            style={{ '--ar': shape(p), '--ps': total(row).toFixed(3), '--pg': row.length - 1, '--ws': w.sum.toFixed(3), '--wg': w.gaps } as React.CSSProperties}>
+            <button type="button" className="pg-tile" {...tileData(p)} aria-label={nameOf(p)} style={{ '--c': p.sw } as React.CSSProperties}>
+              <Pic p={p} size="hero" sizes={`(max-width: 640px) ${Math.round(phone * (p.ar > 1 ? 100 : 90))}vw, (max-width: 1379px) ${Math.round(part * 90)}vw, ${Math.round(part * 1240)}px`} />
+            </button>
+            <Words p={p} local={local} />
+          </figure>
+        );
+      }))}
+    </div>
   );
 }
 
 /** A part of a page that opens like a chapter: its name set large, one photo to the edge of the page, then the rest in
- *  rows. The photo's tiny copy (gallery/first/, tools/avif.py) shows behind it until it has arrived. An upright photo faces the name on wide screens, as two pages of a book; a wide one runs from edge to edge. */
-export function Chapter({ list, skip, id, title, count, children }: { list: Photo[]; skip?: string[]; id?: string; title: string; count: string; children?: React.ReactNode }) {
-  const p = openerOf(list, skip), rest = list.filter(x => x !== p);
+ *  rows. The photo's tiny copy (gallery/first/, tools/avif.py) shows behind it until it has arrived. On wide screens an upright photo
+ *  faces the name, as two pages of a book, with the photos that come next under the name; a wide one takes the width of the page.
+ *  rows: as in Rows; the first photo opens the chapter. more: photos behind a "Show more" button. */
+export function Chapter({ rows, more, id, title, local, children }: { rows: Photo[][]; more?: Photo[][]; id?: string; title: string; local?: boolean; children?: React.ReactNode }) {
+  const p = rows[0][0], rest = [rows[0].slice(1), ...rows.slice(1)].filter(r => r.length), side: Photo[][] = [];
+  if (p.ar < 1) while (rest.length && total(side.flat()) < 1.2 && total([...side.flat(), ...rest[0]]) < 2.4) side.push(rest.shift()!);
+  const hidden = more?.flat().length;
   return (
-    <section className={`pg-sec pg-chap ${p.ar < 1 ? 'up' : 'across'}`} id={id} style={{ '--ar': p.ar.toFixed(3) } as React.CSSProperties}>
-      <div className="pg-sechead"><h2 className="pg-h2">{title}</h2><span>{count}</span>{children}</div>
-      <button type="button" className="pg-open" {...tileData(p)} aria-label={nameOf(p)} style={{ '--c': p.sw, '--first': `url(${B}/gallery/first/${p.id}.avif)` } as React.CSSProperties}>
-        <Pic p={p} size="hero" sizes={p.ar < 1 ? '(max-width: 820px) 100vw, 50vw' : '100vw'} />
-      </button>
-      {rest.length > 0 && <Tiles list={rest} />}
+    <section className={`pg-sec pg-chap ${p.ar < 1 ? 'up' : 'across'}${side.length ? '' : ' lone'}`} id={id} style={{ '--ar': shape(p) } as React.CSSProperties}>
+      <div className="pg-sechead"><h2 className="pg-h2">{title}</h2>{children}</div>
+      <figure className="pg-fig pg-first">
+        <button type="button" className="pg-open" {...tileData(p)} aria-label={nameOf(p)} style={{ '--c': p.sw, '--first': `url(${B}/gallery/first/${p.id}.avif)` } as React.CSSProperties}>
+          <Pic p={p} size="hero" sizes={p.ar < 1 ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 100vw, (max-width: 1379px) 90vw, 1240px'} />
+        </button>
+        <Words p={p} local={local} />
+      </figure>
+      {side.length > 0 && <Rows rows={side} side local={local} />}
+      {rest.length > 0 && <Rows rows={rest} local={local} />}
+      {hidden ? <details className="pg-rest"><summary>Show {hidden} more photo{hidden === 1 ? '' : 's'}</summary><Rows rows={more!} local={local} /></details> : null}
     </section>
   );
-}
-
-export function Tiles({ list, group }: { list: Photo[]; group?: string }) {
-  const phone = rows(list, 2, 1.3, 3), wide = rows(list, 4.6, 2.9, 6);
-  return <div className="pg-tiles" data-group={group}>{list.map((p, i) => <Tile key={p.id} p={p} phone={phone[i]} wide={wide[i]} />)}</div>;
 }

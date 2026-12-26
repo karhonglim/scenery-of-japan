@@ -260,28 +260,25 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 /* room to breathe now that sections meet edge to edge */
 #chapters,#months,#mood,#wallpapers,#edits{padding-block:clamp(48px,7vw,96px)}
 
-/* ---------- smaller pictures (press and hold one to see it big) ---------- */
-#chapters .chlead{--mh:min(50vh,440px);max-height:var(--mh);max-width:calc(var(--mh) * var(--ar,1.5))}
-@media (max-width:860px){#chapters .chlead{--mh:min(56vh,600px)}}
-/* laptop: chapters alternate sides, like a magazine spread. A portrait lead photo gets a narrower,
-   taller column of its own (it used to fill under half its column), with the rest of its photos below
-   it and the words centred beside it. */
-@media (min-width:861px){
-  #chapters .ch{align-items:center}
-  #chapters .chlead{width:100%;max-width:none;max-height:min(68vh,540px)}
-  #chapters .ch:nth-child(even){grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
-  #chapters .ch:nth-child(even)>.cht{order:2}
-  #chapters .ch.port{grid-template-columns:minmax(0,1fr) clamp(340px,32vw,460px)}
-  #chapters .ch.port:nth-child(even){grid-template-columns:clamp(340px,32vw,460px) minmax(0,1fr)}
-  #chapters .ch.port .chlead{max-height:min(62vh,500px)}
-  #chapters .ch.port .chr{--rh:clamp(90px,8vw,120px);margin-top:10px}
-  #chapters .chr button:only-child{flex:1 1 100%!important}   /* one more photo: as wide as the first */
-  #chlist{gap:clamp(48px,5.5vw,80px)}
-  #chapters .ch.port .cht{max-width:46ch}
-  #chapters .ch.port:nth-child(even) .cht{margin-left:clamp(0px,7vw,104px)}
+/* ---------- the trip: a chapter to a spread ---------- */
+/* its first photo stands whole on one page; its words are at the top of the other and the rest of its photos, whole too, in one row at the foot */
+#chlist .chlead{width:100%;max-height:none;aspect-ratio:var(--a)}
+#chlist .chr{--rh:clamp(150px,28vh,240px);flex-wrap:nowrap;gap:8px;margin:0;max-width:calc(var(--rh)*var(--sum) + 8px*var(--n))}
+#chlist .chr::after{display:none}
+#chlist .chr button{display:block;flex:var(--a) 1 0;aspect-ratio:var(--a);min-width:0}
+.chsay{margin:12px 0 0;max-width:40ch;font-size:17px;line-height:1.5;text-wrap:pretty}
+@media (min-width:641px){
+  #chlist{gap:clamp(56px,7vw,104px)}
+  body.pub #chlist .ch{--w:min(clamp(560px,76vh,640px)*var(--ar),54%);grid-template:auto auto 1fr/var(--w) minmax(0,1fr);gap:0 clamp(28px,5vw,80px)}
+  body.pub #chlist .ch>*{grid-column:2;position:static}
+  body.pub #chlist .chlead{grid-area:1/1/-1/2}
+  body.pub #chlist .spot{grid-row:2}
+  body.pub #chlist .chr{grid-row:3;align-self:end;margin-top:28px;width:100%}
+  body.pub #chlist .ch:nth-child(even){grid-template-columns:minmax(0,1fr) var(--w)}
+  body.pub #chlist .ch:nth-child(even)>*{grid-column:1}
+  body.pub #chlist .ch:nth-child(even)>.chlead{grid-column:2}
 }
-#chapters .chr{--rh:clamp(72px,9vw,120px)}
-@media (max-width:600px){#chapters .chr{--rh:72px}}
+@media (min-width:1000px){body.pub #chlist .ch{--w:min(clamp(560px,76vh,640px)*var(--ar),60%)}}
 .mstrip button{height:clamp(150px,26vh,280px)}
 @media (max-width:600px){#grid button{flex:1 1 calc(33.33% - 7px)!important}}
 
@@ -406,16 +403,13 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
   body.pub #chlist{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
     overscroll-behavior-x:contain;margin-inline:calc(-1 * max(5vw,16px));padding:4px max(5vw,16px) 8px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none}
   body.pub #chlist::-webkit-scrollbar{display:none}
-  body.pub #chlist .ch{display:flex;flex-direction:column;align-items:stretch;gap:12px;scroll-snap-align:start;scroll-snap-stop:always}
-  body.pub #chlist .ch>div:last-child{order:-1}
-  body.pub #chapters .chlead{width:100%;max-width:none;aspect-ratio:auto!important;height:min(34vh,260px);max-height:none}
-  body.pub #chapters .chr{--rh:58px}
-  body.pub #chapters .chr button:nth-child(n+5){display:none}
-  body.pub #chlist .cht h3{font-size:26px;margin:8px 0 4px}
-  body.pub #chlist .chs{font-size:13px}
-  body.pub #chlist .spot{margin-top:10px;padding:10px 12px;font-size:14px}
+  body.pub #chlist .ch{display:flex;flex-direction:column;align-items:stretch;gap:0;scroll-snap-align:start;scroll-snap-stop:always}
+  body.pub #chlist .chlead{order:-1}
+  body.pub #chlist .cht h3{font-size:24px;margin:12px 0 3px}
+  body.pub #chlist .chsay{margin-top:6px;font-size:15px}
+  body.pub #chlist .chr{order:1;gap:6px;margin-top:14px;max-width:none}
+  body.pub #chlist .spot{order:2;margin-top:14px;font-size:14px}
   body.pub #chlist .spot .tip{font-size:15px;margin-top:6px}
-  body.pub #chlist .chall{margin-top:8px}
   body.pub #chmore{display:none}
   .chpos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font:13px var(--dot);color:var(--mute);letter-spacing:.06em}
   .chpos i{flex:1;height:2px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
@@ -488,7 +482,10 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 #hero .mark .s-char{font-size:var(--k)}
 #hero .mark .en{writing-mode:vertical-rl;font:500 17px/1 var(--book);margin:12px 4px 0 0}
 #hero .spine{--s:var(--now-cs,var(--cs));position:absolute;z-index:2;top:var(--ktop);right:20px;display:grid;color:var(--now-ct,var(--ct));pointer-events:none}
-#hero .spine .mark{grid-area:1/1;opacity:0;transition:opacity .5s}
+#hero .spine .mark{grid-area:1/1;justify-self:end;opacity:0;transition:opacity .5s}
+/* on the spring photo it stands in the sky, clear of the cherry tree: smaller, higher, and its name beside it */
+#hero .spine [data-season=spring]{--k:min(21vw,10.5vh,150px);align-self:start;align-items:flex-start;flex-direction:row-reverse;gap:7px;margin-top:-8px}
+#hero .mark[data-season=spring] .en{margin-top:4px}
 #hero[data-season=spring] .spine [data-season=spring],#hero[data-season=summer] .spine [data-season=summer],
 #hero[data-season=autumn] .spine [data-season=autumn],#hero[data-season=winter] .spine [data-season=winter]{opacity:1}
 
@@ -558,6 +555,7 @@ body.at-end #hero :is(.seasons,.acts){opacity:0;pointer-events:none}
 #hero .pn.on img.in{opacity:1;transition-duration:.3s}
 #hero .pn.on .pn-go{display:none}
 #hero .pn.on .mark{--s:var(--now-cs,var(--cs));--k:clamp(100px,10.4vw,150px);right:28px}
+#hero .pn.on .mark[data-season=spring]{--k:clamp(68px,6vw,88px);top:26px;align-items:flex-start;flex-direction:row-reverse;gap:8px}
 /* narrower laptops: the first panel's character sits under the name instead of beside it */
 @media (max-width:1379px){#hero .pn:not(.on) .mark{top:84px}}
 #hero.pnl .seasons{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* still there for keyboards and screen readers */

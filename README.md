@@ -56,20 +56,26 @@ screen. A mood folds the other petals away. The grid's "by colour" is the same o
 Photos advance on their own (2 s each; the last page 7 s, then back to the first photo). On phones, double-tap likes a photo and the share button opens the share sheet.
 To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behaviour/year.js`.
 
-## Season books (`/book/winter/` …)
+## Photo books (`/book/winter/` …, `/book/people/`)
 A short set of photos for each season, one to a page, swiped sideways like a photo book. The link beside Follow on the
 cover ("12 winter photos") opens the book of the season on show; its last page turns to the next season's paper and
 leads into the next book.
+Under each photo stand its place and its story, which is its caption (`tools/captions.json`, see "Captions for new photos").
+Very short windows leave the story out, so that the photo stays large.
 - **Photos:** `app/data/books.ts`, a list of atlas photo ids per season, in the order the season unfolds. Leave the season's cover
   photo out (visitors have just seen it). 6 to 13 photos works well; the counts on the page and the cover follow the list.
+- **Someone in a big place** (`/book/people/`): one or two small people in a big, quiet place, whatever the season. Its photos, name, line and
+  paper are `PEOPLE` in `app/data/books.ts` and `[data-now=people]` in `app/book.css`. The way in is a band on every season page (`PeopleBook` in
+  `app/components/sub/Cards.tsx`) and the menu. Its last page leads to the book of the season it is in Japan.
 - **When and where:** the usual dates come from `app/data/moments.ts`, the place links from `app/data/areas.ts`.
-- **Files:** `app/book/[season]/page.tsx`, `app/season-book.css`, `app/behaviour/book.js`.
+- **Files:** `app/components/sub/Book.tsx` (the book), `app/book/[season]/page.tsx`, `app/book/people/page.tsx`, `app/season-book.css`, `app/behaviour/book.js`.
+- The cross of a season's book leads to that season on the cover; the cross of the book of people goes back to the page the visitor came from, or to the cover when they came from elsewhere.
 - **Opening and closing:** the cover turns on its left edge to show the first page, and the last page of a season turns to the next book the same way
   (page transitions in `app/season-book.css`; closing is in `app/pages.css`). Back, older browsers and visitors who ask for less motion get a plain change.
 - The page being looked at is kept in the address (`#p5`), so Back returns to the same photo.
 - **Loading:** phones get the large copy of each photo, since a print is almost as wide as the screen. The first photo loads alone, over its tiny copy from
   `gallery/first/`, and the next two follow once it has arrived.
-- GoatCounter counts `book-<season>` (opened), `book-end-<season>` (reached the last page), `book-details` and `follow-book-<season>`.
+- GoatCounter counts `book-<season>` (opened), `book-end-<season>` (reached the last page), `book-details` and `follow-book-<season>`; for the book of people, `people` stands in place of the season. Check: `tests/book.js`.
 
 ## Full-screen photos
 A full-screen photo follows the finger: sideways the next one comes in beside it, downwards it closes and shrinks back into its place, and two
@@ -118,7 +124,7 @@ Finished photos exported from Lightroom can go in directly instead: `python3 too
 Their ids look like `p261121n0027`. An atlas export doesn't contain them, so after one, bring back their files and their entries in `gallery/photos.json` from git.
 Four photos were cleaned in the site's copies only (December 2026): a dust speck removed from `pmxuhi1nvn86h5`, `pmxuhi76uikw5g` and `pmxuhlqlseeqsk`, and the sea levelled in
 `pmxuhlqlseeqsk` and `pmxuhm2eqk9ljw`. An atlas export brings the old ones back, so bring these back from git too, unless the originals have been fixed in Lightroom.
-A new export of a photo that is already there replaces it and keeps its links. Give each new photo a line in `app/data/alts.json` and, for "Where should I go?", in `app/data/moods.ts`.
+A new export of a photo that is already there replaces it and keeps its links. Give each new photo a line in `app/data/alts.json`, one in `app/data/moods.ts` for "Where should I go?" and, if it belongs on a season page, a place in `app/data/season-pages.ts`.
 
 ## Captions for new photos
 
@@ -144,11 +150,15 @@ Photos that were on the site before 22 December 2026 count as dealt with; to dra
 `app/data/similar.json` lists photos kept off the site because a very similar one is shown: the hidden photo's id, then the id of the one that stays.
 The hidden photos' files stay in `gallery/`, so deleting a line brings a photo back. Links and saved trips that point to a hidden photo open the one that stays.
 Where a scene has a wide and an upright version, the upright one stays (owner's choice, December 2026). Don't list a photo used in
-`books.ts`, `map-areas.json`, a `hero` in `areas.ts` or `chapters.json`, and keep at least 3 photos for each place page. After a change run `python3 tools/og_pages.py`.
+`books.ts`, `season-pages.ts`, `map-areas.json`, a `hero` in `areas.ts` or `chapters.json`, and keep at least 3 photos for each place page. After a change run `python3 tools/og_pages.py`.
 
-## Chapter names
+## The trip (`public/chapters.json`)
 
-The trip chapters take their names from `chapters.json`, keyed by the id of any photo in the chapter (ids are in `gallery/photos.json`). It sits outside `gallery/`, so exporting the atlas again doesn't replace it. A chapter with no entry falls back to its place name. Under each name, the place and photo count are shown.
+The chapters of the trip on `/album/` are chosen by hand, in the order they were travelled: eleven, from Hokkaido to Kyushu. Each has a `name`, `where` (the places in it; the month is added
+from the first photo), `photos` (ids from `gallery/photos.json`: the first leads the chapter, two or three more stand under its words) and optionally a `tip`. The story is the lead photo's own caption.
+Under it are the time it was taken (Japan time), the camera settings, the tip, and a link to Google Maps: "Where I stood" when the photo has its GPS position, else "Find it on Google Maps", the place by name.
+Any photo can be in a chapter, with or without GPS. Every photo is shown whole. The file sits outside `gallery/`, so exporting the atlas again doesn't replace it; a photo that is no longer on the site drops out of its
+chapter, and a chapter without photos is left out. The code is `spread` and `spreadHtml` in `app/behaviour/atlas.js`.
 
 ## Extras (on `/album/`)
 
@@ -158,10 +168,6 @@ The trip chapters take their names from `chapters.json`, keyed by the id of any 
 - **About**: the text is in `app/components/About.tsx`. To add a portrait, save it as `public/me.jpg` and follow the comment there.
 - **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. Its title is the place name from `places.json` and the date, and its text is the caption. After adding slideshow photos, changing names or captions, or a new atlas export, run `python3 tools/share_pages.py`.
 - **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `goatcounter` under `other` in `app/layout.tsx` (it becomes `<meta name="goatcounter" content="xxx">`). Events counted: `follow-slideshow`, `follow-end-card` (the cover's last page), `follow-photo-top` (above a full-screen photo), `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `wallpaper-request-photo`, `story-slideshow`, `story-photo`, `story-in-app` (Story tapped inside Instagram), `story-open-browser`, `peek`, `before-after`, `place-…` (a place chip, e.g. `place-fuji`), `search` (typed a place).
-
-## Spot tips
-
-Each named chapter shows a small card: when the photo was taken (Japan time), the camera settings, a tip, and a "Where I stood" link to Google Maps. The tip is the `tip` in `chapters.json`, next to the chapter's `name`; a chapter without one still shows the time and settings.
 
 ## Ask about this photo (`app/data/visit.json`)
 
@@ -209,7 +215,7 @@ Most atlas photos have no GPS, so `places.json` names their place by hand, keyed
 
 End each place name with its prefecture or a town listed in `app/data/prefectures.json` ("Chureito Pagoda and Mount Fuji, Fujiyoshida"). That ending alone decides which prefecture card and page the photo goes on, so "Fujien" can't end up under Fuji. After adding or renaming photos, run `python3 tools/check_places.py`: it lists photos with no place, names without a known prefecture, and photos whose position is outside the prefecture they are named after. The deploy runs it too and shows a warning, without stopping. A photo it can't place stays off the cards until it has a name.
 
-Trip chapters use only GPS photos, so their hand-written names and tips stay with the right photos. The trip line on the map breaks wherever more than 2 days pass between photos, so each trip has its own route.
+The trip line on the map breaks wherever more than 2 days pass between photos, so each trip has its own route.
 
 ## The photo map (`app/behaviour/map.js`, `app/components/PhotoMap.tsx`, `app/map.css`)
 
@@ -238,7 +244,7 @@ The photo on screen slowly zooms and pans (`@keyframes drift` in `app/site.css`;
 
 ## Fonts and loading speed
 
-The three fonts (M PLUS 2, DotGothic16 and, for the cover, Shippori Mincho B1) are served from the site itself: the files are in `app/fonts/` and `app/layout.tsx` loads them with `next/font/local`. Latin letters only, except that Shippori Mincho B1 also has the four season characters 春夏秋冬 and the characters of the place names on the Explore cards (`kanji` in `app/data/areas.ts`; any other Japanese text would need a new copy of the font), and one M PLUS 2 file covers every weight. Their licences are in `public/fonts/OFL-*.txt`. Next gives the fonts generated names, so the styles use `--font`/`--dot`/`--book` (set from `--mplus`/`--dotgothic`/`--mincho` in `app/atlas.css`), and the Story card reads the names from the page. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
+The three fonts (M PLUS 2, DotGothic16 and, for the cover, Shippori Mincho B1) are served from the site itself: the files are in `app/fonts/` and `app/layout.tsx` loads them with `next/font/local`. Latin letters only, except that Shippori Mincho B1 also has the four season characters 春夏秋冬, 人 (the book of people) and the characters of the place names on the Explore cards (`kanji` in `app/data/areas.ts`; any other Japanese text would need a new copy of the font), and one M PLUS 2 file covers every weight. Their licences are in `public/fonts/OFL-*.txt`. Next gives the fonts generated names, so the styles use `--font`/`--dot`/`--book` (set from `--mplus`/`--dotgothic`/`--mincho` in `app/atlas.css`), and the Story card reads the names from the page. This replaced the Google Fonts stylesheet, which was 553 KB because it listed every Japanese character range, and blocked the page while it loaded.
 
 Other loading choices: the slideshow loads the photo on screen first and its neighbours once it arrives; chapter photos give phones the 800 px copy instead of the 1600 px one; the photo-details reader (`exifr`) loads only in the atlas tool when photos are added.
 
@@ -251,29 +257,30 @@ Photo loading, in order of what the visitor sees:
 
 ## Place, season and planner pages
 
-Built when the site is built, from `gallery/photos.json`, `places.json` and `chapters.json`, so a new photo
-shows up on its place's page, its season's page and in the planner by itself.
+Built when the site is built, from `gallery/photos.json` and `places.json`, so a new photo
+shows up on its place's page and in the planner by itself. The season pages are chosen by hand.
 
 - **Places** (`app/places/[slug]/page.tsx`): the list of places is `app/data/areas.ts`. Each is a
   prefecture (Kyushu is a region) with a `slug` (its address), a `name`, its `kanji`, `prefs` (the prefectures it
-  covers), `q` (searches on the map that offer the page), a one-line `lead`, and optionally `hero`, the id of the cover photo
-  (otherwise the most colourful wide photo is picked). A place needs at least 3 photos to get a page.
-  Photos stand in rows of one height that fill the width; `rows` in `app/components/sub/Tiles.tsx` picks
-  which share a row, once for phones and once for wider screens.
+  covers), `q` (searches on the map that offer the page), a one-line `lead`, `hero`, the id of the photo at the top (an upright one; it is
+  shown whole and not repeated below), and `charLeft` where the kanji would cover the subject at the top right on phones. A place needs at least 3 photos to get a page.
+  A season with more than eleven photos shows the strongest nine and keeps the rest behind a button (`parts` in the page).
   Each page has, in this order: a line of links to its parts, the photos by season (tap for full screen), when to go (the months photographed, and
   under them a line for each seasonal moment, `app/components/sub/Year.tsx`) with a small map, its places with when to go and how to get
   there (`app/data/visit.json`, four and a button for the rest) and the five nearest places. The photos come first because they are what people came for.
-  On a phone nothing is written on the photos in the rows: a tap shows the place and date. With a mouse they show on hover.
 - **The last page** (`Footer` in `app/components/About.tsx`) is the same on every page, with the number of followers beside Follow (see "Latest on Instagram"). Each page says what to follow for in `end` (`Page` in `app/components/sub/Shell.tsx`).
-- **Seasons** (`app/seasons/[season]/page.tsx`): the season's slideshow photo, its moments, where I went and
-  the photos month by month.
-- **Chapters** (`Chapter` in `app/components/sub/Tiles.tsx`): each month of a season page and each season of a place page opens like a chapter,
-  with its name set large and one photo out to the edge of the page, then the rest in rows. Which photo opens it is worked out in `openerOf`
-  (`app/data/photos.ts`): one listed in `OPENERS` (`app/data/books.ts`), else one from the season books, else the most colourful, upright ones first.
-  To choose another, add its id to `OPENERS`.
+- **Seasons** (`app/seasons/[season]/page.tsx`): the season's slideshow photo with a list of its moments, then a chapter for each moment (Snow country, Clear views of
+  Fuji …), links to the places with more of the season, the book of people and the other seasons. The photos are chosen by hand in `app/data/season-pages.ts`:
+  about 80 for the four pages, each shown once, and only photos that can be taken in that season (owner's choice, December 2026). A new photo doesn't join by itself: add its id to a chapter there.
+- **Chapters** (`Chapter` in `app/components/sub/Tiles.tsx`): each moment of a season page and each season of a place page opens like a chapter,
+  with its name set large and one photo out to the edge of the page, then the rest in rows, every photo whole, with its place and its story under it. On a season page the first photo in the list
+  opens the chapter. On a place page `openerOf` (`app/data/photos.ts`) works it out: one listed in `OPENERS` (`app/data/books.ts`), else one from the season books, else the most colourful, upright
+  ones first. To choose another, add its id to `OPENERS`.
+- **Rows:** on phones a photo has a row of its own, or two upright ones share a row; the pairs of the season pages are in brackets in `season-pages.ts`, and on the place pages the photos
+  not named there or in its `LARGE` list stand in pairs (`phoneRows`). Two in a row show their place only (the story, where the place isn't known); the story is one tap away. Wider screens split the same photos into rows of one height, at most three to a row (`split`).
 - **Moments** (`app/data/moments.ts`): sakura, wisteria, red leaves, snow and so on, each with typical dates
   (`from`/`to` as month-day; they are typical years, not forecasts) and the photos that show it. Used by the
-  season pages, the place pages and the planner.
+  season pages (names, dates and words), the place pages and the planner.
 - **Planner** (`/plan/`, `app/components/sub/Planner.tsx`): a visitor picks dates (or a moment from the list of the year, or taps "Plan a trip for
   cherry blossom" on a season page, `?m=sakura`) and sees what is in season, the places photographed within 10 days of
   those dates in any year, a route starting from Tokyo, and buttons to open it as a trip list on the map, to get
@@ -287,8 +294,8 @@ shows up on its place's page, its season's page and in the planner by itself.
   run `python3 tools/map_prints.py`). The choice is in the address (`/where/?m=4&mood=quiet`), so it can be linked from a
   story. The home page opens it from the months under "Where should I go?".
   GoatCounter counts `where`, `where-month`, `where-<mood>`, `where-more` and `follow-where`.
-- **Share images**: each page has its own preview picture in `public/og/`. After changing `areas.ts` or a
-  cover photo, run `python3 tools/og_pages.py` (needs Pillow) and commit `public/og/`.
+- **Share images**: each page and book has its own preview picture in `public/og/`: one photo whole, on the paper of its season, with the name and the kanji beside it.
+  After changing `areas.ts`, `books.ts` or a cover photo, run `python3 tools/og_pages.py` (needs Pillow) and commit `public/og/`.
 - **Morphs**: a tapped photo grows into full screen and shrinks back to its place when closed, on the home page
   and on these pages; a place or season card grows into the next page's cover. Browsers without View
   Transitions (and visitors who ask for less motion) get the plain open and close.

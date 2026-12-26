@@ -17,7 +17,7 @@ export const MORE: [string, string][] = [
 // The menu in the bar, on every page (app/components/Nav.tsx), in groups. Places, Map and Seasons are in the bar itself.
 export const MENU: [string, [string, string][]][] = [
   ['Plan a visit', [['Where should I go?', 'where/'], ['Plan a trip by date', 'plan/']]],
-  ['More photos', [['The trip', 'album/#chapters'], ['Japan by month', 'album/#months'], ['Colour and mood', 'album/#mood'],
+  ['More photos', [['Someone in a big place', 'book/people/'], ['The trip', 'album/#chapters'], ['Japan by month', 'album/#months'], ['Colour and mood', 'album/#mood'],
     ...(WALLPAPERS ? [['Phone wallpapers', 'album/#wallpapers'] as [string, string]] : [])]],
   ['Lim Kar Hong', [['The cover', ''], ['About me', 'album/#about']]],
 ];

@@ -1,27 +1,25 @@
 #!/usr/bin/env python3
-"""Make the share images (1200 x 630) of the place, season, places and planner pages: public/og/*.jpg.
+"""Make the share images (1200 x 630) of the place, season, book, places and planner pages: public/og/*.jpg.
 
-Run from the repository folder after changing photos, places or app/data/areas.ts:
+Run from the repository folder after changing photos, places, app/data/areas.ts or app/data/books.ts:
     python3 tools/og_pages.py
-Needs Pillow. The cover of each place follows the same rule as the place page (app/data/photos.ts heroOf):
-the photo named in hero:, else the most colourful wide photo. Pages without an image use og.jpg.
+Needs Pillow. They look like the site: a photo printed whole, on the paper of the season it was taken in, with
+the name on one side and its Japanese on the other. The photo stands in the middle, so an app that shows only a
+square of the picture still shows all of it. The photo of each place follows the same rule as the place page
+(app/data/photos.ts heroOf): the one named in hero:, else the most colourful wide photo. Pages without an image use og.jpg.
 """
 import json, re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB, OUT = ROOT / 'public', ROOT / 'public' / 'og'
-W, H = 1200, 630
-MPLUS, DOT = ROOT / 'app/fonts/mplus2-latin.woff2', ROOT / 'app/fonts/dotgothic16-latin.woff2'
-
-
-def font(path, size, weight=None):
-    f = ImageFont.truetype(str(path), size)
-    if weight:
-        f.set_variation_by_axes([weight])
-    return f
-
+W, H, EDGE = 1200, 630, 48
+BOOK, TEXT = ROOT / 'app/fonts/shippori-mincho-b1.woff2', ROOT / 'app/fonts/mplus2-latin.woff2'
+SEASONS = {'spring': '春', 'summer': '夏', 'autumn': '秋', 'winter': '冬'}
+# paper and ink, as on the site
+INKS = {n: (p, d) for n, p, d in re.findall(r'\[data-now=(\w+)\]\{--paper:(#\w+);--deep:(#\w+)', (ROOT / 'app/book.css').read_text())}
 
 PREF = json.loads((ROOT / 'app/data/prefectures.json').read_text())
 FIND = {**{t: k for k, v in PREF.items() for t in v.get('towns', [])}, **{k: k for k in PREF}}
@@ -33,51 +31,61 @@ def prefecture(label):   # the same rule as app/data/prefecture.js
 
 def areas():
     src = (ROOT / 'app/data/areas.ts').read_text()
-    for m in re.finditer(r"\{ slug: '([^']+)', name: '([^']+)',(?: title: '[^']+',)? kanji: '[^']+',(?: hero: '([^']+)',)?(?: heroPos: '\S+ (\d+)%',)? prefs: \[([^\]]*)\]", src):
-        yield {'slug': m[1], 'name': m[2], 'hero': m[3], 'pos': int(m[4] or 50) / 100, 'prefs': re.findall(r"'([^']+)'", m[5])}
+    for m in re.finditer(r"\{ slug: '([^']+)', name: '([^']+)',(?: title: '[^']+',)? kanji: '([^']+)',(?: hero: '([^']+)',)?(?: charLeft: true,)? prefs: \[([^\]]*)\]", src):
+        yield {'slug': m[1], 'name': m[2], 'kanji': m[3], 'hero': m[4], 'prefs': re.findall(r"'([^']+)'", m[5])}
 
 
-def cover(img, w, h, pos=.5):
-    s = max(w / img.width, h / img.height)
-    img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
-    x, y = (img.width - w) // 2, round((img.height - h) * pos)
-    return img.crop((x, y, x + w, y + h))
+def season(p):
+    month = (datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(milliseconds=p['time'], hours=9)).month
+    return ['winter', 'spring', 'summer', 'autumn'][month % 12 // 3]
 
 
-def card(photo_paths, kicker, title, sub, out, pos=.5):
-    if len(photo_paths) == 1:
-        base = cover(Image.open(photo_paths[0]).convert('RGB'), W, H, pos)
-    else:  # a strip of photos
-        base = Image.new('RGB', (W, H))
-        n = len(photo_paths); cw = W // n
-        for i, p in enumerate(photo_paths):
-            base.paste(cover(Image.open(p).convert('RGB'), cw + (W - cw * n if i == n - 1 else 0), H), (i * cw, 0))
-    # darken the lower left so the words read on any photo
-    shade = Image.new('L', (W, H))
-    d = ImageDraw.Draw(shade)
-    for y in range(H):
-        d.line([(0, y), (W, y)], fill=int(222 * max(0, (y - H * .2) / (H * .8)) ** 1.15))
-    base = Image.composite(Image.new('RGB', (W, H), (8, 10, 11)), base, shade)
-    # a soft shadow under every word (drawn first, blurred), so small text reads on bright photos too
-    sh = Image.new('L', (W, H)); sd = ImageDraw.Draw(sh)
-    d = ImageDraw.Draw(base)
-    x = 64
-    tf = font(MPLUS, 96, 800)
-    while d.textlength(title, font=tf) > W - 2 * x and tf.size > 52:
-        tf = font(MPLUS, tf.size - 4, 800)
-    ty = H - 64 - 44 - 18 - tf.size
-    hf = font(MPLUS, 30, 800)
-    words_ = [((x, ty - 46), kicker.upper(), font(DOT, 28), (255, 196, 150)),
-              ((x, ty - tf.size * .12), title, tf, (255, 255, 255)),
-              ((x, H - 64 - 34), sub, font(MPLUS, 34, 500), (240, 240, 240)),
-              ((W - 64 - d.textlength('@lim.karhong', font=hf), 52), '@lim.karhong', hf, (255, 255, 255))]
-    for xy, t, f, _ in words_:
-        sd.text(xy, t, font=f, fill=200, stroke_width=3, stroke_fill=200)
-    base = Image.composite(Image.new('RGB', (W, H), (0, 0, 0)), base, sh.filter(ImageFilter.GaussianBlur(9)))
-    d = ImageDraw.Draw(base)
-    for xy, t, f, c in words_:
-        d.text(xy, t, font=f, fill=c)
-    base.save(out, quality=84, optimize=True, progressive=True)
+def book(size):
+    return ImageFont.truetype(str(BOOK), size)
+
+
+def sign(d, ink, right):   # the Instagram name, small
+    f = ImageFont.truetype(str(TEXT), 24)
+    f.set_variation_by_axes([600])
+    d.text((right, H - EDGE), '@lim.karhong', font=f, fill=ink, anchor='rs')
+
+
+def save(im, name):
+    im.save(OUT / f'{name}.jpg', quality=88, optimize=True, progressive=True)
+
+
+def card(photo, inks, name, kanji, out):
+    """One photo, whole. name: a list of lines."""
+    paper, ink = INKS[inks]
+    im = Image.new('RGB', (W, H), paper)
+    ph = Image.open(photo).convert('RGB')
+    w = min(H * ph.width / ph.height, 640)
+    ph = ph.resize((round(w), round(w * ph.height / ph.width)), Image.LANCZOS)
+    im.paste(ph, ((W - ph.width) // 2, (H - ph.height) // 2))
+    side, d = (W - ph.width) // 2, ImageDraw.Draw(im)
+    size = 76
+    while max(book(size).getlength(x) for x in name) > side - 1.5 * EDGE:
+        size -= 2
+    for i, x in enumerate(reversed(name)):
+        d.text((EDGE, H - EDGE - i * size * 1.12), x, font=book(size), fill=ink, anchor='ls')
+    # written downwards
+    k = {1: 150, 2: 112}.get(len(kanji), 92)
+    for i, c in enumerate(kanji):
+        d.text((W - EDGE - k / 2, EDGE - k * .08 + i * k * 1.08), c, font=book(k), fill=ink, anchor='mt')
+    sign(d, ink, W - EDGE)
+    save(im, out)
+
+
+def four(photos, title, out):
+    """The four covers side by side, whole, and a line under them."""
+    paper, ink = INKS['winter']
+    im = Image.new('RGB', (W, H), paper)
+    for i, p in enumerate(photos):
+        im.paste(Image.open(p).convert('RGB').resize((W // 4, 400), Image.LANCZOS), (i * W // 4, 0))
+    d = ImageDraw.Draw(im)
+    d.text((EDGE, 400 + 142), title, font=book(72), fill=ink, anchor='ls')
+    sign(d, ink, W - EDGE)
+    save(im, out)
 
 
 def main():
@@ -99,24 +107,31 @@ def main():
         if len(mine) < 3:
             continue
         h = next((p for p in mine if p['id'] == a['hero']), None) or max(mine, key=score)
-        card([full(h)], f'Places in Japan · {len(mine)} photos', a['name'], 'Season by season: when to go and what you will see', OUT / f"places-{a['slug']}.jpg", a['pos'])
+        card(full(h), season(h), [a['name']], a['kanji'], f"places-{a['slug']}")
         made += 1
     slides = json.loads((ROOT / 'app/slides.json').read_text())
-    first = {s: next(x for x in slides if x['season'] == s) for s in ['spring', 'summer', 'autumn', 'winter']}
+    first = {s: next(x for x in slides if x['season'] == s) for s in SEASONS}
     for s, x in first.items():
-        card([PUB / f"photos/{s}/{x['file']}.jpg"], 'Seasons in Japan', f'{s.title()} in Japan', 'What is in season, when, and where to go', OUT / f'seasons-{s}.jpg')
+        card(PUB / f"photos/{s}/{x['file']}.jpg", s, [s.title(), 'in Japan'], SEASONS[s], f'seasons-{s}')
         made += 1
+    # the book of people opens on its first photo
+    src = (ROOT / 'app/data/books.ts').read_text()
+    people = src[src.index('PEOPLE'):]
+    card(PUB / 'gallery/full' / (re.search(r"ids: \['([^']+)'", people)[1] + '.jpg'), 'people', ['Someone', 'in a big', 'place'],
+         re.search(r"char: '([^']+)'", people)[1], 'book-people')
     # the home page: the same four photos, without words
     home = Image.new('RGB', (W, H))
     for i, (s, x) in enumerate(first.items()):
-        home.paste(cover(Image.open(PUB / f"photos/{s}/{x['file']}.jpg").convert('RGB'), W // 4, H), (i * W // 4, 0))
+        im = Image.open(PUB / f"photos/{s}/{x['file']}.jpg").convert('RGB')
+        im = im.resize((round(im.width * H / im.height), H), Image.LANCZOS)
+        left = (im.width - W // 4) // 2
+        home.paste(im.crop((left, 0, left + W // 4, H)), (i * W // 4, 0))
     home.save(PUB / 'og.jpg', quality=86, optimize=True, progressive=True)
-    made += 1
-    four = [PUB / f"photos/{s}/{x['file']}-1080.jpg" for s, x in first.items()]
-    card(four, 'Japan, place by place', 'Places in Japan', 'Photographed season by season', OUT / 'places.jpg')
-    card(four, 'Trip planner', 'What will be in season?', 'Put in your dates: moments, places and a route', OUT / 'plan.jpg')
-    card(four, 'Pick a month and a mood', 'Where should I go?', 'Three places in Japan that fit', OUT / 'where.jpg')
-    print(f'{made + 3} share images in {OUT.relative_to(ROOT)}')
+    covers = [PUB / f"photos/{s}/{x['file']}-1080.jpg" for s, x in first.items()]
+    four(covers, 'Places in Japan', 'places')
+    four(covers, 'What will be in season?', 'plan')
+    four(covers, 'Where should I go?', 'where')
+    print(f'{made + 5} share images in {OUT.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':

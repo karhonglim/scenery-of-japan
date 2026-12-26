@@ -1,6 +1,7 @@
 // Cards that lead to a place or a season page. The card's photo carries the same view-transition-name as
 // that page's cover, so on browsers that support it the photo grows into the cover as the page changes.
-import { areas, heroOf, seasonPhotos, SEASONS, type Photo } from '../../data/photos';
+import { areas, byId, heroOf, pagePhotos, SEASONS, type Photo } from '../../data/photos';
+import { PEOPLE } from '../../data/books';
 import slides from '../../slides.json';
 import type { Season } from '../../data/moments';
 import { B } from './Shell';
@@ -54,7 +55,21 @@ export function SeasonCard({ s }: { s: (typeof SEASONS)[number] }) {
     <a className="pg-card" href={`${B}/seasons/${s.key}/`} style={{ '--c': sl.color, '--ct': sl.text, '--cs': sl.shade } as React.CSSProperties}>
       <CardPic s={s.key} file={sl.file} vt={seasonVt(s.key)} />
       <span className="sc-char" lang="ja" aria-hidden="true">{KANJI[s.key]}</span>
-      <span><b>{s.name}</b><small>{seasonPhotos(s.key).length} photos</small></span>
+      <span><b>{s.name}</b><small>{pagePhotos(s.key).length + 1} photos</small></span>
+    </a>
+  );
+}
+
+// The way to the book of people (/book/people/), on the season pages: its cover, and what is in it.
+export function PeopleBook() {
+  const p = byId(PEOPLE.cover)!;
+  return (
+    <a className="pg-band" href={`${B}/book/people/`}>
+      <span className="pg-bandpic" style={{ '--ar': p.ar.toFixed(3), '--c': p.sw } as React.CSSProperties}>
+        <Pic p={p} size="hero" alt="" sizes="(max-width: 640px) 100vw, 60vw" />
+        <span lang="ja" aria-hidden="true">{PEOPLE.char}</span>
+      </span>
+      <span className="pg-bandwords"><strong>{PEOPLE.name}</strong> <span>{PEOPLE.line}</span> <b>Open the book</b></span>
     </a>
   );
 }
