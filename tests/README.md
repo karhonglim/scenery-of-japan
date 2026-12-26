@@ -9,6 +9,7 @@ To run them all at once:
 One at a time:
 
     SITE=http://localhost:8822/scenery-of-japan/ node tests/full.js     # 63 checks: slideshow, bar, map, share, 404 …
+    node tests/dim.js   <url>     # the open menu dims the cover's photo and the moving water as one
     node tests/peek.js  <url>     # press and hold to enlarge
     node tests/shift.js <url>     # sections don't jump while photos load
     node tests/story.js <url>     # Story images, ask for wallpaper, countdown
