@@ -21,8 +21,7 @@ JST = timezone(timedelta(hours=9))
 COVERS = {
     'coverjufukuji': ('spring/4-sakura-temple-gate', '2026-03-07 09:22',
                       {'cam': 'FUJIFILM X-T5', 'lens': 'XF70-300mmF4-5.6 R LM OIS WR', 'f': 7.1, 'exp': 1 / 150, 'iso': 125, 'fl': 87.5, 'fl35': 131}),
-    # its original says 1 November 2026, which would move it from summer to autumn: waiting for the owner's choice
-    'coveryuragawa': ('summer/3-train-red-bridge', None, {}),
+    'coveryuragawa': ('summer/3-train-red-bridge', '2026-11-01 12:30', {}),
     'covernarai': ('autumn/1-post-town-autumn', '2026-11-08 07:58',
                       {'cam': 'FUJIFILM X-T5', 'lens': 'XF70-300mmF4-5.6 R LM OIS WR', 'f': 8, 'exp': 1 / 25, 'iso': 200, 'fl': 75.4, 'fl35': 113}),
     'coverkiyomizu': ('autumn/2-kiyomizu-light-up', '2026-11-28 21:38',

@@ -83,6 +83,7 @@ def main():
     # atlas photos
     gal = root / 'gallery' / 'photos.json'
     if gal.exists():
+        places = json.loads((root / 'places.json').read_text())   # place names given by hand; those in _check are guesses
         names = {}
         ch = root / 'chapters.json'
         if ch.exists():
@@ -94,14 +95,14 @@ def main():
             image = f'gallery/mid/{pid}.jpg'
             if not (root / image).exists():
                 image = f'gallery/full/{pid}.jpg'
-            place = p.get('place') or ''
+            place = (pid not in places['_check'] and places.get(pid)) or p.get('place') or ''
             place = '' if place.lower().startswith('unplaced') else place
             when = ''
             if p.get('time') and not p.get('timeGuess'):
                 when = datetime.fromtimestamp(p['time'] / 1000, JST).strftime('%-d %b %Y')
             title = names.get(pid) or ', '.join(x for x in (place or 'Japan', when) if x)
             (out / pid).mkdir(parents=True, exist_ok=True)
-            (out / pid / 'index.html').write_text(page(pid, title, desc, image, f'#photo-{pid}'))
+            (out / pid / 'index.html').write_text(page(pid, title, ' '.join(x for x in (p.get('cap'), desc) if x), image, f'#photo-{pid}'))
             n += 1
     print(f'{n} share pages written to p/')
 

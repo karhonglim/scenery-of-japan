@@ -61,12 +61,14 @@ A short set of photos for each season, one to a page, swiped sideways like a pho
 cover ("12 winter photos") opens the book of the season on show; its last page turns to the next season's paper and
 leads into the next book.
 - **Photos:** `app/data/books.ts`, a list of atlas photo ids per season, in the order the season unfolds. Leave the season's cover
-  photo out (visitors have just seen it). 7 to 12 photos works well; the counts on the page and the cover follow the list.
+  photo out (visitors have just seen it). 6 to 13 photos works well; the counts on the page and the cover follow the list.
 - **When and where:** the usual dates come from `app/data/moments.ts`, the place links from `app/data/areas.ts`.
 - **Files:** `app/book/[season]/page.tsx`, `app/season-book.css`, `app/behaviour/book.js`.
 - **Opening and closing:** the cover turns on its left edge to show the first page, and the last page of a season turns to the next book the same way
   (page transitions in `app/season-book.css`; closing is in `app/pages.css`). Back, older browsers and visitors who ask for less motion get a plain change.
 - The page being looked at is kept in the address (`#p5`), so Back returns to the same photo.
+- **Loading:** phones get the large copy of each photo, since a print is almost as wide as the screen. The first photo loads alone, over its tiny copy from
+  `gallery/first/`, and the next two follow once it has arrived.
 - GoatCounter counts `book-<season>` (opened), `book-end-<season>` (reached the last page), `book-details` and `follow-book-<season>`.
 
 ## Full-screen photos
@@ -114,6 +116,8 @@ The atlas's own cover photo isn't shown on this page; the slideshow takes its pl
 
 Finished photos exported from Lightroom can go in directly instead: `python3 tools/add_photos.py FILE.jpg …`, then `tools/avif.py`, then the steps below.
 Their ids look like `p261121n0027`. An atlas export doesn't contain them, so after one, bring back their files and their entries in `gallery/photos.json` from git.
+Four photos were cleaned in the site's copies only (December 2026): a dust speck removed from `pmxuhi1nvn86h5`, `pmxuhi76uikw5g` and `pmxuhlqlseeqsk`, and the sea levelled in
+`pmxuhlqlseeqsk` and `pmxuhm2eqk9ljw`. An atlas export brings the old ones back, so bring these back from git too, unless the originals have been fixed in Lightroom.
 A new export of a photo that is already there replaces it and keeps its links. Give each new photo a line in `app/data/alts.json` and, for "Where should I go?", in `app/data/moods.ts`.
 
 ## Captions for new photos
@@ -152,7 +156,7 @@ The trip chapters take their names from `chapters.json`, keyed by the id of any 
 - **Phone wallpapers** are switched off since 22 December 2026: set `WALLPAPERS` to `true` in `app/data/site.ts` to bring back the section, its links and the "Ask for wallpaper" button. They live in `wallpapers/`. To change them, edit `PICKS` in `tools/wallpapers.py` and run `python3 tools/wallpapers.py`. Under them, a "Want a different photo?" box lets visitors ask for another one: it copies their message and opens an Instagram chat with you (`ig.me/m/lim.karhong`), since the site has no server to receive messages. To change the account, search `ig.me` in `app/behaviour/extras.js`.
 - **Before and after** appears once `edits.json` lists a pair; see `edits/README.md`.
 - **About**: the text is in `app/components/About.tsx`. To add a portrait, save it as `public/me.jpg` and follow the comment there.
-- **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. After adding slideshow photos or a new atlas export, run `python3 tools/share_pages.py`.
+- **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. Its title is the place name from `places.json` and the date, and its text is the caption. After adding slideshow photos, changing names or captions, or a new atlas export, run `python3 tools/share_pages.py`.
 - **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `goatcounter` under `other` in `app/layout.tsx` (it becomes `<meta name="goatcounter" content="xxx">`). Events counted: `follow-slideshow`, `follow-end-card` (the cover's last page), `follow-photo-top` (above a full-screen photo), `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `wallpaper-request-photo`, `story-slideshow`, `story-photo`, `story-in-app` (Story tapped inside Instagram), `story-open-browser`, `peek`, `before-after`, `place-…` (a place chip, e.g. `place-fuji`), `search` (typed a place).
 
 ## Spot tips

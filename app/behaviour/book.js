@@ -32,8 +32,13 @@ function update() {
   num.innerHTML = end ? '' : `<b>${i + 1}</b> of ${count}`;
   pages.forEach((p, k) => p.classList.toggle('on', k === i));
   prev.disabled = i === 0; next.disabled = i === pages.length - 1;
-  // the two photos after this one, so none is still arriving when it is turned to
-  for (const k of [i, i + 1, i + 2]) pages[k]?.querySelector('img').setAttribute('loading', 'eager');
+  // this photo, and once it has arrived the two after it, so that none is still arriving when it is turned to; the
+  // tiny copies of the next three
+  if (i) delete document.documentElement.dataset.hold;
+  const pic = k => pages[k]?.querySelector('img'), get = k => pic(k)?.setAttribute('loading', 'eager'), rest = () => { get(i + 1); get(i + 2); };
+  get(i);
+  if (pic(i).complete && pic(i).naturalWidth) rest(); else pic(i).addEventListener('load', rest, { once: true });
+  for (const k of [i, i + 1, i + 2, i + 3]) pages[k]?.classList.add('near');
   if (end && !ended) { ended = true; window.track?.(`book-end-${season}`); }
 }
 // the page is kept in the address, so Back from a place or the map returns to the same photo

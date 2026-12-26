@@ -7,7 +7,7 @@
  "fuji": {"name": "Mount Fuji", "at": [541, 422], "print": [545, 612], "photo": {"winter": "pmxuhju22px9zo", "spring": "pmxuhm04w44q6q", "autumn": "pmxuhkzt9rxr66", "all": "pmxuhkzt9rxr66"}},
  "nagano": {"name": "Nagano", "at": [516, 392], "print": [464, 232], "photo": {"winter": "pmxuhjsbx4kohg", "summer": "pmxuhmcur3ysky", "autumn": "covernarai", "all": "covernarai"}},
  "toyama": {"name": "Toyama, Kanazawa", "at": [482, 378], "print": [366, 262], "photo": {"winter": "pmxuhkp1i4baxz", "spring": "pmxuhicdk192bp", "all": "pmxuhkp1i4baxz"}},
- "kyoto": {"name": "Kyoto", "at": [446, 440], "print": [454, 584], "photo": {"summer": "coveryuragawa", "autumn": "coverkiyomizu", "all": "coverkiyomizu"}},
+ "kyoto": {"name": "Kyoto", "at": [446, 440], "print": [454, 584], "photo": {"summer": "pmxuhlew48w4w7", "autumn": "coverkiyomizu", "all": "coverkiyomizu"}},
  "nagoya": {"name": "Nagoya", "at": [482, 431], "print": [454, 584], "photo": {"winter": "pmxuhkbq9rixwr"}},
  "hiroshima": {"name": "Hiroshima", "at": [336, 466], "print": [266, 338], "photo": {"autumn": "pmxuhm37l157qx", "all": "pmxuhm37l157qx"}},
  "kyushu": {"name": "Kyushu", "at": [296, 528], "print": [363, 620], "photo": {"spring": "pmxuhkikzyxy6h", "all": "pmxuhkikzyxy6h"}}

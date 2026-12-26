@@ -486,6 +486,15 @@
   "checked": "2026-12",
   "ok": true
  },
+ "Futarasan Shrine, Nikko, Tochigi": {
+  "when": "January and February for snow.",
+  "how": "JR or Tobu to Nikko. The shrines are 5 minutes away by bus, or 20 to 30 on foot.",
+  "src": [
+   "https://www.japan-guide.com/e/e3814.html"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
  "Nikko, Tochigi": {
   "when": "January and February for snow.",
   "how": "JR or Tobu to Nikko. The shrines are 5 minutes away by bus, or 20 to 30 on foot.",
@@ -631,11 +640,11 @@
   "checked": "2026-12",
   "ok": true
  },
- "Shiraito Falls and Mount Fuji, Fujinomiya": {
+ "Otodome Falls and Mount Fuji, Fujinomiya": {
   "when": "Mid to late November for autumn colour, on a clear morning.",
   "how": "Bus from Fujinomiya Station, about 30 minutes.",
   "src": [
-   "https://fujinomiya.gr.jp/en/guide/170/"
+   "https://fujinomiya.gr.jp/en/guide/171/"
   ],
   "checked": "2026-12",
   "ok": true
@@ -710,15 +719,6 @@
   "checked": "2026-12",
   "ok": true
  },
- "Tokyo Tower, Tokyo": {
-  "when": "A clear winter evening, after sunset.",
-  "how": "Akabanebashi Station, 5 minutes on foot, or Kamiyacho, 7 minutes.",
-  "src": [
-   "https://www.gltjp.com/en/directory/item/tokyotower/"
-  ],
-  "checked": "2026-12",
-  "ok": true
- },
  "Tsurugaoka Hachiman-gu, Kamakura": {
   "when": "June for hydrangeas.",
   "how": "Kamakura Station, then 10 to 15 minutes on foot.",
@@ -748,7 +748,7 @@
   "ok": true
  },
  "Yuragawa railway bridge, Kyoto": {
-  "when": "A clear summer day, for blue sea and sky.",
+  "when": "A clear day, for blue sea and sky.",
   "how": "Kyoto Tango Railway to Tango-Yura Station. The viewpoint is a few minutes on foot.",
   "know": "Only one or two trains cross each hour, so check the timetable before you wait.",
   "src": [
