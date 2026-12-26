@@ -16,7 +16,7 @@ export function start() {
     const i = Math.min(n - 1, Math.round(list.scrollLeft / w));
     at.textContent = `${i + 1} / ${n}`;
     bar.style.width = `${((i + 1) / n) * 100}%`;
-    hint.textContent = i === n - 1 ? 'The end' : 'Swipe →';
+    hint.textContent = i === n - 1 ? 'The end' : 'Swipe';
   };
   list.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
   new MutationObserver(update).observe(list, { childList: true });

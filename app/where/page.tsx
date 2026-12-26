@@ -63,7 +63,7 @@ export default function WherePage() {
   const rest = photos().filter(p => p.placed && p.month && !listed.has(p.id) && short(p.label) !== 'Tokyo').map(p => pick(p, [], [p.month]));
   const picks = [...scenes, ...rest];
   return (
-    <Page here="seasons" end={{ title: 'See more before you go', line: 'I post Japan as each season arrives.', where: 'where' }}>
+    <Page here="seasons" end={{ title: 'See more before you go', line: 'New photos go up on Instagram first, season by season.', where: 'where' }}>
       <script dangerouslySetInnerHTML={{ __html: opening(picks) }} />
       <Where picks={picks} />
     </Page>

@@ -89,7 +89,7 @@ function setup() {
     $('triplist').innerHTML = rows.map(r => {
       const p = r.ps[0], n = r.ps.length;
       return `<li><button class="tthumb" type="button" data-open="${esc(p.id)}" aria-label="View ${esc(r.name)}" style="background:${esc(p.sw || '#ccc')}"><img src="${esc(p.turl)}" alt="" loading="lazy"></button>
-        <div><b>${esc(r.name)}</b><span>${esc(when(r))}${n > 1 ? `${when(r) ? ' · ' : ''}${n} photos` : ''}</span>
+        <div><b>${esc(r.name)}</b><span>${esc(when(r))}${n > 1 ? `${when(r) ? ', ' : ''}${n} photos` : ''}</span>
         <p><a href="${esc(A.gmap(p))}" target="_blank" rel="noopener" data-maps>Google Maps</a>${shared ? '' : `<button type="button" class="quiet" data-drop="${esc(r.name)}">Remove</button>`}</p></div></li>`;
     }).join('');
     // a Google Maps route takes 10 stops at most

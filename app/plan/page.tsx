@@ -21,7 +21,7 @@ export default function Plan() {
     return { id: p.id, l: p.label, a: a?.slug, an: a?.name, md: p.md, lat: p.lat, lon: p.lon, sw: p.sw, ar: +p.ar.toFixed(3), mid: p.mid, full: p.full, avif: p.avif, when: when(p), gm: mapsQuery(p), set: [p.cam, p.set].filter(Boolean).join(' · ') };
   });
   return (
-    <Page end={{ title: 'See these places as the season arrives', line: 'I post Japan as each season arrives. Follow to see what it looks like before you go.', where: 'plan' }}>
+    <Page end={{ title: 'See these places as the season arrives', line: 'New photos go up on Instagram first, so you can see what it looks like before you go.', where: 'plan' }}>
       <div className="pg-in plan">
         <header className="plan-top">
           <h1>What will be in season on your trip?</h1>

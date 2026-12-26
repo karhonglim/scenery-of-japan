@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { LD, AVIF, SEARCH } from './head';
+import { LD, AVIF } from './head';
 import slides from './slides.json';
 import './atlas.css';
 import './site.css';
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     images: [{ url: `${SITE}og.jpg?v=4`, width: 1200, height: 630, alt: 'Four photos of Japan: a cherry tree on a hill, floating hydrangeas, an autumn street in Narai-juku and a lit hot spring town in falling snow' }],
   },
   twitter: { card: 'summary_large_image' },
-  other: { goatcounter: 'karhong', 'claude:search': SEARCH },
+  other: { goatcounter: 'karhong' },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#111111' };

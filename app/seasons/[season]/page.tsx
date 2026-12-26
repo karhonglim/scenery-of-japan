@@ -36,7 +36,7 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
   const shown = moments.flatMap(m => m.ids.slice(0, 3));
   const others = SEASONS.filter(x => x.key !== key);
   return (
-    <Page here="seasons" season={s.key} end={{ title: `See ${s.name.toLowerCase()} in Japan as it arrives`, line: 'Follow along for sakura, fireworks, autumn leaves and snow as each one arrives.', where: `season-${key}` }}>
+    <Page here="seasons" season={s.key} end={{ title: `See ${s.name.toLowerCase()} in Japan as it arrives`, line: 'New photos go up on Instagram first: sakura, fireworks, autumn leaves and snow.', where: `season-${key}` }}>
       <Hero first={`photos/${key}/${sl.file}${FIRST}`} color={sl.color}>
         <SlidePic s={key} file={sl.file} eager vt={seasonVt(key)} sizes="100vw" alt={sl.alt} />
         <div className="pg-in">
@@ -76,7 +76,7 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
 
         {where.length > 0 && <section className="pg-sec">
           <div className="pg-sechead"><h2 className="pg-h2">Where I went in {s.name.toLowerCase()}</h2></div>
-          <ul className="pg-chips">{where.map(({ a, n }) => <li key={a.slug}><a href={`${B}/places/${a.slug}/`}>{a.name} <b>{n}</b></a></li>)}</ul>
+          <ul className="pg-chips">{where.map(({ a, n }) => <li key={a.slug}><a href={`${B}/places/${a.slug}/`}><span>{a.name}</span> <small>{n}</small></a></li>)}</ul>
         </section>}
 
         {s.months.map(m => {

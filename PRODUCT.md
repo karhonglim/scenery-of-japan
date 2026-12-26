@@ -248,3 +248,17 @@ Kar Hong asked to remove the "Where I stood" section. Place pages now go from th
 The owner tried a version with up to 48 small photos that enlarged on hover, and chose to keep today's number of photos and enlarge one for as long as it is pressed.
 - One photo per area as before, about a fifth smaller, with its name under it.
 - Holding a photo enlarges it with its place's name; letting go shrinks it. A quick tap opens the area, as before.
+
+## Final polish (26 Dec 2026)
+Kar Hong asked for one last audit to make the site look professional and win followers. Found: the cover's last page was a dark, blurred card
+that looked like a pop-up; a photo opened from a shared link never said whose it was; on place pages the photos came after the travel notes.
+- **The cover's last page** is a photo of what comes next in Japan (sakura, summer fireworks, autumn leaves or snow), on the paper of its season,
+  with about how many days until it starts and Follow. The reason to follow is the next season, so it gets the page.
+- **Your name and Follow above every full-screen photo**, as over a post on Instagram.
+- **Place pages open with the photos.** A line of links under the big photo leads to each season, "When to go" and "How to get there".
+- **The last page of every page** shows the number of followers beside Follow, and says why: new photos go up on Instagram first.
+- **Laptops and tablets:** the trip chapters and About fill the page; upright tablets show the cover photo full screen, without blurred sides.
+- **One look for all maps:** the small maps and the planner's route use the colours of the big one.
+- **Quieter details:** no arrows on links, no blurred bar, words in place of small boxes, the same line of text at the end of every page.
+- **Fixed:** on phones the planner's map no longer covers its list of stops; "Plan a trip" on `/album/` led to a missing page; month buttons are
+  read out as they are written; the Instagram pictures wait for the cover photo.

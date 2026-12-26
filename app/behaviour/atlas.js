@@ -369,7 +369,7 @@ function setPlace(v,how){
   res.hidden=!pq;
   if(pq){
     res.innerHTML=(list.length?`${nf(list.length)} photo${list.length===1?'':'s'} from <b>${esc(pqRaw)}</b>`:`No photos from <b>${esc(pqRaw)}</b> yet.`)+' <button type="button" id="pclear">Clear</button>';
-    const ar=AREAS.find(a=>a.q.some(w=>words(w)===pq));if(ar&&list.length)res.insertAdjacentHTML('beforeend',` <a class="parea" href="${B}/places/${esc(ar.slug)}/">${esc(ar.name)}: when to go →</a>`);
+    const ar=AREAS.find(a=>a.q.some(w=>words(w)===pq));if(ar&&list.length)res.insertAdjacentHTML('beforeend',` <a class="parea" href="${B}/places/${esc(ar.slug)}/">${esc(ar.name)}: when to go</a>`);
   }
   dispatchEvent(new Event('atlas-filter'));
   if(how&&pq)window.track?.('search');
@@ -384,7 +384,7 @@ $('pfind').onclick=()=>{if($('psearch').hidden)return openSearch(true);setPlace(
 function drawGrid(){if(!here('grid'))return;
   gl=gridList();shown=Math.min(Math.max(shown,PAGE),gl.length);$('order').textContent='Order: '+(ORD[order]||ORD.hue);
   const top=order==='fl'?Object.entries(gl.reduce((m,p)=>{const v=flOf(p);if(v)m[v]=(m[v]||0)+1;return m},{})).sort((x,y)=>y[1]-x[1])[0]:null;
-  $('gcount').textContent=`${nf(gl.length)}${pub?' vertical':''} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':' · '+(mood==='fav'?'Favourites':MOOD[mood].n))+(pq?' · '+pqRaw:'');
+  $('gcount').textContent=`${nf(gl.length)}${pub?' vertical':''} photo${gl.length===1?'':'s'}`+(top&&top[1]>1?` · most used ${top[0]} mm (${nf(top[1])})`:'')+(mood==='all'?'':', '+(mood==='fav'?'Favourites':MOOD[mood].n))+(pq?', '+pqRaw:'');
   $('grid').innerHTML=gl.length?gl.slice(0,shown).map(tileHtml).join(''):`<p class="empty">No${pub?' vertical':''} photos ${pq?'from '+esc(pqRaw)+(mood==='all'?'':' in this mood'):'in this mood'}.</p>`;moreBtn();shownOk();watchGrid();
 }
 function more(){if(shown>=gl.length)return;const n=pub?gl.length:PAGE;$('grid').insertAdjacentHTML('beforeend',gl.slice(shown,shown+n).map(tileHtml).join(''));shown=Math.min(shown+n,gl.length);moreBtn();shownOk();watchGrid()}
@@ -404,6 +404,8 @@ const lb=$('lb');let lbL=[];
    browsers without them, and visitors who ask for less motion, get the plain open and close) */
 const vtOK=!!document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
 let tapImg=null,tapAt=0,lbBusy=null;
+/* the photo has the focus, not the first button */
+const lbShow=()=>{lb.showModal();$('lbs').focus({preventScroll:true})};
 /* one transition at a time; a skipped one is not an error */
 const lbMorph=fn=>{const t=lbBusy=document.startViewTransition(fn);t.ready.catch(()=>{});t.finished.finally(()=>{lbBusy=null});return t};
 document.addEventListener('click',e=>{const el=e.target.closest?.('button,a,figure');const im=el&&!lb.contains(el)&&el.querySelector('img');if(im){tapImg=im;tapAt=Date.now()}},true);
@@ -411,9 +413,9 @@ const onScreen=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.botto
 function openLb(id,list){lbL=(list&&list.some(p=>p.id===id)?list:byTime()).map(p=>p.id);if(sel!==id)select(id);
   if(!lb.open){const from=vtOK&&!lbBusy&&!document.hidden&&Date.now()-tapAt<800&&tapImg?.isConnected&&onScreen(tapImg)?tapImg:null;
     if(from){const f=$('lbf');from.style.viewTransitionName='lbph';
-      const t=lbMorph(()=>{from.style.viewTransitionName='';lb.showModal();drawLb();f.style.viewTransitionName='lbph'});
+      const t=lbMorph(()=>{from.style.viewTransitionName='';lbShow();drawLb();f.style.viewTransitionName='lbph'});
       t.finished.finally(()=>{f.style.viewTransitionName=''});tapImg=null;return}
-    lb.showModal()}
+    lbShow()}
   drawLb()}
 {const shut=lb.close.bind(lb);
   lb.close=function(){if(!lb.open)return;

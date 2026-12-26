@@ -17,11 +17,11 @@ const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
     p.on('pageerror', e => errs.push(e.message));
     p.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
 
-    // cover: the link is clear of Follow and on the screen, for every season
+    // cover: the link is clear of Follow and on the screen, for every season and the last page
     await p.goto(SITE); await p.waitForTimeout(900);
     const door = await p.evaluate(() => { const f = document.querySelector('#hero .follow').getBoundingClientRect(), y = document.getElementById('year').getBoundingClientRect();
       return [...document.querySelectorAll('.slide .into')].map(a => { const s = a.closest('.slide').getBoundingClientRect(), r = a.getBoundingClientRect(); return { gap: Math.round(r.left - s.left + y.left - f.right), over: Math.round(r.right - s.right), h: r.height, t: a.textContent }; }); });
-    ok(`${tag}: cover links fit`, door.length === 4 && door.every(d => d.gap >= 8 && d.over <= 0 && d.h >= 44), JSON.stringify(door));
+    ok(`${tag}: cover links fit`, door.length === 5 && door.every(d => d.gap >= 8 && d.over <= 0 && d.h >= 44), JSON.stringify(door));
 
     for (const s of SEASONS) {
       await p.goto(SITE + `book/${s}/`); await p.waitForFunction(() => document.querySelector('.bk-strip.ready'));

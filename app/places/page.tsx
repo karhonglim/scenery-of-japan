@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function Places() {
   const all = photos().filter(p => p.lat != null);
   return (
-    <Page here="places" end={{ title: 'See Japan each season as it arrives', line: 'Sakura, summer fireworks, autumn leaves and snow, as they happen.', where: 'places' }}>
+    <Page here="places" end={{ title: 'See Japan each season as it arrives', line: 'New photos go up on Instagram first: sakura, fireworks, autumn leaves and snow.', where: 'places' }}>
       <div className="pg-in">
         <div className="pg-facts" style={{ alignItems: 'center' }}>
           <div>

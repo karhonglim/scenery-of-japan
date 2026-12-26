@@ -3,7 +3,7 @@
 // Months: under the map, one photo for each season (app/data/pictures.json) with its name and three months on it. The photo
 // opens the season's page, a month opens "Where should I go?" (/where/). Plain links, so it works before any script
 // runs. The photos load when near (data-near, extras.js).
-import { areas, byId, MONTHS, MONTHS_LONG, SEASONS } from '../data/photos';
+import { areas, byId, MONTHS, SEASONS } from '../data/photos';
 import pictures from '../data/pictures.json';
 import { KANJI, PlaceCard } from './sub/Cards';
 import { B } from './sub/Shell';
@@ -28,14 +28,14 @@ export function Months() {
     <section className="yr" id="where" aria-labelledby="yrh">
       <div className="yr-top">
         <h2 id="yrh">Where should I go?</h2>
-        <p className="lead">Pick a season to see it, or your month for three places to go.</p>
+        <p className="lead">Tap a season for its photos, or a month for three places to go.</p>
       </div>
       <div className="yr-year">
         {SEASONS.map(s => {
           const p = byId(pictures.seasons[s.key as keyof typeof pictures.seasons])!, mid = `${B}/${p.mid}`;
           return (
             <div key={s.key} className="yr-s" data-now={s.key}>
-              <a className="yr-k" href={`${B}/seasons/${s.key}/`} aria-label={`${s.name} in Japan`}>
+              <a className="yr-k" href={`${B}/seasons/${s.key}/`}>
                 <picture>
                   {p.avif && <source type="image/avif" data-srcset={`${mid}.avif`} />}
                   <img data-near={`${mid}.jpg`} alt="" decoding="async" style={{ background: p.sw }} />
@@ -44,7 +44,7 @@ export function Months() {
                 <span>{s.name}</span>
               </a>
               <nav aria-label={`Months of ${s.name.toLowerCase()}`}>
-                {s.months.map(m => <a key={m} href={`${B}/where/?m=${m}`} aria-label={MONTHS_LONG[m - 1]}>{MONTHS[m - 1]}</a>)}
+                {s.months.map(m => <a key={m} href={`${B}/where/?m=${m}`}>{MONTHS[m - 1]}</a>)}
               </nav>
             </div>
           );

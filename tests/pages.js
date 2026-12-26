@@ -36,7 +36,7 @@ const page = async (c, errs) => {
     await p.waitForTimeout(800);
     const tk = await p.evaluate(() => ({
       h1: document.querySelector('h1')?.textContent, tiles: document.querySelectorAll('.pg-tiles [data-ph]').length,
-      months: document.querySelectorAll('.pg-months i.on').length, pins: document.querySelectorAll('.pg-map circle').length,
+      months: document.querySelectorAll('#when .pg-mlab b').length, pins: document.querySelectorAll('.pg-map circle').length,
       canon: document.querySelector('link[rel=canonical]')?.href, og: document.querySelector('meta[property="og:image"]')?.content,
       title: document.title, follow: document.querySelectorAll('a[href*="instagram.com/lim.karhong"]').length,
       cover: ![...document.querySelectorAll('link[rel=preload][as=image]')].some(l => l.href.includes('/photos/')),
@@ -44,6 +44,10 @@ const page = async (c, errs) => {
       behind: getComputedStyle(document.querySelector('.pg-hero')).backgroundImage, held: 'hold' in document.documentElement.dataset,
     }));
     ok(`${tag}: Tokyo page`, tk.h1 === 'Tokyo' && tk.tiles >= 20 && tk.months >= 5 && tk.pins > 3 && tk.follow >= 2, JSON.stringify(tk));
+    // the photos come first, then when to go and how to get there; the words under the big photo lead to each
+    const toc = await p.evaluate(() => { const y = e => e.getBoundingClientRect().top, a = [...document.querySelectorAll('.pg-toc a')].map(a => document.querySelector(a.getAttribute('href')));
+      return { n: a.length, found: a.every(Boolean), last: a.slice(0, -2).every(e => y(e) < y(document.getElementById('when'))) && y(document.getElementById('when')) < y(document.getElementById('go')) }; });
+    ok(`${tag}: photos first, and the words under the title lead to each part`, toc.n >= 5 && toc.found && toc.last, JSON.stringify(toc));
     ok(`${tag}: Tokyo page address and share image`, tk.canon === 'https://karhonglim.github.io/scenery-of-japan/places/tokyo/' && /og\/places-tokyo\.jpg$/.test(tk.og || ''), tk.canon + ' ' + tk.og);
     ok(`${tag}: no home cover preload on other pages`, tk.cover, tk.first);
     ok(`${tag}: the big photo's tiny copy is preloaded and behind it, and the rows are let go`, /^gallery\/first\/\w+\.avif$/.test(tk.first) && tk.behind.includes(tk.first) && !tk.held, tk.first + ' ' + tk.behind + ' ' + tk.held);
@@ -53,6 +57,8 @@ const page = async (c, errs) => {
     await p.waitForTimeout(900);
     const v = await p.evaluate(() => { const d = document.querySelector('dialog.pg-view'); return { open: !!d?.open, img: (i => i ? Math.max(i.naturalWidth, i.naturalHeight) : 0)(d?.querySelector('img')), title: d?.querySelector('h2')?.textContent, src: d?.querySelector('img')?.src, more: d?.querySelector('.askb')?.offsetHeight, vt: window.__vt }; });
     ok(`${tag}: viewer opens with the full photo`, v.open && v.img >= 1200 && v.more >= 40, JSON.stringify(v));
+    ok(`${tag}: name and Follow above the photo`, await p.evaluate(() => { const a = document.querySelector('.pg-vstage .vby'), r = a.getBoundingClientRect();
+      return /^Lim Kar Hong\s*Follow$/.test(a.innerText.trim()) && /instagram\.com\/lim\.karhong/.test(a.href) && r.height >= 44 && r.bottom <= document.querySelector('.pg-vframe').getBoundingClientRect().top; }));
     ok(`${tag}: viewer opening morphs`, v.vt > vt0, `${vt0} -> ${v.vt}`);
     if (!phone) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(300); }
     else { const bx = await p.locator('.pg-vframe').boundingBox(), t = await p.context().newCDPSession(p), y = bx.y + bx.height / 2, at = k => [{ x: bx.x + bx.width * k, y }];   // a real touch, as a finger does it
@@ -77,13 +83,13 @@ const page = async (c, errs) => {
     // when to go and how to get there, on the page
     const gd = await p.evaluate(() => { const d = document.querySelector('.pg-guide details'); d.querySelector('summary').click(); return { rows: document.querySelectorAll('.pg-guide li').length, open: d.open && d.querySelector('p').offsetHeight > 0 }; });
     ok(`${tag}: places with when to go and how to get there`, gd.rows >= 10 && gd.open, JSON.stringify(gd));
-    // the bar: blurred, on one line and nothing over anything else, down to the narrowest phones
+    // the bar: nothing shows through it, on one line and nothing over anything else, down to the narrowest phones
     if (phone) {
       const was = p.viewportSize(), bad = [];
       for (const width of [320, 344, 360, 375, 390]) {
         await p.setViewportSize({ width, height: 700 });
         const r = await p.evaluate(() => { const k = [...document.querySelectorAll('.bar-links > *'), document.querySelector('.bar-follow')].map(e => e.getBoundingClientRect());
-          return k.every((x, i) => !i || x.left >= k[i - 1].right - .5) && [...document.querySelectorAll('.bar-links span')].every(e => e.offsetWidth <= e.parentElement.clientWidth && e.offsetHeight < 26) && k.at(-1).right <= innerWidth && /blur/.test(getComputedStyle(document.querySelector('.bar')).backdropFilter); });
+          return k.every((x, i) => !i || x.left >= k[i - 1].right - .5) && [...document.querySelectorAll('.bar-links span')].every(e => e.offsetWidth <= e.parentElement.clientWidth && e.offsetHeight < 26) && k.at(-1).right <= innerWidth && !/rgba|\/ 0/.test(getComputedStyle(document.querySelector('.bar')).backgroundColor); });
         if (!r) bad.push(width);
       }
       ok('phone: the tab bar fits', !bad.length, bad.join());
@@ -137,7 +143,7 @@ const page = async (c, errs) => {
 
     // home page: Explore links, the plan form, #place- links, and the full-screen morph
     await p.goto(SITE, { waitUntil: 'load' }); await p.waitForTimeout(2500);
-    const ex = await p.evaluate(() => ({ cards: document.querySelectorAll('#explore .pg-card').length, parts: [...document.querySelectorAll('#site > :is(#hero, section, footer)')].filter(e => e.offsetHeight).map(e => e.id).join(), months: document.querySelectorAll('#where nav a').length, seasons: document.querySelectorAll('#where .yr-k').length }));
+    const ex = await p.evaluate(() => ({ cards: document.querySelectorAll('#explore .pg-card').length, parts: [...document.querySelectorAll('#site :is(main > section, footer)')].filter(e => e.offsetHeight).map(e => e.id).join(), months: document.querySelectorAll('#where nav a').length, seasons: document.querySelectorAll('#where .yr-k').length }));
     ok(`${tag}: home page has four parts and its foot`, ex.cards >= 13 && ex.parts.replace('instagram,', '') === 'hero,explore,atlas,where,end' && ex.months === 12 && ex.seasons === 4, JSON.stringify(ex));
     // links to sections that have moved
     for (const [h, id, at] of [['chapters', 'chapters', 'album/'], ['months', 'months', 'album/'], ['mood', 'mood', 'album/'], ['about', 'about', 'album/'], ['collage', 'collage', 'album/'], ['go', 'where', '']]) {

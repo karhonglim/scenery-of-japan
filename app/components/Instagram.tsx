@@ -34,9 +34,10 @@ export function Instagram() {
         {posts.map(p => (
           <li key={p.id}>
             <a href={p.url} data-ig={p.id} target="_blank" rel="noopener">
+              {/* data-src: they wait for the cover's photos (app/behaviour/explore.js), or slow phones would load both at once */}
               <picture>
-                {p.avif && <source type="image/avif" srcSet={p.avif} />}
-                <img src={p.img} alt={p.alt || 'Instagram post'} width={480} height={600} loading="lazy" decoding="async" />
+                {p.avif && <source type="image/avif" data-srcset={p.avif} />}
+                <img data-src={p.img} alt={p.alt || 'Instagram post'} width={480} height={600} loading="lazy" decoding="async" />
               </picture>
               <time dateTime={p.time}>{day(p.time)}{p.video ? ', reel' : ''}</time>
             </a>

@@ -192,7 +192,7 @@ function setup() {
     byMonth = MONTHS.map(() => []);
     photos.filter(p => Number.isFinite(p.time) && !p.timeGuess && (!A.hit || A.hit(p))).forEach(p => byMonth[jstMonth(p.time)].push(p));
     byMonth.forEach(l => l.sort((a, b) => a.time - b.time));
-    pick.innerHTML = MONTHS.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false"${byMonth[i].length ? '' : ' disabled'} aria-label="${m}${byMonth[i].length ? ', ' + byMonth[i].length + ' photos' : ', no photos yet'}">${m.slice(0, 3)}</button>`).join('');
+    pick.innerHTML = MONTHS.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false"${byMonth[i].length ? '' : ' disabled'} aria-label="${m.slice(0, 3)}${byMonth[i].length ? ', ' + byMonth[i].length + ' photos' : ', no photos yet'}">${m.slice(0, 3)}</button>`).join('');
   }
   build();
 
@@ -217,7 +217,7 @@ function setup() {
     const plan = $('mplan');
     if (plan) {
       plan.href = `${B}/plan/?from=${y}-${pad(m + 1)}-${pad(first)}&to=${y}-${pad(m + 1)}-${pad(new Date(y, m + 1, 0).getDate())}`;
-      plan.textContent = `Plan a trip in ${MONTHS[m]} →`; plan.hidden = !list.length;
+      plan.textContent = `Plan a trip in ${MONTHS[m]}`; plan.hidden = !list.length;
     }
     const strip = $('mstrip');
     strip.innerHTML = list.map(p => {

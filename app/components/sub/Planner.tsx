@@ -2,7 +2,7 @@
 // The trip planner (/plan/): travel dates in; out come what will be in season, where I photographed it around
 // that time of year, a route between those places, and ways to keep it (trip list, Google Maps, a link).
 // Everything happens in the browser from data the page was built with (app/plan/page.tsx).
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { inWindow, type Moment } from '../../data/moments';
 import { MonthLetters, Year } from './Year';
 import { LAND, X, Y } from '../../data/land';
@@ -17,6 +17,8 @@ const mdOf = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String
 const nice = (d: Date, y = true) => `${d.getDate()} ${MON[d.getMonth()]}${y ? ' ' + d.getFullYear() : ''}`;
 const km = (a: number[], b: number[]) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.hypot(x, y) * 6371; };
 const track = (n: string) => (window as any).track?.(n);
+// the first three places in a stop's photos
+const seen = (ph: PPhoto[]) => [...new Set(ph.map(p => p.l.split(',')[0]))].slice(0, 3);
 
 // the next time a moment comes round: ten days around the middle of its window
 function momentDates(m: Moment) {
@@ -151,8 +153,8 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
                     <Thumb p={g.ph[0]} small />
                     <div>
                       <h3>{g.slug ? <a href={`${B}/places/${g.slug}/`}>{g.name}</a> : g.name}</h3>
-                      <p>{[...new Set(g.ph.map(p => p.l.split(',')[0]))].slice(0, 3).join(' · ')}</p>
-                      <p className="plan-when">{g.ph.length} photo{g.ph.length === 1 ? '' : 's'} · {[...new Set(g.ph.map(p => p.when))].slice(0, 2).join(', ')}</p>
+                      {seen(g.ph).join() !== g.name && <p>{seen(g.ph).map((n, i, all) => <Fragment key={n}>{i > 0 && ' '}<span>{n}{i < all.length - 1 && ','}</span></Fragment>)}</p>}
+                      <p className="plan-when">{g.ph.length} photo{g.ph.length === 1 ? '' : 's'}, {[...new Set(g.ph.map(p => p.when))].slice(0, 2).join(' and ')}</p>
                     </div>
                   </li>
                 ))}
@@ -193,8 +195,8 @@ function RouteMap({ route }: { route: number[][] }) {
     <div className="pg-map plan-map">
       <svg viewBox={`${cx - span / 2} ${cy - span / 2} ${span} ${span}`} role="img" aria-label="Map of the route" preserveAspectRatio="xMidYMid slice">
         <path className="land" d={LAND} />
-        <polyline points={pts.map(p => p.join(',')).join(' ')} fill="none" stroke="var(--stamp)" strokeWidth={r / 4} strokeLinejoin="round" strokeDasharray={`${r / 1.5} ${r / 2.5}`} />
-        {pts.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={r} /><text x={x} y={y} dy={r * .36} textAnchor="middle" fontSize={r * 1.05} fontWeight={800} fill="#1b1b1b">{i + 1}</text></g>)}
+        {['under', 'way'].map(c => <polyline key={c} className={c} points={pts.map(p => p.join(',')).join(' ')} />)}
+        {pts.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={r} /><text x={x} y={y} dy={r * .36} textAnchor="middle" fontSize={r * 1.05} fontWeight={700}>{i + 1}</text></g>)}
       </svg>
     </div>
   );

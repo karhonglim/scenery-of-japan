@@ -28,8 +28,8 @@ const U = process.argv[2] || 'http://localhost:8811/';
   await p.tap('#year', { position: { x: 120, y: 330 } }); await p.waitForTimeout(800);   // a tap opens the menu
   await p.click('#hero .story'); await p.waitForTimeout(2500);
   console.log('slideshow story:', await saveShared('slide'));
-  // end card countdown
-  console.log('end card:', await p.evaluate(() => document.getElementById('end-kicker').textContent));
+  // the last page: how long until the next season
+  console.log('last page:', await p.evaluate(() => document.querySelector('.end-when').textContent));
   // full-screen photo: a landscape one and a portrait one
   const ids = await p.evaluate(() => { const ph = window.atlasData.photos; return [ph.find(x => x.ar > 1.4 && x.time && x.lat != null).id, ph.find(x => x.ar < 0.9 && x.time && x.lat != null).id]; });
   for (const [k, id] of ids.entries()) {

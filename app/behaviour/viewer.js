@@ -26,7 +26,7 @@ let ext = '.jpg';
 
 const dlg = document.createElement('dialog');
 dlg.className = 'pg-view'; dlg.setAttribute('aria-label', 'Photo');
-dlg.innerHTML = `<div class="pg-vstage"><button type="button" class="pg-vx" aria-label="Close">×</button>
+dlg.innerHTML = `<div class="pg-vstage" tabindex="-1"><a class="vby" data-where="photo-top" href="${IG}"><span>Lim Kar Hong</span> <b>Follow</b></a><button type="button" class="pg-vx" aria-label="Close">×</button>
 <button type="button" class="pg-vnav pg-vprev" aria-label="Previous photo">‹</button><div class="pg-vframe"><img alt=""></div>
 <button type="button" class="pg-vnav pg-vnext" aria-label="Next photo">›</button></div>
 <div class="pg-vbar"><div class="pg-vtext"><h2></h2><p></p></div><button type="button" class="askb" aria-haspopup="dialog">More</button></div>`;
@@ -91,7 +91,7 @@ function open(tile) {
   if (from) from.style.viewTransitionName = 'pg-photo';
   const t = morph(() => {
     if (from) from.style.viewTransitionName = '';
-    dlg.showModal(); show(Math.max(0, list.findIndex(x => x.dataset.ph === tile.dataset.ph))); frame.style.viewTransitionName = 'pg-photo';
+    dlg.showModal(); q('.pg-vstage').focus({ preventScroll: true }); show(Math.max(0, list.findIndex(x => x.dataset.ph === tile.dataset.ph))); frame.style.viewTransitionName = 'pg-photo';
   });
   const done = () => { frame.style.viewTransitionName = ''; };
   t ? t.finished.finally(done) : done();

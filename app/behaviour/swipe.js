@@ -74,7 +74,7 @@ export function follow({ dialog, stage, frame, peek, go, close }) {
   stage.addEventListener('dragstart', e => e.preventDefault());
   stage.addEventListener('pointerdown', e => {
     if (!e.isPrimary) { if (axis) { back(); } from = null; axis = ''; return; }   // a second finger: a pinch, not a swipe
-    if (e.button || zoomed() || e.target.closest('button')) return;
+    if (e.button || zoomed() || e.target.closest('button, a')) return;
     from = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId };
     axis = '';
   });
