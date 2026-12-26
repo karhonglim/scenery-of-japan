@@ -30,14 +30,14 @@ export const SCENES: [moods: string, months: string, ids: string][] = [
   ['colour quiet old', '6', 'pmxuhiyep39x31'],                         // Tsurugaoka Hachiman-gu
   ['colour', '6', 'pmxuhighjhehl4 pmxuhik39fb2vf'],                    // Tokyo Skytree
   ['night water colour', '8', 'pmxuhmcur3ysky'],                              // Lake Suwa
-  ['night', '9', 'pmxuhkqivoo5a5'],                                    // Niigata
+  ['night', '9', 'pmxuhkqivoo5a5'],                                    // Katakai fireworks
   ['colour quiet', '9', 'pmxuhk5zzow94z'],                             // Kinchakuda
   ['colour views', '10', 'pmxuhls14d0ukl pmxuhlwc6u6o5p'],             // Hitachi Seaside Park
   ['quiet views', '6-10', 'pmxuhlaz7y77l3 pmxuhl3vbvaqe9 pmxuhlgbnzot60'], // Mount Omuro
   ['colour views water', '10-11', 'pmxuhjtls3qnvk'],                   // Kegon Falls
   ['old quiet colour', '10-11', 'covernarai'],                         // Narai-juku
   ['colour views old', '11', 'pmxuhkzt9rxr66 pmxuhkz8x0vp3x'],         // Arakurayama Sengen Park and Mount Fuji
-  ['colour water', '11', 'pmxuhhyven6qvi pmxuhmb3boistr pmxuhi1nvn86h5'], // Shiraito Falls
+  ['colour water', '11', 'pmxuhhyven6qvi pmxuhmb3boistr pmxuhi1nvn86h5'], // Shiraito Falls, Otodome Falls
   ['water views quiet', '11', 'pmxuhid4if8p5u'],                       // Lake Tanuki and Mount Fuji
   ['colour', '11', 'pmxuhllpb033wv'],                               // Jingu Gaien ginkgo avenue
   ['colour', '11-12', 'pmxuhkd13t2zj8'],                               // Akihabara

@@ -18,6 +18,11 @@ const IG = 'https://www.instagram.com/lim.karhong/';
 // Back to a book doesn't open it again (season-book.css)
 const BACK = `addEventListener('pagereveal',e=>{if(e.viewTransition&&window.navigation?.activation?.navigationType==='traverse')e.viewTransition.types?.add('back')})`;
 
+// The other photos wait for the first one, so they never slow it down (their images are display:none meanwhile, as below
+// the top photo of a place page: components/sub/Hero.tsx). Turning a page ends the wait (app/behaviour/book.js).
+const HOLD = `(()=>{const d=document.documentElement,i=document.currentScript.closest('.bk-page').querySelector('img');if(!i||i.complete)return;
+d.dataset.hold='';const go=()=>{delete d.dataset.hold};for(const e of ['load','error'])i.addEventListener(e,go,{once:true})})()`;
+
 export const dynamicParams = false;
 export const generateStaticParams = () => SEASONS.map(s => ({ season: s.key }));
 const pagesOf = (s: Season) => BOOKS[s].map(byId).filter((p): p is Photo => !!p);
@@ -42,18 +47,19 @@ function BookPage({ p, n, season }: { p: Photo; n: number; season: Season }) {
   const { place, region } = names(p), area = areaOf(p), moment = momentsFor(p)[0], answer = answerFor(p.label);
   // the same place in the other seasons it was photographed in
   const others = area ? SEASONS.filter(s => s.key !== season && area.photos.some(x => x.month && x.season === s.key)) : [];
-  const mid = `${B}/${p.mid}`, full = `${B}/${p.full}`, sizes = p.ar > 1 ? '62vw' : '40vw';
+  // the copies are 800 and 1600 px along the longer side; a phone shows the print 84vw wide and needs the large one
+  const w = Math.min(1, p.ar), set = (ext: string) => `${B}/${p.mid}${ext} ${Math.round(800 * w)}w, ${B}/${p.full}${ext} ${Math.round(1600 * w)}w`;
+  const sizes = p.ar > 1 ? '(max-width: 799px) 100vw, 62vw' : '(max-width: 799px) 84vw, 40vw';
   return (
-    <li className="bk-page" aria-label={`Photo ${n}`}>
-      <div className="bk-print" style={{ '--ar': p.ar.toFixed(4), '--c': p.sw } as React.CSSProperties}>
+    <li className={`bk-page${n < 4 ? ' near' : ''}`} aria-label={`Photo ${n}`}>
+      <div className="bk-print" style={{ '--ar': p.ar.toFixed(4), '--c': p.sw, '--first': `url(${B}/gallery/first/${p.id}.avif)` } as React.CSSProperties}>
         <picture>
-          {p.avif && <source media="(max-width:640px)" type="image/avif" srcSet={`${mid}.avif`} />}
-          {p.avif && <source type="image/avif" srcSet={`${mid}.avif 800w, ${full}.avif 1600w`} sizes={sizes} />}
-          <source media="(max-width:640px)" srcSet={`${mid}.jpg`} />
-          <img src={`${full}.jpg`} srcSet={`${mid}.jpg 800w, ${full}.jpg 1600w`} sizes={sizes} alt={altOf(p)}
-            loading={n < 3 ? 'eager' : 'lazy'} fetchPriority={n === 1 ? 'high' : undefined} decoding="async" draggable={false} />
+          {p.avif && <source type="image/avif" srcSet={set('.avif')} sizes={sizes} />}
+          <img src={`${B}/${p.full}.jpg`} srcSet={set('.jpg')} sizes={sizes} alt={altOf(p)}
+            loading={n === 1 ? 'eager' : 'lazy'} fetchPriority={n === 1 ? 'high' : undefined} decoding="async" draggable={false} />
         </picture>
       </div>
+      {n === 1 && <script dangerouslySetInnerHTML={{ __html: HOLD }} />}
       <div className="bk-cap">
         <h2>{place}</h2>
         <p>{region && <span>{region}</span>}<span>{when(p)}</span></p>
