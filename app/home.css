@@ -52,16 +52,20 @@
 .endfoot{background:var(--deep);color:var(--pale);border:0;padding-block:clamp(56px,8vw,112px) clamp(28px,3vw,40px);font-size:16px}
 .end-page{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);max-width:1240px;margin:0 auto}
 :is(#site,.pg) .endfoot h2{margin:0 0 12px;font-size:clamp(34px,4.6vw,60px);text-wrap:balance}
-.endfoot p{max-width:36ch;line-height:1.6}
-.endfoot .ffollow{display:inline-flex;align-items:center;min-height:50px;margin-top:24px;padding:0 24px;border-radius:999px;background:var(--pale);color:var(--deep);font-weight:700;text-decoration:none}
+.endfoot p{max-width:36ch;line-height:1.6;text-wrap:pretty}
+.end-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px}
+.end-go span{font-size:15px;opacity:.88}
+@media (max-width:640px){.end-go .ffollow{padding-inline:20px}.end-go{column-gap:14px}.end-go span{font-size:14px}}
+.endfoot .ffollow{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--pale);color:var(--deep);font-weight:700;text-decoration:none}
 .end-page nav{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-content:start}
 .end-page nav a{display:flex;align-items:center;min-height:52px;border-top:1px solid color-mix(in srgb,var(--pale) 24%,transparent);color:inherit;font:500 18px/1.25 var(--book);text-decoration:none}
 @media (hover:hover){.end-page nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}}
 .endfoot a:focus-visible{outline:2px solid var(--pale);outline-offset:2px}
 .end-page small{grid-column:1/-1;font-size:13px;opacity:.78}
 /* on /album/: right under About, on the same ink */
-.endfoot.end-bare{padding-top:0}
+.endfoot.end-bare{padding-top:1px;margin-top:-1px}   /* tucked under it, so no hairline of paper shows between the two */
 .end-bare .end-page{grid-template-columns:1fr}
 @media (min-width:900px){.end-bare nav{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:899px){.end-page{grid-template-columns:1fr}}
+@media (max-width:374px){.end-page nav{column-gap:16px}.end-page nav a{font-size:17px}}
 @media (max-width:640px){.endfoot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}

@@ -1,5 +1,5 @@
-// One page per place (/places/tokyo/ ...), made at build time from the atlas photos: the cover, when the
-// photos were taken, a small map, the places within it, the photos by season and the places nearby.
+// One page per place (/places/tokyo/ ...), made at build time from the atlas photos: the cover, a line of contents, the photos
+// by season, then when to go with a small map, the places within it and how to get there, and the places nearby.
 import { Hero } from '../../components/sub/Hero';
 import type { Metadata } from 'next';
 import { altOf, areas, MOMENTS, MONTHS, MONTHS_LONG, SEASONS, spots, type Photo } from '../../data/photos';
@@ -63,7 +63,7 @@ function Guide({ items }: { items: ReturnType<typeof guide> }) {
 export default async function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
   const a = find((await params).slug);
   const list = a.photos, hero = placeHero(a);
-  const per = MONTHS.map((_, m) => list.filter(p => p.month === m + 1).length), top = Math.max(...per);
+  const on = MONTHS.map((_, m) => list.some(p => p.month === m + 1));
   const moments = MOMENTS.filter(m => m.ids.some(id => list.some(p => p.id === id)));
   // seasons of photos whose date isn't known, unless a dated photo already covers that season
   const undated = SEASONS.filter(s => list.some(p => !p.month && p.season === s.key) && !list.some(p => p.month && p.season === s.key)).map(s => s.name.toLowerCase());
@@ -75,8 +75,10 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   const rest = spots(list).map(([n]) => n).filter(n => n !== a.name && !go.some(g => g.name === n));
   const bySeason = (k: string) => list.filter(p => p.season === k);
   const few = list.filter(p => bySeason(p.season).length < 3);
+  // with all the photos in one part there is nothing to choose between
+  const seasons = few.length === list.length ? [] : SEASONS.filter(s => bySeason(s.key).length);
   return (
-    <Page here="places" end={{ title: `See ${a.name} each season as it arrives`, line: 'I post Japan as the seasons change: sakura, summer fireworks, autumn leaves and snow.', where: `place-${a.slug}` }}>
+    <Page here="places" end={{ title: `See ${a.name} each season as it arrives`, line: 'New photos go up on Instagram first: sakura, fireworks, autumn leaves and snow.', where: `place-${a.slug}` }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(placeLd(a, hero)) }} />
       <Hero first={`gallery/first/${hero.id}.avif`} color={hero.sw} pos={a.heroPos}>
         <Pic p={hero} size="hero" eager alt={`${altOf(hero)}, ${when(hero)}`} vt={placeVt(a.slug)} pos={a.heroPos} />
@@ -88,26 +90,10 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
       </Hero>
 
       <div className="pg-in" data-group="place">
-        <div className="pg-facts">
-          <div>
-            <h2 className="pg-h2">When to go</h2>
-            <p className="pg-sub">The months I photographed {a.name}{moments.length > 0 && ', and what is in season when'}.</p>
-            <div className="pg-months" aria-hidden="true">
-              {per.map((n, m) => <i key={m} className={n ? 'on' : ''} style={{ height: `${n ? 18 + 82 * n / top : 4}%` }} />)}
-            </div>
-            <MonthLetters on={per.map(Boolean)} />
-            <p className="pg-say">Photographed in <b>{monthList(list)}</b>{undated.length > 0 && <>, and in <b>{undated.join(' and ')}</b></>}.</p>
-            {moments.length > 0 && <Year moments={moments} href={m => `${B}/seasons/${m.season}/#${m.key}`} />}
-          </div>
-          <MiniMap list={list} label={`Map of the places photographed around ${a.name}`} link={{ href: `#place-${a.q[0]}`, text: 'Open on the big map' }} />
-        </div>
-
-        {go.length > 0 && <section className="pg-sec" id="go">
-          <div className="pg-sechead"><h2 className="pg-h2">Places in {a.name}</h2><p>When to go, and how to get there.</p></div>
-          <Guide items={go.slice(0, SHOW)} />
-          {go.length > SHOW && <details className="pg-rest"><summary>Show {go.length - SHOW} more</summary><Guide items={go.slice(SHOW)} /></details>}
-          <p className="pg-small">{rest.length > 0 && <>Also photographed: {rest.join(', ')}. </>}Checked in {MONTHS_LONG[+checked.slice(5) - 1]} {checked.slice(0, 4)}. Times and dates can change.</p>
-        </section>}
+        <nav className="pg-toc" aria-label="On this page">
+          {seasons.length > 0 && <div>{seasons.map(s => <a key={s.key} href={`#${s.key}`}>{s.name}</a>)}</div>}
+          <div><a href="#when">When to go</a>{go.length > 0 && <a href="#go">How to get there</a>}</div>
+        </nav>
 
         {SEASONS.filter(s => bySeason(s.key).length >= 3).map(s => {
           const l = bySeason(s.key);
@@ -126,6 +112,22 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             {few.every(p => p.month) && <p>Taken in {monthList(few)}.</p>}
           </div>
           <Tiles list={few} />
+        </section>}
+
+        <div className="pg-facts" id="when">
+          <div>
+            <h2 className="pg-h2">When to go</h2>
+            <p className="pg-sub">I photographed {a.name} {on.every(Boolean) ? 'all year round' : `in ${monthList(list)}`}{undated.length > 0 && `, and in ${undated.join(' and ')}`}.{moments.length > 0 && ' The lines show what is usually in season.'}</p>
+            {moments.length > 0 && <><MonthLetters on={on} /><Year moments={moments} href={m => `${B}/seasons/${m.season}/#${m.key}`} /></>}
+          </div>
+          <MiniMap list={list} label={`Map of the places photographed around ${a.name}`} link={{ href: `#place-${a.q[0]}`, text: 'Open on the big map' }} />
+        </div>
+
+        {go.length > 0 && <section className="pg-sec" id="go">
+          <div className="pg-sechead"><h2 className="pg-h2">Places in {a.name}</h2><p>When to go, and how to get there.</p></div>
+          <Guide items={go.slice(0, SHOW)} />
+          {go.length > SHOW && <details className="pg-rest"><summary>Show {go.length - SHOW} more</summary><Guide items={go.slice(SHOW)} /></details>}
+          <p className="pg-small">{rest.length > 0 && <>Also photographed: {rest.join(', ')}. </>}Checked in {MONTHS_LONG[+checked.slice(5) - 1]} {checked.slice(0, 4)}. Times and dates can change.</p>
         </section>}
 
         <section className="pg-sec">

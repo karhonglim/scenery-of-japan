@@ -21,7 +21,7 @@ QUALITY_FOR = {'photos/winter/2-thatched-house-snowfall.jpg': 45, 'photos/winter
 FALLBACK = (50, 45)   # used only if quality 55 is no smaller than the JPEG
 # The cover's photos (app/slides.json) also get a tiny copy, <name>-first.avif, that shows until the full one has
 # arrived (app/cover-media.ts). So do the atlas photos, in gallery/first/, for the big photo at the top of the place
-# pages (app/components/sub/Hero.tsx). The end card's blurred, darkened background is the tiny copy of og.jpg.
+# pages (app/components/sub/Hero.tsx).
 FIRST = dict(width=300, quality=35)
 # They also get a 600 px copy, <name>-600.jpg and .avif, for the season cards (app/components/sub/Cards.tsx).
 CARD = 600
@@ -48,7 +48,7 @@ def convert(path):
 
 def first_copies():
     with open(os.path.join(os.path.dirname(ROOT), 'app', 'slides.json'), encoding='utf-8') as f:
-        names = [f"photos/{s['season']}/{s['file']}" for s in json.load(f)] + ['og']
+        names = [f"photos/{s['season']}/{s['file']}" for s in json.load(f)]
     pairs = [(n + '.jpg', n + '-first.avif') for n in names]
     pairs += [(f'gallery/mid/{n}', f'gallery/first/{n[:-4]}.avif') for n in sorted(os.listdir(os.path.join(ROOT, 'gallery', 'mid'))) if n.endswith('.jpg')]
     os.makedirs(os.path.join(ROOT, 'gallery', 'first'), exist_ok=True)

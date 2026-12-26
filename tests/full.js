@@ -11,7 +11,7 @@ const open=async(opts,init=true)=>{const ctx=await b.newContext(opts);await ctx.
  p.first=await p.evaluate(()=>{const y=document.getElementById('year'),s=y&&window.__pnl.S()[Math.round(y.scrollLeft/y.clientWidth)];return s?{season:s.dataset.season,cap:s.querySelector('.cap')?.textContent}:{}}).catch(()=>({}));
  await p.waitForLoadState('networkidle').catch(()=>{});await p.waitForTimeout(1500);return p};
 const idx=p=>p.evaluate(()=>{const y=document.getElementById('year');return Math.round(y.scrollLeft/y.clientWidth)});
-const cap=p=>p.evaluate(()=>{const y=document.getElementById('year');return window.__pnl.S()[Math.round(y.scrollLeft/y.clientWidth)].querySelector('.cap')?.textContent||'END'});
+const cap=p=>p.evaluate(()=>{const y=document.getElementById('year'),s=window.__pnl.S()[Math.round(y.scrollLeft/y.clientWidth)];return s.classList.contains('end')?'END':s.querySelector('.cap').textContent});
 
 const foot=async n=>{await p.evaluate(()=>scrollTo({top:1e7,behavior:'instant'}));await p.waitForTimeout(800);ok(n+': footer Follow not hidden behind tab bar',await p.evaluate(()=>{const f=document.querySelector('#end .pg-follow, .ffollow').getBoundingClientRect(),b=document.getElementById('bar').getBoundingClientRect();return f.height>0&&(b.top<50||f.bottom<=b.top)}))};
 // ---------- iPhone ----------
@@ -37,7 +37,8 @@ ok('phone: share tap did not move photo',await cap(p)==='Hydrangeas at Tsurugaok
 // end card
 await menu();await p.tap('.seasons a[data-season="winter"]');await p.waitForTimeout(1200);for(let k=0;k<4;k++)await turn(1);
 ok('phone: end card reached',await cap(p)==='END');
-ok('phone: end card hides share/follow',await p.evaluate(()=>getComputedStyle(document.querySelector('#hero .acts')).opacity==='0'&&getComputedStyle(document.querySelector('#hero .follow')).opacity==='0'));
+ok('phone: end card has no menu, but Follow and its photo',await p.evaluate(()=>{const o=s=>getComputedStyle(document.querySelector('#hero '+s)).opacity,i=document.querySelector('.slide.end img');return o('.acts')==='0'&&o('.follow')==='1'&&i.naturalWidth>0}));
+{const e=await p.evaluate(()=>{const a=document.querySelector('.end-when a');return a.textContent+' '+a.getAttribute('href')});ok('phone: end card says how long until the next season',/ (in about \d+ days|any day now) seasons\/\w+\/#\w+$/.test(e.replace(', any',' any')),e)}
 await p.tap('.again');await p.waitForTimeout(1000);ok('phone: again goes back to the first photo',await cap(p)===p.first.cap,await cap(p));
 // overlap check top controls
 const ov=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();const rg=document.createRange();rg.selectNodeContents(document.querySelector('#hero .name'));const a=rg.getBoundingClientRect(),m=r('#hero .spine'),s=r('#hero .share'),pl=r('#hero .play');return a.right<m.left&&a.bottom<s.top&&s.right<=pl.left});ok('phone: name/share/play do not overlap',ov);
@@ -60,6 +61,7 @@ ok('phone: chapter names',(await p.evaluate(()=>[...document.querySelectorAll('#
 // lightbox
 await p.tap('#chlist .chlead');await p.waitForTimeout(1200);ok('phone: photo opens full screen',await p.evaluate(()=>document.getElementById('lb').open));
 ok('phone: full-screen image loaded',await p.evaluate(()=>document.getElementById('lbimg').naturalWidth>0));
+ok('phone: name and Follow above the photo',await p.evaluate(()=>{const a=document.querySelector('#lb .vby'),r=a.getBoundingClientRect(),i=document.querySelector('#lb .lbf').getBoundingClientRect(),x=document.getElementById('lbx').getBoundingClientRect();return /^Lim Kar Hong\s*Follow$/.test(a.innerText.trim())&&/instagram\.com\/lim\.karhong/.test(a.href)&&r.height>=44&&r.bottom<=i.top&&r.right<x.left}));
 await p.evaluate(()=>{const t=document.getElementById('lbs'),r=t.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/3,o={pointerId:1,pointerType:'touch',bubbles:true,clientX:x,clientY:y};t.dispatchEvent(new PointerEvent('pointerdown',o));t.dispatchEvent(new PointerEvent('pointerup',{...o,clientY:y+150}));t.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 await p.waitForTimeout(400);ok('phone: swipe down closes',!(await p.evaluate(()=>document.getElementById('lb').open)));
 const gc=()=>p.evaluate(()=>parseInt(document.getElementById('gcount').textContent.replace(/,/g,'')));   // the grid shows a first few, so count what it lists

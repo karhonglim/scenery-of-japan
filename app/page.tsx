@@ -32,12 +32,14 @@ export default function Home() {
       <script dangerouslySetInnerHTML={{ __html: MOVED + ';' + SHUT }} />
       <div id="site" style={{ display: 'contents' }}>
         <SiteBar home />
-        <Slideshow />
         <AtlasCover />
-        <Explore />
-        <PhotoMap />
-        <Months />
-        <Instagram />
+        <main>
+          <Slideshow />
+          <Explore />
+          <PhotoMap />
+          <Months />
+          <Instagram />
+        </main>
         <Publish />
         <Footer />
         <Drop />

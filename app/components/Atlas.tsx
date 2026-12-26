@@ -148,10 +148,12 @@ export function Viewer() {
   return (
     <dialog id="lb" aria-label="Photo">
       <div className="lbtop">
+        {/* whose photos these are, as over a post on Instagram; viewer.js has the same line on the other pages */}
+        <a className="vby" data-where="photo-top" href="https://www.instagram.com/lim.karhong/"><span>Lim Kar Hong</span> <b>Follow</b></a>
         <button id="lbx" type="button" aria-label="Close">×</button>
       </div>
       {' '}
-      <div className="lbs" id="lbs">
+      <div className="lbs" id="lbs" tabIndex={-1}>
         <figure className="lbf" id="lbf">
           <img id="lbimg" alt="" />
         </figure>

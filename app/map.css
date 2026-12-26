@@ -1,6 +1,6 @@
 /* The photo map (app/components/PhotoMap.tsx, app/behaviour/map.js), in the style of the cover: each season
    prints the whole section in its own two inks, --sea (the paper) and --land. */
-.pmap{--sea:#1d3b52;--land:#efe9da;--ink:#f4f0e6;--pad:max(24px,env(safe-area-inset-left));color-scheme:dark;position:relative;
+.pmap{--sea:#1d3b52;--land:#efe9da;--ink:#f4f0e6;--pad:max(5vw,16px,env(safe-area-inset-left));color-scheme:dark;position:relative;
   background:var(--sea);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;transition:background-color .6s,color .6s}
 .pmap[data-season=spring]{--sea:#1f3340;--land:#f3c1cd;--ink:#ffe9ee}
 .pmap[data-season=summer]{--sea:#2a2148;--land:#c3bbf2;--ink:#ece6ff}
@@ -107,7 +107,7 @@
 
 /* under the map: how many photos, and the trip replay */
 .pm-foot{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px var(--pad) calc(28px + env(safe-area-inset-bottom))}
-.pmap :is(#pmcount,.pm-hint){margin:0;font-size:14px;opacity:.88}
+.pmap :is(#pmcount,.pm-hint){margin:0;font-size:14px;opacity:.88;text-wrap:balance}
 .pm-replay{display:flex;align-items:center;gap:16px;flex:0 1 auto}
 .replaying .pm-replay{flex:1 1 100%}
 .pmap #play{min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;font:700 14px/1 var(--font);white-space:nowrap}

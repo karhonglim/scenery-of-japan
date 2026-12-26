@@ -70,7 +70,7 @@ export function Where({ picks }: { picks: Pick[] }) {
       <h1>Where should I go?</h1>
       <div className="wh-ask">
         <div className="wh-months" role="group" aria-label="Month">
-          {MON.map((n, i) => <button type="button" key={n} aria-label={LONG[i]} aria-pressed={month === i + 1} onClick={() => choose(i + 1, mood)}><span>{n}</span></button>)}
+          {MON.map((n, i) => <button type="button" key={n} aria-pressed={month === i + 1} onClick={() => choose(i + 1, mood)}><span>{n}</span></button>)}
         </div>
         <div className="wh-moods" ref={row} role="group" aria-label="Mood">
           {MOODS.map(([k, n]) => <button type="button" key={k} aria-pressed={mood === k} disabled={month > 0 && !fits(picks, month, k).length}

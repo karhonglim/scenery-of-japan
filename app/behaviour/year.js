@@ -11,6 +11,7 @@ const tabs = [...hero.querySelectorAll('.seasons a')];
 const slides = window.__pnl.S();   // in the order they play, from the season it is now (Slideshow.tsx)
 const photos = slides.filter(s => !s.classList.contains('end'));
 const endCard = year.querySelector('.slide.end');
+const follow = hero.querySelector('.follow');
 const live = document.getElementById('live');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastIndex = -1;
@@ -22,8 +23,7 @@ tabs.forEach(t => {
 function load(slide) {
   if (!slide || slide.dataset.loaded) return;
   slide.dataset.loaded = '1';
-  if (slide.dataset.bg) { slide.style.backgroundImage = `url("${slide.dataset.bg}")`; return; }
-  window.__pnl.F(slide);
+  if (slide !== endCard) window.__pnl.F(slide);   // the last page is blank paper until its photo arrives
   const img = slide.querySelector('img');
   slide.querySelectorAll('source').forEach(s => { s.srcset = s.dataset.srcset; });
   img.addEventListener('load', () => {
@@ -38,7 +38,7 @@ function load(slide) {
       return;
     }
     img.removeEventListener('error', fail);
-    slide.remove();
+    if (slide !== endCard) slide.remove();
   });
   img.src = img.dataset.src;
 }
@@ -49,8 +49,9 @@ const index = () => Math.min(slides.length - 1, Math.max(0, Math.round(year.scro
 function go(i, smooth = !reduce) {
   i = Math.max(0, Math.min(slides.length - 1, i));
   // wide screens: the other season's panel opens on its own photo, so the slideshow underneath is put in place at once
-  const season = slides[i].dataset.season;
+  const season = slides[i].dataset.season || slides[i].dataset.next;
   if (hero.classList.contains('pnl') && season && season !== hero.querySelector('.pn.on')?.dataset.season) { window.__pnl.L(i); smooth = false; }
+  if (hero.classList.contains('pnl') && Math.abs(i - index()) > 1) smooth = false;   // no rushing past the seasons in between
   year.scrollTo({ left: i * year.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
 }
 
@@ -75,7 +76,7 @@ function loadInTurn(list) {
   step(0);
 }
 
-let liveSlide = null;
+let liveSlide = null, asked = false;
 function update() {
   const i = index(), s = slides[i];
   if (!s) return;
@@ -90,10 +91,13 @@ function update() {
   }
   const atEnd = s === endCard;
   document.body.classList.toggle('at-end', atEnd);
-  if (atEnd) setOpen(false);
+  follow.dataset.where = atEnd ? 'end-card' : 'slideshow';
   if (atEnd) {
+    setOpen(false);
+    // the first time round, Follow moves once, after the photo has come up
+    if (!asked) { asked = true; setTimeout(() => { if (document.body.classList.contains('at-end')) nudge(); }, 1500); }
     tabs.forEach(t => t.removeAttribute('aria-current'));
-    if (i !== lastIndex) { live.textContent = 'End. ' + endCard.querySelector('.end-title').textContent; lastIndex = i; }
+    if (i !== lastIndex) { live.textContent = [...endCard.querySelectorAll('.cap p')].map(p => p.textContent).join('. '); lastIndex = i; }
     return;
   }
   fitMenu(s);
@@ -172,6 +176,7 @@ year.addEventListener('click', e => {
     else if (slides[index()] !== endCard) setOpen(!open);
   }, touch ? 260 : 0);
 });
+function nudge() { follow.classList.remove('nudge'); void follow.offsetWidth; follow.classList.add('nudge'); }
 function like(e) {
   if (slides[index()] === endCard) return;
   const h = document.createElement('span');
@@ -182,8 +187,7 @@ function like(e) {
   setTimeout(() => h.remove(), 1000);
   navigator.vibrate?.(12);
   window.track?.('like');
-  const f = hero.querySelector('.follow');
-  f.classList.remove('nudge'); void f.offsetWidth; f.classList.add('nudge');
+  nudge();
   elapsed = 0;                       // give a liked photo its full time again
   if (!liked) { liked = true; toast('Glad you like it. Follow for more.'); }
 }
@@ -243,22 +247,25 @@ const now = ['winter','winter','spring','spring','spring','summer','summer','sum
 const fromLink = /^#s-([a-z0-9-]+)$/.exec(location.hash);
 const linked = fromLink ? slides.findIndex(s => slug(s) === fromLink[1]) : -1;
 const start = linked >= 0 ? linked : Math.max(0, slides.findIndex(s => s.dataset.season === now));
-const order = ['spring', 'summer', 'autumn', 'winter'];
-const next = order[(order.indexOf(now) + 1) % 4];
-document.getElementById('next-season').textContent = next[0].toUpperCase() + next.slice(1);
-// End card countdown to the next big moment of Japan's year (rough Tokyo dates).
+// The last page: the next big moment of Japan's year (app/data/next.ts), its photo, its season's ink and paper, and the days until then.
 (() => {
-  const MOMENTS = [['Sakura season', 2, 25], ['Summer fireworks', 6, 26], ['Autumn leaves', 10, 15], ['Snow season', 11, 10]];
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  let best = null;
-  for (const [name, m, d] of MOMENTS) for (let y = today.getFullYear() - 1; y <= today.getFullYear() + 1; y++) {
-    const days = Math.round((new Date(y, m, d) - today) / 864e5);
-    if (days >= 0 && (!best || days < best.days)) best = { name, days, m };
+  let next = null;
+  for (const n of JSON.parse(endCard.dataset.soon)) for (const y of [0, 1]) {
+    const days = Math.round((new Date(today.getFullYear() + y, n.at[0] - 1, n.at[1]) - today) / 864e5);
+    if (days >= 0 && (!next || days < next.days)) next = { ...n, days };
   }
-  const k = document.getElementById('end-kicker');
-  if (!best || !k) return;
-  k.innerHTML = best.days === 0 ? best.name + ' starts about now' : best.days === 1 ? best.name + ' starts tomorrow'
-    : best.name + ' in about <span class="cd">' + best.days + '</span> days';
+  const img = endCard.querySelector('img'), a = endCard.querySelector('.end-when a');
+  endCard.dataset.next = next.season;
+  endCard.style.setProperty('--ct', next.text); endCard.style.setProperty('--cs', next.shade);
+  endCard.querySelector('source').dataset.srcset = `gallery/full/${next.photo}.avif`;
+  img.dataset.src = `gallery/full/${next.photo}.jpg`;
+  img.alt = next.alt;
+  if (next.pos) img.style.objectPosition = next.pos;
+  a.href = next.href;
+  a.textContent = next.name + (next.days < 2 ? ', any day now' : ` in about ${next.days} days`);
+  const first = slides[0].dataset.season;
+  if (first !== next.season) endCard.querySelector('.again').textContent = 'Back to ' + first;
 })();
 load(slides[start]);
 slides[start].querySelector('img').fetchPriority = 'high';

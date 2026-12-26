@@ -13,6 +13,15 @@
 #lb .lbnav,.pg-vnav{font-size:40px}
 #lb #lbx,.pg-vx,#lb .lbnav,.pg-vnav{border:0;background:none;backdrop-filter:none;font-weight:300}
 #lb #lbx{margin-left:auto}
+/* whose photos these are and Follow, in the empty row above the photo */
+.vby{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#e9ece8;font:500 18px/1.1 var(--book);text-decoration:none;white-space:nowrap}
+.vby b{display:inline-flex;align-items:center;min-height:32px;padding:0 15px;border-radius:999px;background:#e9ece8;color:#101416;font:700 14px/1 var(--font)}
+.vby:active b{transform:scale(.96)}
+.vby:focus-visible{outline:2px solid #e9ece8;outline-offset:4px}
+.lbtop{padding-left:max(16px,5vw)}
+.pg-vstage .vby{position:absolute;z-index:2;left:max(16px,5vw);top:max(9px,env(safe-area-inset-top))}
+#lb #lbx,.pg-vx{padding-bottom:5px}   /* the × sits low in its line: this puts it level with the name */
+:is(#lbs,.pg-vstage):focus{outline:0}
 
 .ask{width:100%;max-width:none;max-height:86dvh;margin:auto 0 0;padding:28px max(5vw,20px) calc(24px + env(safe-area-inset-bottom));border:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overscroll-behavior:contain}
 .ask::backdrop{background:rgba(0,0,0,.45)}
@@ -42,7 +51,7 @@
 @media (min-width:800px),(max-height:500px) and (orientation:landscape){.ask{width:460px;max-height:92dvh;margin:auto;padding:36px 40px 32px}.ask-x{right:22px;top:26px}}
 @media (max-height:500px) and (orientation:landscape){.ask{padding:22px 32px}.ask-x{top:14px}
   /* phones held sideways: the photo gets the height of the empty top row too */
-  #lb[open]{grid-template-rows:0 minmax(0,1fr) auto}.lbtop{z-index:2;align-items:flex-start}.pg-vstage{padding-top:0}#lb .lbc,.pg-vbar{padding-block:6px max(6px,env(safe-area-inset-bottom))}}
+  #lb[open]{grid-template-rows:0 minmax(0,1fr) auto}.lbtop{z-index:2;align-items:flex-start}.vby{flex-direction:column;align-items:flex-start;gap:8px;padding-top:6px;text-shadow:0 0 10px rgba(16,20,22,.8)}.vby b{text-shadow:none}.pg-vstage{padding-top:0}#lb .lbc,.pg-vbar{padding-block:6px max(6px,env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.ask[open]{animation:none}}
 
 /* the menu: the rest of the site, in three groups */
@@ -52,4 +61,4 @@
 @media (hover:hover){.menu nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
 .menu nav a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 /* the words and buttons fade as a photo is pulled down to close (swipe.js) */
-.lbtop,#lb .lbc,.pg-vbar,.pg-vx{opacity:var(--mat,1)}
+.lbtop,#lb .lbc,.pg-vbar,.pg-vx,.pg-vstage .vby{opacity:var(--mat,1)}

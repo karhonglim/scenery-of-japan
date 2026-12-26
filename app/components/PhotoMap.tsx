@@ -9,7 +9,7 @@ export function PhotoMap() {
   return (
     <section className="pmap" id="atlas" aria-label="Map of photos">
       <div className="pm-head">
-        <h2>Where each photo was taken</h2>
+        <h2>Every photo on the map</h2>
         <button className="pm-find" id="pfind" type="button" aria-label="Search a place" aria-expanded="false" aria-controls="psearch">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <g className="lens">

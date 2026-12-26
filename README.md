@@ -33,7 +33,7 @@ It is set like a photo book: only the name, the season's character
 (春 夏 秋 冬), the caption and Follow sit on the photo. A tap brings up the other seasons, Story, Share, Play and
 Map, and pauses the slideshow until the next tap. With a mouse those buttons show while it moves, and a click goes
 to the next photo (left third: back).
-The site opens on the season it currently is in Japan and goes on through the seasons that follow.
+The site opens on the season it currently is in Japan and goes on through the seasons that follow, to a last page: what comes next in Japan, and Follow.
 
 The home page has four parts: the cover, Japan, place by place (Explore), the map and "Where should I go?" (the seasons and months, in
 `Months` in `app/components/Explore.tsx`), then the latest Instagram posts and a short foot. The rest is on `/album/` (`app/album/page.tsx`): the seasons
@@ -53,7 +53,7 @@ more vivid the colour, the longer the petal. Tap a petal, drag sideways or use t
 screen. A mood folds the other petals away. The grid's "by colour" is the same order. New photos join by themselves. Check: `tests/wheel.js`.
 
 ## Slideshow
-Photos advance on their own (2 s each; the end card 7 s, then back to the first photo). On phones, double-tap likes a photo and the share button opens the share sheet.
+Photos advance on their own (2 s each; the last page 7 s, then back to the first photo). On phones, double-tap likes a photo and the share button opens the share sheet.
 To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behaviour/year.js`.
 
 ## Season books (`/book/winter/` …)
@@ -72,6 +72,8 @@ leads into the next book.
 ## Full-screen photos
 A full-screen photo follows the finger: sideways the next one comes in beside it, downwards it closes and shrinks back into its place, and two
 fingers zoom. Both viewers (`atlas.js` on the home page and `/album/`, `viewer.js` on the other pages) share `app/behaviour/swipe.js`. Check: `tests/swipe.js`.
+Above every full-screen photo are your name and Follow, as over a post on Instagram (`.vby` in `app/ask.css`; the markup is in
+`app/components/Atlas.tsx` and `viewer.js`), so someone who opens a shared link sees at once whose photo it is. Counted as `follow-photo-top`.
 
 ## Changing a cover photo
 The cover shows one photo per season. When you replace one, add the old one to `app/former-slides.json` (its share page's name in
@@ -97,8 +99,9 @@ The cover shows one photo per season. When you replace one, add the old one to `
    `app/cover-media.ts`). On laptops the cover shows the four seasons side by side: the season on show is
    the slideshow, and each other panel shows its season's photo.
 
-After the last photo there is an end card asking visitors to follow; it names the next season automatically.
-It is part of `app/components/Slideshow.tsx`.
+After the last photo comes the last page: a photo of the next big moment of Japan's year, about how many days until it starts, and Follow.
+The four moments (sakura, summer fireworks, autumn leaves, snow), their usual dates, photos and colours are in `app/data/next.ts`; the one that
+comes next is picked by itself. A photo there should be upright, quiet at the foot (the words go there) and not be on the home page already.
 
 Portrait (3:4 or taller) looks best on phones. Export at about 2000–2400 px on the long edge, JPEG quality ~80.
 
@@ -150,7 +153,7 @@ The trip chapters take their names from `chapters.json`, keyed by the id of any 
 - **Before and after** appears once `edits.json` lists a pair; see `edits/README.md`.
 - **About**: the text is in `app/components/About.tsx`. To add a portrait, save it as `public/me.jpg` and follow the comment there.
 - **Share pages**: every photo has a small page under `p/` so a shared link previews as that photo. After adding slideshow photos or a new atlas export, run `python3 tools/share_pages.py`.
-- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `goatcounter` under `other` in `app/layout.tsx` (it becomes `<meta name="goatcounter" content="xxx">`). Events counted: `follow-slideshow`, `follow-end-card`, `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `wallpaper-request-photo`, `story-slideshow`, `story-photo`, `peek`, `before-after`, `place-…` (a place chip, e.g. `place-fuji`), `search` (typed a place).
+- **Counting visits and Follow taps** (GoatCounter, free, no cookies): make a site at goatcounter.com, then put its code (the `xxx` in `xxx.goatcounter.com`) in `goatcounter` under `other` in `app/layout.tsx` (it becomes `<meta name="goatcounter" content="xxx">`). Events counted: `follow-slideshow`, `follow-end-card` (the cover's last page), `follow-photo-top` (above a full-screen photo), `follow-bar`, `follow-about`, `like`, `share-slideshow`, `share-photo`, `month-…`, `wallpaper-…`, `wallpaper-request`, `wallpaper-request-photo`, `story-slideshow`, `story-photo`, `peek`, `before-after`, `place-…` (a place chip, e.g. `place-fuji`), `search` (typed a place).
 
 ## Spot tips
 
@@ -186,13 +189,13 @@ Pressing and holding a photo in the trip, month strip or colour grid, or a wallp
 
 Every slideshow photo and every atlas photo has an `.avif` copy next to its `.jpg`, a little under half the size. Browsers that can show AVIF (nearly all) load those; the rest load the JPEGs. `tools/avif.py` makes the copies, all at AVIF quality 55 (chosen in a side-by-side test in Dec 2026: no visible difference on a phone, and about a quarter lighter than the earlier near-lossless copies). Change `QUALITY` in the script and run it with `--all` to redo them. The Ainokura snowfall cover photo is at 45 (`QUALITY_FOR`), because the falling snow made its file twice the size of the others. It then sets `"avif": true` in `gallery/photos.json`; without that mark, the atlas uses the JPEGs. Share previews and wallpapers stay JPEG.
 
-The script also makes a tiny copy (300 px, about 12 KB) of each cover photo in `app/slides.json`, named `<photo>-first.avif`. On a slow connection the cover shows it at once, a little soft, until the full photo has arrived. The end card's blurred background is the tiny copy of `og.jpg`, so run the script again after changing that picture too. The atlas photos have one each in `gallery/first/`, for the big photo at the top of the place pages; the season pages use the cover's. The large photo that opens each month or season on those pages also shows its tiny copy first. The photo rows and the "Getting there" pictures wait until the big photo has arrived or the visitor scrolls (`app/components/sub/Hero.tsx`). A link to one photo (`#photo-<id>`) works the same way on the home page: that photo loads first and the cover behind it waits (`app/layout.tsx`).
+The script also makes a tiny copy (300 px, about 12 KB) of each cover photo in `app/slides.json`, named `<photo>-first.avif`. On a slow connection the cover shows it at once, a little soft, until the full photo has arrived. The atlas photos have one each in `gallery/first/`, for the big photo at the top of the place pages; the season pages use the cover's. The large photo that opens each month or season on those pages also shows its tiny copy first. The photo rows and the "Getting there" pictures wait until the big photo has arrived or the visitor scrolls (`app/components/sub/Hero.tsx`). A link to one photo (`#photo-<id>`) works the same way on the home page: that photo loads first and the cover behind it waits (`app/layout.tsx`).
 
 ## Story images, wallpaper requests and the countdown
 
 - **Story**: the slideshow (the icon left of share) and every full-screen photo (under More) have a Story button. It makes a 1080 × 1920 image: the photo on a blurred copy of itself, its name and date, and @lim.karhong. On phones the share sheet opens (Instagram Stories is one of the choices); on laptops the image downloads. The code is in `app/behaviour/extras.js` (search for `storyCard`).
 - **Ask for wallpaper**: every full-screen photo has this button. It copies a message with the photo's link and opens an Instagram chat with you, like the box under the wallpapers.
-- **Countdown**: the end card of the slideshow counts down to the next big moment of Japan's year: sakura (25 March), summer fireworks (26 July), autumn leaves (15 November) and snow (10 December). These are rough Tokyo dates; change them in `MOMENTS` in `app/behaviour/year.js`.
+- **Countdown**: the last page of the cover counts down to the next big moment of Japan's year: sakura (25 March), summer fireworks (26 July), autumn leaves (15 November) and snow (10 December). These are rough Tokyo dates; change them in `app/data/next.ts`.
 
 ## Search by place and `places.json`
 
@@ -239,6 +242,7 @@ Photo loading, in order of what the visitor sees:
 - **Cover:** a small script in `<head>` (`COVER` in `app/layout.tsx`) starts the opening cover photo before anything else. It opens on the season it is in Japan and takes the first photo of each season from `app/slides.json`, so there is nothing to keep in step. A second small script right after the slideshow (`BOOT` in `app/components/Slideshow.tsx`) shows that photo before the rest of the page's code has arrived.
 - **Grid:** tiles load as they come within 250 px of the screen (`gridIO`), and phones take the 400 px thumbnails.
 - **Full screen:** the 800 px copy shows at once under the full photo; the next and previous photos load only after the one on screen has arrived (`lbAhead`).
+- **Explore cards and the Instagram strip:** they wait for the cover's photos, or for the first scroll (`loadCards` in `app/behaviour/explore.js`).
 - **Month strip and wallpapers:** their photos wait until the visitor is near (the month strip's observer, and `img[data-near]` in `app/behaviour/extras.js`), because the browser's own lazy loading reaches up to 2,500 px ahead on slow connections.
 
 ## Place, season and planner pages
@@ -252,11 +256,11 @@ shows up on its place's page, its season's page and in the planner by itself.
   (otherwise the most colourful wide photo is picked). A place needs at least 3 photos to get a page.
   Photos stand in rows of one height that fill the width; `rows` in `app/components/sub/Tiles.tsx` picks
   which share a row, once for phones and once for wider screens.
-  Each page has: when to go (photos per month, and under it a line for each seasonal moment, `app/components/sub/Year.tsx`), a small map, its places with when to go and how to get
-  there (`app/data/visit.json`, four and a button for the rest), the photos by season
-  (tap for full screen) and the five nearest places.
+  Each page has, in this order: a line of links to its parts, the photos by season (tap for full screen), when to go (the months photographed, and
+  under them a line for each seasonal moment, `app/components/sub/Year.tsx`) with a small map, its places with when to go and how to get
+  there (`app/data/visit.json`, four and a button for the rest) and the five nearest places. The photos come first because they are what people came for.
   On a phone nothing is written on the photos in the rows: a tap shows the place and date. With a mouse they show on hover.
-- **The last page** (`Footer` in `app/components/About.tsx`) is the same on every page. Each page says what to follow for in `end` (`Page` in `app/components/sub/Shell.tsx`).
+- **The last page** (`Footer` in `app/components/About.tsx`) is the same on every page, with the number of followers beside Follow (see "Latest on Instagram"). Each page says what to follow for in `end` (`Page` in `app/components/sub/Shell.tsx`).
 - **Seasons** (`app/seasons/[season]/page.tsx`): the season's slideshow photo, its moments, where I went and
   the photos month by month.
 - **Chapters** (`Chapter` in `app/components/sub/Tiles.tsx`): each month of a season page and each season of a place page opens like a chapter,
@@ -300,10 +304,10 @@ once: [Google Search Console](https://search.google.com/search-console), add the
 
 ## Latest on Instagram
 
-At the bottom of the home page, above "I'm Kar Hong.", are the 8 newest Instagram posts (6 on wider screens), each linking to the post. Trial reels (shown only to people who don't follow you, and not on your profile grid) are left out.
+At the bottom of the home page, above its last page, are the 8 newest Instagram posts (6 on wider screens), each linking to the post. Trial reels (shown only to people who don't follow you, and not on your profile grid) are left out.
 `tools/instagram.py` fetches them during the GitHub Actions build (every push to `main` and every night at
 03:23 in Japan, with a second try at 05:47 because GitHub sometimes skips a scheduled run) into `public/ig/` (not committed). Without the token below, the strip is simply left out.
-The same run reads the number of followers for "Join 4,700+ people following" on `/album/`, rounded down to the hundred; without it the number typed in `app/data/instagram.ts` is shown.
+The same run reads the number of followers for "4,700+ followers" beside Follow at the foot of every page and "Join 4,700+ people following" on `/album/`, rounded down to the hundred; without it the number typed in `app/data/instagram.ts` is shown.
 GoatCounter counts taps on a post as `ig-post` and the "See all" link as `follow-ig-strip`.
 
 To turn it on (once, about 10 minutes):

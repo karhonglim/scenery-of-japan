@@ -1,5 +1,5 @@
 // The cover slideshow: one photo per season, listed in app/slides.json in the order of the year. It plays from the
-// season it is now in Japan, then the ones that follow (BOOT puts them in that order), then the end card.
+// season it is now in Japan, then the ones that follow (BOOT puts them in that order), then a last page: what comes next (app/data/next.ts).
 // To add a photo: add an entry there (season, file name without .jpg, the colour shown while it loads,
 // alt text, caption, optionally the colours of the type (text) and the shade behind it (shade), an extra patch of shade behind the caption where the photo is busy (pool, 0 to 1), where to keep the photo centred on narrow screens, and motion: snow, flurry, petals, leaves or water, app/behaviour/motion.js), and put the
 // photo files in public/photos/<season>/ (the .jpg, the -1080.jpg phone copy and both .avif copies).
@@ -11,6 +11,8 @@ import type React from 'react';
 import slidesData from '../slides.json';
 import former from '../former-slides.json';
 import { BOOKS } from '../data/books';
+import { NEXT } from '../data/next';
+import alts from '../data/alts.json';
 import { SMALL_COVER, SMALL_PANEL, FIRST } from '../cover-media';
 
 type Slide = { season: string; file: string; color: string; text?: string; shade?: string; pool?: number; alt: string; caption: string; position?: string; place?: string; motion?: string };
@@ -64,10 +66,12 @@ const load=()=>{if(!mq.matches)return;h.querySelectorAll('.pn source[data-srcset
 const tint=(n,e)=>{for(const v of ['ct','cs']){const c=e&&e.style.getPropertyValue('--'+v);c?h.style.setProperty('--'+n+v,c):h.style.removeProperty('--'+n+v)}};
 // the slides in the order they play (BOOT sets it)
 const S=()=>[...y.children].sort((a,b)=>(a.style.order||0)-(b.style.order||0));
+// a slide's season; the last page is on the season that comes next (data-next, year.js)
+const sea=e=>e&&(e.dataset.season||e.dataset.next);
 let at=0;const L=k=>{const on=mq.matches,was=h.classList.contains('pnl'),sl=S(),i=k!=null?k:on!==was?at:Math.round(y.scrollLeft/(y.clientWidth||1));at=i;
-const s0=sl[i];if(s0&&s0.dataset.season){h.dataset.season=s0.dataset.season;tint('now-',s0);const p0=h.querySelector('.pn');tint('name-',on&&p0&&p0.dataset.season!==s0.dataset.season?p0:s0)}
+const s0=sl[i];if(sea(s0)){h.dataset.season=sea(s0);tint('now-',s0);const p0=h.querySelector('.pn');tint('name-',on&&p0&&p0.dataset.season!==sea(s0)?p0:s0)}
 h.classList.toggle('pnl',on);
-if(on){const ps=[...h.querySelectorAll('.pn')];if(!ps.length)return;const s=(sl[i]&&sl[i].dataset.season)||last||ps[0].dataset.season;if(last&&s!==last&&h.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)h.querySelectorAll('.follow,.acts,.pn .mark').forEach(e=>{if(!e.closest('.pn')||e.closest('.on')||e.dataset.season===s)e.animate([{opacity:0},{opacity:0,offset:.55},{}],700)});
+if(on){const ps=[...h.querySelectorAll('.pn')];if(!ps.length)return;const s=sea(sl[i])||last||ps[0].dataset.season;if(last&&s!==last&&h.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)h.querySelectorAll('.follow,.acts,.pn .mark').forEach(e=>{if(!e.closest('.pn')||e.closest('.on')||e.dataset.season===s)e.animate([{opacity:0},{opacity:0,offset:.55},{}],700)});
 last=s;const n=ps.length,W=n>1?40:100,o=n>1?60/(n-1):0;h.style.setProperty('--aw',W+'%');h.style.setProperty('--cut',(1-o/W)*50+'%');let x=0;
 for(const p of ps){const a=p.dataset.season===s;p.style.setProperty('--at',(a?x:x-(W-o)/2)/W);p.classList.toggle('on',a);if(a){h.style.setProperty('--at',x/W);h.style.setProperty('--al',x+'%')}x+=a?W:o}}
 if(on!==was&&k==null){y.style.scrollSnapType='none';y.scrollLeft=i*y.clientWidth;y.style.scrollSnapType=''}};
@@ -78,7 +82,7 @@ window.__pnl={L,S,F,load,mq}})()`;
 export function Slideshow() {
   return (
     <>
-    <div id="hero" aria-label="Slideshow">
+    <section id="hero" aria-label="Slideshow">
       <div className="top">
         <h1 className="name">Lim Kar Hong</h1>
       </div>
@@ -88,7 +92,7 @@ export function Slideshow() {
         {SEASON_ORDER.map(season => <SeasonMark key={season} season={season} />)}
       </div>
       {' '}
-      <main className="year" id="year" tabIndex={-1} aria-label="Photos, playing as a slideshow. Swipe for the next photo. Tap for the seasons and sharing. Touch and hold to pause and hide the text.">
+      <div className="year" id="year" role="group" tabIndex={-1} aria-label="Photos, playing as a slideshow. Swipe for the next photo. Tap for the seasons and sharing. Touch and hold to pause and hide the text.">
         {slides.map(s => (
           <section key={s.file} className="slide" data-season={s.season} data-motion={s.motion} style={colours(s)}>
             <picture>
@@ -103,28 +107,19 @@ export function Slideshow() {
             <a className="into" href={`book/${s.season}/`}>{BOOKS[s.season as keyof typeof BOOKS].length} {s.season} photos</a>
           </section>
         ))}
-        <section className="slide end" data-bg={`og${FIRST}`} aria-label="End">
-          <div className="end-in">
-            <p className="end-kicker" id="end-kicker">
-              <span id="next-season">Spring</span>
-              {' '}is coming
-            </p>
-            {' '}
-            <p className="end-title">See each season in Japan as it arrives.</p>
-            {' '}
-            <a className="end-follow" data-where="end-card" href="https://www.instagram.com/lim.karhong/">
-              Follow @lim.karhong
-            </a>
-            {' '}
-            <a className="end-map" href="#atlas">
-              Explore the map{' '}
-              <span aria-hidden="true">↓</span>
-            </a>
-            {' '}
-            <button className="again" type="button">See the seasons again</button>
+        {/* the last page: the next moment's photo sinks into the paper of its season. year.js fills in which one, and in how many days */}
+        <section className="slide end" data-soon={JSON.stringify(NEXT.map(n => ({ ...n, alt: (alts as Record<string, string>)[n.photo] })))} aria-label="What comes next">
+          <picture>
+            <source type="image/avif" />
+            <img alt="" decoding="async" />
+          </picture>
+          <div className="cap">
+            <p className="end-when"><a href="seasons/spring/">Spring is next</a></p>
+            <p className="end-why">See each season in Japan as it arrives.</p>
           </div>
+          <button className="into again" type="button">Start again</button>
         </section>
-      </main>
+      </div>
       {' '}
       {/* wide screens: the other seasons beside the slideshow; tapping one goes to that season */}
       <div className="panels" aria-hidden="true">
@@ -196,7 +191,7 @@ export function Slideshow() {
       <p className="sr-only" aria-live="polite" id="live" />
       {' '}
       <a className="follow" data-where="slideshow" href="https://www.instagram.com/lim.karhong/">Follow @lim.karhong</a>
-    </div>
+    </section>
     <script dangerouslySetInnerHTML={{ __html: PANELS }} />
     <script dangerouslySetInnerHTML={{ __html: BOOT }} />
     </>

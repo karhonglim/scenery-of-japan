@@ -32,8 +32,8 @@ html{scroll-behavior:smooth}
 #hero .next{right:0;width:67%;cursor:e-resize}
 
 /* first-visit hint */
-#hero .hint{position:absolute;z-index:2;left:50%;top:56%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600;
-  background:rgba(0,0,0,.45);padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .4s}
+#hero .hint{--s:var(--now-cs,var(--cs));position:absolute;z-index:2;left:var(--in);right:var(--in);top:54%;text-align:center;font:500 19px/1.3 var(--book);color:var(--now-ct,var(--ct));
+  text-shadow:0 0 3px var(--s),0 0 10px var(--s),0 0 22px var(--s),0 0 34px var(--s);opacity:0;pointer-events:none;transition:opacity .4s}
 #hero .hint.show{opacity:1}
 
 /* clear keyboard focus over busy photos */
@@ -41,10 +41,12 @@ html{scroll-behavior:smooth}
 #hero .nav:focus-visible{outline-offset:-6px}
 
 /* wide screens: whole photo with a soft blurred fill, visible arrows */
-@media (min-width:800px){
-  #hero:not(.pnl) .slide::before{content:"";position:absolute;inset:-40px;background:var(--photo) center/cover;filter:blur(30px) brightness(.55)}
+@media (min-width:800px) and (orientation:landscape){
+  #hero:not(.pnl) .slide:not(.end)::before{content:"";position:absolute;inset:-40px;background:var(--photo) center/cover;filter:blur(30px) brightness(.55)}
   #hero:not(.pnl) .slide:not(.end){background-size:contain}
-  #hero:not(.pnl) .slide img{object-fit:contain;object-position:center!important}
+  #hero:not(.pnl) .slide:not(.end) img{object-fit:contain;object-position:center!important}
+}
+@media (min-width:800px){
   #hero .nav{bottom:0}
   #hero .nav::after{content:"";position:absolute;top:50%;width:14px;height:14px;border:solid #fff;border-width:0 2px 2px 0;opacity:0;transition:opacity .2s;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
   #hero .prev::after{left:40px;transform:translateY(-50%) rotate(135deg)}
@@ -83,30 +85,19 @@ body.clean #hero .slide .motion{opacity:0;transition-duration:.25s}
 #hero .slide img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 body.clean #hero .slide::after{opacity:0}
 
-/* end card: one clear reason to follow */
-#hero .slide.end{display:flex;align-items:center;justify-content:center;background:#111 center/cover}
-#hero .slide.end::before{content:"";position:absolute;inset:0;background:inherit;filter:blur(18px) brightness(.32);transform:scale(1.1)}
-#hero .slide.end::after{display:none}
-#hero .end-in{position:relative;z-index:1;text-align:center;padding:0 32px;max-width:460px}
-#hero .end-kicker{font-size:13px;font-weight:600;letter-spacing:.01em;opacity:.8}
-#hero .end-title{font-family:var(--book);font-weight:500;font-size:clamp(28px,7.6vw,40px);line-height:1.15;margin:14px 0 28px}
-#hero .end-follow{display:inline-block;background:#fff;color:#111;text-decoration:none;font-weight:600;font-size:16px;
-  border-radius:999px;padding:15px 30px;box-shadow:0 2px 18px rgba(0,0,0,.3)}
-#hero .end-follow:active{transform:scale(.97)}
-#hero .again{display:block;margin:17px auto 0;background:none;border:0;color:#fff;opacity:.75;font:600 14px/1 inherit;font-family:inherit;
-  text-decoration:underline;text-underline-offset:4px;padding:15px 10px;cursor:pointer}
+/* the last page: what comes next (year.js). Its photo comes up on the paper of its season and sinks back into it at the foot, where the words are */
+#hero .slide.end{background:var(--cs)}
+#hero .slide.end picture{opacity:0}
+#hero .slide.end.live picture{opacity:1;transition:opacity 1.6s .1s}
+#hero .slide.end .again{padding:0;border:0;background:none;cursor:pointer}
+#hero .end-when{font-size:clamp(33px,9.2vw,40px);line-height:1.14;text-wrap:balance}
+#hero .end-when a::after{content:none}
+#hero .end-why{margin-top:12px;font:500 16px/1.45 var(--font)}
 body.at-end #hero .nav.next{opacity:0;pointer-events:none}
-@media (min-width:800px){#hero .slide.end .end-title{font-size:44px}}
-
-#hero .end-map{display:block;width:max-content;margin:8px auto 0;padding:12px 16px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
-#hero .again{margin-top:8px}
-
-/* polish: one type family top to bottom, and the page ends on the follow */
 
 /* the site's bar (app/components/Nav.tsx). Wide screens: slim, at the top; on the home page once the slideshow is scrolled away */
 .bar{position:fixed;z-index:50;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:28px;padding:0 max(5vw,16px,calc((100% - 1240px) / 2));
-  background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
-  border-bottom:1px solid var(--line);font-family:var(--font);transform:translateY(-100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+  background:var(--bg);border-bottom:1px solid var(--line);font-family:var(--font);transform:translateY(-100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
 body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .bar a{color:var(--ink);text-decoration:none}
 .bar-name{font-weight:800;font-size:17px;letter-spacing:-.02em;margin-right:auto}
@@ -123,8 +114,6 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 
 /* phone-first interactions */
 #hero .year{touch-action:manipulation}            /* no double-tap zoom: double-tap likes */
-/* end card countdown: the number in the date-stamp font */
-#hero .end-kicker .cd{font:22px/1 var(--dot);color:#ff8a2e;letter-spacing:.04em;margin:0 2px;vertical-align:-2px}
 #hero .heart{position:absolute;z-index:4;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6h2c.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat;
   filter:drop-shadow(0 4px 18px rgba(0,0,0,.35));animation:heart .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -274,21 +263,23 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 
 /* ---------- smaller pictures (press and hold one to see it big) ---------- */
 #chapters .chlead{--mh:min(50vh,440px);max-height:var(--mh);max-width:calc(var(--mh) * var(--ar,1.5))}
-@media (max-width:860px){#chapters .chlead{--mh:min(38vh,320px)}}
+@media (max-width:860px){#chapters .chlead{--mh:min(56vh,600px)}}
 /* laptop: chapters alternate sides, like a magazine spread. A portrait lead photo gets a narrower,
    taller column of its own (it used to fill under half its column), with the rest of its photos below
    it and the words centred beside it. */
 @media (min-width:861px){
   #chapters .ch{align-items:center}
+  #chapters .chlead{width:100%;max-width:none;max-height:min(68vh,540px)}
   #chapters .ch:nth-child(even){grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
   #chapters .ch:nth-child(even)>.cht{order:2}
-  #chapters .ch:nth-child(even) .chlead{margin-left:auto}
   #chapters .ch.port{grid-template-columns:minmax(0,1fr) clamp(340px,32vw,460px)}
   #chapters .ch.port:nth-child(even){grid-template-columns:clamp(340px,32vw,460px) minmax(0,1fr)}
-  #chapters .ch.port .chlead{width:100%;max-width:none;max-height:min(62vh,500px)}
+  #chapters .ch.port .chlead{max-height:min(62vh,500px)}
   #chapters .ch.port .chr{--rh:clamp(90px,8vw,120px);margin-top:10px}
+  #chapters .chr button:only-child{flex:1 1 100%!important}   /* one more photo: as wide as the first */
   #chlist{gap:clamp(48px,5.5vw,80px)}
-  #chapters .ch.port .cht{justify-self:center;max-width:46ch}
+  #chapters .ch.port .cht{max-width:46ch}
+  #chapters .ch.port:nth-child(even) .cht{margin-left:clamp(0px,7vw,104px)}
 }
 #chapters .chr{--rh:clamp(72px,9vw,120px)}
 @media (max-width:600px){#chapters .chr{--rh:72px}}
@@ -470,6 +461,8 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
     linear-gradient(0deg,color-mix(in srgb,var(--cs) 84%,transparent),transparent 30%),
     linear-gradient(180deg,color-mix(in srgb,var(--cs) 55%,transparent),transparent 16%)}
 #hero .slide picture{transition:opacity .35s}
+#hero .slide.end::after{background:linear-gradient(0deg,var(--cs) calc(var(--foot) + 172px),color-mix(in srgb,var(--cs) 76%,transparent) calc(var(--foot) + 180px + 8%),transparent calc(var(--foot) + 180px + 34%)),
+    radial-gradient(95% 70% at 100% 0,color-mix(in srgb,var(--cs) 78%,transparent),transparent 74%),linear-gradient(180deg,color-mix(in srgb,var(--cs) 62%,transparent),transparent 18%)}
 #hero.open .slide:not(.end){background:var(--cs)}
 #hero.open .slide picture{opacity:.45}
 #hero.open .hint,body.at-end #hero .hint{opacity:0}
@@ -518,9 +511,12 @@ body.ready::before{opacity:.075;-webkit-mask:url(/scenery-of-japan/bg/contours.s
 #hero .play.paused .i-play{display:inline}#hero .play.paused .i-pause{display:none}
 #hero .story.busy{opacity:.5}
 
-/* nothing but the photo while it is held; the end card has its own Follow */
+/* the last page is dark ink on a light photo, so the small name of the season gets more light around it */
+body.at-end #hero .mark .en{text-shadow:0 0 2px var(--s),0 0 4px var(--s),0 0 7px var(--s),0 0 12px var(--s),0 0 22px var(--s)}
+
+/* nothing but the photo while it is held; no menu on the last page */
 body.clean #hero :is(.top,.cap,.into,.spine,.mark,.seasons,.acts,.follow,.hint,.pn-go),
-body.at-end #hero :is(.spine,.seasons,.acts,.follow){opacity:0;pointer-events:none}
+body.at-end #hero :is(.seasons,.acts){opacity:0;pointer-events:none}
 
 @media (max-width:640px){#hero{--foot:20px}}   /* the bar is under it, not the edge of the screen */
 @media (min-width:800px){
@@ -536,6 +532,13 @@ body.at-end #hero :is(.spine,.seasons,.acts,.follow){opacity:0;pointer-events:no
   #hero .cap{font-size:19px;max-width:60vw;bottom:calc(var(--foot) + 50px)}
   #hero .mark .en{display:none}
   #hero .seasons{top:calc(var(--ktop) + var(--k) + 14px)}
+}
+/* sideways without the four panels: the last page has its photo on the right, and the paper is where the words are */
+@media (orientation:landscape){
+  #hero:not(.pnl) .slide.end picture{left:40%;width:60%}
+  #hero:not(.pnl) .slide.end .cap{bottom:calc(var(--foot) + 60px)}
+  #hero:not(.pnl) .slide.end::after{background:linear-gradient(90deg,var(--cs) 40%,color-mix(in srgb,var(--cs) 60%,transparent) 54%,transparent 76%),
+    radial-gradient(40% 70% at 100% 0,color-mix(in srgb,var(--cs) 78%,transparent),transparent 74%),linear-gradient(0deg,color-mix(in srgb,var(--cs) 84%,transparent),transparent 34%)}
 }
 /* the four seasons side by side: every panel has its character, the one on show a large one */
 #hero.pnl{--in:36px;--foot:40px}
@@ -559,4 +562,4 @@ body.at-end #hero :is(.spine,.seasons,.acts,.follow){opacity:0;pointer-events:no
 /* narrower laptops: the first panel's character sits under the name instead of beside it */
 @media (max-width:1379px){#hero .pn:not(.on) .mark{top:84px}}
 #hero.pnl .seasons{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* still there for keyboards and screen readers */
-@media (prefers-reduced-motion:reduce){#hero :is(.slide picture,.seasons,.acts,.spine .mark,.name,.follow){transition:none}}
+@media (prefers-reduced-motion:reduce){#hero :is(.slide picture,.slide.end.live picture,.seasons,.acts,.spine .mark,.name,.follow){transition:none}}

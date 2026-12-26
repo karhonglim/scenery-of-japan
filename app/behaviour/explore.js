@@ -12,7 +12,7 @@ export function start() {
 // The place cards' photos (data-src, see Pic in app/components/sub/Tiles.tsx). The row sits right under the
 // cover, so the cards seen first load as soon as the cover's first two photos have arrived, and the rest
 // once the cover has all of its photos. As soon as the visitor scrolls they all load at once, so a quick
-// swipe never shows a gap.
+// swipe never shows a gap. The Instagram pictures further down wait for the same moment.
 function loadCards() {
   const rail = document.querySelector('#explore .ex-rail');
   if (!rail) return;
@@ -24,7 +24,7 @@ function loadCards() {
     });
   });
   const inView = () => show(cards.slice(0, Math.ceil(rail.clientWidth / (cards[0]?.offsetWidth || 160))));
-  const all = () => show(cards);
+  const all = () => show([...cards, ...document.querySelectorAll('#instagram .ig-rail')]);
   if (window.coverDone || scrollY > 0) { all(); return; }
   if (window.coverNext) inView(); else addEventListener('cover-next', inView, { once: true });
   ['cover-done', 'scroll'].forEach(ev => addEventListener(ev, all, { once: true, passive: true }));

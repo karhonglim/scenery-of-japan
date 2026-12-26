@@ -35,17 +35,20 @@
 .pg-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom left,rgb(0 0 0/.42),transparent 38%)}
 @media (max-width:640px){.pg-hero,.pg-hero .pg-in::before{height:68vh}}
 
+/* what is on a place page, in one line under its photo (two on phones) */
+.pg-toc{display:flex;flex-wrap:wrap;gap:0 clamp(36px,5vw,72px);padding-top:clamp(14px,2vw,26px)}
+.pg-toc div{display:flex;gap:clamp(20px,2.4vw,32px)}
+.pg-toc a{display:inline-flex;align-items:center;min-height:44px;font:500 19px/1 var(--book);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media (hover:hover){.pg-toc a:hover{text-decoration-thickness:2px}}
+.pg-toc a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
 /* facts row: best months, map */
 .pg-facts{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(28px,5vw,56px);align-items:start}
 @media (max-width:820px){.pg-facts{grid-template-columns:1fr}}
 .pg-h2{margin:0 0 6px;font-size:clamp(24px,3.2vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
 .pg-sub{margin:0 0 18px;color:var(--mute);max-width:60ch;text-wrap:pretty}
-.pg-months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:72px;margin-bottom:8px}
-.pg-months i{display:block;background:color-mix(in srgb,var(--ink) 16%,transparent);min-height:3px}
-.pg-months i.on{background:var(--stamp)}
 .pg-mlab{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font:13px var(--dot);color:var(--mute);text-align:center}
 .pg-mlab b{color:var(--ink);font-weight:600}
-.pg-say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 /* the year's moments, each a line under the months it lasts (components/sub/Year.tsx) */
 .pg-year{list-style:none;margin:12px 0 0;padding:0}
 .pg-year :is(a,button){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:9px 12px;box-sizing:border-box;width:100%;min-height:52px;padding:12px 0 0;border:0;border-radius:0;background:none;color:var(--ink);font:500 18px/1.25 var(--book);text-align:left;text-decoration:none;cursor:pointer}
@@ -54,17 +57,20 @@
 .pg-year i i{position:absolute;inset-block:0;background:var(--ink)}
 @media (hover:hover){.pg-year :is(a,button):hover span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}}
 .pg-year :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.pg-map{background:var(--sea);border-radius:18px;overflow:hidden;aspect-ratio:1/1;position:relative}
+/* a small map, printed like the big one: the season's dark ink for the sea, its light one for the land */
+.pg-map{background:light-dark(var(--deep),color-mix(in srgb,var(--deep) 66%,#000));overflow:hidden;aspect-ratio:1/1;position:relative}
 .pg-map svg{display:block;width:100%;height:100%}
-.pg-map .land{fill:var(--land);stroke:var(--coast);stroke-width:.6;vector-effect:non-scaling-stroke}
-.pg-map circle{fill:var(--stamp);stroke:var(--sheet);stroke-width:2;vector-effect:non-scaling-stroke}
-.pg-map a{position:absolute;right:12px;bottom:12px;padding:8px 14px;border-radius:999px;background:var(--sheet);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;box-shadow:var(--print-shadow)}
+@media (min-width:600px) and (max-width:820px){.pg-map{aspect-ratio:4/3}}
+.pg-map .land{fill:var(--land)}
+.pg-map circle{fill:var(--deep);stroke:var(--pale);stroke-width:2;vector-effect:non-scaling-stroke}
+.pg-map a{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--pale);color:var(--deep);font-weight:700;font-size:14px;text-decoration:none}
 
-/* chips (places, moments, seasons) */
-.pg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.pg-chips li>*{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);font-size:14px;text-decoration:none;color:var(--ink)}
-.pg-chips a:hover{border-color:var(--ink)}
-.pg-chips b{font:12px var(--dot);color:var(--mute);font-weight:400}
+/* the places of a season, as words in a line, each with its number of photos */
+.pg-chips{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;padding:0;list-style:none}
+.pg-chips a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 20px/1 var(--book);text-decoration:none}
+.pg-chips span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media (hover:hover){.pg-chips a:hover span{text-decoration-thickness:2px}}
+.pg-chips small{font:14px/1 var(--font);color:var(--mute)}
 
 /* photo sections */
 .pg-guide{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));column-gap:clamp(24px,4vw,56px)}
@@ -149,7 +155,7 @@
 @supports (width:1cqw){.pg-vstage{container-type:size}.pg-vframe{height:auto;width:min(100cqw,100cqh*var(--ar,1.5))}}
 .pg-vframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
 .pg-vframe img.ok{opacity:1}
-.pg-vbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px max(16px,4vw) max(16px,env(safe-area-inset-bottom))}
+.pg-vbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px max(16px,5vw) max(16px,env(safe-area-inset-bottom))}
 .pg-vbar h2{margin:0;font:500 clamp(20px,2.4vw,28px)/1.15 var(--book)}
 /* a linked section stops below the bar */
 .pg [id]{scroll-margin-top:86px}
@@ -158,7 +164,7 @@
 .pg-vnav{position:absolute;z-index:1;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(8px)}
 .pg-vnav:hover{background:rgba(255,255,255,.22)}
 .pg-vprev{left:12px}.pg-vnext{right:12px}
-.pg-vx{position:absolute;top:max(6px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:6px;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.pg-vx{position:absolute;top:max(9px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:6px;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
 @media (max-width:640px){.pg-vnav{display:none}.pg-vbar{padding-top:10px}.pg-vstage{padding-inline:0}}
 ::view-transition-group(pg-photo){animation-duration:.4s}
 .pg picture{display:contents}
@@ -191,28 +197,33 @@
 .plan-year{padding-top:clamp(40px,5vw,64px)}
 .plan-year h2{margin:0 0 20px}
 .plan-year>div{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(32px,6vw,96px)}
-@media (max-width:820px){.plan-year>div{grid-template-columns:1fr;gap:0}.plan-year>div>div+div .pg-mlab{display:none}}
+@media (max-width:820px){.plan-year>div{grid-template-columns:1fr;gap:0}.plan-year>div>div+div .pg-mlab{display:none}.plan-year>div>div+div .pg-year{margin-top:0}}
 .plan-empty{color:var(--mute);padding-block:24px;max-width:60ch}
 .plan-out{padding-top:clamp(20px,4vw,40px)}
 .plan-head{margin-bottom:18px}
 .plan-head .pg-h2{font-size:clamp(28px,4vw,48px);margin:6px 0 8px}
 .plan-route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,3vw,32px);align-items:start}
 @media (max-width:820px){.plan-route{grid-template-columns:1fr}}
-.plan-map{position:sticky;top:76px}
+@media (min-width:821px){.plan-map{position:sticky;top:76px}}   /* beside the list; above it, it would cover the stops */
 .plan-map circle{stroke-width:2.5}
-.plan-stops{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.plan-stops li{display:grid;grid-template-columns:30px 84px 1fr;gap:12px;align-items:center;background:var(--sheet);border-radius:14px;padding:10px;box-shadow:var(--print-shadow)}
+.plan-map text{fill:var(--pale)}
+/* the route as on the big map: dashes on a light line, so it shows on land and at sea */
+.plan-map polyline{fill:none;stroke:var(--pale);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.plan-map .way{stroke:var(--deep);stroke-width:2.5;stroke-dasharray:6 6}
+.plan-stops{list-style:none;margin:0;padding:0}
+.plan-stops li{display:grid;grid-template-columns:30px 84px 1fr;gap:14px;align-items:center;padding-block:14px;border-top:1px solid var(--line)}
 .plan-n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--stamp);color:#1b1b1b;font-weight:800;font-size:14px}
 .plan-th{width:84px;height:64px;border-radius:9px}
 .plan-th img{width:100%;height:100%;object-fit:cover;display:block}
 .plan-stops h3{margin:0 0 2px;font-size:17px;line-height:1.25}
 .plan-stops p{margin:0;font-size:13px;color:var(--mute);line-height:1.4}
+.plan-stops p span{display:inline-block}   /* a name goes to the next line whole */
 .plan-when{font-family:var(--dot)!important;font-size:11px!important;margin-top:3px!important}
 .plan-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.plan-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font:700 15px var(--font);text-decoration:none;cursor:pointer}
+.plan-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:700 15px var(--font);text-decoration:none;cursor:pointer}
 .plan-btn:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .plan-btn:hover{border-color:var(--ink)}
-#pres .parea{display:inline-block;margin-left:6px;font-weight:700;color:var(--ink);text-underline-offset:3px}
+#pres .parea{display:block;width:fit-content;margin-top:6px;padding-block:6px;font-weight:700;color:var(--ink);text-underline-offset:4px}
 ::view-transition-group(lbph){animation-duration:.4s}
 
 /* the place row moves with the page (app/behaviour/explore.js), so it can't also snap to cards */
