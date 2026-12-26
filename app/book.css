@@ -127,6 +127,7 @@ body.ready::before{display:none}
 .pg .pg-chap .pg-h2:not(#_){font-size:clamp(46px,6vw,88px);line-height:1.04}
 .pg-chap .pg-sechead{margin-bottom:22px}
 .pg-chap .pg-sechead p{margin-top:0}
+.pg-chap .pg-sechead p a{white-space:nowrap}
 .pg-open{position:relative;display:block;box-sizing:border-box;width:100vw;margin:0 calc(50% - 50vw) max(5vw,16px);padding:0;border:0;border-radius:0;aspect-ratio:var(--ar);overflow:hidden;background:var(--c,#999);cursor:zoom-in}
 /* its tiny copy, once the photo at the top has arrived (data-hold: components/sub/Hero.tsx) */
 :root:not([data-hold]) .pg-open{background:var(--c,#999) var(--first) center/cover no-repeat}
