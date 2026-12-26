@@ -113,7 +113,7 @@ Selling prints, presets, licensing, travel guides.
 - Larger tap areas for "Where I stood, on Google Maps" and the end card's "Explore the map".
 
 ## Story, wallpaper button, countdown (21 Dec 2026)
-- Story image (1080 x 1920) from the slideshow and from any full-screen photo: photo, name, date, @lim.karhong. Share sheet on phones, download on laptops. Counted as story-slideshow / story-photo.
+- Story image (1080 x 1920) from the slideshow and from any full-screen photo: photo, name, date, @lim.karhong. Share sheet on phones, download on laptops. Inside Instagram's own Android browser, which can do neither, it offers to open the photo in the phone's browser. Counted as story-slideshow / story-photo.
 - "Ask for wallpaper" on every full-screen photo: Instagram chat with the photo's link copied. Counted as wallpaper-request-photo.
 - End card countdown, e.g. "Sakura season in about 94 days".
 

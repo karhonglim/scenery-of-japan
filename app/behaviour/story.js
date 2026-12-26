@@ -1,5 +1,6 @@
 // The Story button: of the slideshow and the full-screen photos on the home page and /album/ (extras.js), and of the
 // full-screen photos on the other pages (viewer.js). toast: shows a line of text to the visitor.
+import { B } from './root';
 /* ---------- Instagram Story image (1080 x 1920) ----------
    The photo on a blurred copy of itself, its name and date, and @lim.karhong.
    Phones get the share sheet (Instagram Stories is one of the choices); elsewhere it downloads.
@@ -67,11 +68,50 @@ async function storyCard({ src, title, sub, stamp }) {
   x.fillStyle = 'rgba(255,255,255,.75)'; x.font = `500 30px ${M}, sans-serif`; x.fillText('Japan, season by season', SW / 2, 1652);
   return new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.9));
 }
+/* ---------- inside another app ----------
+   Instagram's own browser on Android has no share sheet and drops a picture made on the page without a word, so
+   Story can't finish there. It offers to open the same photo in the visitor's browser, where it can. */
+const ua = navigator.userAgent, android = /Android/.test(ua);
+const inApp = /Instagram|FBAN|FBAV|FB_IAB|; wv\)/.test(ua);
+const canShare = file => { try { return !!navigator.canShare?.({ files: [file] }); } catch (e) { return false; } };
+let sheet = null;
+function outside(name) {
+  const url = new URL(`${B}/p/${name}/`, location.href);   // forwards to this photo
+  if (!sheet) {
+    sheet = document.createElement('dialog');
+    sheet.className = 'ask'; sheet.id = 'story-out'; sheet.setAttribute('aria-labelledby', 'story-out-t');
+    sheet.innerHTML = `<button type="button" class="ask-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
+<div tabindex="-1"><h2 id="story-out-t">Make your Story in your browser</h2><p class="so-why">${/Instagram/.test(ua) ? 'Instagram’s' : 'This app’s'} built-in browser can’t share or save the picture. Open this photo in your own browser and tap Story there.</p>
+<div class="ask-do"><div>${android ? '<a class="pg-follow">Open in my browser</a>' : '<button type="button" class="pg-follow">Copy the link</button>'}</div></div>
+<p class="ask-c" role="status"></p></div>`;
+    document.body.appendChild(sheet);
+    sheet.querySelector('.ask-x').addEventListener('click', () => sheet.close());
+    sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+    sheet.addEventListener('keydown', e => e.stopPropagation());   // not for the photo underneath
+  }
+  const go = sheet.querySelector('.pg-follow'), note = sheet.querySelector('.ask-c');
+  note.textContent = 'If nothing opens, tap the three dots at the top of the screen and choose “Open in external browser”.';
+  if (android) {
+    // an Android address that asks for the phone's own browser
+    go.href = `intent://${url.host}${url.pathname}#Intent;scheme=${url.protocol.slice(0, -1)};action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`;
+    go.onclick = () => window.track?.('story-open-browser');
+  } else {
+    note.textContent = 'Or tap the three dots at the top of the screen and choose to open it in your browser.';
+    go.onclick = async () => {
+      try { await navigator.clipboard.writeText(url.href); note.textContent = 'Link copied. Paste it in your browser.'; }
+      catch (e) { note.textContent = 'The link couldn’t be copied. Tap the three dots at the top of the screen and choose to open it in your browser.'; }
+    };
+  }
+  sheet.showModal(); sheet.querySelector('div').focus({ preventScroll: true });
+}
+const probe = () => new File([''], 'story.jpg', { type: 'image/jpeg' });
+
 const stories = new Map();
 let storyBusy = false;
 export async function storyShare(opts, toast) {
   if (storyBusy) return;
   const key = opts.name;
+  if (inApp && !canShare(probe())) { window.track?.('story-in-app'); outside(key); return; }
   let file = stories.get(key);
   if (!file) {
     storyBusy = true; opts.button?.classList.add('busy');
@@ -83,10 +123,14 @@ export async function storyShare(opts, toast) {
     finally { storyBusy = false; opts.button?.classList.remove('busy'); }
   }
   window.track?.('story-' + opts.from);
-  if (navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file] }); }
-    catch (err) { if (err.name === 'NotAllowedError') toast('Your Story image is ready. Tap Story again to share it.'); }
-    return;
+  if (canShare(file)) {
+    const tapped = navigator.userActivation?.isActive !== false;   // a tap counts for a few seconds only
+    try { await navigator.share({ files: [file] }); return; }
+    catch (err) {
+      if (err.name === 'AbortError' || err.name === 'InvalidStateError') return;   // closed by the visitor, or already open
+      if (err.name === 'NotAllowedError' && !tapped) { toast('Your Story image is ready. Tap Story again to share it.'); return; }
+      if (inApp) { outside(key); return; }   // otherwise the phone refused it: save the picture instead
+    }
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(file); a.download = file.name;
