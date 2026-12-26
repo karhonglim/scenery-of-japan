@@ -194,7 +194,8 @@ export function start() {
     const c = document.createElement('canvas');
     c.className = 'motion';
     c.setAttribute('aria-hidden', 'true');
-    show.slide.querySelector('picture').after(c);
+    // inside the picture, so the open menu dims the photo and what moves over it as one (the water brings a piece of the photo along)
+    show.slide.querySelector('picture').append(c);
     show.canvas = c; show.g = c.getContext('2d');
     const begin = sheet => {
       show.art = show.scene.make(sheet);
