@@ -56,7 +56,7 @@ await foot('phone');
 // the trip, months and colours are on their own page
 const album=async()=>{await p.goto(U.replace('?v=','album/?v='),{waitUntil:'networkidle'}).catch(()=>{});await p.waitForTimeout(1500)};
 await album();await p.evaluate(()=>document.getElementById('chapters').scrollIntoView({behavior:'instant'}));await p.waitForTimeout(800);
-ok('phone: chapter names',(await p.evaluate(()=>[...document.querySelectorAll('#chlist h3')].slice(0,4).map(h=>h.textContent).join('|')))==='Tokyo Station after dark|Fuji under the stars|Red-capped Jizo, Nikko|Tokyo Tower through the glass');
+ok('phone: chapter names',(await p.evaluate(()=>[...document.querySelectorAll('#chlist h3')].slice(0,4).map(h=>h.textContent).join('|')))==='Fuji under the stars|Winter in Nikko|The moon on Tokyo Tower|Ginzan in the snow');
 {const c=await p.evaluate(()=>{const l=document.getElementById('chlist');return {n:l.querySelectorAll('.ch').length,side:l.scrollWidth>l.clientWidth+50,pos:document.getElementById('chpos').textContent}});ok('phone: chapters swipe sideways',c.n>=8&&c.side&&/^1 \/ \d+/.test(c.pos),JSON.stringify(c))}
 // lightbox
 await p.tap('#chlist .chlead');await p.waitForTimeout(1200);ok('phone: photo opens full screen',await p.evaluate(()=>document.getElementById('lb').open));

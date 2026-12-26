@@ -8,6 +8,7 @@ import { BOOKS, OPENERS } from './books';
 import similar from './similar.json';   // photos kept off the site: a very similar one is shown instead
 import alts from './alts.json';         // what can be seen in each photo
 import { MOMENTS, SEASONS, inWindow, seasonOfMonth, type Season } from './moments';
+import { CHAPTERS } from './season-pages';
 
 const PUB = path.join(process.cwd(), 'public');
 const json = (f: string) => JSON.parse(fs.readFileSync(path.join(PUB, f), 'utf8'));
@@ -59,6 +60,12 @@ export const areas = () => AREAS.map(a => ({ ...a, photos: areaPhotos(a) })).fil
 export const areaOf = (p: Photo) => areas().find(a => inArea(p, a));
 
 export const seasonPhotos = (s: Season) => photos().filter(p => p.season === s);
+// The photos of a season's page, chosen by hand (season-pages.ts): its chapters, each the rows it has on a phone
+export const chaptersOf = (s: Season) => Object.entries(CHAPTERS[s]).map(([key, rows]) => ({
+  moment: MOMENTS.find(m => m.key === key)!,
+  rows: rows.map(r => [r].flat().map(byId).filter((p): p is Photo => !!p)).filter(r => r.length),
+}));
+export const pagePhotos = (s: Season) => chaptersOf(s).flatMap(c => c.rows.flat());
 export const momentsOf = (s: Season) => MOMENTS.filter(m => m.season === s);
 export const momentsFor = (p: Photo) => MOMENTS.filter(m => m.ids.includes(p.id));
 export { SEASONS, MOMENTS, inWindow };
@@ -72,13 +79,11 @@ export function heroOf(list: Photo[], prefer: string[] = []) {
   return [...list].sort((a, b) => score(b) - score(a))[0];
 }
 
-// The photo that opens a chapter (a month, or a season of a place): one named in OPENERS, else one from the season books, which are chosen by
-// hand, else the most colourful; upright ones first, because they fill a phone. skip: photos already shown large on the page.
-export function openerOf(list: Photo[], skip: string[] = []) {
-  const named = list.find(p => OPENERS.includes(p.id));
-  if (named) return named;
-  const fresh = list.filter(p => !skip.includes(p.id)), l = fresh.length ? fresh : list, up = l.filter(p => p.ar < 1), books = Object.values(BOOKS).flat();
-  return heroOf(up.length ? up : l, books);
+// The photo that opens a season on a place's page: one named in OPENERS, else one from the season books, which are chosen by
+// hand, else the most colourful; upright ones first, because they fill a phone.
+export function openerOf(list: Photo[]) {
+  const up = list.filter(p => p.ar < 1);
+  return list.find(p => OPENERS.includes(p.id)) || heroOf(up.length ? up : list, Object.values(BOOKS).flat());
 }
 
 // The photo in words, for search engines and screen readers: what can be seen (alts.json), then where

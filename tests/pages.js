@@ -35,15 +35,15 @@ const page = async (c, errs) => {
     await p.waitForSelector('dialog.pg-view', { state: 'attached' });   // the viewer's script has started
     await p.waitForTimeout(800);
     const tk = await p.evaluate(() => ({
-      h1: document.querySelector('h1')?.textContent, tiles: document.querySelectorAll('.pg-tiles [data-ph]').length,
+      h1: document.querySelector('h1')?.textContent, tiles: document.querySelectorAll('main [data-ph]:not(.pg-guide *)').length,
       months: document.querySelectorAll('#when .pg-mlab b').length, pins: document.querySelectorAll('.pg-map circle').length,
       canon: document.querySelector('link[rel=canonical]')?.href, og: document.querySelector('meta[property="og:image"]')?.content,
       title: document.title, follow: document.querySelectorAll('a[href*="instagram.com/lim.karhong"]').length,
       cover: ![...document.querySelectorAll('link[rel=preload][as=image]')].some(l => l.href.includes('/photos/')),
       first: [...new Set([...document.querySelectorAll('link[rel=preload][as=image]')].map(l => l.href.split('/scenery-of-japan/')[1]))].join(),
-      behind: getComputedStyle(document.querySelector('.pg-hero')).backgroundImage, held: 'hold' in document.documentElement.dataset,
+      behind: getComputedStyle(document.querySelector('.pg-pic')).backgroundImage, held: 'hold' in document.documentElement.dataset,
     }));
-    ok(`${tag}: Tokyo page`, tk.h1 === 'Tokyo' && tk.tiles >= 20 && tk.months >= 5 && tk.pins > 3 && tk.follow >= 2, JSON.stringify(tk));
+    ok(`${tag}: Tokyo page`, tk.h1 === 'Tokyo' && tk.tiles >= 25 && tk.months >= 5 && tk.pins > 3 && tk.follow >= 2, JSON.stringify(tk));
     // the photos come first, then when to go and how to get there; the words under the big photo lead to each
     const toc = await p.evaluate(() => { const y = e => e.getBoundingClientRect().top, a = [...document.querySelectorAll('.pg-toc a')].map(a => document.querySelector(a.getAttribute('href')));
       return { n: a.length, found: a.every(Boolean), last: a.slice(0, -2).every(e => y(e) < y(document.getElementById('when'))) && y(document.getElementById('when')) < y(document.getElementById('go')) }; });
@@ -96,32 +96,39 @@ const page = async (c, errs) => {
       await p.setViewportSize(was);
       // the menu is on every page
       await p.tap('#menuopen'); await p.waitForTimeout(400);
-      ok('phone: the menu opens here too', await p.evaluate(() => document.getElementById('menu').open && document.querySelectorAll('#menu nav a').length === 7));
+      ok('phone: the menu opens here too', await p.evaluate(() => document.getElementById('menu').open && document.querySelectorAll('#menu nav a').length === 8));
       await p.tap('#menu .ask-x');
     }
 
     // every place and season page and the index answer with a title and photos
-    // a place page: the year's moments lead to their season, nothing is written on the photos on a phone, and it ends like every page
+    // a place page: the year's moments lead to their season, nothing is written on the photos, and it ends like every page
     const pp = await p.evaluate(() => ({ year: [...document.querySelectorAll('.pg-year a')].every(a => /\/seasons\/\w+\/#/.test(a.href)) && document.querySelectorAll('.pg-year a').length,
-      words: getComputedStyle(document.querySelector('.pg-tile span')).display, near: document.querySelectorAll('.pg-five .pg-card').length, end: document.querySelectorAll('#end nav a').length }));
-    ok(`${tag}: the year, clear photos, places nearby and the last page`, pp.year >= 5 && (pp.words === 'none') === phone && pp.near === 5 && pp.end >= 6, JSON.stringify(pp));
+      words: [...document.querySelectorAll('.pg-fig')].every(f => !f.querySelector('button span') && (!f.offsetHeight || f.querySelector('figcaption').getBoundingClientRect().top >= f.querySelector('button').getBoundingClientRect().bottom)), near: document.querySelectorAll('.pg-five .pg-card').length, end: document.querySelectorAll('#end nav a').length }));
+    ok(`${tag}: the year, clear photos, places nearby and the last page`, pp.year >= 5 && pp.words && pp.near === 5 && pp.end >= 6, JSON.stringify(pp));
     await p.goto(SITE + 'places/', { waitUntil: 'load' });
     const links = await p.evaluate(() => [...document.querySelectorAll('.pg-card')].map(a => a.href));
     let bad = [];
     for (const u of links) {
       const r = await p.goto(u, { waitUntil: 'domcontentloaded' });
-      const n = await p.evaluate(() => ({ h1: document.querySelector('h1')?.textContent, ph: document.querySelectorAll('[data-ph]').length }));
-      if (!r.ok() || !n.h1 || !n.ph) bad.push(u + ' ' + JSON.stringify(n));
+      // each photo once, and whole: its box has the photo's own shape (the travel notes, .pg-guide, have small square-ish prints of some)
+      const n = await p.evaluate(() => { const l = [...document.querySelectorAll('main [data-ph]:not(.pg-guide *)')]; return { h1: document.querySelector('h1')?.textContent, ph: l.length, once: new Set(l.map(e => e.dataset.ph)).size,
+        cut: l.filter(e => { const r = e.getBoundingClientRect(); return r.height && Math.abs(r.width / r.height / e.dataset.ar - 1) > .02; }).map(e => e.dataset.ph), wide: document.documentElement.scrollWidth - innerWidth }; });
+      if (!r.ok() || !n.h1 || !n.ph || n.once !== n.ph || n.cut.length || n.wide > 0) bad.push(u + ' ' + JSON.stringify(n));
     }
-    ok(`${tag}: all ${links.length} place and season pages`, links.length >= 16 && !bad.length, bad.join(' | '));
+    ok(`${tag}: all ${links.length} place and season pages, every photo on them once and whole`, links.length >= 16 && !bad.length, bad.join(' | '));
     await p.goto(SITE + 'places/', { waitUntil: 'load' });
     const idx = await p.evaluate(() => ({ cards: document.querySelectorAll('.pg-card').length, pins: document.querySelectorAll('.pg-map circle').length }));
     ok(`${tag}: places index`, idx.cards >= 17 && idx.pins > 20, JSON.stringify(idx));
 
-    // season page: moments with dates and a plan link
+    // season page: a chapter for each moment, with its dates and a plan link; the list at the top and the years of the place pages lead to them
     await p.goto(SITE + 'seasons/spring/', { waitUntil: 'load' });
-    const sp = await p.evaluate(() => ({ h1: document.querySelector('h1')?.textContent, moments: [...document.querySelectorAll('.pg-moment h3')].map(h => h.textContent), plan: document.querySelector('.pg-moment a[href*="plan/?m="]')?.getAttribute('href') }));
-    ok(`${tag}: spring page moments`, sp.h1 === 'Spring in Japan' && sp.moments.includes('Cherry blossom') && /plan\/\?m=/.test(sp.plan || ''), JSON.stringify(sp));
+    const sp = await p.evaluate(() => ({ h1: document.querySelector('h1')?.textContent, moments: [...document.querySelectorAll('.pg-chap h2')].map(h => h.textContent), plan: document.querySelector('.pg-chap a[href*="plan/?m="]')?.getAttribute('href'),
+      list: [...document.querySelectorAll('.pg-list a')].every(a => document.querySelector(a.getAttribute('href'))) && document.querySelectorAll('.pg-list a').length, book: document.querySelector('.pg-band')?.getAttribute('href') }));
+    ok(`${tag}: spring page moments`, sp.h1 === 'Spring in Japan' && sp.moments.includes('Cherry blossom') && /plan\/\?m=/.test(sp.plan || '') && sp.list === sp.moments.length && /book\/people\/$/.test(sp.book || ''), JSON.stringify(sp));
+    const lost = await p.evaluate(async links => { const out = [], got = {}, doc = async u => got[u] ??= new DOMParser().parseFromString(await (await fetch(u)).text(), 'text/html');
+      for (const u of links) for (const a of (await doc(u)).querySelectorAll('.pg-year a')) { const [to, id] = a.getAttribute('href').split('#'); if (!(await doc(to)).getElementById(id)) out.push(to + '#' + id); }
+      return [...new Set(out)]; }, links.filter(u => u.includes('/places/')));
+    ok(`${tag}: every moment on a place page has its chapter on the season's page`, !lost.length, lost.join());
 
     // planner: from a moment, then by dates; trip list link opens the shared list on the home page
     await p.goto(SITE + 'plan/?from=2027-03-24&to=2027-04-04', { waitUntil: 'load' });
@@ -207,7 +214,7 @@ const page = async (c, errs) => {
     }
     ok(`${w} px: season titles take the same lines with and without the font`, `${lines[true]}` === `${lines[false]}`, JSON.stringify(lines));
   }
-  // the large photo that opens a month shows its tiny copy until it has arrived
+  // the large photo that opens a chapter shows its tiny copy until it has arrived
   {
     const c = await b.newContext({ ...devices['iPhone 13'] }), p = await c.newPage();
     await p.goto(SITE + 'seasons/winter/'); await p.waitForFunction(() => !('hold' in document.documentElement.dataset));
@@ -219,7 +226,7 @@ const page = async (c, errs) => {
       }
       return document.querySelector('.pg-open') ? out : ['no large photos'];
     });
-    ok('large month photos have their tiny copy behind them', !bad.length, bad.join(' | '));
+    ok('large photos have their tiny copy behind them', !bad.length, bad.join(' | '));
     await c.close();
   }
   // a link to one photo fetches that photo first; the cover behind it waits for it, and still arrives if the photo is gone

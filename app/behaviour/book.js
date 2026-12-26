@@ -1,6 +1,8 @@
-// Turning the pages of a season's book (app/book/[season]/page.tsx). The pages are a native sideways scroller;
+// Turning the pages of a photo book (app/components/sub/Book.tsx). The pages are a native sideways scroller;
 // this keeps the count, loads the photos ahead, remembers the page for Back, turns with the arrow keys,
 // lets the next season's paper through on the last page, and opens "When and where".
+import { B } from './root';
+
 export function start(book) {
 if (book.dataset.started) return; book.dataset.started = '1';
 const strip = book.querySelector('.bk-strip'), pages = [...strip.children], count = +book.dataset.count, season = book.dataset.season;
@@ -58,6 +60,10 @@ update();
 strip.classList.add('ready');
 window.track?.(`book-${season}`);
 
+// the cross of the book of people goes back to where the visitor was on this site, else to the cover
+book.querySelector('[data-back]')?.addEventListener('click', e => {
+  if (history.length > 1 && document.referrer.startsWith(location.origin + B)) { e.preventDefault(); history.back(); }
+});
 prev.addEventListener('click', () => go(at - 1));
 next.addEventListener('click', () => go(at + 1));
 // a click on a photo that is waiting at the edge turns to it

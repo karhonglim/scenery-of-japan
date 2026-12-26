@@ -24,7 +24,7 @@ const SIZES = { phone: { width: 390, height: 844 }, small: { width: 320, height:
     ok(`${tag}: arrow keys leave the photo alone`, t === await p.textContent('#lbt'));
     await p.keyboard.press('Escape'); await p.waitForTimeout(150);
     ok(`${tag}: Escape closes only the sheet`, await p.evaluate(() => !document.querySelector('.ask:not(#menu)').open && document.querySelector('#lb').open));
-    await p.goto(U + 'places/kamakura/'); await p.waitForSelector('.pg-view', { state: 'attached' }); await p.locator('.pg-tile[data-label^="Meigetsu"]').first().click(); await p.locator('.pg-vbar .askb').click(); await still(p);
+    await p.goto(U + 'places/kamakura/'); await p.waitForSelector('.pg-view', { state: 'attached' }); await p.locator('[data-ph][data-label^="Meigetsu"]').first().click(); await p.locator('.pg-vbar .askb').click(); await still(p);
     s = await sheet(); ok(`${tag}: place page sheet`, s.open && s.inside && s.now === 'summer', JSON.stringify(s));
     await p.goBack(); await p.waitForTimeout(700);
     ok(`${tag}: Back closes the photo and the sheet`, await p.evaluate(() => !document.querySelector('.ask:not(#menu)').open && !document.querySelector('.pg-view').open));

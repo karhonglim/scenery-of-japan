@@ -530,7 +530,7 @@ function chapters(list){
   const seen={};
   return runs.map(r=>{const n=seen[r.city]=(seen[r.city]||0)+1,ts=r.ps.map(p=>p.time).filter(t=>t!=null);
     const cs=[...new Set(r.ps.map(cityOf))],nm=cs.length>2?cs.slice(0,2).join(', ')+' and more':cs.join(' and ');
-    return{...r,title:n>1&&cs.length===1&&!pub?r.city+', again':nm,days:new Set(ts.map(dkey)).size,key:r.city+'|'+(ts.length?dkey(ts[0]):'undated'),d0:ts.length?dkey(ts[0]):null,d1:ts.length?dkey(ts[ts.length-1]):null}})
+    return{...r,title:n>1&&cs.length===1?r.city+', again':nm,days:new Set(ts.map(dkey)).size,key:r.city+'|'+(ts.length?dkey(ts[0]):'undated'),d0:ts.length?dkey(ts[0]):null,d1:ts.length?dkey(ts[ts.length-1]):null}})
 }
 const ledDate=(t,yr)=>{const d=JST(t);return(yr?"'"+String(d.getUTCFullYear()).slice(2)+' ':'')+(d.getUTCMonth()+1)+' '+d.getUTCDate()};
 function chStamp(c){const ts=c.ps.map(p=>p.time).filter(t=>t!=null);if(!ts.length)return'';const a=ts[0],b=ts[ts.length-1];
@@ -539,14 +539,16 @@ let notes={};try{notes=JSON.parse(st?.getItem('jpa-notes')||'{}')||{}}catch(e){n
 /* a chapter keeps its note even when its first photo changes, as long as the place and dates still match */
 function noteKey(c){if(notes[c.key]!=null)return c.key;if(!c.d0)return c.key;
   return Object.keys(notes).find(k=>{const [city,d]=k.split('|');return city===c.city&&d>=c.d0&&d<=c.d1})||c.key}
-const leadOf=c=>c.ps.find(p=>p.id===c.leadId)||c.ps.find(p=>p.id===coverId)||c.ps.find(p=>p.cap&&(p.ar||1.5)>=1.2)||c.ps.filter(p=>(p.ar||1.5)>=1.2).sort((a,b)=>b.c-a.c)[0]||c.ps[0];
-let chs=[],chShown=0,chNames={};let CHPAGE=8;
-const chSrc=()=>pub?photos:photos.some(p=>p.fav&&!p.sample)?photos.filter(p=>p.fav&&!p.sample):photos.every(p=>p.sample)?photos:[];
+const leadOf=c=>c.ps.find(p=>p.id===coverId)||c.ps.find(p=>p.cap&&(p.ar||1.5)>=1.2)||c.ps.filter(p=>(p.ar||1.5)>=1.2).sort((a,b)=>b.c-a.c)[0]||c.ps[0];
+let chs=[],chShown=0,trip=[];let CHPAGE=8;
+const chSrc=()=>photos.some(p=>p.fav&&!p.sample)?photos.filter(p=>p.fav&&!p.sample):photos.every(p=>p.sample)?photos:[];
 function imgTag(p,big){const s=p.sample?p.url:big&&p.full?p.full:p.turl;
-  const ss=p.murl?(big&&p.full?` srcset="${esc(p.murl)} 800w, ${esc(p.full)} 1600w" sizes="(min-width:861px) 600px, 60vw"`:` srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 33vw, 200px"`):'';
+  /* the copies are 400, 800 and 1600 px along the longer side */
+  const w=n=>Math.round(n*Math.min(1,p.ar||1))+'w',sz=big?`(min-width:861px) ${p.ar<1?33:55}vw, 80vw`:`(min-width:861px) ${p.ar<1?14:26}vw, ${p.ar<1?36:60}vw`;
+  const ss=p.murl?` srcset="${esc(p.turl)} ${w(400)}, ${esc(p.murl)} ${w(800)}${big&&p.full?`, ${esc(p.full)} ${w(1600)}`:''}" sizes="${sz}"`:'';
   /* published: the address waits in data-src until the chapters are near (chLoad), so they never hold up the photos above them */
-  if(pub)return`<img data-src="${esc(s)}"${ss.replace(' srcset=',' data-srcset=')} alt="${esc(label(p))}" decoding="async">`;
-  return`<img src="${esc(big&&!pub&&!p.sample?p.turl:s)}"${ss} alt="${esc(label(p))}" loading="lazy" decoding="async"${big&&!pub&&!p.sample?` data-full="${esc(p.id)}"`:''}>`}
+  if(pub)return`<img data-src="${esc(s)}"${ss.replace(' srcset=',' data-srcset=')} alt="${esc(label(p))}" loading="lazy" decoding="async">`;
+  return`<img src="${esc(big&&!p.sample?p.turl:s)}"${ss} alt="${esc(label(p))}" loading="lazy" decoding="async"${big&&!p.sample?` data-full="${esc(p.id)}"`:''}>`}
 let chNear=false;
 function chLoad(){if(!chNear)return;for(const im of $('chlist').querySelectorAll('img[data-src]')){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute('data-src')}}
 if(here('chapters'))new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){chNear=true;chLoad()}},{rootMargin:'900px 0px'}).observe($('chapters'));
@@ -561,12 +563,20 @@ function spotHtml(c,p){if(!p||(!c.tip&&!Number.isFinite(p.time)))return'';
   return`<div class="spot">${rows.map(([k,v])=>`<p><span>${k}</span>${esc(v)}</p>`).join('')}`+
     (c.tip?`<p class="tip">${esc(c.tip)}</p>`:'')+
     (p.lat!=null?`<a class="spotmap" href="${esc(gmap(p))}" target="_blank" rel="noopener">${p.approx?'Find it on Google Maps':'Where I stood, on Google Maps'}</a>`:'')+`</div>`}
-/* published: where, and the month in Japan */
-function spotWhen(c,p){const t=p?.time;return esc([c.place||c.title,Number.isFinite(t)?JST(t).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}):''].filter(Boolean).join(', '))}
+/* published: the chapters of public/chapters.json, picked by hand. A chapter is its first photo, whole; its name, places and month,
+   and that photo's story; its other photos in one row, whole too; and the spot card (the layout is in site.css) */
+const spread=t=>{const ps=(t.photos||[]).map(id=>photos.find(p=>p.id===id)).filter(Boolean);return ps.length?{title:t.name,place:t.where,tip:t.tip,ps}:null};
+function spreadHtml(c,i){const [lead,...rest]=c.ps,t=lead.time,ar=p=>(p.ar||1.5).toFixed(3);
+  const when=Number.isFinite(t)?JST(t).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}):'';
+  const ph=(p,big)=>`<button type="button"${big?' class="chlead"':''} data-id="${esc(p.id)}" style="--a:${ar(p)};background-color:${esc(p.sw)}" aria-label="Open ${esc(label(p))}">${imgTag(p,big)}</button>`;
+  return`<article class="ch" data-c="${i}" style="--ar:${ar(lead)}"><div class="cht"><h3>${esc(c.title)}</h3><p class="chm">${esc([c.place,when].filter(Boolean).join(', '))}</p>`+
+    (lead.cap?`<p class="chsay">${esc(lead.cap)}</p>`:'')+`</div>${ph(lead,1)}`+
+    (rest.length?`<div class="chr" style="--sum:${rest.reduce((n,p)=>n+(p.ar||1.5),0).toFixed(3)};--n:${rest.length-1}">${rest.map(p=>ph(p)).join('')}</div>`:'')+spotHtml(c,lead)+`</article>`}
+/* in the tool: your favourites, grouped by place */
 function chHtml(c,i){const lead=leadOf(c),rest=c.ps.filter(p=>p!==lead).slice(0,6),k=noteKey(c),note=notes[k]||'',ar=Math.min(Math.max(lead.ar||1.5,.8),2.2);
-  const n=c.ps.length,meta=c.place?c.place+(n>1?`, ${nf(n)} photos`:''):`${nf(n)} photo${n===1?'':'s'}`+(c.days>1?` over ${nf(c.days)} days`:'');
-  return`<article class="ch${ar<1.05?' port':''}" data-c="${i}"><div class="cht">${!pub&&chStamp(c)?`<span class="chs" aria-hidden="true">${esc(chStamp(c))}</span>`:''}<h3>${esc(c.title)}</h3><p class="chm">${pub?spotWhen(c,lead):meta}</p>`+
-   (pub?(note?`<p class="chn">${esc(note)}</p>`:'')+spotHtml(c,lead):`<textarea class="chn" id="chn-${i}" data-k="${esc(k)}" rows="3" maxlength="600" aria-label="A few words about ${esc(c.title)}" placeholder="A few words about ${esc(c.title)} (optional)">${esc(note)}</textarea>`)+
+  const n=c.ps.length,meta=`${nf(n)} photo${n===1?'':'s'}`+(c.days>1?` over ${nf(c.days)} days`:'');
+  return`<article class="ch" data-c="${i}"><div class="cht">${chStamp(c)?`<span class="chs" aria-hidden="true">${esc(chStamp(c))}</span>`:''}<h3>${esc(c.title)}</h3><p class="chm">${meta}</p>`+
+   `<textarea class="chn" id="chn-${i}" data-k="${esc(k)}" rows="3" maxlength="600" aria-label="A few words about ${esc(c.title)}" placeholder="A few words about ${esc(c.title)} (optional)">${esc(note)}</textarea>`+
    `</div><div><figure><button type="button" class="chlead" data-id="${esc(lead.id)}" style="aspect-ratio:${ar.toFixed(3)};--ar:${ar.toFixed(3)};background-color:${esc(lead.sw)}" aria-label="Open ${esc(label(lead))}">${imgTag(lead,1)}</button>`+
    (lead.cap?`<figcaption>${esc(lead.cap)}</figcaption>`:'')+`</figure>`+
    (rest.length?`<div class="chr">${rest.map(p=>{const a=Math.min(Math.max(p.ar||1.5,.6),2);return`<button type="button" data-id="${esc(p.id)}" style="flex:${a.toFixed(3)} 1 calc(var(--rh) * ${a.toFixed(3)});aspect-ratio:${a.toFixed(3)};background:${esc(p.sw)}" aria-label="Open ${esc(label(p))}">${imgTag(p)}</button>`}).join('')}</div>`:'')+
@@ -575,7 +585,7 @@ let leadUrls=[];
 const ioLead=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;ioLead.unobserve(e.target);const im=e.target,p=photos.find(q=>q.id===im.dataset.full);
   if(p)getFull(p.id).then(r=>{if(r?.blob&&im.isConnected){const u=URL.createObjectURL(r.blob);leadUrls.push(u);im.src=u}})}},{rootMargin:'400px'});
 function drawChapters(){if(!here('chapters'))return;
-  const src=chSrc();chs=chapters(src);for(const c of chs){const id=c.ps.map(p=>p.id).find(id=>chNames[id]&&(typeof chNames[id]==='string'||chNames[id].name));if(id){const v=chNames[id];c.place=c.title;c.title=typeof v==='string'?v:v.name;c.tip=typeof v==='string'?'':v.tip||'';c.leadId=id}}const sec=$('chapters');sec.hidden=!chs.length&&(!!pub||photos.every(p=>p.sample));
+  chs=pub?trip.map(spread).filter(Boolean):chapters(chSrc());const sec=$('chapters');sec.hidden=!chs.length&&(!!pub||photos.every(p=>p.sample));
   for(const u of leadUrls)URL.revokeObjectURL(u);leadUrls=[];
   const sample=photos.length&&photos.every(p=>p.sample);
   $('chl').textContent=pub?`In the order I travelled. Press and hold a photo to see it bigger.`
@@ -583,7 +593,7 @@ function drawChapters(){if(!here('chapters'))return;
     :!chs.length?'Star your favourite photos and they’ll be grouped here by place, in the order you travelled.'
     :'Your favourites, grouped by place in the order you travelled. This is how visitors will see your trip. Add a few words to any chapter, and captions to photos above.';
   chShown=Math.min(Math.max(chShown,CHPAGE),chs.length);
-  $('chlist').innerHTML=chs.slice(0,chShown).map(chHtml).join('');
+  $('chlist').innerHTML=chs.slice(0,chShown).map(pub?spreadHtml:chHtml).join('');
   for(const im of $('chlist').querySelectorAll('img[data-full]'))ioLead.observe(im);
   $('chmore').hidden=chShown>=chs.length;$('chmore').textContent=`Show ${nf(Math.min(CHPAGE,chs.length-chShown))} more chapters`;chLoad()}
 $('chmore').onclick=()=>{chShown+=CHPAGE;drawChapters()};
@@ -674,7 +684,7 @@ async function upgrade(p){
     {const placed=photos.filter(p=>p.lat!=null).sort((a,b)=>(a.time??9e15)-(b.time??9e15)),fuji=placed.filter(p=>/fujifilm/i.test(p.cam||''));const c=fuji.find(p=>p.id===coverId)||fuji[0]||placed.find(p=>p.id===coverId)||placed[0];if(c)sel=c.id}
     notes=pub.notes&&typeof pub.notes==='object'?pub.notes:{};
     CHPAGE=matchMedia('(max-width:640px)').matches?99:4;PAGE=matchMedia('(max-width:860px)').matches?9:18;
-    try{const r=await fetch(B+'/chapters.json',{cache:'no-cache'});if(r.ok)chNames=await r.json()}catch(e){}
+    try{const r=await fetch(B+'/chapters.json',{cache:'no-cache'});if(r.ok)trip=(await r.json()).trip||[]}catch(e){}
     try{const r=await fetch(B+'/places.json',{cache:'no-cache'});if(r.ok){const pl=await r.json(),chk=new Set(pl._check||[]),pins=pl._pins||{};
       for(const p of photos)if(!p.where&&typeof pl[p.id]==='string'){p.where=pl[p.id];p._pl=null;
         /* no GPS: pin it at the landmark it shows, marked as approximate */
