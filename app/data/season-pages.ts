@@ -23,7 +23,7 @@ export const CHAPTERS: Record<Season, Record<string, Row[]>> = {
   autumn: {
     lilies: ['pmxuhk5zzow94z'],
     kochia: ['pmxuhlwc6u6o5p', 'pmxuhls14d0ukl'],
-    leaves: ['pmxuhjtls3qnvk', ['p261031n4667', 'p261103n6812'], 'p261103n6593', 'pmxuhi1nvn86h5', 'pmxuhhyven6qvi', 'pmxuhid4if8p5u',
+    leaves: ['pmxuhjtls3qnvk', ['p261031n4667', 'p261103n6812'], 'p261103n6593', 'pmxuhi1nvn86h5', 'pmxuhhyven6qvi', 'pmxuhid4if8p5u', 'p251124n0675',
       'pmxuhkzt9rxr66', 'pmxuhkz8x0vp3x', ['p261121n0027', 'p261121n0473'], 'pmxuhllpb033wv', ['p261123n1434', 'p261128n1931'],
       'p261128n2855', 'coveryusaitei', ['p261128n3536', 'p261129n4841'], 'coverkiyomizu', 'coverukimido'],
   },
@@ -31,7 +31,7 @@ export const CHAPTERS: Record<Season, Record<string, Row[]>> = {
     snow: ['pmxuhjoafvk23c', ['pmxuhjzpuntdqb', 'pmxuhjs1kfz8jp'], 'pmxuhjypxcdgh2', ['pmxuhjsbx4kohg', 'pmxuhjtw85yr4t'], 'pmxuhkmblx57qp',
       'pmxuhkecyt6zmi', 'pmxuhkp1i4baxz', 'p260103n8119', ['pmxuhlar174hyu', 'pmxuhlb228sdfn'], 'pmxuhkxz3t7vuv',
       ['p260217n5751', 'p260217n6601'], 'pmxuhhwpa2vxiy'],
-    fuji: ['pmxuhjg55uvy6v', 'pmxuhju22px9zo', ['pmxuhjhfrsyrg7', 'pmxuhm2eqk9ljw'], 'pmxuhj4z68dv0d'],
+    fuji: ['pmxuhjg55uvy6v', 'pmxuhju22px9zo', ['pmxuhjhfrsyrg7', 'pmxuhm2eqk9ljw'], 'pmxuhj4z68dv0d', ['p251207n3696', 'p251207n4505']],
     nights: ['pmxuhjbah515da', ['pmxuhma8i8xglk', 'pmxuhhx73jrkyr']],
     'early-sakura': ['pmxuhl5ehp4vs0', 'pmxuhiq2wq9t5f', ['pmxuhj0dacpkb3', 'pmxuhio4pvy456']],
   },

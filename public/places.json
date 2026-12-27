@@ -107,7 +107,11 @@
   "Katsuo-ji, Minoh, Osaka": [34.8657, 135.4913],
   "Namba Yasaka Shrine, Osaka": [34.6615, 135.4967],
   "PL Peace Tower, Tondabayashi, Osaka": [34.51, 135.597],
-  "Enoden and hydrangeas, Kamakura": [35.3113, 139.5366]
+  "Enoden and hydrangeas, Kamakura": [35.3113, 139.5366],
+  "Ochanomizu, Tokyo": [35.6995, 139.7655],
+  "Shinjuku, Tokyo": [35.6936, 139.6972],
+  "Mt. Fuji World Heritage Centre, Fujinomiya": [35.2255, 138.6108],
+  "Lake Yamanaka and Mount Fuji, Fuji Five Lakes": [35.4197, 138.8782]
  },
  "pmxuhklrsx1r95": "Rainbow Bridge, Odaiba, Tokyo",
  "pmxuhma8i8xglk": "Roppongi Keyakizaka, Tokyo",
@@ -286,5 +290,15 @@
  "p260719n0459": "Katsuo-ji, Minoh, Osaka",
  "p260721n3828": "Namba Yasaka Shrine, Osaka",
  "p260721n4152": "PL Peace Tower, Tondabayashi, Osaka",
- "p260725n5700": "Tokyo Skytree, Tokyo"
+ "p260725n5700": "Tokyo Skytree, Tokyo",
+ "p261227n4949": "Ochanomizu, Tokyo",
+ "p250119n1352": "Shinjuku, Tokyo",
+ "p260721n4267": "PL Peace Tower, Tondabayashi, Osaka",
+ "p251123n9756": "Mt. Fuji World Heritage Centre, Fujinomiya",
+ "p251124n0675": "Lake Tanuki and Mount Fuji, Fujinomiya",
+ "p251116n6546": "Chureito Pagoda and Mount Fuji, Fujiyoshida",
+ "p251207n3696": "Lake Yamanaka and Mount Fuji, Fuji Five Lakes",
+ "p251207n4450": "Lake Yamanaka and Mount Fuji, Fuji Five Lakes",
+ "p251207n4505": "Lake Yamanaka and Mount Fuji, Fuji Five Lakes",
+ "p241229n3806": "Lake Kawaguchi and Mount Fuji, Fuji Five Lakes"
 }
