@@ -7,7 +7,7 @@ import { ogImage, SITE } from '../components/sub/meta';
 
 const list = fuji(), first = list[0], last = list[list.length - 1];
 const title = `${list.length} views of Mount Fuji`, url = `${SITE}fuji/`;
-const description = `Mount Fuji in ${list.length} photos, from first light at ${first.big} to the Milky Way at ${last.big}: from Enoshima, Hakone, Lake Kawaguchi and the Chureito Pagoda. Photos by Lim Kar Hong.`;
+const description = `Mount Fuji in ${list.length} photos, from ${first.big} in the morning to the Milky Way at ${last.big}: from Enoshima, Hakone, Lake Kawaguchi and the Chureito Pagoda. Photos by Lim Kar Hong.`;
 export const metadata: Metadata = {
   title: `${title} · Lim Kar Hong`, description, alternates: { canonical: url },
   openGraph: { type: 'article', url, title, description, images: [ogImage('fuji')] },

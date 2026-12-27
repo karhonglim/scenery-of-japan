@@ -20,7 +20,7 @@ export function Dates({ rows, axis: [a, b], trip, what }: { rows: Row[]; axis: [
       {drawn && <div className="fc-lab" aria-hidden="true">{marks.filter(([x]) => x < 93).map(([x, l]) => <span key={x} style={{ left: `${x}%` }}>{l}</span>)}</div>}
       <ul className="fc-rows">
         {rows.map(r => {
-          const small = [what?.(r), ...(r.in?.split(', ') || [])].filter(Boolean);
+          const small = [...new Set([what?.(r), ...(r.in?.split(', ') || [])])].filter(Boolean);   // (a row can say what itself: "yellow ginkgo")
           const body = <>
             <b>{r.name}{small.length > 0 && <small> {small.map((x, i) => <Fragment key={x}>{i > 0 && ' '}<i>{x}{i < small.length - 1 && ','}</i></Fragment>)}</small>}</b> <span>{bestOf(r)}</span>
             {r.best && <i className={r.within ? 'fc-line' : 'fc-line fc-rough'} aria-hidden="true">

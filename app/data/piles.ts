@@ -6,7 +6,7 @@ import { everyPhoto, MONTHS, MONTHS_LONG, type Photo } from './photos';
 
 type Line = [id: string, x: number, y: number, paper: string];
 
-// Every photo that shows Mount Fuji, in the order of the time of day. x and y: the middle of the crater.
+// Every photo that shows Mount Fuji, in the order of the time of day: the day starts at 04:00, so a photo from the small hours ends it. x and y: the middle of the crater.
 const FUJI: Line[] = [
   ['pmxuhm04w44q6q', 0.52, 0.132, '#dceaf1'],   // 05:22, Oishi Park
   ['pmxuhikev2qxf3', 0.46, 0.17, '#f2dddb'],   // 06:31, Enoshima
@@ -31,7 +31,7 @@ const FUJI: Line[] = [
   ['pmxuhju22px9zo', 0.482, 0.279, '#3f2f41'],   // 17:17, Lake Kawaguchi
   ['pmxuhjw241auro', 0.49, 0.749, '#191f23'],   // 17:45, Lake Kawaguchi
   ['pmxuhjhfrsyrg7', 0.478, 0.591, '#11181c'],   // 18:02, Lake Kawaguchi
-  ['pmxuhhzokncd86', 0.556, 0.696, '#081319'],   // 21:23, Oishi Park
+  ['pmxuhhzokncd86', 0.556, 0.696, '#081319'],   // 03:12, Oishi Park
 ];
 
 // Two years of photos in the order of one, from April to April: one or two small people in each photo. x and y: the middle of the person.
@@ -74,6 +74,7 @@ function pile(lines: Line[], words: (p: Photo) => Pick<View, 'big' | 'place' | '
 }
 
 const SUMMIT: [number, number] = [35.36063, 138.72744], TOKYO: [number, number] = [35.681, 139.767];
+const hour = (v: View) => (v.big < '04:00' ? 'next day ' : '') + v.big;   // letters sort after digits
 let a: View[], b: View[];
 export const fuji = () => a ??= pile(FUJI, p => {
   const { km, to } = from(SUMMIT, p);
@@ -82,5 +83,5 @@ export const fuji = () => a ??= pile(FUJI, p => {
     // "Oishi Park and Mount Fuji, Fujikawaguchiko": the mountain goes without saying here
     place: p.label.replace(/ and Mount Fuji|^Mount Fuji, /, '').split(', ')[0], line: `${MONTHS_LONG[p.month - 1]}, ${km} km away`,
   };
-}).sort((v, w) => v.big < w.big ? -1 : 1);
+}).sort((v, w) => hour(v) < hour(w) ? -1 : 1);
 export const people = () => b ??= pile(PEOPLE, p => ({ big: MONTHS[p.month - 1], place: p.label.split(', ')[0], line: p.cap || '', to: from(TOKYO, p).to }));
