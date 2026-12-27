@@ -7,7 +7,7 @@
 [data-now=spring]{--paper:#fbedf0;--deep:#1f3340;--pale:#ffe9ee;--land:#f3c1cd}
 [data-now=summer]{--paper:#efecfa;--deep:#2a2148;--pale:#ece6ff;--land:#c3bbf2}
 [data-now=autumn]{--paper:#f8e8cd;--deep:#2a1810;--pale:#ffe0ae;--land:#e8a655}
-/* the book of people (/book/people/) belongs to no season: mist over water */
+/* Someone in a big place (/book/people/) belongs to no season: mist over water, and the paper of each photo while the pile is on the screen (pile.css) */
 [data-now=people]{--paper:#e5eeec;--deep:#1b2f34;--pale:#dcefec;--land:#b7d4d0}
 :root,[data-now]{
   --bg:light-dark(var(--paper),var(--deep));--ink:light-dark(var(--deep),var(--pale));
@@ -120,7 +120,7 @@ body.ready::before{display:none}
 .pg-chap .pg-sechead p{max-width:44ch;margin:10px 0 0;color:var(--ink)}
 .pg-chap .pg-sechead .pg-when{margin-top:12px;font:500 19px/1.3 var(--book)}
 .pg-chap .pg-sechead p a{white-space:nowrap}
-/* the way to the book of people: its cover and a few words, one link (components/sub/Cards.tsx) */
+/* the way to Someone in a big place: its cover and a few words, one link (components/sub/Cards.tsx) */
 .pg-band{display:grid;gap:14px;text-decoration:none}
 .pg-bandpic{position:relative;display:block;aspect-ratio:var(--ar);background:var(--c);overflow:hidden}
 .pg-bandpic img{display:block;width:100%;height:100%;object-fit:cover}

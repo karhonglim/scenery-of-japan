@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the share images (1200 x 630) of the place, season, book, places and planner pages: public/og/*.jpg.
 
-Run from the repository folder after changing photos, places, app/data/areas.ts or app/data/books.ts:
+Run from the repository folder after changing photos, places, app/data/areas.ts, app/data/books.ts or app/data/piles.ts:
     python3 tools/og_pages.py
 Needs Pillow. They look like the site: a photo printed whole, on the paper of the season it was taken in, with
 the name on one side and its Japanese on the other. The photo stands in the middle, so an app that shows only a
@@ -11,7 +11,7 @@ square of the picture still shows all of it. The photo of each place follows the
 import json, re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB, OUT = ROOT / 'public', ROOT / 'public' / 'og'
@@ -62,7 +62,13 @@ def card(photo, inks, name, kanji, out):
     w = min(H * ph.width / ph.height, 640)
     ph = ph.resize((round(w), round(w * ph.height / ph.width)), Image.LANCZOS)
     im.paste(ph, ((W - ph.width) // 2, (H - ph.height) // 2))
-    side, d = (W - ph.width) // 2, ImageDraw.Draw(im)
+    words(im, ink, name, kanji, (W - ph.width) // 2)
+    save(im, out)
+
+
+def words(im, ink, name, kanji, side):
+    """The name at the bottom left and the kanji at the top right, each in a column as wide as side."""
+    d = ImageDraw.Draw(im)
     size = 76
     while max(book(size).getlength(x) for x in name) > side - 1.5 * EDGE:
         size -= 2
@@ -73,6 +79,29 @@ def card(photo, inks, name, kanji, out):
     for i, c in enumerate(kanji):
         d.text((W - EDGE - k / 2, EDGE - k * .08 + i * k * 1.08), c, font=book(k), fill=ink, anchor='mt')
     sign(d, ink, W - EDGE)
+
+
+def pile(group, ids, py, name, kanji, out):
+    """Four prints hung from the same point, the last one on top, as on /fuji/ and /book/people/ (app/pile.css). py: how far down the point is."""
+    src = (ROOT / 'app/data/piles.ts').read_text()
+    lines = {m[1]: (float(m[2]), float(m[3]), m[4]) for m in re.finditer(r"\['(\w+)', ([\d.]+), ([\d.]+), '(#\w+)'\]", src[src.index(f'const {group}:'):].split('];')[0])}
+    paper, ink, (left, right), px = lines[ids[-1]][2], INKS['winter'][1], (292, W - 292), W / 2
+    im = Image.new('RGB', (W, H), paper)
+    for n, i in enumerate(ids):
+        x, y, _ = lines[i]
+        ph = Image.open(PUB / 'gallery/full' / (i + '.jpg')).convert('RGB')
+        r = ph.width / ph.height
+        h = min(H * .8, (py - 24) / y, (H - py - 24) / (1 - y), (px - left) / (x * r), (right - px) / ((1 - x) * r))
+        ph = ph.resize((round(h * r), round(h)), Image.LANCZOS)
+        if n < len(ids) - 1:
+            ph = Image.blend(ph, Image.new('RGB', ph.size, paper), .24)
+        at = round(px - ph.width * x), round(py - ph.height * y)
+        shade = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(shade).rectangle((at[0] - 4, at[1] + 4, at[0] + ph.width + 4, at[1] + ph.height + 12), fill=70)
+        im.paste((20, 26, 40), (0, 0), shade.filter(ImageFilter.GaussianBlur(10)))
+        im.paste('white', (at[0] - 7, at[1] - 7, at[0] + ph.width + 7, at[1] + ph.height + 7))
+        im.paste(ph, at)
+    words(im, ink, name, kanji, left)
     save(im, out)
 
 
@@ -114,11 +143,9 @@ def main():
     for s, x in first.items():
         card(PUB / f"photos/{s}/{x['file']}.jpg", s, [s.title(), 'in Japan'], SEASONS[s], f'seasons-{s}')
         made += 1
-    # the book of people opens on its first photo
-    src = (ROOT / 'app/data/books.ts').read_text()
-    people = src[src.index('PEOPLE'):]
-    card(PUB / 'gallery/full' / (re.search(r"ids: \['([^']+)'", people)[1] + '.jpg'), 'people', ['Someone', 'in a big', 'place'],
-         re.search(r"char: '([^']+)'", people)[1], 'book-people')
+    # the pages that are a pile of prints
+    pile('FUJI', ['pmxuhhzokncd86', 'pmxuhkz8x0vp3x', 'pmxuhjg55uvy6v', 'pmxuhm04w44q6q'], 262, ['24 views', 'of Mount', 'Fuji'], '富士', 'fuji')
+    pile('PEOPLE', ['pmxuhja39lzdst', 'pmxuhkv7iesqmh', 'pmxuhim930xx9w', 'pmxuhjoafvk23c'], 344, ['Someone', 'in a big', 'place'], '人', 'book-people')
     # the home page: the same four photos, without words
     home = Image.new('RGB', (W, H))
     for i, (s, x) in enumerate(first.items()):
@@ -134,7 +161,7 @@ def main():
     # the dates of the year ahead
     year = json.loads((ROOT / 'app/data/forecast.json').read_text())['year']
     four(covers, f'Japan in {year}', 'forecast')
-    print(f'{made + 6} share images in {OUT.relative_to(ROOT)}')
+    print(f'{made + 7} share images in {OUT.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':

@@ -46,6 +46,7 @@ function show(n) {
   img.classList.remove('ok'); img.alt = d.label; img.removeAttribute('src');
   img.onload = () => { img.classList.add('ok'); ahead(); };
   img.src = d.full + ext;
+  t.dispatchEvent(new CustomEvent('viewed', { bubbles: true }));   // a pile of prints follows (pile.js)
   const here = d.area && location.pathname.startsWith(d.area);
   q('h2').innerHTML = d.area && !here ? `<a href="${esc(d.area)}">${placeHtml(d.label, esc)}</a>` : placeHtml(d.label, esc);
   q('p').textContent = d.cap || ''; q('p').hidden = !d.cap;

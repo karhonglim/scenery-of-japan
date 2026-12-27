@@ -96,7 +96,7 @@ const page = async (c, errs) => {
       await p.setViewportSize(was);
       // the menu is on every page
       await p.tap('#menuopen'); await p.waitForTimeout(400);
-      ok('phone: the menu opens here too', await p.evaluate(() => document.getElementById('menu').open && document.querySelectorAll('#menu nav a').length === 8));
+      ok('phone: the menu opens here too', await p.evaluate(() => document.getElementById('menu').open && document.querySelectorAll('#menu nav a').length === 9));
       await p.tap('#menu .ask-x');
     }
 
@@ -160,7 +160,7 @@ const page = async (c, errs) => {
     // home page: Explore links, the plan form, #place- links, and the full-screen morph
     await p.goto(SITE, { waitUntil: 'load' }); await p.waitForTimeout(2500);
     const ex = await p.evaluate(() => ({ cards: document.querySelectorAll('#explore .pg-card').length, parts: [...document.querySelectorAll('#site :is(main > section, footer)')].filter(e => e.offsetHeight).map(e => e.id).join(), months: document.querySelectorAll('#where nav a').length, seasons: document.querySelectorAll('#where .yr-k').length }));
-    ok(`${tag}: home page has four parts and its foot`, ex.cards >= 13 && ex.parts.replace('instagram,', '') === 'hero,explore,atlas,where,end' && ex.months === 12 && ex.seasons === 4, JSON.stringify(ex));
+    ok(`${tag}: home page has five parts and its foot`, ex.cards >= 13 && ex.parts.replace('instagram,', '') === 'hero,fuji,explore,atlas,where,end' && ex.months === 12 && ex.seasons === 4, JSON.stringify(ex));
     // links to sections that have moved
     for (const [h, id, at] of [['chapters', 'chapters', 'album/'], ['months', 'wh', 'where/'], ['mood', 'mood', 'album/'], ['about', 'about', 'album/'], ['collage', 'collage', 'album/'], ['go', 'where', '']]) {
       await p.goto('about:blank'); await p.goto(SITE + '#' + h, { waitUntil: 'load' }); await p.waitForTimeout(2500);

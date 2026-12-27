@@ -21,6 +21,7 @@ One at a time:
     node tests/seasons.js <url>   # seasons collage, next-season card, page colour
     node tests/pages.js <url>     # place, season and planner pages: every photo once and whole, chapters, links; morphs, Explore section
     node tests/book.js  <url>     # the photo books: stories, turning, the cross, small windows
+    node tests/pile.js  <url>     # Mount Fuji and Someone in a big place: every print whole and its point in place, the sheet, the way in
     node tests/wheel.js <url>     # the colour wheel
     node tests/ask.js   <url>     # Ask about this photo: the link, the sheet, keys, Back, no answer
     node tests/forecast.js <url>  # Dates for 2027: the page, the same dates on season and place pages, More, the books, the planner
