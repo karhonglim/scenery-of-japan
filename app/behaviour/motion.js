@@ -1,5 +1,5 @@
 // Moving snow, petals, leaves and water over the cover photos.
-// A slide asks for one with "motion" in app/slides.json (snow, flurry, petals, leaves or water); it is drawn on a canvas
+// A page asks for one with "motion" in app/data/small-seasons.json (snow, flurry, petals, leaves or water); it is drawn on a canvas
 // between the photo and the type. It starts once the photo is showing, runs only while the slide is on
 // screen, fades out while the photo is held, and never starts for people who ask for less motion.
 // Every flake's place is worked out from the clock alone, so a scene is already in full flow when it appears.
@@ -243,7 +243,7 @@ export function start() {
   }
   // the slides next door touch the screen's edge, which the observer counts as seen, so look at the scroll too
   const ready = show => show.seen && show.img.classList.contains('in')
-    && abs(show.slide.offsetLeft - year.scrollLeft) < year.clientWidth - 1;
+    && abs(show.slide.offsetLeft + show.slide.offsetWidth / 2 - year.scrollLeft - year.clientWidth / 2) < show.slide.offsetWidth - 1;
   function tick(now) {
     frame = 0;
     const on = shows.filter(ready);

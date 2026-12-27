@@ -73,8 +73,6 @@ body.ready::before{display:none}
 
 /* wide screens: the row of places starts under the heading and runs out to the edge of the window */
 @media (min-width:1379px){.ex-rail{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);scroll-padding-inline:calc(50vw - 50%)}}
-/* phones: its heading stays below the bar while the cover is on screen */
-@media (max-width:640px){#explore{padding-top:calc(var(--tabs) + 14px)}}
 
 /* the planner's form: the page's one block of ink */
 .plan-form{border-radius:2px;padding:clamp(16px,2vw,24px)}

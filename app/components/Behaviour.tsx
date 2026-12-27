@@ -10,9 +10,9 @@ const extras = () => import('../behaviour/extras');  // toast, wallpapers, edits
 const trip = () => import('../behaviour/trip');      // the trip list
 const PAGES = {
   home: [count, atlas,
-    () => import('../behaviour/year'),     // the cover slideshow
-    () => import('../behaviour/panels'),   // wide screens: the four season panels on the cover
+    () => import('../behaviour/year'),     // the cover: turning the year
     extras, trip,
+    () => import('../behaviour/yours'),    // a birthday's small season
     () => import('../behaviour/explore'),  // the Explore row's photos load when near; it moves with the page
     () => import('../behaviour/menu'),     // the menu sheet
     () => import('../behaviour/motion'),   // snow, petals and leaves over the cover photos

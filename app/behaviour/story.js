@@ -1,4 +1,4 @@
-// The Story button: of the slideshow and the full-screen photos on the home page and /album/ (extras.js), and of the
+// The Story button: of the cover and the full-screen photos on the home page and /album/ (extras.js), and of the
 // full-screen photos on the other pages (viewer.js). toast: shows a line of text to the visitor.
 import { B } from './root';
 /* ---------- Instagram Story image (1080 x 1920) ----------
@@ -110,13 +110,13 @@ const stories = new Map();
 let storyBusy = false;
 export async function storyShare(opts, toast) {
   if (storyBusy) return;
-  const key = opts.name;
-  if (inApp && !canShare(probe())) { window.track?.('story-in-app'); outside(key); return; }
+  const key = opts.key || opts.name;   // draw: makes the picture itself (season-card.js) instead of storyCard
+  if (inApp && !canShare(probe())) { window.track?.('story-in-app'); outside(opts.name); return; }
   let file = stories.get(key);
   if (!file) {
     storyBusy = true; opts.button?.classList.add('busy');
     try {
-      const blob = await storyCard(opts);
+      const blob = await (opts.draw || storyCard)(opts);
       file = new File([blob], 'lim-karhong-' + key + '-story.jpg', { type: 'image/jpeg' });
       stories.set(key, file);
     } catch (err) { toast('That didn’t work. Try again in a moment.'); return; }
@@ -129,7 +129,7 @@ export async function storyShare(opts, toast) {
     catch (err) {
       if (err.name === 'AbortError' || err.name === 'InvalidStateError') return;   // closed by the visitor, or already open
       if (err.name === 'NotAllowedError' && !tapped) { toast('Your Story image is ready. Tap Story again to share it.'); return; }
-      if (inApp) { outside(key); return; }   // otherwise the phone refused it: save the picture instead
+      if (inApp) { outside(opts.name); return; }   // otherwise the phone refused it: save the picture instead
     }
   }
   const a = document.createElement('a');
