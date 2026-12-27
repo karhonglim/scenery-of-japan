@@ -62,7 +62,7 @@ export function PilePage({ id, title, line, still, sheet, list, end, deep }: { i
 }
 
 // Right under the cover of the home page: four of the prints as they lie at the end of the day, with the first of the day on top, which grows
-// into the first print of the page. Their photos load with the Explore row's (app/behaviour/explore.js).
+// into the first print of the page. sizes: small enough for the 800 px copies on a phone. Their photos load with the Explore row's (app/behaviour/explore.js).
 const BAND = ['pmxuhhzokncd86', 'pmxuhkz8x0vp3x', 'pmxuhjg55uvy6v', 'pmxuhm04w44q6q'];
 
 export function FujiBand() {
@@ -74,7 +74,7 @@ export function FujiBand() {
           <span className="pile">
             {list.map((v, n) => (
               <span key={v.p.id} className={n === list.length - 1 ? 'pl in top' : 'pl in under'} style={hang(v) as Style}>
-                <i style={{ '--c': v.p.sw } as Style}><Print p={v.p} sizes="(max-width: 640px) 80vw, 460px" alt="" /></i>
+                <i style={{ '--c': v.p.sw } as Style}><Print p={v.p} sizes="(max-width: 640px) 45vw, 460px" alt="" /></i>
               </span>
             ))}
           </span>
