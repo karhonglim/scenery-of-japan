@@ -17,7 +17,7 @@ One at a time:
     node tests/avif.js  <url>     # AVIF photos and bytes per visit
     node tests/trip.js  <url>     # trip list: save, list, route, share, shared link
     node tests/map.js   <url>     # the photo map: areas, swiping, seasons, replay
-    node tests/search.js <url>    # place search ("kyoto", "fuji", no match, clear)
+    node tests/search.js <url>    # the search on the map: places, subjects ("sakura", "snow", "mount fuji"), no match, clear
     node tests/seasons.js <url>   # seasons collage, next-season card, page colour
     node tests/pages.js <url>     # place, season and planner pages: every photo once and whole, chapters, links; morphs, Explore section
     node tests/book.js  <url>     # the photo books: stories, turning, the cross, small windows
@@ -26,6 +26,7 @@ One at a time:
     node tests/ask.js   <url>     # Ask about this photo: the link, the sheet, keys, Back, no answer
     node tests/forecast.js <url>  # Dates for 2027: the page, the same dates on season and place pages, More, the books, the planner
     node tests/swipe.js <url>     # full-screen photos follow the finger, zoom, close; the cover turns into the book
+    node tests/taps.js  <url>     # a tap that comes before the scripts, on a slow phone: remembered, and done once (needs a server with gzip)
     node tests/where.js <url>     # Where should I go?: every month and mood, others, shared address, links
     python3 tests/instagram_mock.py # the Instagram strip script, against a pretend API
     node tests/audit.js <url>     # screenshots, tap sizes, text sizes, speed

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { LD, AVIF } from './head';
+import { LD, AVIF, TAPS } from './head';
 import slides from './slides.json';
 import './atlas.css';
 import './site.css';
@@ -62,6 +62,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: NOW }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
+        {/* a tap on a button that doesn't work yet is made again when it does */}
+        <script dangerouslySetInnerHTML={{ __html: TAPS }} />
         {/* AVIF photos are a little under half the size of the JPEGs; browsers that cannot show them get the JPEGs */}
         <script dangerouslySetInnerHTML={{ __html: AVIF }} />
         {/* start the opening cover photo now instead of waiting for the slideshow script */}

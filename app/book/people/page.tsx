@@ -3,7 +3,7 @@
 // The season pages and the menu lead here. Until December 2026 it was a book to swipe, like the season books, and it kept its address.
 import type { Metadata } from 'next';
 import { PEOPLE } from '../../data/books';
-import { people } from '../../data/piles';
+import { fuji, people } from '../../data/piles';
 import { PilePage } from '../../components/Pile';
 import { ogImage, SITE } from '../../components/sub/meta';
 
@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 
 export default function People() {
   return <PilePage id="people" title={PEOPLE.name} line="Two years of photographs, laid out as one." still="The person never moves." list={list}
-    sheet={"One year, April to April.\nTap a photo to go back to it."} end={{ title: 'See each season as it arrives', line: 'New photos go up on Instagram first.', where: 'book-people' }} />;
+    sheet={"One year, April to April.\nTap a photo to go back to it."} next={['fuji', `${fuji().length} views of Mount Fuji`]} end={{ title: 'See each season as it arrives', line: 'New photos go up on Instagram first.', where: 'book-people' }} />;
 }

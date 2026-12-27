@@ -287,3 +287,11 @@ Kar Hong asked for an idea that uses only the photos there are, chose "24 views 
 - **Someone in a big place** (`/book/people/`): the person never moves and Japan changes around them, from April to April. It takes the place of that book's sideways swipe.
 - **Two pages, no more than three:** it works where one thing is the same in every photo and the photos differ. Season pages, the planner, the dates and "Where should I go?" stay as they are.
 - **Turned down:** a cover of the 72 small seasons ("Keep the old cover").
+
+## Four weak spots (27 Dec 2026)
+A second full audit found nothing broken and four weak spots. Kar Hong chose "Fix all four, show me first".
+- **The planner knows Kyoto in spring:** a place in season counts even when its photo shows another time of year. One sight gets one day, not two or three.
+- **The search understands subjects:** "sakura", "snow", "mount fuji", "people", "train". It used to know only names of places. The box no longer slips off the screen while typing.
+- **An early tap counts:** on a slow phone the first two or three seconds of taps were lost. The button now shows it was tapped and does its work when it can.
+- **No empty prints under the cover:** small copies of the photos are there from the start.
+- **Mount Fuji leads to its 24 views**, and the two pages of prints lead to each other.

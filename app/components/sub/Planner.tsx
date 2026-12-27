@@ -14,6 +14,7 @@ import { LAND, X, Y } from '../../data/land';
 export type PPhoto = { id: string; l: string; a?: string; an?: string; md: string; lat: number | null; lon: number | null; sw: string; ar: number; mid: string; avif: boolean; when: string; set: string; gm?: string; full: string; year?: true };   // year: looks the same all year (moods.ts)
 type Group = Stop & { key: string; name: string; slug?: string; ph: (PPhoto & { first: number })[] };
 const B = '/scenery-of-japan';
+const OTHER = 3;               // a photo of the right place at another time of year
 const DAY = 864e5, PAD = 10;   // photos of nothing seasonal count when they were taken up to 10 days either side of the dates (in any year)
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -21,8 +22,9 @@ const parse = (s: string | null) => { const m = s && /^(\d{4})-(\d{2})-(\d{2})$/
 const mdOf = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const nice = (d: Date, y = true) => `${d.getDate()} ${MON[d.getMonth()]}${y ? ' ' + d.getFullYear() : ''}`;
 const track = (n: string) => (window as any).track?.(n);
-// the first three places in a stop's photos ("Chureito Pagoda", not "Chureito Pagoda and Mount Fuji")
-const seen = (ph: PPhoto[]) => [...new Set(ph.map(p => p.l.split(',')[0].replace(/ and (Mount Fuji|Tateyama)$/, '')))].slice(0, 3);
+// "Chureito Pagoda", not "Chureito Pagoda and Mount Fuji", and the first three of them in a stop's photos
+const spot = (p: PPhoto) => p.l.split(',')[0].replace(/ and (Mount Fuji|Tateyama)$/, '');
+const seen = (ph: PPhoto[]) => [...new Set(ph.map(spot))].slice(0, 3);
 
 // cherry blossom is cherry blossom, early or not
 const kin = (m: string) => m.replace('early-', '');
@@ -87,36 +89,45 @@ export function Planner({ photos, moments, forecast }: { photos: PPhoto[]; momen
     for (let d = new Date(from.getTime() - PAD * DAY); d.getTime() <= to.getTime() + PAD * DAY; d = new Date(d.getTime() + DAY)) near.add(mdOf(d));
     const during = (a: string, b: string) => [...trip].some(md => inWindow(md, a, b));
     const on = moments.filter(m => during(m.from, m.to));
+    const atBest = (r: Row) => peak(r)[0] <= z && peak(r)[1] >= a;
+    // near its best, or in season for three days of the trip: not just on the day you land
+    const lasts = (r: Row) => { const s = span(r), n = [...trip].filter(md => inWindow(md, ...s)).length; return n >= Math.min(3, trip.size) || (n > 0 && atBest(r)); };
     const [a, z] = [day(iso(from)), day(iso(to))];
     // what is in season in a photo on these dates: by the dates of its own place (forecast.json) if there are any, else by the moment's
     const seasonsOf = (p: PPhoto) => moments.filter(m => m.ids.includes(p.id)).map(m => {
       const rows = forecast.filter(r => kin(r.m) === kin(m.key) && r.best && r.places.includes(p.l));
-      return { key: kin(m.key), on: rows.length ? rows.some(r => during(...span(r))) : during(m.from, m.to), peak: rows.some(r => peak(r)[0] <= z && peak(r)[1] >= a) };
+      return { key: kin(m.key), on: rows.length ? rows.some(lasts) : during(m.from, m.to), peak: rows.some(atBest) };
     });
     // places: photos of something in season on these dates, others taken at this time of year, and what looks the same all year,
     // grouped by place page (else by place name)
     const groups = new Map<string, Group>();
     for (const p of photos) {
-      const s = seasonsOf(p);
-      if (p.l === 'Unplaced photo' || !openOn(p.l, iso(from), iso(to)) || !(s.length ? s.some(x => x.on) : near.has(p.md) || p.year)) continue;
+      const s = seasonsOf(p), now = s.filter(x => x.on);
+      // a place can be at its best while the photo shows another time of year: Kyoto and Himeji Castle in blossom
+      const best = forecast.filter(r => r.best && r.places.includes(p.l) && !now.some(x => x.key === kin(r.m)) && lasts(r));
+      if (p.l === 'Unplaced photo' || !openOn(p.l, iso(from), iso(to)) || !(now.length || best.length || (!s.length && (near.has(p.md) || p.year)))) continue;
       const key = p.a || p.l.split(',')[0];
       if (!groups.has(key)) groups.set(key, { key, name: p.an || p.l.split(',')[0], slug: p.a, ph: [], at: [0, 0], count: 0, seasons: [] });
-      // a place can be at its best while the photo shows another time of year: Himeji Castle in blossom
-      const g = groups.get(key)!, now = s.filter(x => x.on), best = s.length ? [] : forecast.filter(r => r.best && r.places.includes(p.l) && during(...span(r)));
-      // the photos of what is in season come first, those near their best before all
-      g.ph.push(Object.assign({}, p, { first: now.some(x => x.peak) ? 0 : now.length || best.length ? 1 : near.has(p.md) ? 2 : 3 }));
-      for (const x of [...now, ...best.map(r => ({ key: kin(r.m), peak: peak(r)[0] <= z && peak(r)[1] >= a }))]) { const had = g.seasons.find(y => y.key === x.key); if (had) had.peak ||= x.peak; else g.seasons.push({ key: x.key, peak: x.peak }); }
+      const g = groups.get(key)!;
+      // the photos of what is in season come first, those near their best before all; red leaves in a cherry blossom trip after them
+      g.ph.push(Object.assign({}, p, { first: now.some(x => x.peak) ? 0 : now.length || (best.length && !s.length) ? 1 : best.length ? OTHER : near.has(p.md) ? 2 : 4 }));
+      for (const x of [...now, ...best.map(r => ({ key: kin(r.m), peak: atBest(r) }))]) { const had = g.seasons.find(y => y.key === x.key); if (had) had.peak ||= x.peak; else g.seasons.push({ key: x.key, peak: x.peak }); }
     }
     const places = [...groups.values()];
     for (const g of places) {
-      g.ph.sort((x, y) => x.first - y.first); g.count = g.ph.reduce((n, p) => n + (p.first < 3 ? 1 : .5), 0);
-      const c = g.ph.filter(p => p.lat != null);
-      g.at = c.length ? [c.reduce((s, p) => s + p.lat!, 0) / c.length, c.reduce((s, p) => s + p.lon!, 0) / c.length] : [0, 0];
+      g.ph.sort((x, y) => x.first - y.first);
+      // how many sights there are, not how many photos: half for one that looks the same all year
+      const sights = new Map<string, number>();
+      for (const p of g.ph) sights.set(spot(p), Math.max(sights.get(spot(p)) || 0, p.first === 4 ? .5 : 1));
+      g.count = [...sights.values()].reduce((n, v) => n + v, 0);
+      // on the map and in Google Maps: its first sight, not the middle of them all (between Kyoto and the sea that is a mountain)
+      const c = g.ph.find(p => p.lat != null);
+      g.at = c ? [c.lat!, c.lon!] : [0, 0];
     }
     const days = Math.round((to.getTime() - from.getTime()) / DAY) + 1;
     const route = fitTrip(places.filter(g => g.at[0]), days);
     // the places that should be at their best on one of these days, if the forecast reaches this far
-    const best = forecast.filter(r => r.best && peak(r)[0] <= z && peak(r)[1] >= a).sort((x, y) => day(x.best!) - day(y.best!));
+    const best = forecast.filter(r => r.best && atBest(r)).sort((x, y) => day(x.best!) - day(y.best!));
     return { on, best, route, days };
   }, [from, to, moments, photos, forecast]);
 
@@ -190,7 +201,7 @@ export function Planner({ photos, moments, forecast }: { photos: PPhoto[]; momen
                 {stops.map((g, i) => (
                   <li key={g.key}>
                     <span className="plan-n">{i + 1}</span>
-                    <Thumb p={g.ph[0]} small />
+                    <Thumb p={g.ph.find(p => p.first !== OTHER) || g.ph[0]} small />
                     <div>
                       <h3>{g.slug ? <a href={`${B}/places/${g.slug}/`}>{g.name}</a> : g.name}<span className="plan-d">{plan.route.days[i]} day{plan.route.days[i] === 1 ? '' : 's'}</span></h3>
                       {seen(g.ph).join() !== g.name && <p>{seen(g.ph).map((n, i, all) => <Fragment key={n}>{i > 0 && ' '}<span>{n}{i < all.length - 1 && ','}</span></Fragment>)}</p>}

@@ -35,6 +35,15 @@ const U = process.argv[2] || 'http://localhost:8811/';
       console.log('no match', await state());
       await p.click('#pclear'); await p.waitForTimeout(600);
       console.log('cleared', await state());
+      // subjects: what is in season, Mount Fuji, people, what can be seen; a place name still wins over the start of a subject
+      const say = async q => { await p.fill('#pq', q); await p.waitForTimeout(500); return p.evaluate(() => [document.getElementById('pres').innerText.replace(/\s+/g, ' '), ...[...document.querySelectorAll('#pres a')].map(a => a.getAttribute('href').replace('/scenery-of-japan/', ''))].join(' | ')); };
+      for (const [q, want] of [['sakura', /photos of cherry blossom .*seasons\/spring\/#/], ['sakura furusato', /photos? from sakura furusato/], ['snow', /photos of snow .*seasons\/winter\/#snow/], ['mount fuji', /photos of Mount Fuji .*\| fuji\/.*places\/fuji\//],
+        ['people', /photos of people .*book\/people\//], ['train', /photos for train/], ['kyoto', /photos from kyoto .*places\/kyoto\//], ['qwerty', /^No photos for qwerty yet/]]) {
+        const got = await say(q); console.log(want.test(got) ? 'PASS' : 'FAIL', 'subject', q, want.test(got) ? '' : got);
+      }
+      const top = () => p.evaluate(() => Math.round(document.getElementById('pq').getBoundingClientRect().top));
+      await p.fill('#pq', ''); await p.waitForTimeout(400); const y = await top(); await p.keyboard.type('mount fuji', { delay: 40 }); await p.waitForTimeout(700);
+      console.log(await top() === y ? 'PASS' : 'FAIL', 'the search box stays put while typing', y, await top());
     }
     console.log(n, 'events', await p.evaluate(() => window.__ev), 'errors', errs);
     await ctx.close();

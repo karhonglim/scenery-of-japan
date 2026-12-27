@@ -85,4 +85,5 @@ strip.addEventListener('click', e => {
 });
 sheet.querySelector('.bk-shut').addEventListener('click', () => sheet.close());
 sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+window.taps?.('.bk-more');   // a tap that came too early (TAPS in app/head.ts)
 }

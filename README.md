@@ -16,6 +16,8 @@ The site is built with Next.js as plain static files (how it got there: `NEXTJS.
   `extras.js`, `trip.js`, `seasons.js`, `count.js` (visitor counting, every page) and `viewer.js` (full-screen
   photos on the place and season pages). `app/components/Behaviour.tsx` starts them once React has taken over the
   home page; `app/components/sub/SubBehaviour.tsx` does the same on the other pages.
+  A tap that comes before that (two or three seconds on a slow phone) is kept by `TAPS` in `app/head.ts` and made again when the button works: put a new
+  button in its list, and call `window.taps?.('selector')` where its script is ready.
 - `app/site.css`, `app/atlas.css` and `app/map.css` (the photo map): the styles. `app/slides.json`: the slideshow's photos.
 - `public/`: everything served as it is (photos, `gallery/`, wallpapers, `places.json`, `chapters.json`, …).
   File paths below without `app/` or `tools/` in front are inside `public/`.
@@ -64,9 +66,11 @@ At the end the pile is dealt out as one sheet, where a tap goes back to a photo;
   The 24 in the title follows the list. Times, places, months and distances come from the photos, the stories of the people from their captions.
   One of the photos of Mount Fuji (17:45) is on this page only: `similar.json` hides it everywhere else.
 - Choose photos where the point is not near an edge: a print is as large as it can be and still be whole, so a point at the edge makes it small on a phone.
-- **Files:** `app/components/Pile.tsx` (both pages, and the way in under the cover of the home page), `app/pile.css` (all sizes and places), `app/behaviour/pile.js`
+- **Files:** `app/components/Pile.tsx` and `app/pile-page.css` (both pages), `app/components/Prints.tsx` and `app/pile.css` (the prints, all their sizes and
+  places, and `FujiBand`, the way in on other pages: these two stay small, since the home page loads them), `app/behaviour/pile.js`
   (which print is on top, the paper, the sheet). The name, line, kanji and cover of the people page are `PEOPLE` in `app/data/books.ts`.
-- The ways in: the home page (Mount Fuji), a band on every season page (`PeopleBook` in `app/components/sub/Cards.tsx`) and the menu.
+- The ways in: the home page and the Mount Fuji place page (`FujiBand`), a band on every season page (`PeopleBook` in `app/components/sub/Cards.tsx`), the menu,
+  the search on the map, and from the sheet of one page to the other (`next`).
 - GoatCounter counts the pages, `fuji-end` and `people-end` (reached the sheet), `follow-fuji` and `follow-book-people`. Check: `tests/pile.js`.
 
 ## Photo books (`/book/winter/` …)
@@ -230,9 +234,13 @@ The script also makes a tiny copy (300 px, about 12 KB) of each cover photo in `
 - **Ask for wallpaper**: every full-screen photo has this button. It copies a message with the photo's link and opens an Instagram chat with you, like the box under the wallpapers.
 - **Countdown**: the last page of the cover counts down to the next big moment of Japan's year: sakura (25 March), summer fireworks (26 July), autumn leaves (15 November) and snow (10 December). These are rough Tokyo dates; change them in `app/data/next.ts`.
 
-## Search by place and `places.json`
+## The search on the map and `places.json`
 
 The magnifying glass beside the map's title opens a search box. A search filters the map: it moves to the photos found and shows them in the strip under it. Typed words must start a word of the place name, so "kyoto" finds Kyoto but not "Tokyo Tower".
+
+It also understands what is in the photos (`app/data/search-words.ts`, loaded when the box opens). A subject typed in full comes first ("sakura", "snow",
+"mount fuji", "people": the photos of that moment in `moments.ts`, or of that pile in `piles.ts`, with a link to its page), then place names ("sakura furusato" is
+the park), then the start of a subject, and last the words of the descriptions in `alts.json` ("train", "torii"). To add a word, put it on its subject's line there.
 
 Most atlas photos have no GPS, so `places.json` names their place by hand, keyed by photo id (`"id": "Kifune Shrine, Kyoto"`). The ids listed in `_check` are guesses worth confirming. A named photo is searchable and shows its place name. `_pins` in the same file gives each place name an approximate position (latitude, longitude), so the photo also gets a map pin at that landmark. Its Google Maps link searches the landmark by name. Guesses in `_check` get no pin until you confirm them (take the id out of `_check`). To change a name, edit `places.json`; if the new name is not in `_pins`, add its position there too. A photo's real GPS always wins.
 
@@ -309,7 +317,9 @@ shows up on its place's page and in the planner by itself. The season pages are 
   the days to spend at each, the rest under "With more time", and buttons to open it as a trip list on the map, to get
   Google Maps directions and to share the plan. A photo of something seasonal counts when that is in season at its own place
   (`forecast.json`, else `moments.ts`); others count within 10 days of the day they were taken, or all year if `moods.ts` says
-  so. `app/data/trip-route.ts` chooses the stops and their order: at most ten, on straight-line distances. The menu and the picker below lead to it.
+  so. A place in season counts too when its photo shows another time of year (Kyoto in blossom), after the photos that
+  do show it. `app/data/trip-route.ts` chooses the stops and their order: at most ten, on straight-line distances, by how many sights they have (not how many
+  photos), and one day for a single sight on the way. The menu and the picker below lead to it.
 - **Where should I go?** (`/where/`, `app/where/page.tsx`, `app/components/sub/Where.tsx`): a visitor taps a month and a mood
   and gets three photos with their places, then others. There is no AI in it: `app/data/moods.ts` lists each scene with its moods
   and the months it looks like that. After adding a photo, add its id there (to the line of the same scene, or a new line); until

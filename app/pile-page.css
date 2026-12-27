@@ -1,0 +1,81 @@
+/* ---- a page that is one pile (PilePage): /fuji/ and /book/people/ ----
+   The page is as long as the pile: the stage stays on the screen while the visitor scrolls through it, and each print lands when its turn
+   has come (app/behaviour/pile.js). */
+
+/* the paper is the light of the photo on top, in dark mode too; pile.js changes --paper, and .night turns the ink */
+.pg:has(.pw){color-scheme:only light;--bg:var(--paper);--ink:var(--day,#262b3a)}
+.pg.night:has(.pw){--ink:var(--pale)}
+.pg:has(.pw),.pg:has(.pw) .bar{transition:background-color .8s linear,color .5s}
+
+.pw{--bar:56px;--step:46svh;position:relative;height:calc(100svh - var(--bar) + (var(--n) + .4)*var(--step))}
+.pw-stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;
+  --cap:92px;--in:max(5vw,16px);--R:calc(100cqh - var(--cap));--head:52px;--line:66px}
+@media (max-width:640px){
+  .pw{--bar:var(--tabs)}.pw-stage{top:0}
+  [data-pile=people] .pw-cue{font-size:0}[data-pile=people] .pw-say:has(+.pw-cue:not(.gone)){padding-right:24px}
+  /* the name stands on the stage, above the title */
+  .pg:has(.pw) .pg-top{position:absolute;z-index:3;inset:0 0 auto}
+}
+
+/* a print comes in from the side it was taken on and lands with its point in place */
+.pw .pl{transform:translate(calc(var(--dx)*105cqmax),calc(var(--dy)*105cqmax)) rotate(var(--turn));transition:transform .75s cubic-bezier(.5,0,.75,.4),visibility 0s .75s;visibility:hidden}
+.pw .pl.in{transform:none;visibility:visible;transition:transform .85s cubic-bezier(.17,.84,.3,1)}
+.pw .pl button{pointer-events:none}
+.pw .pl.top button{pointer-events:auto;cursor:zoom-in}
+[data-pile=fuji] .pl.top:first-child{view-transition-name:fuji}
+.pw .pl>*{transition:box-shadow .4s .5s}
+.pw .pl>*::after{transition:opacity .5s .25s}
+.night .pw .pl.under>*::after{opacity:.6}
+
+/* marks at the edge of the paper, level with the point and in line with it */
+.pw-tick{position:absolute;background:currentColor;opacity:.55;pointer-events:none;transition:opacity .4s}
+.pw-tick.l,.pw-tick.r{top:var(--py);width:10px;height:1px}.pw-tick.l{left:0}.pw-tick.r{right:0}
+.pw-tick.b{left:var(--px);bottom:0;width:1px;height:10px}
+
+/* the title, in the room above the first print (--x --y --r are that print's), which leaves with the first scroll */
+.pw header{--top:calc(var(--py) - var(--y)*min(var(--R)*var(--most),(var(--R) - var(--py) - 8px)/(1 - var(--y)),var(--le)/(var(--x)*var(--r)),var(--ri)/((1 - var(--x))*var(--r))));
+  position:absolute;inset:0 var(--in) auto;padding-top:var(--head);transition:opacity .45s,transform .6s}
+.pw h1{margin:0;font:500 min(max(44px,6.4cqw),(var(--top) - var(--head) - var(--line))/2.24,11.2cqw)/1.12 var(--book);letter-spacing:-.01em;text-wrap:balance}
+.pw header p{margin:8px 0 0;font-size:max(15px,min(2cqw,18px));line-height:1.4;text-wrap:balance}
+.pw header p b{display:block;font-weight:inherit}
+@media (max-width:640px) and (max-height:599px){.pw-stage{--line:12px}.pw header p{display:none}}
+.pw .gone{opacity:0;transform:translateY(-16px);visibility:hidden;transition:opacity .35s,transform .5s,visibility 0s .5s}
+
+/* the hour or the month, and the place */
+.pw-say{position:absolute;inset:auto var(--in) 0;height:var(--cap);display:flex;align-items:center;gap:14px;font-size:14.5px;transition:color .5s,opacity .4s}
+.pw-big{flex:none;min-width:2.62em;font:500 42px/1 var(--book);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+[data-pile=people] .pw-big{min-width:1.9em}
+/* people stand low in a photo, and their stories need another line */
+[data-pile=people] .pw-stage{--at:.6;--cap:104px}
+.pw-say p{margin:0;line-height:1.35;text-wrap:pretty}
+.pw-say p b{display:block;font-weight:700}
+.pw-cue{position:absolute;right:var(--in);bottom:0;height:var(--cap);display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;transition:opacity .4s}
+.pw-cue svg{width:12px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.pw .pw-cue.gone{transform:none}
+.pw-say:has(+.pw-cue:not(.gone)){padding-right:80px}
+@media (max-width:379px){.pw-say{gap:10px;font-size:14px}.pw-cue{font-size:0}.pw-say:has(+.pw-cue:not(.gone)){padding-right:24px}}
+.pw-all{white-space:pre-line;position:absolute;inset:auto var(--in) 0;min-height:var(--cap);margin:0;display:flex;align-items:center;font-size:15px;line-height:1.4;text-wrap:balance;opacity:0;visibility:hidden;transition:opacity .4s}
+
+/* the end: the pile dealt out as one sheet (--gx --gy --gs: pile.js) */
+.pw .all .pl{transform:translate(var(--gx),var(--gy)) scale(var(--gs));transition:transform .9s cubic-bezier(.45,.05,.2,1) calc(var(--i)*16ms)}
+.pw .all .pl button{pointer-events:auto;cursor:pointer}
+.pg .pw .all .pl>*::after{opacity:0;transition-delay:0s}
+.pw-all{flex-direction:column;align-items:flex-start;justify-content:center}
+.pw-all a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
+.all .pw-all{opacity:1;visibility:visible;transition-delay:.5s}
+.all :is(.pw-say,.pw-tick){opacity:0}
+.pw .pl button:focus-visible{outline:3px solid var(--ink);outline-offset:7px}
+
+/* wider than tall: the words stand in a column on the left, in line with the name in the bar */
+@media (min-aspect-ratio:1/1){
+  [data-pile] .pw-stage{--cap:0px;--in:max(5vw,16px,(100cqw - 1240px)/2);--col:clamp(200px,20cqw,320px);--px:60cqw;--le:calc(var(--px) - var(--col) - var(--in) - 16px);--ri:calc(100cqw - var(--px) - max(16px,2.4cqw));--most:.74;--head:clamp(16px,5cqh,56px)}
+  .pw header{right:auto;width:var(--col)}
+  [data-pile=people] .pw-stage{--at:.5}
+  .pw h1{font-size:clamp(27px,min(3.5cqw,8cqh),56px)}
+  .pw header p{font-size:clamp(14px,1.2cqw,18px)}
+  .pw-say{inset:auto auto clamp(20px,8cqh,72px) var(--in);width:var(--col);height:auto;flex-direction:column;align-items:flex-start;gap:clamp(4px,2cqh,20px);padding:0!important;font-size:clamp(14.5px,1.2cqw,18px)}
+  .pw-big{font-size:clamp(44px,min(6cqw,15cqh),100px)}
+  .pw .pw-cue{right:auto;left:var(--in);height:clamp(20px,8cqh,72px);font-size:clamp(14px,1.1cqw,17px)}
+  .pw-all{inset:auto auto clamp(20px,8cqh,72px) var(--in);width:var(--col);min-height:0;font-size:clamp(15px,1.4cqw,20px)}
+}
+@media (prefers-reduced-motion:reduce){.pw *,.pg:has(.pw),.pg:has(.pw) .bar{transition:none!important}}

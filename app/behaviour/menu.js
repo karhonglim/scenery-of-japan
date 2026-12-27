@@ -10,4 +10,5 @@ export function start() {
   });
   // closes on the cross, on a tap outside, and on a link, so that Back doesn't return to an open menu
   menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('.ask-x, a')) menu.close(); });
+  window.taps?.('#menuopen');   // a tap that came too early (TAPS in app/head.ts)
 }

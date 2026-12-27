@@ -1,4 +1,4 @@
-// /fuji/ and /book/people/: how far the visitor has scrolled decides which print lies on top (app/components/Pile.tsx, app/pile.css).
+// /fuji/ and /book/people/: how far the visitor has scrolled decides which print lies on top (app/components/Pile.tsx, Prints.tsx, app/pile.css).
 // The prints land and leave by themselves (CSS); at the end the pile is dealt out as one sheet, where a tap goes back to a photo.
 let started = false;
 export function start() {

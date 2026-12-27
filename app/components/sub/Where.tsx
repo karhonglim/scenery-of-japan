@@ -33,6 +33,7 @@ export function Where({ picks }: { picks: Pick[] }) {
       setMood(d in MOOD_NAMES ? d as Mood : ''); setPage(0);
     };
     read(); track('where');
+    (window as any).taps?.('.wh-months button,.wh-moods button');   // a tap that came too early (TAPS in app/head.ts)
     addEventListener('popstate', read);
     return () => removeEventListener('popstate', read);
   }, []);

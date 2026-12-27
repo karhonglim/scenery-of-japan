@@ -1,6 +1,7 @@
 // /fuji/: 24 views of Mount Fuji. Every photo of the mountain, laid on the last one as the visitor scrolls, with the summit always in the
 // same place, in the order of the time of day. The photos are in app/data/piles.ts, the page itself in app/components/Pile.tsx.
 import type { Metadata } from 'next';
+import { PEOPLE } from '../data/books';
 import { fuji } from '../data/piles';
 import { PilePage } from '../components/Pile';
 import { ogImage, SITE } from '../components/sub/meta';
@@ -16,5 +17,5 @@ export const metadata: Metadata = {
 
 export default function Fuji() {
   return <PilePage id="fuji" title={title} line="Two years of photographs, laid out as one day." still="The mountain never moves." list={list} deep={last.paper}
-    sheet={`One day, ${first.big} to ${last.big}.\nTap a view to go back to it.`} end={{ title: 'The next view is still to come', line: 'New photos go up on Instagram first.', where: 'fuji' }} />;
+    sheet={`One day, ${first.big} to ${last.big}.\nTap a view to go back to it.`} next={['book/people', PEOPLE.name]} end={{ title: 'The next view is still to come', line: 'New photos go up on Instagram first.', where: 'fuji' }} />;
 }
