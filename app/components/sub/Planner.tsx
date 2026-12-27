@@ -5,6 +5,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { inWindow, MOMENTS, type Moment } from '../../data/moments';
 import { day, peak, YEAR, type Row } from '../../data/forecast';
+import { openOn } from '../../data/closed';
 import { Dates } from './Dates';
 import { MonthLetters, Year } from './Year';
 import { LAND, X, Y } from '../../data/land';
@@ -75,7 +76,7 @@ export function Planner({ photos, moments, forecast }: { photos: PPhoto[]; momen
     const on = moments.filter(m => [...trip].some(md => inWindow(md, m.from, m.to)));
     const onIds = new Set(on.flatMap(m => m.ids));
     // places: photos of this time of year, plus the moments' own photos, grouped by place page (else by place name)
-    const pick = photos.filter(p => p.l !== 'Unplaced photo' && (near.has(p.md) || onIds.has(p.id)));
+    const pick = photos.filter(p => p.l !== 'Unplaced photo' && (near.has(p.md) || onIds.has(p.id)) && openOn(p.l, iso(from), iso(to)));
     const groups = new Map<string, { key: string; name: string; slug?: string; ph: PPhoto[] }>();
     for (const p of pick) {
       const key = p.a || p.l.split(',')[0];
@@ -138,7 +139,7 @@ export function Planner({ photos, moments, forecast }: { photos: PPhoto[]; momen
           {plan.on.length > 0 && <section className="pg-sec" style={{ borderTop: 0, paddingTop: 0 }} data-group="plan-moments">
             <div className="pg-moments">
               {plan.on.map(m => {
-                const ph = m.ids.map(id => photos.find(p => p.id === id)).filter(Boolean).slice(0, 3) as PPhoto[];
+                const ph = m.ids.map(id => photos.find(p => p.id === id)).filter(p => p && openOn(p.l, iso(from), iso(to))).slice(0, 3) as PPhoto[];
                 return (
                   <article className="pg-moment" key={m.key}>
                     {ph.length > 0 && <div className="pg-mph">{ph.map(p => <Thumb key={p.id} p={p} />)}</div>}
