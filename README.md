@@ -35,11 +35,11 @@ Map, and pauses the slideshow until the next tap. With a mouse those buttons sho
 to the next photo (left third: back).
 The site opens on the season it currently is in Japan and goes on through the seasons that follow, to a last page: what comes next in Japan, and Follow.
 
-The home page has four parts: the cover, Japan, place by place (Explore), the map and "Where should I go?" (the seasons and months, in
+The home page has four parts: the cover, Japan, place by place (Explore), the map and Japan, season by season (the seasons and months, in
 `Months` in `app/components/Explore.tsx`), then the latest Instagram posts and a short foot. The rest is on `/album/` (`app/album/page.tsx`): the seasons
-collage, the trip chapters, Japan by month, Colour and mood, before and after, and About. The Menu in the bar
+collage, the trip chapters, Colour and mood, before and after, and About. The Menu in the bar
 and the foot (`MORE` in `app/data/site.ts`) lead there. Links shared
-before the move (`#chapters`, `#months`, `#mood`, `#about`, `#collage`, `#go`) are sent on by a small script in `app/page.tsx`.
+before the move (`#chapters`, `#months`, `#mood`, `#about`, `#collage`, `#go`) are sent on by a small script in `app/page.tsx`. Japan by month (`#months`) is now "Where should I go?" (`/where/`).
 
 ## The bar (every page)
 Places, Map, Seasons, Menu and Follow, the same words in the same order on every page except the season books: `app/components/Nav.tsx`.
@@ -162,7 +162,6 @@ chapter, and a chapter without photos is left out. The code is `spread` and `spr
 
 ## Extras (on `/album/`)
 
-- **Japan by month** is built from the atlas photos' dates (Japan time). Nothing to maintain.
 - **Phone wallpapers** are switched off since 22 December 2026: set `WALLPAPERS` to `true` in `app/data/site.ts` to bring back the section, its links and the "Ask for wallpaper" button. They live in `wallpapers/`. To change them, edit `PICKS` in `tools/wallpapers.py` and run `python3 tools/wallpapers.py`. Under them, a "Want a different photo?" box lets visitors ask for another one: it copies their message and opens an Instagram chat with you (`ig.me/m/lim.karhong`), since the site has no server to receive messages. To change the account, search `ig.me` in `app/behaviour/extras.js`.
 - **Before and after** appears once `edits.json` lists a pair; see `edits/README.md`.
 - **About**: the text is in `app/components/About.tsx`. To add a portrait, save it as `public/me.jpg` and follow the comment there.
@@ -294,9 +293,11 @@ shows up on its place's page and in the planner by itself. The season pages are 
   (`from`/`to` as month-day; they are typical years, not forecasts) and the photos that show it. Used by the
   season pages (names, dates and words), the place pages and the planner.
 - **Planner** (`/plan/`, `app/components/sub/Planner.tsx`): a visitor picks dates (or a moment from the list of the year, or taps "Plan a trip for
-  cherry blossom" on a season page, `?m=sakura`) and sees what is in season, the places photographed within 10 days of
-  those dates in any year, a route starting from Tokyo, and buttons to open it as a trip list on the map, to get
-  Google Maps directions (first 10 stops) and to share the plan. The menu and the picker below lead to it.
+  cherry blossom" on a season page, `?m=sakura`) and sees what is in season, as many places as the days leave time for with
+  the days to spend at each, the rest under "With more time", and buttons to open it as a trip list on the map, to get
+  Google Maps directions and to share the plan. A photo of something seasonal counts when that is in season at its own place
+  (`forecast.json`, else `moments.ts`); others count within 10 days of the day they were taken, or all year if `moods.ts` says
+  so. `app/data/trip-route.ts` chooses the stops and their order: at most ten, on straight-line distances. The menu and the picker below lead to it.
 - **Where should I go?** (`/where/`, `app/where/page.tsx`, `app/components/sub/Where.tsx`): a visitor taps a month and a mood
   and gets three photos with their places, then others. There is no AI in it: `app/data/moods.ts` lists each scene with its moods
   and the months it looks like that. After adding a photo, add its id there (to the line of the same scene, or a new line); until
@@ -304,7 +305,7 @@ shows up on its place's page and in the planner by itself. The season pages are 
   and names the next month that has three. The photo of
   each season on the home page and the small photo of each mood are chosen in `app/data/pictures.json` (after changing a mood's photo,
   run `python3 tools/map_prints.py`). The choice is in the address (`/where/?m=4&mood=quiet`), so it can be linked from a
-  story. The home page opens it from the months under "Where should I go?".
+  story. The home page opens it from the months under "Japan, season by season".
   GoatCounter counts `where`, `where-month`, `where-<mood>`, `where-more` and `follow-where`.
 - **Share images**: each page and book has its own preview picture in `public/og/`: one photo whole, on the paper of its season, with the name and the kanji beside it.
   After changing `areas.ts`, `books.ts` or a cover photo, run `python3 tools/og_pages.py` (needs Pillow) and commit `public/og/`.

@@ -10,6 +10,8 @@ export const CLOSED: Record<string, string> = {
 export const ONLY: Record<string, [string, string]> = {
   'Roppongi Keyakizaka, Tokyo': ['11-01', '12-25'],        // trees in lights
   'Fireworks over Odaiba, Tokyo': ['12-01', '12-26'],      // Saturdays in December
+  'Lake Suwa, Nagano': ['08-01', '08-15'],                 // fireworks on 15 August
+  'Katakai fireworks, Ojiya, Niigata': ['09-01', '09-12'],
 };
 
 const DAY = 864e5, md = (iso: string) => iso.slice(5);

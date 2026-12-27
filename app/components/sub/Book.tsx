@@ -29,7 +29,7 @@ function BookPage({ p, n }: { p: Photo; n: number }) {
   const w = Math.min(1, p.ar), set = (ext: string) => `${B}/${p.mid}${ext} ${Math.round(800 * w)}w, ${B}/${p.full}${ext} ${Math.round(1600 * w)}w`;
   const sizes = p.ar > 1 ? '(max-width: 799px) 100vw, 62vw' : '(max-width: 799px) 84vw, 40vw';
   return (
-    <li className={`bk-page${n < 4 ? ' near' : ''}`} aria-label={`Photo ${n}`}>
+    <li className={`bk-page${p.ar > 1 ? ' wide' : ''}${n < 4 ? ' near' : ''}`} aria-label={`Photo ${n}`}>
       <div className="bk-print" style={{ '--ar': p.ar.toFixed(4), '--c': p.sw, '--first': `url(${B}/gallery/first/${p.id}.avif)` } as React.CSSProperties}>
         <picture>
           {p.avif && <source type="image/avif" srcSet={set('.avif')} sizes={sizes} />}

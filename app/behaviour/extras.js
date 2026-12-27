@@ -1,4 +1,4 @@
-// Extras below the atlas: visit counting, Japan by month, wallpapers,
+// Extras below the atlas: visit counting, wallpapers,
 // before-and-after edits and the About block. Wrapped so its names stay private.
 // Started by app/components/Behaviour.tsx once React has taken over the page.
 import { B } from './root';
@@ -26,9 +26,9 @@ function toast(text) {
 window.toast = toast;   // trip.js uses it too
 
 /* ---------- press and hold a photo to see it big ----------
-   Works on the trip, months, colour grid and wallpapers. Let go and it shrinks back;
+   Works on the trip, colour grid and wallpapers. Let go and it shrinks back;
    a quick tap still does what it did before (opens full screen, or saves a wallpaper). */
-const PEEK = '#chlist button[data-id], #mstrip button[data-id], #pmstrip button[data-id], #grid button[data-id], .wall';
+const PEEK = '#chlist button[data-id], #pmstrip button[data-id], #grid button[data-id], .wall';
 const peekEl = document.createElement('div');
 peekEl.className = 'peek';
 peekEl.setAttribute('aria-hidden', 'true');
@@ -176,86 +176,16 @@ if ($('edits')) fetch(B + '/edits.json', { cache: 'no-cache' }).then(r => r.ok ?
   $('edits').hidden = false;
 }).catch(() => {});
 
-/* ---------- Japan by month (built from the published atlas) ---------- */
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const jstMonth = t => new Date(t + 9 * 3600e3).getUTCMonth();   // months as they are in Japan
-
+/* ---------- the parts of /album/ that wait for the photos ---------- */
 function setup() {
-  const A = window.atlasData;
-  if (!A || !$('months')) return;   // on /album/ only
-  const { photos, openLb, esc, nf, label } = A;
-  ['months', 'wallpapers', 'about'].filter($).forEach(id => { $(id).hidden = false; });
-
-  let byMonth = [];
-  const pick = $('mpick');
-  function build() {
-    byMonth = MONTHS.map(() => []);
-    photos.filter(p => Number.isFinite(p.time) && !p.timeGuess && (!A.hit || A.hit(p))).forEach(p => byMonth[jstMonth(p.time)].push(p));
-    byMonth.forEach(l => l.sort((a, b) => a.time - b.time));
-    pick.innerHTML = MONTHS.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false"${byMonth[i].length ? '' : ' disabled'} aria-label="${m.slice(0, 3)}${byMonth[i].length ? ', ' + byMonth[i].length + ' photos' : ', no photos yet'}">${m.slice(0, 3)}</button>`).join('');
-  }
-  build();
-
-  let stripNear = false;
-  const fillStrip = () => $('mstrip').querySelectorAll('img[data-src]:not([src])').forEach(im => { im.src = im.dataset.src; });
-  function show(m, user) {
-    const list = byMonth[m];
-    pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
-    const on = pick.querySelector(`[data-m="${m}"]`);
-    pick.scrollLeft = on.offsetLeft - pick.offsetLeft - (pick.clientWidth - on.offsetWidth) / 2;   // keep the chosen month in view
-    // the landmark only ("Kiyosu Castle", not "Kiyosu Castle, Aichi"), most photographed first
-    const short = n => n.split(',')[0].replace(/ and (Mount Fuji|Tateyama)$/, '').trim();
-    const seen = new Map();
-    for (const n of list.map(label)) if (!/^unplaced/i.test(n)) seen.set(short(n), (seen.get(short(n)) || 0) + 1);
-    const places = [...seen].sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 4);
-    const said = places.length > 1 ? places.slice(0, -1).join(', ') + ' and ' + places[places.length - 1] : places[0];
-    $('msum').textContent = `${nf(list.length)} photo${list.length === 1 ? '' : 's'} from ${MONTHS[m]}.` +
-      (places.length ? ` Places include ${said}.` : '');
-    // the next time this month comes round: this year's if it isn't over, otherwise next year's
-    const now = new Date(), y = now.getFullYear() + (m < now.getMonth() ? 1 : 0);
-    const pad = n => String(n).padStart(2, '0'), first = m === now.getMonth() && y === now.getFullYear() ? now.getDate() : 1;
-    const plan = $('mplan');
-    if (plan) {
-      plan.href = `${B}/plan/?from=${y}-${pad(m + 1)}-${pad(first)}&to=${y}-${pad(m + 1)}-${pad(new Date(y, m + 1, 0).getDate())}`;
-      plan.textContent = `Plan a trip in ${MONTHS[m]}`; plan.hidden = !list.length;
-    }
-    const strip = $('mstrip');
-    strip.innerHTML = list.map(p => {
-      const ar = Math.min(Math.max(p.ar || 1.5, 0.6), 1.8);
-      return `<button type="button" data-id="${esc(p.id)}" style="aspect-ratio:${ar.toFixed(3)};background:${esc(p.sw || '#ccc')}" aria-label="Open ${esc(label(p))}"><img data-src="${esc(p.murl || p.turl)}" alt="${esc(label(p))}" loading="lazy" decoding="async"></button>`;
-    }).join('');
-    strip.scrollLeft = 0;
-    if (stripNear) fillStrip();
-    if (user) { navigator.vibrate?.(8); window.track('month-' + MONTHS[m].toLowerCase()); }
-  }
-  pick.addEventListener('click', e => { const b = e.target.closest('button:not(:disabled)'); if (b) show(+b.dataset.m, true); });
-  // the strip's photos wait until the visitor comes near this section, so they never slow down the grid above it
-  new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { stripNear = true; fillStrip(); } }, { rootMargin: '300px 0px' }).observe($('mstrip'));
-  $('mstrip').addEventListener('click', e => {
-    const b = e.target.closest('button[data-id]');
-    if (!b) return;
-    const m = +pick.querySelector('[aria-pressed=true]').dataset.m;
-    openLb(b.dataset.id, byMonth[m]);
-  });
-  // Open on this month, or the next one that has photos.
-  const now = jstMonth(Date.now());
-  let m = now;
-  for (let k = 0; k < 12 && !byMonth[m].length; k++) m = (now + k) % 12;
-  show(m, false);
-  // a link to one section (/album/#months): the sections above it have only now taken their places
+  if (!window.atlasData || !$('about')) return;   // on /album/ only
+  ['wallpapers', 'about'].filter($).forEach(id => { $(id).hidden = false; });
+  // a link to one section (/album/#mood): the sections above it have only now taken their places
   const goal = /^#[a-z]+$/.test(location.hash) && $(location.hash.slice(1));
   if (goal) {
-    stripNear = true; fillStrip();   // the row of photos takes its height before the jump, not after
     const jump = () => goal.scrollIntoView({ behavior: 'instant' });
     jump(); requestAnimationFrame(() => requestAnimationFrame(jump));
   }
-  addEventListener('atlas-filter', () => {
-    const cur = +(pick.querySelector('[aria-pressed=true]')?.dataset.m ?? now);
-    build();
-    let k = byMonth[cur].length ? cur : byMonth.findIndex(l => l.length);
-    if (k < 0) { $('msum').textContent = 'No photos from this place yet.'; $('mstrip').innerHTML = ''; return; }
-    show(k, false);
-  });
 }
 if (window.atlasData) setup(); else addEventListener('atlas-ready', setup, { once: true });
 })();

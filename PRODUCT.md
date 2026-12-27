@@ -271,3 +271,12 @@ Kar Hong asked for the 2027 season forecast to go into the site. Visitors most w
 - **It goes by itself:** the dates disappear on 1 January 2028.
 - **Corrected on the way:** the red maples at Arakurayama come early to mid November, early cherry starts in mid January in Atami, and the countdown to sakura runs to 19 March.
 - **Left out:** the weekend shoot plan, which is Kar Hong's own, and Katsuo-ji, where the forecast and the usual dates disagree.
+
+## After the full audit (27 Dec 2026)
+Kar Hong asked for a full audit (design, ease of use, speed, goals), then to correct the wrong advice and see the rest first.
+- **Closed or finished places** are left out of the planner and "Where should I go?" (`app/data/closed.ts`).
+- **The planner fits the trip:** as many stops as the days leave time for, with the days to spend at each. It used to join up everything in season: 13 stops in 8 days.
+- **Places opens with photos.** The map of dots comes last.
+- **Wide photos in the books** go from edge to edge on phones, with larger words under them, instead of standing small at the foot of the page.
+- **A name for each page:** the home page's seasons are "Japan, season by season", and Japan by month is part of "Where should I go?".
+- **Kanji on the season tiles** are white on a little shade, as on the places, so they can be read on pale photos.

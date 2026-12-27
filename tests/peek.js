@@ -32,8 +32,8 @@ const {chromium,devices}=require('playwright');
   await p.waitForTimeout(500);const sc=await state();await touch('touchEnd');
   console.log('swipe over photo: enlarged',sc.peek,'(should be false)');
 
-  // months strip and colour grid
-  for(const sel of ['#mstrip button','#grid button','.wall']){
+  // colour grid
+  for(const sel of ['#grid button','.wall']){
     if(!await p.$(sel)){console.log(sel,'is not on the page');continue}   // wallpapers can be switched off (app/data/site.ts)
     await p.evaluate(s=>document.querySelector(s).scrollIntoView({block:'center',behavior:'instant'}),sel);await p.waitForTimeout(700);
     [x,y]=await centre(sel);await touch('touchStart',x,y);await p.waitForTimeout(650);const s=await state();await touch('touchEnd');await p.waitForTimeout(400);

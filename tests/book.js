@@ -33,7 +33,8 @@ const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
         const m = await p.evaluate(i => { const p = document.querySelectorAll('.bk-page')[i], r = p.querySelector('.bk-print').getBoundingClientRect(), k = p.querySelector('.bk-cap').getBoundingClientRect(), h = document.querySelector('.bk-head').getBoundingClientRect(), t = p.querySelector('.bk-cap p')?.getBoundingClientRect(), a = p.querySelector('.bk-more');
           const spans = [...p.querySelectorAll('.bk-cap p span')].map(x => { const g = document.createRange(); g.selectNodeContents(x); return g.getBoundingClientRect(); }), ar = a?.getBoundingClientRect(), say = p.querySelector('.bk-say');
           if (say?.offsetHeight) { const g = document.createRange(); g.selectNodeContents(say); spans.push(...g.getClientRects()); }   // the story, line by line
-          return { l: r.left, r: innerWidth - r.right, top: r.top - h.bottom, b: innerHeight - k.bottom, hit: !!ar && spans.some(x => x.right > ar.left - 4 && x.bottom > ar.top + 12), w: p.querySelector('h2').scrollWidth - k.width, say: !a || !!say?.offsetHeight }; }, i);
+          const edge = p.classList.contains('wide') && innerWidth < 800 && innerHeight > innerWidth ? 2 : 0;   // a wide photo on a phone goes from edge to edge
+          return { l: r.left + edge, r: innerWidth - r.right + edge, top: r.top - h.bottom, b: innerHeight - k.bottom, hit: !!ar && spans.some(x => x.right > ar.left - 4 && x.bottom > ar.top + 12), w: p.querySelector('h2').scrollWidth - k.width, say: !a || !!say?.offsetHeight }; }, i);
         if (m.l < 0 || m.r < 0 || m.top < -1 || m.b < 0 || m.hit || m.w > 1 || (!m.say && height >= 600)) bad.push(i + ' ' + JSON.stringify(m));
       }
       ok(`${tag}: ${s}, all ${n} photos and the last page fit`, !bad.length, bad.join(' | '));
