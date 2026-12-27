@@ -137,6 +137,7 @@ body.ready::before{display:none}
 .pg-band:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 @media (max-width:640px){.pg-bandpic{margin-inline:calc(-1*var(--pad))}}
 @media (min-width:641px){.pg-band{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end}}
+.pg-plan:has(+.pg-plan){margin-right:22px}
 .pg-plan{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;text-underline-offset:5px;text-decoration-thickness:1px}
 .pg-open{position:relative;display:block;box-sizing:border-box;width:100%;padding:0;border:0;border-radius:0;aspect-ratio:var(--ar);overflow:hidden;background:var(--c,#999);cursor:zoom-in}
 /* its tiny copy, once the photo at the top has arrived (data-hold: components/sub/Hero.tsx) */

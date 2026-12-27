@@ -28,12 +28,12 @@ function open({ place, name, taken, month, season, actions }) {
   const now = season || SEASON[month - 1];
   if (now) sheet.dataset.now = now; else delete sheet.dataset.now;
   q('h2').textContent = title; q('.ask-r').textContent = rest.join(', '); q('.ask-r').hidden = !rest.length;
-  const fill = ([when, how, know, checked] = []) => {
-    q('dl').replaceChildren(...[['When should I go?', when], ['How do I get there?', how], ['Anything to know?', know]].filter(x => x[1]).flatMap(([a, b]) => {
-      const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; return [dt, dd];
+  const fill = ([when, how, know, checked, [year, ...dates] = []] = []) => {
+    q('dl').replaceChildren(...[['When should I go?', when], [`And in ${year}?`, ...dates], ['How do I get there?', how], ['Anything to know?', know]].filter(x => x[1]).flatMap(([a, ...b]) => {
+      return [['dt', a], ...b.map(x => ['dd', x])].map(([tag, text]) => { const e = document.createElement(tag); e.textContent = text; return e; });
     }));
     const [y, m] = (checked || '').split('-');
-    q('dl').hidden = !checked;
+    q('dl').hidden = !checked && !year;
     // the small print: how the photo was taken (numbers stay with their units), and how fresh the answers are
     q('.ask-c').textContent = [taken && taken.replace(/ISO /g, 'ISO\u00a0').replace(/(\d) (mm|s)\b/g, '$1\u00a0$2'),
       checked && `Travel details checked in ${MONTHS[m - 1]} ${y}; times and dates can change`].filter(Boolean).map(x => x + '.').join(' ');

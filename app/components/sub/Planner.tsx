@@ -3,7 +3,9 @@
 // that time of year, a route between those places, and ways to keep it (trip list, Google Maps, a link).
 // Everything happens in the browser from data the page was built with (app/plan/page.tsx).
 import { Fragment, useEffect, useMemo, useState } from 'react';
-import { inWindow, type Moment } from '../../data/moments';
+import { inWindow, MOMENTS, type Moment } from '../../data/moments';
+import { day, peak, YEAR, type Row } from '../../data/forecast';
+import { Dates } from './Dates';
 import { MonthLetters, Year } from './Year';
 import { LAND, X, Y } from '../../data/land';
 
@@ -33,7 +35,7 @@ function momentDates(m: Moment) {
   return null;
 }
 
-export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment[] }) {
+export function Planner({ photos, moments, forecast }: { photos: PPhoto[]; moments: Moment[]; forecast: Row[] }) {
   const [from, setFrom] = useState<Date | null>(null), [to, setTo] = useState<Date | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -86,8 +88,11 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
     const route: typeof pts = []; let here = [35.68, 139.77];
     const left = [...pts];
     while (left.length) { left.sort((a, b) => km(here, a.at) - km(here, b.at)); const n = left.shift()!; route.push(n); here = n.at; }
-    return { on, places, route, days: Math.round((to.getTime() - from.getTime()) / DAY) + 1 };
-  }, [from, to, moments, photos]);
+    // the places that should be at their best on one of these days, if the forecast reaches this far
+    const [a, z] = [day(iso(from)), day(iso(to))];
+    const best = forecast.filter(r => r.best && peak(r)[0] <= z && peak(r)[1] >= a).sort((x, y) => day(x.best!) - day(y.best!));
+    return { on, best, places, route, days: Math.round((to.getTime() - from.getTime()) / DAY) + 1 };
+  }, [from, to, moments, photos, forecast]);
 
   const shareUrl = from && to ? `${location.origin}${B}/plan/?from=${iso(from)}&to=${iso(to)}` : '';
   async function share() {
@@ -104,6 +109,8 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
     return u.toString();
   })() : '';
   const tripHref = plan ? `${B}/#trip-${plan.route.map(r => (r.g.ph.find(p => p.lat != null) || r.g.ph[0]).id).join('.')}` : '';
+
+  const kinds = new Set(plan?.best.map(kind));
 
   return (
     <>
@@ -142,6 +149,12 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
             </div>
           </section>}
 
+          {plan.best.length > 0 && <section className="pg-sec" data-group="plan-dates">
+            <div className="pg-sechead"><h2 className="pg-h2">At their best on your dates</h2><p>{kinds.size === 1 ? `${[...kinds][0]} in ${YEAR}` : `What to expect in ${YEAR}`}, with your dates shaded. <a href={`${B}/forecast/`}>How sure are these?</a></p></div>
+            <Best rows={plan.best.slice(0, 8)} from={from} to={to} mixed={kinds.size > 1} />
+            {plan.best.length > 8 && <details className="pg-rest"><summary>Show {plan.best.length - 8} more</summary><Best rows={plan.best.slice(8)} from={from} to={to} mixed={kinds.size > 1} /></details>}
+          </section>}
+
           {plan.places.length > 0 ? <section className="pg-sec">
             <div className="pg-sechead"><h2 className="pg-h2">Where to go</h2><p>Places I photographed within {PAD} days of these dates in any year, or for the moments above. The route starts near Tokyo and always goes on to the nearest next place.</p></div>
             <div className="plan-route">
@@ -173,6 +186,14 @@ export function Planner({ photos, moments }: { photos: PPhoto[]; moments: Moment
       )}
     </>
   );
+}
+
+const kind = (r: Row) => r.what || (MOMENTS.find(m => m.key === r.m)?.name ?? '');
+// the scale runs from a week before the trip to a week after it, or as far as three weeks when the trip is short
+function Best({ rows, from, to, mixed }: { rows: Row[]; from: Date; to: Date; mixed: boolean }) {
+  const pad = Math.max(7, 21 - (to.getTime() - from.getTime()) / DAY / 2) * DAY;
+  return <Dates rows={rows} axis={[iso(new Date(from.getTime() - pad)), iso(new Date(to.getTime() + pad))]} trip={[iso(from), iso(to)]}
+    what={mixed ? r => r.m === 'snow' ? 'deepest snow' : kind(r).toLowerCase() : undefined} />;
 }
 
 function Thumb({ p, small }: { p: PPhoto; small?: boolean }) {

@@ -9,6 +9,7 @@ import { Chapter, phoneRows, Pic, when, tileData } from '../../components/sub/Ti
 import { MonthLetters, Year } from '../../components/sub/Year';
 import { MiniMap } from '../../components/sub/MiniMap';
 import { PlaceCard, placeHero, placeVt } from '../../components/sub/Cards';
+import { CURRENT, linesFor, YEAR } from '../../data/forecast';
 import { answerFor } from '../../data/visit';
 import { ogImage, SITE } from '../../components/sub/meta';
 import { placeLd } from '../../components/sub/ld';
@@ -46,13 +47,13 @@ function parts(list: Photo[]) {
 function guide(list: Photo[]) {
   const by = new Map<string, Photo[]>();
   for (const p of list) if (p.placed && answerFor(p.label)) by.set(p.label, [...(by.get(p.label) || []), p]);
-  return [...by].map(([label, ps]) => ({ name: label.split(',')[0], p: ps.find(p => p.ar < 1) || ps[0], n: ps.length, a: answerFor(label)! })).sort((x, y) => y.n - x.n);
+  return [...by].map(([label, ps]) => ({ name: label.split(',')[0], ahead: linesFor(label), p: ps.find(p => p.ar < 1) || ps[0], n: ps.length, a: answerFor(label)! })).sort((x, y) => y.n - x.n);
 }
 
 function Guide({ items }: { items: ReturnType<typeof guide> }) {
   return (
     <ul className="pg-guide">
-      {items.map(({ name, p, a }) => (
+      {items.map(({ name, p, a, ahead }) => (
         <li key={p.id}>
           <button type="button" {...tileData(p)} aria-label={`Open ${name}`} style={{ '--c': p.sw } as React.CSSProperties}>
             <picture>{p.avif && <source type="image/avif" srcSet={`${B}/${p.thumb}.avif`} />}<img src={`${B}/${p.thumb}.jpg`} alt="" loading="lazy" decoding="async" /></picture>
@@ -60,6 +61,7 @@ function Guide({ items }: { items: ReturnType<typeof guide> }) {
           <div>
             <h3>{name}</h3>
             <p>{a.when}</p>
+            {ahead.length > 0 && <p className="pg-ahead">{ahead.map((l, i) => <span key={l}>{i === 0 && <b>{YEAR}</b>} {l}</span>)}</p>}
             <details><summary>How to get there</summary><p>{a.how}</p>{a.know && <p>{a.know}</p>}</details>
           </div>
         </li>
@@ -119,7 +121,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
           <div>
             <h2 className="pg-h2">When to go</h2>
             <p className="pg-sub">I photographed {a.name} {on.every(Boolean) ? 'all year round' : `in ${monthList(list)}`}{undated.length > 0 && `, and in ${undated.join(' and ')}`}.{moments.length > 0 && ' The lines show what is usually in season.'}</p>
-            {moments.length > 0 && <><MonthLetters on={on} /><Year moments={moments} href={m => `${B}/seasons/${m.season}/#${m.key}`} /></>}
+            {moments.length > 0 && <><MonthLetters on={on} /><Year moments={moments} href={m => `${B}/seasons/${m.season}/#${m.key}`} />
+              {CURRENT && <a className="pg-plan" href={`${B}/forecast/`}>Dates for {YEAR}</a>}</>}
           </div>
           <MiniMap list={list} label={`Map of the places photographed around ${a.name}`} link={{ href: `#place-${a.q[0]}`, text: 'Open on the big map' }} />
         </div>

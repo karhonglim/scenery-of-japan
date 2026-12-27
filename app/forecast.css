@@ -1,0 +1,62 @@
+/* /forecast/ (app/forecast/page.tsx), and the dates as lines (components/sub/Dates.tsx), which the planner shows too */
+.fc-lab{position:relative;height:20px;font:13px/20px var(--font);color:var(--mute)}
+.fc-lab span{position:absolute;white-space:nowrap}
+.fc-rows{list-style:none;margin:0;padding:0}
+.fc-rows li>:is(a,div){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:7px 14px;box-sizing:border-box;min-height:52px;padding:11px 0 0;color:var(--ink);text-decoration:none}
+.fc-rows b{font:500 18px/1.3 var(--book);text-wrap:balance}
+.fc-rows small{font:14px/1.3 var(--font);color:var(--mute)}
+.fc-rows small i{font-style:normal;white-space:nowrap}   /* a name goes to the next line whole */
+.fc-rows span{font:15px/1.3 var(--font);text-align:right;white-space:nowrap}
+.fc-rows .fc-line{grid-column:1/-1}
+.fc-line{position:relative;display:block;height:9px}
+.fc-line i{position:absolute;inset-block:0}
+.fc-line::before{content:"";position:absolute;inset:4px 0;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.fc-line .fc-mark{width:1px;background:color-mix(in srgb,var(--ink) 34%,transparent)}
+.fc-line .fc-on{inset-block:3px;background:var(--ink)}
+.fc-line .fc-best{background:var(--ink)}
+.fc-rough .fc-on{background:linear-gradient(to right,transparent,var(--ink) 38% 62%,transparent)}
+.fc-line .fc-trip{inset-block:-6px;background:color-mix(in srgb,var(--ink) 13%,transparent)}
+/* phones: what the row stands for goes under its name, whole */
+@media (max-width:640px){.fc-rows small{display:block;margin-top:1px}}
+/* words in place of a date: under the name when they are long */
+.fc-say>:is(a,div){grid-template-columns:minmax(0,1fr)!important;gap:2px!important;padding-bottom:6px!important}
+.fc-say span{text-align:left!important;white-space:normal!important;color:var(--mute)}
+@media (hover:hover){.fc-rows a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}}
+.fc-rows a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.fc-top{padding-block:clamp(28px,5vw,72px) clamp(28px,4vw,56px)}
+.fc-top h1{margin:0;font:500 clamp(46px,6.4vw,96px)/1.05 var(--book);text-wrap:balance}
+.fc-top>p{margin:14px 0 0;max-width:46ch;font-size:clamp(16px,1.35vw,19px);line-height:1.5;text-wrap:pretty}
+.pg .fc-key{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 0;max-width:560px}
+.fc-key div{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start}
+.fc-key dt{padding-top:6px}
+.fc-key dd{margin:0;font-size:15px;line-height:1.45;color:var(--mute);text-wrap:pretty}
+.fc-key .fc-on{left:12%;width:76%}
+.fc-key .fc-best{left:36%;width:28%}
+
+@media (min-width:1000px){.fc-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);column-gap:64px}.fc-top>:not(.fc-key){grid-column:1}.fc-top .fc-key{grid-area:2/2/4/3;align-self:end;margin:0}}
+/* a season: its paper, its photo, its dates */
+@media (prefers-reduced-motion:no-preference){.pg:has(.fc-part),.pg:has(.fc-part) .bar{transition:background-color .5s,color .5s}}
+.fc-part{background:var(--bg);color:var(--ink)}
+.fc-ph{position:relative;margin:0}
+.fc-ph h2{position:absolute;left:var(--pad);bottom:14px;display:flex;align-items:center;gap:14px;margin:0;color:#fff;font:500 40px/1 var(--book)!important;text-shadow:0 1px 18px rgb(0 0 0/.5);pointer-events:none}
+.fc-ph h2 b{font:500 64px/1 var(--book)}
+.fc-ph .pg-open::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(0 0 0/.6),transparent 34%)}
+.fc-words{padding:8px var(--pad) 48px}
+.fc-words section{padding-top:34px}
+.fc-h{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin-bottom:4px}
+.fc-h a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;text-underline-offset:5px;text-decoration-thickness:1px}
+.fc-h a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fc-words h3{margin:0;font:500 clamp(25px,2.3vw,30px)/1.2 var(--book)}
+.fc-words section>p{margin:0 0 12px;max-width:46ch;font-size:15px;line-height:1.5;color:var(--mute);text-wrap:pretty}
+/* wide screens: the photo is the left page and stays while the dates go by on the right one */
+@media (min-width:800px){
+  .fc-in{--w:min(46vw,(100vh - 56px)*var(--ar,.75));display:grid;grid-template-columns:var(--w) minmax(0,1fr)}
+  .fc-ph{position:sticky;top:56px;align-self:start}
+  .fc-ph h2{left:clamp(20px,3vw,40px);bottom:clamp(16px,2.4vw,32px);font-size:clamp(40px,4.4vw,64px)!important}
+  .fc-ph h2 b{font-size:clamp(64px,7vw,104px)}
+  .fc-words{max-width:680px;padding:clamp(20px,3vw,48px) var(--pad) clamp(56px,6vw,96px) clamp(32px,5vw,88px)}
+  .fc-words section:first-child{padding-top:0}
+}
+.fc-how{padding-block:clamp(48px,6vw,88px) 0}
+.fc-how p{max-width:58ch;margin:12px 0 0;line-height:1.55;text-wrap:pretty}

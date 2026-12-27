@@ -179,6 +179,17 @@ A full-screen photo shows only the photo, its place, its caption and one button,
 - Look the answers up again about once a year, and set `checked` to the new month. The Nikko (ropeway), Ginzan Onsen (winter dates) and Sakura (building work) ones will go out of date first.
 - Files: `app/behaviour/ask.js`, `app/ask.css`; `app/visit.json/route.ts` makes the small file the page reads when a photo is first opened. GoatCounter counts `ask`.
 
+## Dates for 2027 (`app/data/forecast.json`)
+
+What to expect in 2027, place by place: its own page (`/forecast/`), a line on the place and season pages, "And in 2027?" under More and in the books, and "At their best on your dates" in the planner. The text and the dates are written once, in `app/data/forecast.json`.
+
+- **A row**: `m` the moment (a key of `moments.ts`), `name` and `in` what the page prints, `places` the exact names in `places.json` it answers for, `from`, `best` and `to` (year-month-day). `what` replaces the moment's name.
+- **How sure:** a row with `within` (days; 8 of 10 past years fell inside it) was tested and prints a day, "about 27 March", with a solid bar. A row without it was not tested, or uses the dates of a place nearby: it prints only "early", "mid" or "late" and the bar fades out. Never give a row `within` to make it look better. `say` replaces the words, for events whose day isn't announced yet.
+- `"only": "page"` keeps a row on `/forecast/`, where the place's own answer in `visit.json` already gives the same dates.
+- **To change a date:** change the row and `made` (year and month), then build. After the sakura update of 5 January, change the cherry rows only if it is clearly better than the average, and check the sakura day in `next.ts`.
+- **For the next year:** set `year` and replace every row. The lines and links disappear by themselves on 1 January after `year` (`CURRENT` in `forecast.ts`; the nightly build does it), so nobody is sent to an old forecast. The page itself stays for old links.
+- Files: `forecast.ts` (words and checks), `forecast-rows.ts` (links), `app/components/sub/Dates.tsx` (the lines), `app/forecast/`, `app/forecast.css`, `tests/forecast.js`. Its share picture comes from `tools/og_pages.py`. `python3 tools/check_places.py` lists places here that no photo uses.
+
 ## Links from Instagram
 
 Use `https://karhonglim.github.io/scenery-of-japan/?ref=instagram` as the link in your bio. Any `?ref=` word works for other places, for example `?ref=ig-story` for a story link. In GoatCounter these visits show as a referrer and as a `from-instagram` (or `from-ig-story`) event; the page view itself is counted on the main page. The tag is removed from the address bar after counting, so it isn't passed on when someone copies the link.

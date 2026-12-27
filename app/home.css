@@ -5,6 +5,7 @@
 .yr-top{box-sizing:content-box;max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,88px) max(5vw,16px) clamp(24px,3vw,40px)}
 .yr-top h2{margin:0}
 .yr-top .lead{margin:8px 0 0;color:var(--mute)}
+.yr-top a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px;white-space:nowrap}
 .yr-year{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding-bottom:3px}
 .yr-s{position:relative;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;height:clamp(420px,42vw,660px);padding:0 clamp(8px,1vw,16px) clamp(12px,1.6vw,24px) clamp(16px,2vw,32px);overflow:hidden;background:var(--deep);color:#fff}
 .yr-s a{color:inherit;text-decoration:none}

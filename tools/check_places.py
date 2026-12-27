@@ -40,6 +40,7 @@ def main():
                 wrong.append(f"{p['id']}: \"{name}\" should be in {pref}, but its position is {at[0]}, {at[1]}")
     names = {pl.get(p['id']) for p in photos}
     notes += [f'app/data/visit.json: no photo is named "{n}", so its answer never shows' for n in read('app/data/visit.json') if n != '_about' and n not in names]
+    notes += [f'app/data/forecast.json: no photo is named "{n}", so its dates for the year never show there' for r in read('app/data/forecast.json')['rows'] for n in r['places'] if n not in names]
     print(f'{len(photos)} photos, {len(wrong)} in the wrong prefecture')
     for line in wrong + notes:
         print(' ', line)

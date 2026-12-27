@@ -4,6 +4,7 @@
 // opens the season's page, a month opens "Where should I go?" (/where/). Plain links, so it works before any script
 // runs. The photos load when near (data-near, extras.js).
 import { areas, byId, MONTHS, SEASONS } from '../data/photos';
+import { CURRENT, YEAR } from '../data/forecast';
 import pictures from '../data/pictures.json';
 import { KANJI, PlaceCard } from './sub/Cards';
 import { B } from './sub/Shell';
@@ -28,7 +29,7 @@ export function Months() {
     <section className="yr" id="where" aria-labelledby="yrh">
       <div className="yr-top">
         <h2 id="yrh">Where should I go?</h2>
-        <p className="lead">Tap a season for its photos, or a month for three places to go.</p>
+        <p className="lead">Tap a season for its photos, or a month for three places to go.{CURRENT && <> <a href={`${B}/forecast/`}>See the dates for {YEAR}</a></>}</p>
       </div>
       <div className="yr-year">
         {SEASONS.map(s => {

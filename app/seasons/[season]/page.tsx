@@ -5,6 +5,7 @@ import { FIRST } from '../../cover-media';
 import type { Metadata } from 'next';
 import { areas, chaptersOf, inArea, seasonPhotos, SEASONS } from '../../data/photos';
 import type { Moment, Season } from '../../data/moments';
+import { CURRENT, lineOf, YEAR } from '../../data/forecast';
 import { Page, B } from '../../components/sub/Shell';
 import { Chapter } from '../../components/sub/Tiles';
 import { KANJI, PeopleBook, SeasonCard, SlidePic, seasonSlide, seasonVt } from '../../components/sub/Cards';
@@ -48,7 +49,8 @@ export default async function SeasonPage({ params }: { params: Promise<{ season:
         {chapters.map(({ moment: m, rows }) => (
           <Chapter key={m.key} id={m.key} title={m.name} rows={rows}>
             <p className="pg-when">{m.when[0].toUpperCase() + m.when.slice(1)}</p>
-            <p>{m.line}</p>
+            <p>{m.line}{lineOf(m.key) && <> {lineOf(m.key)}</>}</p>
+            {CURRENT && <><a className="pg-plan" href={`${B}/forecast/#${m.key}`}>Dates for {YEAR}</a>{' '}</>}
             <a className="pg-plan" href={`${B}/plan/?m=${m.key}`}>Plan a trip for {inText(m.name)}</a>
           </Chapter>
         ))}

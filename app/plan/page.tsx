@@ -2,10 +2,12 @@
 // itself happens in the browser (app/components/sub/Planner.tsx).
 import type { Metadata } from 'next';
 import { areaOf, MOMENTS, photos } from '../data/photos';
+import { rows } from '../data/forecast-rows';
 import { Page } from '../components/sub/Shell';
 import { Planner, type PPhoto } from '../components/sub/Planner';
 import { mapsQuery, when } from '../components/sub/Tiles';
 import { ogImage, SITE } from '../components/sub/meta';
+import '../forecast.css';
 
 const title = 'Plan a trip to Japan by date: what will be in season · Lim Kar Hong';
 const description = 'Put in your travel dates and see what will be in season in Japan (cherry blossom, wisteria, autumn leaves, snow), where I photographed it and a route between the places.';
@@ -27,7 +29,7 @@ export default function Plan() {
           <h1>What will be in season on your trip?</h1>
           <p className="pg-sub">Put in your dates for what is usually in season, the places I photographed at that time of year, and a route between them.</p>
         </header>
-        <Planner photos={list} moments={MOMENTS} />
+        <Planner photos={list} moments={MOMENTS} forecast={rows()} />
       </div>
     </Page>
   );
