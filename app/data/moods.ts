@@ -39,6 +39,12 @@ export const SCENES: [moods: string, months: string, ids: string][] = [
   ['colour views old', '11', 'pmxuhkzt9rxr66 pmxuhkz8x0vp3x'],         // Arakurayama Sengen Park and Mount Fuji
   ['colour water', '11', 'pmxuhhyven6qvi pmxuhmb3boistr pmxuhi1nvn86h5'], // Shiraito Falls, Otodome Falls
   ['water views quiet', '11', 'pmxuhid4if8p5u'],                       // Lake Tanuki and Mount Fuji
+  ['water views quiet', '11', 'p251124n0675'],                         // Lake Tanuki, fishing
+  ['water views', '11-2', 'p251123n9756'],                             // Mt. Fuji World Heritage Centre
+  ['quiet water views', '12-2', 'p251207n3696 p251207n4450'],          // Lake Yamanaka, swans
+  ['water views', '12-2', 'p251207n4505'],                             // Lake Yamanaka, ice
+  ['old views', '11-2', 'p251116n6546'],                               // Chureito Pagoda, roofs
+  ['water views quiet', '11-2', 'p241229n3806'],                       // Lake Kawaguchi, purple dusk
   ['colour', '11', 'pmxuhllpb033wv'],                               // Jingu Gaien ginkgo avenue
   ['colour', '11-12', 'pmxuhkd13t2zj8'],                               // Akihabara
   ['colour old quiet', '11', 'coveryusaitei p261128n2855'],         // Yusai-tei
@@ -70,7 +76,7 @@ export const SCENES: [moods: string, months: string, ids: string][] = [
   ['colour old', '1-12', 'p260719n0459'],                              // Katsuo-ji
   ['old', '1-12', 'p260721n3828'],                                     // Namba Yasaka Shrine
   ['old views', '1-12', 'p260427n4268'],                               // Kurume Daikannon
-  ['views', '1-12', 'p260721n4152'],                                   // PL Peace Tower
+  ['views', '1-12', 'p260721n4152 p260721n4267'],                      // PL Peace Tower
   ['views', '1-12', 'p260110n8981 pmxuhlvzcdapez'],                    // Sendai Daikannon
   ['colour old', '11-12', 'pmxuhlrgq9djfd'],                           // Ofuna Kannon
   ['views', '10-12', 'pmxuhjdy2p3j5x'],                                // Mount Fuji
@@ -120,6 +126,8 @@ export const SCENES: [moods: string, months: string, ids: string][] = [
   ['quiet', '1-12', 'pmxuhltmznc4m6 p260922n8984'],                    // Hiroshima Peace Memorial Park
   ['night', '1-12', 'pmxuhjbah515da'],                                 // Tokyo Tower
   ['night', '1-12', 'pmxuhi4ujaigya'],                                 // Kabukicho
+  ['night colour', '1-12', 'p250119n1352'],                            // Shinjuku, train
+  ['views water', '1-12', 'p261227n4949'],                             // Ochanomizu
   ['night views', '1-12', 'pmxuhlsrl6t0hk'],                           // Skytree from the Arakawa River
   ['night old', '1-12', 'pmxuhigmtwvr91'],                             // Tokyo Station
   ['night water', '1-12', 'pmxuhjzyvfaba9 pmxuhklrsx1r95'],            // Rainbow Bridge
