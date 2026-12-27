@@ -131,7 +131,10 @@ def main():
     four(covers, 'Places in Japan', 'places')
     four(covers, 'What will be in season?', 'plan')
     four(covers, 'Where should I go?', 'where')
-    print(f'{made + 5} share images in {OUT.relative_to(ROOT)}')
+    # the dates of the year ahead
+    year = json.loads((ROOT / 'app/data/forecast.json').read_text())['year']
+    four(covers, f'Japan in {year}', 'forecast')
+    print(f'{made + 6} share images in {OUT.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':

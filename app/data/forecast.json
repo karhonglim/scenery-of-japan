@@ -1,0 +1,87 @@
+{
+  "_about": "When each season should come in 2027, for the pages in app/data/forecast.ts. See README, 'Dates for 2027'. m: the moment (moments.ts). name: the row on /forecast/; in: the places it stands for, when the name doesn't say; places: exact names from public/places.json, the first one decides which place page the row leads to. from, best, to: dates. within: how many days the real date stayed within in four past years out of five; leave it out when the date could not be tested, and the site only says early, mid or late in the month. say: words in place of dates. what: when it isn't the moment itself. only: \"page\" where the place's own answer in visit.json says the same already.",
+  "year": 2027,
+  "made": "2026-12",
+  "rows": [
+    { "m": "snow", "name": "Biei", "in": "Shirahige Falls", "places": ["Biei, Hokkaido", "Shirahige Falls, Biei, Hokkaido"], "from": "2026-12-05", "best": "2027-02-19", "to": "2027-03-28" },
+    { "m": "snow", "name": "Ginzan Onsen", "places": ["Ginzan Onsen, Yamagata"], "from": "2026-12-15", "best": "2027-01-28", "to": "2027-03-21" },
+    { "m": "snow", "name": "Jigokudani snow monkeys", "places": ["Jigokudani snow monkeys, Nagano"], "from": "2026-12-18", "best": "2027-02-11", "to": "2027-03-30" },
+    { "m": "snow", "name": "Sapporo and Otaru", "places": ["Sapporo, Hokkaido", "Hill of the Buddha, Sapporo", "Hokkaido Shrine, Sapporo, Hokkaido", "Otaru, Hokkaido"], "from": "2026-12-22", "best": "2027-02-19", "to": "2027-03-25" },
+    { "m": "snow", "name": "Ainokura, Gokayama", "places": ["Ainokura, Gokayama, Toyama"], "from": "2026-12-27", "best": "2027-02-05", "to": "2027-03-17" },
+    { "m": "snow", "name": "Shirakawa-go", "places": ["Shirakawa-go, Gifu"], "from": "2026-12-27", "best": "2027-02-05", "to": "2027-03-17" },
+    { "m": "snow", "name": "Togakushi", "places": ["Togakushi, Nagano"], "from": "2026-12-28", "best": "2027-02-07", "to": "2027-03-14" },
+    { "m": "snow", "only": "page", "name": "Zao Onsen", "places": ["Zao Onsen, Yamagata"], "say": "January and February, often longer" },
+    { "m": "snow", "name": "Kanazawa", "places": ["Kanazawa, Ishikawa", "Kanazawa Castle Park, Ishikawa", "Kenroku-en, Kanazawa, Ishikawa", "Higashi Chaya District, Kanazawa, Ishikawa"], "say": "On and off, late December to mid February" },
+    { "m": "snow", "name": "Nikko", "places": ["Nikko, Tochigi", "Futarasan Shrine, Nikko, Tochigi", "Kanmangafuchi Jizo, Nikko, Tochigi", "Kegon Falls, Nikko, Tochigi"], "say": "On and off, January to March" },
+    { "m": "snow", "name": "Matsumoto Castle", "places": ["Matsumoto Castle, Nagano"], "say": "A few days a winter, late January to March" },
+
+    { "m": "early-sakura", "name": "Atami", "places": ["Atami cherry blossom, Shizuoka"], "from": "2026-12-11", "best": "2027-01-20", "to": "2027-02-08" },
+    { "m": "early-sakura", "name": "Matsuda", "in": "Nishihirabatake Park", "places": ["Nishihirabatake Park and Mount Fuji, Matsuda"], "from": "2027-02-06", "best": "2027-02-20", "to": "2027-03-01", "within": 10 },
+    { "m": "early-sakura", "name": "Jufuku-ji, Tokyo", "places": ["Jufuku-ji, Meguro, Tokyo"], "from": "2027-02-28", "best": "2027-03-07", "to": "2027-03-14" },
+    { "m": "early-sakura", "name": "Sumida, Tokyo", "in": "with yellow mimosa", "places": ["Sumida, Tokyo"], "from": "2027-02-25", "best": "2027-03-08", "to": "2027-03-16" },
+
+    { "m": "sakura", "name": "Tokyo", "in": "Senso-ji, Skytree, Nakano", "places": ["Senso-ji, Asakusa, Tokyo", "Tokyo Skytree, Tokyo", "Level crossing, Nakano, Tokyo"], "from": "2027-03-19", "best": "2027-03-27", "to": "2027-04-03", "within": 6 },
+    { "m": "sakura", "name": "Kyoto, Higashiyama", "in": "Kiyomizu-dera, Yasaka Pagoda", "places": ["Kiyomizu-dera, Kyoto", "Yasaka Pagoda, Kyoto"], "from": "2027-03-21", "best": "2027-03-27", "to": "2027-04-06" },
+    { "m": "sakura", "name": "Kintaikyo Bridge", "in": "Iwakuni", "places": ["Kintaikyo Bridge, Iwakuni"], "from": "2027-03-24", "best": "2027-03-29", "to": "2027-04-06", "within": 3 },
+    { "m": "sakura", "name": "Kyoto", "in": "Daigo-ji, Togetsukyo Bridge", "places": ["Daigo-ji, Kyoto", "Togetsukyo Bridge, Arashiyama, Kyoto"], "from": "2027-03-23", "best": "2027-03-30", "to": "2027-04-06", "within": 7 },
+    { "m": "sakura", "name": "Hiroshima", "in": "the castle, Peace Park, Miyajima", "places": ["Hiroshima Peace Memorial Park, Hiroshima", "Hiroshima Castle, Hiroshima", "Itsukushima Shrine, Miyajima"], "from": "2027-03-21", "best": "2027-03-31", "to": "2027-04-08", "within": 6 },
+    { "m": "sakura", "name": "Saitama", "in": "Kawagoe, Sakitama Kofun Park", "places": ["Shingashi River, Kawagoe", "Kawagoe, Saitama", "Sakitama Kofun Park, Gyoda, Saitama"], "from": "2027-03-23", "best": "2027-04-01", "to": "2027-04-08", "within": 6 },
+    { "m": "sakura", "name": "Kiyosu Castle", "in": "Aichi", "places": ["Kiyosu Castle, Aichi"], "from": "2027-03-22", "best": "2027-04-01", "to": "2027-04-08", "within": 6 },
+    { "m": "sakura", "name": "Himeji Castle", "places": ["Himeji Castle, Hyogo"], "from": "2027-03-27", "best": "2027-04-04", "to": "2027-04-10" },
+    { "m": "sakura", "name": "Kanazawa", "in": "Kenroku-en", "places": ["Kenroku-en, Kanazawa, Ishikawa"], "from": "2027-03-29", "best": "2027-04-04", "to": "2027-04-11", "within": 6 },
+    { "m": "sakura", "name": "Toyama", "in": "Funakawa cherry trees", "places": ["Funakawa cherry trees, Asahi, Toyama"], "from": "2027-04-02", "best": "2027-04-05", "to": "2027-04-12", "within": 5 },
+    { "m": "sakura", "name": "Matsumoto Castle", "places": ["Matsumoto Castle, Nagano"], "from": "2027-04-05", "best": "2027-04-10", "to": "2027-04-17" },
+    { "m": "sakura", "name": "Mount Fuji", "in": "Chureito Pagoda", "places": ["Chureito Pagoda and Mount Fuji, Fujiyoshida"], "from": "2027-04-05", "best": "2027-04-13", "to": "2027-04-18", "within": 9 },
+    { "m": "sakura", "name": "Sapporo", "in": "Hokkaido Shrine", "places": ["Hokkaido Shrine, Sapporo, Hokkaido"], "from": "2027-04-23", "best": "2027-04-27", "to": "2027-05-04", "within": 6 },
+
+    { "m": "tulips", "name": "Toyama", "in": "Asahi, beside cherry blossom", "places": ["Asahi tulips and Tateyama, Toyama"], "from": "2027-04-02", "best": "2027-04-05", "to": "2027-04-12", "within": 5 },
+    { "m": "tulips", "only": "page", "name": "Sakura Furusato Square", "in": "Chiba", "places": ["Sakura Furusato Square, Sakura, Chiba"], "say": "Closed for building work until about March 2029" },
+
+    { "m": "nemophila", "name": "Hitachi Seaside Park", "places": ["Hitachi Seaside Park, Ibaraki"], "from": "2027-04-08", "best": "2027-04-21", "to": "2027-05-03", "within": 5 },
+    { "m": "nemophila", "name": "Oishi Park, Mount Fuji", "places": ["Oishi Park and Mount Fuji, Fujikawaguchiko"], "from": "2027-04-15", "best": "2027-05-15", "to": "2027-05-31" },
+
+    { "m": "wisteria", "name": "Ashikaga Flower Park", "places": ["Ashikaga Flower Park, Tochigi"], "from": "2027-04-10", "best": "2027-04-27", "to": "2027-05-07", "within": 7 },
+    { "m": "wisteria", "name": "Kawachi Wisteria Garden", "places": ["Kawachi Wisteria Garden, Kitakyushu"], "from": "2027-04-22", "best": "2027-04-29", "to": "2027-05-05", "within": 5 },
+
+    { "m": "roses", "name": "Toden Arakawa Line, Tokyo", "places": ["Toden Arakawa Line, Tokyo"], "from": "2027-05-03", "best": "2027-05-15", "to": "2027-05-31" },
+
+    { "m": "hydrangea", "name": "Tokyo Skytree", "places": ["Tokyo Skytree, Tokyo"], "from": "2027-05-29", "best": "2027-06-05", "to": "2027-06-21" },
+    { "m": "hydrangea", "name": "Meigetsu-in, Kamakura", "places": ["Meigetsu-in, Kamakura"], "from": "2027-05-23", "best": "2027-06-09", "to": "2027-06-26", "within": 5 },
+    { "m": "hydrangea", "name": "Hase-dera, Kamakura", "places": ["Hase-dera, Kamakura"], "from": "2027-05-23", "best": "2027-06-11", "to": "2027-06-27", "within": 3 },
+    { "m": "hydrangea", "name": "Kamakura", "in": "the Enoden, Tsurugaoka Hachiman-gu", "places": ["Enoden and hydrangeas, Kamakura", "Tsurugaoka Hachiman-gu, Kamakura"], "from": "2027-05-23", "best": "2027-06-11", "to": "2027-06-27" },
+    { "m": "hydrangea", "name": "Amabiki Kannon", "in": "Ibaraki", "places": ["Amabiki Kannon, Sakuragawa, Ibaraki"], "from": "2027-06-10", "best": "2027-06-21", "to": "2027-07-12" },
+
+    { "m": "fireworks", "name": "Sumida River, Tokyo", "places": ["Tokyo Skytree, Tokyo"], "say": "31 July, if it stays on the last Saturday" },
+    { "m": "fireworks", "only": "page", "name": "Lake Suwa, Nagano", "places": ["Lake Suwa, Nagano"], "say": "15 August, if it stays on its usual day" },
+    { "m": "fireworks", "name": "Katakai, Niigata", "places": ["Katakai fireworks, Ojiya, Niigata"], "say": "Two nights in the first half of September" },
+
+    { "m": "lilies", "name": "Kinchakuda, Saitama", "places": ["Kinchakuda, Saitama"], "from": "2027-09-16", "best": "2027-09-24", "to": "2027-10-02", "within": 7 },
+
+    { "m": "kochia", "name": "Hitachi Seaside Park", "places": ["Hitachi Seaside Park, Ibaraki"], "from": "2027-10-03", "best": "2027-10-15", "to": "2027-10-24" },
+    { "m": "kochia", "name": "Oishi Park, Mount Fuji", "places": ["Oishi Park and Mount Fuji, Fujikawaguchiko"], "from": "2027-10-03", "best": "2027-10-15", "to": "2027-10-28" },
+
+    { "m": "leaves", "name": "Nikko", "in": "Lake Chuzenji, Kegon Falls", "places": ["Lake Chuzenji, Nikko, Tochigi", "Kegon Falls, Nikko, Tochigi"], "from": "2027-10-08", "best": "2027-10-23", "to": "2027-11-05", "within": 6 },
+    { "m": "leaves", "name": "Togakushi", "places": ["Togakushi, Nagano"], "from": "2027-10-13", "best": "2027-10-27", "to": "2027-11-08" },
+    { "m": "leaves", "name": "Shirakawa-go", "places": ["Shirakawa-go, Gifu"], "from": "2027-10-18", "best": "2027-10-30", "to": "2027-11-12" },
+    { "m": "leaves", "name": "Narai-juku", "places": ["Narai-juku, Nagano"], "from": "2027-10-22", "best": "2027-11-03", "to": "2027-11-14" },
+    { "m": "leaves", "name": "Mount Fuji", "in": "Arakurayama Sengen Park", "places": ["Arakurayama Sengen Park and Mount Fuji, Fujiyoshida", "Arakurayama Sengen Shrine and Mount Fuji, Fujiyoshida"], "from": "2027-10-23", "best": "2027-11-05", "to": "2027-11-18" },
+    { "m": "leaves", "name": "Lake Kawaguchi", "places": ["Lake Kawaguchi and Mount Fuji, Fuji Five Lakes"], "from": "2027-10-28", "best": "2027-11-10", "to": "2027-11-22" },
+    { "m": "leaves", "name": "Lake Ashi, Hakone", "places": ["Lake Ashi, Hakone"], "from": "2027-11-05", "best": "2027-11-15", "to": "2027-11-25" },
+    { "m": "leaves", "name": "Kyoto", "in": "Daigo-ji, To-ji", "places": ["Daigo-ji, Kyoto", "To-ji, Kyoto"], "from": "2027-11-02", "best": "2027-11-18", "to": "2027-12-02", "within": 6 },
+    { "m": "leaves", "name": "Nara", "in": "Ukimido pavilion", "places": ["Ukimido pavilion, Nara"], "from": "2027-11-03", "best": "2027-11-18", "to": "2027-12-01" },
+    { "m": "leaves", "name": "Fujinomiya", "in": "Shiraito Falls, Lake Tanuki", "places": ["Shiraito Falls, Fujinomiya", "Otodome Falls and Mount Fuji, Fujinomiya", "Lake Tanuki and Mount Fuji, Fujinomiya"], "from": "2027-11-08", "best": "2027-11-18", "to": "2027-11-28" },
+    { "m": "leaves", "name": "Kyoto, Arashiyama", "in": "Togetsukyo Bridge, Yusai-tei", "places": ["Togetsukyo Bridge, Arashiyama, Kyoto", "Yusai-tei, Arashiyama, Kyoto"], "from": "2027-11-05", "best": "2027-11-20", "to": "2027-12-03", "within": 5 },
+    { "m": "leaves", "name": "Kyoto, Higashiyama", "in": "Kiyomizu-dera", "places": ["Kiyomizu-dera, Kyoto"], "from": "2027-11-02", "best": "2027-11-25", "to": "2027-12-02", "within": 8 },
+    { "m": "leaves", "name": "Tokyo", "in": "yellow ginkgo, Jingu Gaien", "places": ["Jingu Gaien ginkgo avenue, Tokyo", "Akihabara, Tokyo"], "what": "Yellow ginkgo", "from": "2027-11-06", "best": "2027-11-26", "to": "2027-12-03", "within": 7 },
+    { "m": "leaves", "name": "Ofuna Kannon, Kamakura", "places": ["Ofuna Kannon, Kamakura"], "from": "2027-11-20", "best": "2027-12-03", "to": "2027-12-21" },
+
+    { "m": "fuji", "name": "Lake Kawaguchi and the Shonan coast", "places": ["Lake Kawaguchi and Mount Fuji, Fuji Five Lakes", "Chureito Pagoda and Mount Fuji, Fujiyoshida", "Enoden and Mount Fuji, Kamakura", "Enoshima and Mount Fuji, Kanagawa", "Shichirigahama and Mount Fuji, Kamakura", "Morito Shrine and Mount Fuji, Hayama"], "say": "Clear on about six mornings in ten, December and January" },
+
+    { "m": "nights", "only": "page", "name": "Roppongi Keyakizaka", "in": "trees in lights", "places": ["Roppongi Keyakizaka, Tokyo"], "what": "Winter lights", "say": "Early November to 25 December, as in past years" },
+    { "m": "nights", "only": "page", "name": "Odaiba", "in": "fireworks", "places": ["Fireworks over Odaiba, Tokyo"], "what": "Fireworks", "say": "Saturdays in December, as in 2026" },
+
+    { "m": "also-winter", "name": "Mount Omuro, Ito", "in": "the hill is set on fire", "places": ["Mount Omuro, Ito, Shizuoka"], "what": "Grass burning", "say": "14 February, or a week later if it is wet or windy" },
+    { "m": "also-spring", "name": "Kyushu", "in": "fresh green, Takachiho Gorge", "places": ["Takachiho Gorge, Miyazaki", "Kamishikimi Kumanoimasu Shrine, Kumamoto"], "what": "Fresh green", "from": "2027-04-20", "best": "2027-05-02", "to": "2027-05-31" },
+    { "m": "also-summer", "name": "Oishi Park, Mount Fuji", "in": "lavender", "places": ["Oishi Park and Mount Fuji, Fujikawaguchiko"], "what": "Lavender", "from": "2027-06-20", "best": "2027-07-05", "to": "2027-07-18" }
+  ]
+}

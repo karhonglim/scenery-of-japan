@@ -13,8 +13,8 @@ export type Moment = {
 };
 
 export const MOMENTS: Moment[] = [
-  { key: 'early-sakura', name: 'Early cherry blossom', season: 'winter', from: '01-25', to: '03-10', when: 'late January to early March',
-    line: 'Atami and Kawazu cherries bloom weeks before the main season, often with Fuji still white behind them.',
+  { key: 'early-sakura', name: 'Early cherry blossom', season: 'winter', from: '01-10', to: '03-10', when: 'mid January to early March',
+    line: 'The cherries of Atami bloom in January and those of Matsuda in February, weeks before the main season, often with Fuji still white behind them.',
     ids: ['pmxuhizyk5mk1g', 'pmxuhj0dacpkb3', 'pmxuhl5ehp4vs0', 'pmxuhio4pvy456', 'pmxuhiq2wq9t5f'] },
   { key: 'sakura', name: 'Cherry blossom', season: 'spring', from: '03-20', to: '04-15', when: 'late March to mid April',
     line: 'Tokyo usually blooms in the last week of March; Kawagoe and Saitama follow within days.',

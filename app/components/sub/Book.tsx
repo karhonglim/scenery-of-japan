@@ -1,7 +1,9 @@
 // A photo book: one photo to a page, swiped sideways. The season books (/book/winter/ ...) and the one of people (/book/people/)
 // share it. The photos are in app/data/books.ts, the look in app/season-book.css, what it does in app/behaviour/book.js.
+import { Fragment } from 'react';
 import { altOf, areaOf, momentsFor, MONTHS_LONG, SEASONS, type Photo } from '../../data/photos';
 import type { Season } from '../../data/moments';
+import { linesFor, YEAR } from '../../data/forecast';
 import { answerFor } from '../../data/visit';
 import { B } from './Shell';
 import { placeOf, when } from './Tiles';
@@ -20,7 +22,7 @@ const HOLD = `(()=>{const d=document.documentElement,i=document.currentScript.cl
 d.dataset.hold='';const go=()=>{delete d.dataset.hold};for(const e of ['load','error'])i.addEventListener(e,go,{once:true})})()`;
 
 function BookPage({ p, n }: { p: Photo; n: number }) {
-  const { place, where } = placeOf(p), area = areaOf(p), moment = momentsFor(p)[0], answer = answerFor(p.label);
+  const { place, where } = placeOf(p), area = areaOf(p), moment = momentsFor(p)[0], answer = answerFor(p.label), ahead = linesFor(p.label);
   // the same place in the other seasons it was photographed in
   const others = area ? SEASONS.filter(s => s.key !== p.season && area.photos.some(x => x.month && x.season === s.key)) : [];
   // the copies are 800 and 1600 px along the longer side; a phone shows the print 84vw wide and needs the large one
@@ -47,6 +49,7 @@ function BookPage({ p, n }: { p: Photo; n: number }) {
         <h2>{p.placed ? p.label : 'Japan'}</h2>
         {answer ? <>
           <p><b>When to go</b><br />{answer.when}</p>
+          {ahead.length > 0 && <p><b>In {YEAR}</b>{ahead.map(l => <Fragment key={l}><br />{l}</Fragment>)}</p>}
           <p><b>How to get there</b><br />{answer.how}</p>
           {answer.know && <p><b>Good to know</b><br />{answer.know}</p>}
           <p className="bk-chk">Checked in {MONTHS_LONG[+answer.checked.slice(5) - 1]} {answer.checked.slice(0, 4)}. Times and dates can change.</p>

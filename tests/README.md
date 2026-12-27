@@ -23,6 +23,7 @@ One at a time:
     node tests/book.js  <url>     # the photo books: stories, turning, the cross, small windows
     node tests/wheel.js <url>     # the colour wheel
     node tests/ask.js   <url>     # Ask about this photo: the link, the sheet, keys, Back, no answer
+    node tests/forecast.js <url>  # Dates for 2027: the page, the same dates on season and place pages, More, the books, the planner
     node tests/swipe.js <url>     # full-screen photos follow the finger, zoom, close; the cover turns into the book
     node tests/where.js <url>     # Where should I go?: every month and mood, others, shared address, links
     python3 tests/instagram_mock.py # the Instagram strip script, against a pretend API

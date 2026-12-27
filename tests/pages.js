@@ -96,7 +96,7 @@ const page = async (c, errs) => {
       await p.setViewportSize(was);
       // the menu is on every page
       await p.tap('#menuopen'); await p.waitForTimeout(400);
-      ok('phone: the menu opens here too', await p.evaluate(() => document.getElementById('menu').open && document.querySelectorAll('#menu nav a').length === 8));
+      ok('phone: the menu opens here too', await p.evaluate(() => document.getElementById('menu').open && document.querySelectorAll('#menu nav a').length === 9));
       await p.tap('#menu .ask-x');
     }
 

@@ -262,3 +262,12 @@ that looked like a pop-up; a photo opened from a shared link never said whose it
 - **Quieter details:** no arrows on links, no blurred bar, words in place of small boxes, the same line of text at the end of every page.
 - **Fixed:** on phones the planner's map no longer covers its list of stops; "Plan a trip" on `/album/` led to a missing page; month buttons are
   read out as they are written; the Instagram pictures wait for the cover photo.
+
+## Dates for 2027 (27 Dec 2026)
+Kar Hong asked for the 2027 season forecast to go into the site. Visitors most want to know when to go, and the site only gave typical dates.
+- **Japan in 2027** (`/forecast/`): every place with a season, in the order it comes, on the paper of its season, with one line showing when.
+- **Where people already look:** a line on place and season pages, under More on a photo and in the books, and the planner shows what is at its best on the chosen dates.
+- **No more certain than it is:** a day only where past years were tested, otherwise early, mid or late in the month. The page says how the dates were made and how far off they were.
+- **It goes by itself:** the dates disappear on 1 January 2028.
+- **Corrected on the way:** the red maples at Arakurayama come early to mid November, early cherry starts in mid January in Atami, and the countdown to sakura runs to 19 March.
+- **Left out:** the weekend shoot plan, which is Kar Hong's own, and Katsuo-ji, where the forecast and the usual dates disagree.
