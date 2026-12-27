@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 // make it redraw everything. Each is its own file: all download at once, then start in turn.
 const count = () => import('../behaviour/count');    // visit counting and Follow taps (GoatCounter)
 const atlas = () => import('../behaviour/atlas');    // the map, place search, colour, chapters, full-screen viewer
-const extras = () => import('../behaviour/extras');  // toast, months, wallpapers, edits, press and hold
+const extras = () => import('../behaviour/extras');  // toast, wallpapers, edits, press and hold
 const trip = () => import('../behaviour/trip');      // the trip list
 const PAGES = {
   home: [count, atlas,

@@ -65,6 +65,16 @@
 
 .bk :is(a,button):focus-visible,.bk-strip:focus-visible .bk-cap h2{outline:2px solid var(--ink);outline-offset:3px}
 
+/* phones: a wide photo goes from edge to edge, in the middle of the page rather than at the foot of a tall print's place. Its page
+   keeps the others' width, so turning stays the same, and gives the photo room on both sides. */
+@media (max-width:799px) and (orientation:portrait){
+  .bk-page.wide{margin-inline:var(--in) calc(100vw - var(--w) - var(--in))}
+  .bk-page.wide .bk-print{--p:calc(100vw/var(--ar));width:calc(100vw + 2px);margin-left:calc(-1*var(--in) - 1px);   /* a pixel over, as the page can stop half a pixel off */
+
+    margin-top:max(0px,calc((100dvh - var(--head) - env(safe-area-inset-bottom) - env(safe-area-inset-top) - var(--p) - 140px)*.45))}
+  /* there is room for larger words */
+  .bk-page.wide .bk-cap{padding-top:20px;width:calc(100vw - 2*var(--in))}.bk-page.wide .bk-cap h2{font-size:26px}.bk-page.wide .bk-say{font-size:16px}
+}
 /* wide screens: the photo in the middle, its neighbours on both sides */
 @media (min-width:800px){
   .bk{--in:36px;--gap:6vw;--head:84px;--foot:168px;--w:64vw;--box:var(--h);--top:0px}
@@ -76,7 +86,7 @@
 }
 @media (min-width:800px) and (hover:hover){.bk-nav{display:grid}.bk-n{width:92px;margin-right:36px;text-align:center}}
 /* short screens: the photo needs the room more than its story does */
-@media (max-height:599px) and (max-width:799px){.bk{--foot:112px}.bk-cap .bk-say{display:none}}
+@media (max-height:599px) and (max-width:799px){.bk{--foot:112px}.bk-page:not(.wide) .bk-say{display:none}}
 /* phones held sideways */
 @media (max-height:500px) and (orientation:landscape){
   .bk{--in:24px;--head:44px;--foot:78px;--w:64vw;--gap:40px;--box:var(--h);--top:0px}

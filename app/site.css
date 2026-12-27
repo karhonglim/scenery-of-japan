@@ -109,7 +109,7 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 .bar-follow{font-weight:700;font-size:14px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg)!important}
 .bar-follow:hover{opacity:.88}
 @media (prefers-reduced-motion:reduce){.bar,body.past-hero .bar{transition:none}}
-#atlas,#chapters,#months,#mood,#about{scroll-margin-top:56px}
+#atlas,#chapters,#mood,#about{scroll-margin-top:56px}
 
 /* phone-first interactions */
 #hero .year{touch-action:manipulation}            /* no double-tap zoom: double-tap likes */
@@ -149,21 +149,7 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
   #atlas{scroll-margin-top:0}
 }
 
-/* ---------- Japan by month ---------- */
-.months .lead,.walls .lead,.edits .lead{color:var(--mute);margin:0;max-width:62ch}
-.mpick{display:flex;gap:6px;margin:22px 0 0;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-.mpick::-webkit-scrollbar{display:none}
-.mpick button{flex:0 0 auto;min-width:52px;min-height:44px;padding:0 12px;border-radius:999px;font-weight:700}
-.mpick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.mpick button:disabled{opacity:.35;cursor:default}
-.msum{margin:16px 0 14px;color:var(--ink);font-size:16px;min-height:1.5em}
-.mplan{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 12px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}.mplan[hidden]{display:none}
-.mstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
-.mstrip::-webkit-scrollbar{display:none}
-.mstrip button{flex:0 0 auto;height:clamp(200px,36vh,420px);min-height:0;padding:0;border:0;border-radius:4px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in}
-.mstrip img{width:100%;height:100%;object-fit:cover;display:block}
-.mstrip button{max-width:82vw}
-@media (min-width:1340px){.mstrip{margin-inline:0;padding-inline:0;scroll-padding-inline:0}}
+.walls .lead,.edits .lead{color:var(--mute);margin:0;max-width:62ch}
 
 /* ---------- phone wallpapers ---------- */
 .wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.5vw,32px);margin-top:24px;max-width:900px}
@@ -227,38 +213,35 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
 /* site bar: Wallpapers and About only on wide screens */
 .bar-links a.wide{display:none}
 @media (min-width:1000px){.bar-links a.wide{display:inline}}
-#months,#wallpapers,#edits,#about{scroll-margin-top:56px}
-@media (max-width:640px){#months,#wallpapers,#edits,#about{scroll-margin-top:0}}
+#wallpapers,#edits,#about{scroll-margin-top:56px}
+@media (max-width:640px){#wallpapers,#edits,#about{scroll-margin-top:0}}
 
 /* ---------- each section on its own blurred photo ----------
    bg/<section>.jpg (light) and bg/<section>-dark.jpg are made by tools/section_backgrounds.py:
    blurred, kept to a brightness the text stays readable on, and stretched so a tall section
    shows the photo's whole run of colour. The small grey text is a touch darker here to match. */
-#chapters,#months,#mood,#wallpapers,#edits,#about{
+#chapters,#mood,#wallpapers,#edits,#about{
   --mute:light-dark(#435053,#b3bdbe);
   background:var(--bg) var(--sbg) center/100% 100% no-repeat;border-top:0;margin-top:0}
 #chapters{--sbg:url(/scenery-of-japan/bg/chapters.jpg)}
-#months{--sbg:url(/scenery-of-japan/bg/months.jpg)}
 #mood{--sbg:url(/scenery-of-japan/bg/mood.jpg)}
 #wallpapers{--sbg:url(/scenery-of-japan/bg/wallpapers.jpg)}
 #edits{--sbg:url(/scenery-of-japan/bg/edits.jpg)}
 #about{--sbg:url(/scenery-of-japan/bg/about.jpg)}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme=light]) #chapters{--sbg:url(/scenery-of-japan/bg/chapters-dark.jpg)}
-  :root:not([data-theme=light]) #months{--sbg:url(/scenery-of-japan/bg/months-dark.jpg)}
   :root:not([data-theme=light]) #mood{--sbg:url(/scenery-of-japan/bg/mood-dark.jpg)}
   :root:not([data-theme=light]) #wallpapers{--sbg:url(/scenery-of-japan/bg/wallpapers-dark.jpg)}
   :root:not([data-theme=light]) #edits{--sbg:url(/scenery-of-japan/bg/edits-dark.jpg)}
   :root:not([data-theme=light]) #about{--sbg:url(/scenery-of-japan/bg/about-dark.jpg)}
 }
 :root[data-theme=dark] #chapters{--sbg:url(/scenery-of-japan/bg/chapters-dark.jpg)}
-:root[data-theme=dark] #months{--sbg:url(/scenery-of-japan/bg/months-dark.jpg)}
 :root[data-theme=dark] #mood{--sbg:url(/scenery-of-japan/bg/mood-dark.jpg)}
 :root[data-theme=dark] #wallpapers{--sbg:url(/scenery-of-japan/bg/wallpapers-dark.jpg)}
 :root[data-theme=dark] #edits{--sbg:url(/scenery-of-japan/bg/edits-dark.jpg)}
 :root[data-theme=dark] #about{--sbg:url(/scenery-of-japan/bg/about-dark.jpg)}
 /* room to breathe now that sections meet edge to edge */
-#chapters,#months,#mood,#wallpapers,#edits{padding-block:clamp(48px,7vw,96px)}
+#chapters,#mood,#wallpapers,#edits{padding-block:clamp(48px,7vw,96px)}
 
 /* ---------- the trip: a chapter to a spread ---------- */
 /* its first photo stands whole on one page; its words are at the top of the other and the rest of its photos, whole too, in one row at the foot */
@@ -279,12 +262,11 @@ body.past-hero .bar{transform:none;visibility:visible;transition:transform .35s 
   body.pub #chlist .ch:nth-child(even)>.chlead{grid-column:2}
 }
 @media (min-width:1000px){body.pub #chlist .ch{--w:min(clamp(560px,76vh,640px)*var(--ar),60%)}}
-.mstrip button{height:clamp(150px,26vh,280px)}
 @media (max-width:600px){#grid button{flex:1 1 calc(33.33% - 7px)!important}}
 
 /* ---------- press and hold to enlarge ---------- */
-#chlist button,#mstrip button,#pmstrip button,#grid button,.wall{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-#chlist img,#mstrip img,#pmstrip img,#grid img,.wall,.wall img{-webkit-user-drag:none}
+#chlist button,#pmstrip button,#grid button,.wall{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#chlist img,#pmstrip img,#grid img,.wall,.wall img{-webkit-user-drag:none}
 .peek{position:fixed;inset:0;z-index:80;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;
   background:rgba(8,10,12,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s;pointer-events:none}
 .peek.on{opacity:1;visibility:visible;transition:opacity .18s}
@@ -383,8 +365,8 @@ body:has(#hero):not(.past-hero) .trippill{opacity:0;transform:translateY(12px);p
    bottom, so one section melts into the next through this colour instead of a hard edge.
    Colours are each photo's average, from tools/section_backgrounds.py. */
 body{--tint:light-dark(#f2eee6,#1a1f21);background-color:var(--tint)}
-#chapters,#months,#mood,#wallpapers,#edits,#about{position:relative;background:none;--fade:clamp(56px,9vw,140px)}
-:is(#chapters,#months,#mood,#wallpapers,#edits,#about)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+#chapters,#mood,#wallpapers,#edits,#about{position:relative;background:none;--fade:clamp(56px,9vw,140px)}
+:is(#chapters,#mood,#wallpapers,#edits,#about)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:var(--bg) var(--sbg) center/100% 100% no-repeat;
   -webkit-mask-image:linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
           mask-image:linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}

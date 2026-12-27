@@ -264,7 +264,11 @@ button.pg-pic:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
 .plan-stops h3{margin:0 0 2px;font-size:17px;line-height:1.25}
 .plan-stops p{margin:0;font-size:13px;color:var(--mute);line-height:1.4}
 .plan-stops p span{display:inline-block}   /* a name goes to the next line whole */
-.plan-when{font-family:var(--dot)!important;font-size:11px!important;margin-top:3px!important}
+.plan-stops h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.plan-d{flex:none;font:600 14px/1.25 var(--font);color:var(--mute)}   /* how long to stay */
+.plan-more{margin:0;padding-top:18px;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--mute)}
+.plan-more b{display:block;color:var(--ink);font-weight:700;line-height:1.5}.plan-more span{white-space:nowrap}
+.plan-more a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px;padding-block:6px}
 .plan-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .plan-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:700 15px var(--font);text-decoration:none;cursor:pointer}
 .plan-btn:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}

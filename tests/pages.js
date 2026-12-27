@@ -96,7 +96,7 @@ const page = async (c, errs) => {
       await p.setViewportSize(was);
       // the menu is on every page
       await p.tap('#menuopen'); await p.waitForTimeout(400);
-      ok('phone: the menu opens here too', await p.evaluate(() => document.getElementById('menu').open && document.querySelectorAll('#menu nav a').length === 9));
+      ok('phone: the menu opens here too', await p.evaluate(() => document.getElementById('menu').open && document.querySelectorAll('#menu nav a').length === 8));
       await p.tap('#menu .ask-x');
     }
 
@@ -135,6 +135,15 @@ const page = async (c, errs) => {
     await p.waitForTimeout(600);
     const pl = await p.evaluate(() => ({ head: document.querySelector('.plan-head h2')?.textContent, on: document.querySelector('.plan-head .pg-sub b')?.textContent, stops: document.querySelectorAll('.plan-stops li').length, trip: document.querySelector('.plan-acts a')?.getAttribute('href'), gm: document.querySelector('.plan-acts a[href*="google.com/maps/dir"]')?.href }));
     ok(`${tag}: planner by dates`, /24 Mar/.test(pl.head || '') && /Cherry blossom/.test(pl.on || '') && pl.stops >= 3 && /#trip-[a-z0-9.]+$/.test(pl.trip || '') && !!pl.gm, JSON.stringify(pl));
+    // the stops fit the days: never more than there are days, all days used, no place twice, and nowhere that is closed
+    const off = [];
+    for (const [f, t, n] of [['2026-12-29', '2027-01-05', 8], ['2027-02-01', '2027-02-02', 2], ['2027-05-15', '2027-05-15', 1], ['2027-04-10', '2027-04-18', 9], ['2027-10-12', '2027-10-25', 14], ['2027-01-10', '2027-02-05', 27]]) {
+      await p.goto(SITE + `plan/?from=${f}&to=${t}`, { waitUntil: 'load' }); await p.waitForSelector('.plan-stops li');
+      const r = await p.evaluate(() => ({ names: [...document.querySelectorAll('.plan-stops h3')].map(h => h.firstChild.textContent), days: [...document.querySelectorAll('.plan-d')].reduce((s, d) => s + parseInt(d.textContent), 0), more: [...document.querySelectorAll('.plan-more a')].map(a => a.textContent), wide: document.documentElement.scrollWidth - innerWidth }));
+      const all = [...r.names, ...r.more];
+      if (r.days !== n || r.names.length > Math.min(10, Math.ceil(n * .7)) || new Set(all).size !== all.length || all.includes('Sakura Furusato Square') || r.wide > 0) off.push(f + ' ' + JSON.stringify(r));
+    }
+    ok(`${tag}: the planner's stops fit the days`, !off.length, off.join(' | '));
     await p.goto(SITE + 'plan/', { waitUntil: 'load' }); await p.waitForTimeout(500);
     await p.locator('.pg-year button', { hasText: 'Wisteria' }).click(); await p.waitForTimeout(400);
     const py = await p.evaluate(() => ({ on: document.querySelector('.plan-head .pg-sub b')?.textContent, list: !!document.querySelector('.pg-year'), y: scrollY }));
@@ -153,7 +162,7 @@ const page = async (c, errs) => {
     const ex = await p.evaluate(() => ({ cards: document.querySelectorAll('#explore .pg-card').length, parts: [...document.querySelectorAll('#site :is(main > section, footer)')].filter(e => e.offsetHeight).map(e => e.id).join(), months: document.querySelectorAll('#where nav a').length, seasons: document.querySelectorAll('#where .yr-k').length }));
     ok(`${tag}: home page has four parts and its foot`, ex.cards >= 13 && ex.parts.replace('instagram,', '') === 'hero,explore,atlas,where,end' && ex.months === 12 && ex.seasons === 4, JSON.stringify(ex));
     // links to sections that have moved
-    for (const [h, id, at] of [['chapters', 'chapters', 'album/'], ['months', 'months', 'album/'], ['mood', 'mood', 'album/'], ['about', 'about', 'album/'], ['collage', 'collage', 'album/'], ['go', 'where', '']]) {
+    for (const [h, id, at] of [['chapters', 'chapters', 'album/'], ['months', 'wh', 'where/'], ['mood', 'mood', 'album/'], ['about', 'about', 'album/'], ['collage', 'collage', 'album/'], ['go', 'where', '']]) {
       await p.goto('about:blank'); await p.goto(SITE + '#' + h, { waitUntil: 'load' }); await p.waitForTimeout(2500);
       const m = await p.evaluate(id => ({ path: location.pathname, top: Math.round(document.getElementById(id)?.getBoundingClientRect().top ?? 1e4), end: scrollY + innerHeight >= document.documentElement.scrollHeight - 2 }), id);
       ok(`${tag}: old link #${h} still lands on its section`, m.path === '/scenery-of-japan/' + at && (Math.abs(m.top) < 90 || (m.end && m.top > 0 && m.top < 300)),   // the last section can sit lower: the page ends there

@@ -28,7 +28,7 @@ export function Months() {
   return (
     <section className="yr" id="where" aria-labelledby="yrh">
       <div className="yr-top">
-        <h2 id="yrh">Where should I go?</h2>
+        <h2 id="yrh">Japan, season by season</h2>
         <p className="lead">Tap a season for its photos, or a month for three places to go.{CURRENT && <> <a href={`${B}/forecast/`}>See the dates for {YEAR}</a></>}</p>
       </div>
       <div className="yr-year">

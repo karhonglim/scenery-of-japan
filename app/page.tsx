@@ -11,7 +11,7 @@ import { Behaviour } from './components/Behaviour';
 import { Explore, Months } from './components/Explore';
 
 // Sections that used to be on this page: links to them, from before 23 December 2026, go where they live now.
-const MOVED = `(()=>{const h=location.hash.slice(1);if(/^(collage|chapters|months|mood|wallpapers|edits|about)$/.test(h))location.replace('album/'+location.search+(h==='collage'?'':'#'+h));else if(h==='go')location.replace('#where')})()`;
+const MOVED = `(()=>{const h=location.hash.slice(1);if(h==='months')location.replace('where/');else if(/^(collage|chapters|mood|wallpapers|edits|about)$/.test(h))location.replace('album/'+location.search+(h==='collage'?'':'#'+h));else if(h==='go')location.replace('#where')})()`;
 
 // Closing a season's book: the cover swings shut over it (pages.css). Only when the cover is what the visitor comes back to.
 const SHUT = `addEventListener('pagereveal',e=>{if(e.viewTransition&&/\\/book\\//.test(window.navigation?.activation?.from?.url||'')&&!/^#(photo|place)-/.test(location.hash))e.viewTransition.types?.add('shut')})`;
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE },
 };
 
-// The home page, in four parts: the cover, Japan place by place, the map and "Where should I go?", then the latest Instagram posts and the foot. Everything else is on
+// The home page, in four parts: the cover, Japan place by place, the map and Japan season by season, then the latest Instagram posts and the foot. Everything else is on
 // /album/ (app/album/page.tsx) and the other pages, one tap away in the menu. The scripts that bring each part to
 // life are loaded after it.
 export default function Home() {

@@ -13,7 +13,7 @@
 .wh-moods span{margin-top:3px}
 .wh-moods img{display:block;width:100%;height:72px;object-fit:cover;border-radius:2px;background:color-mix(in srgb,var(--ink) 8%,var(--bg));transition:opacity .3s}
 .wh-moods:has([aria-pressed=true]) button:not([aria-pressed=true]) img{opacity:.5}
-/* the line under the word in use, as on the map and in Japan by month */
+/* the line under the word in use, as on the map */
 .wh-ask span{position:relative;display:inline-block;padding:4px 0 6px}
 .wh-ask span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .wh-ask [aria-pressed=true] span::after{transform:none}

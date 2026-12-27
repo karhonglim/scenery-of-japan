@@ -1,6 +1,6 @@
 /* What only the home page has: the year under the map and the foot of the page. And the menu's button in the bar, on every page. */
 
-/* "Where should I go?": one photo for each season, edge to edge, with its name and three months on it */
+/* Japan, season by season: one photo for each season, edge to edge, with its name and three months on it */
 .yr{scroll-margin-top:56px}
 .yr-top{box-sizing:content-box;max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,88px) max(5vw,16px) clamp(24px,3vw,40px)}
 .yr-top h2{margin:0}
