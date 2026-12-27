@@ -13,12 +13,10 @@ export const BOOKS: Record<Season, string[]> = {
     'pmxuhma50bnp0m', 'pmxuhjg55uvy6v', 'pmxuhjoafvk23c', 'pmxuhhwpa2vxiy', 'pmxuhkxz3t7vuv', 'pmxuhl5ehp4vs0'],
 };
 
-// The book of people (/book/people/): one small person in a big, quiet place, whatever the season.
+// Someone in a big place (/book/people/): one small person in a big, quiet place, whatever the season. Its photos are in piles.ts.
 export const PEOPLE = {
   name: 'Someone in a big place', char: '人', cover: 'pmxuhlznlazc0k',
   line: 'Rivers, forests and snow, each with one or two small people in it.',
-  ids: ['pmxuhkmblx57qp', 'p260103n8119', 'pmxuhjoafvk23c', 'pmxuhjzpuntdqb', 'p260217n5751', 'pmxuhkv7iesqmh', 'pmxuhicdk192bp',
-    'pmxuhja39lzdst', 'pmxuhixmnivnxa', 'pmxuhlaz7y77l3', 'pmxuhikabyroqc', 'pmxuhim930xx9w', 'pmxuhlnam7z4iw', 'pmxuhlznlazc0k'],
 };
 
 // Photos that open a season on a place's page whatever else is there (openerOf in photos.ts):

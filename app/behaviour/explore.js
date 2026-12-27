@@ -24,7 +24,7 @@ function loadCards() {
     });
   });
   const inView = () => show(cards.slice(0, Math.ceil(rail.clientWidth / (cards[0]?.offsetWidth || 160))));
-  const all = () => show([...cards, ...document.querySelectorAll('#instagram .ig-rail')]);
+  const all = () => show([...cards, ...document.querySelectorAll('#fuji .pile, #instagram .ig-rail')]);
   if (window.coverDone || scrollY > 0) { all(); return; }
   if (window.coverNext) inView(); else addEventListener('cover-next', inView, { once: true });
   ['cover-done', 'scroll'].forEach(ev => addEventListener(ev, all, { once: true, passive: true }));

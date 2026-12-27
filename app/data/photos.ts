@@ -26,12 +26,13 @@ export type Photo = {
 const fmtExp = (e: number) => e >= 1 ? `${+e.toFixed(1)} s` : `1/${Math.round(1 / e)} s`;
 
 let cache: Photo[] | null = null;
-export function photos(): Photo[] {
+/** Every photo, also those kept off the site (similar.json). Only for pages that name their photos one by one (piles.ts). */
+export function everyPhoto(): Photo[] {
   if (cache) return cache;
   const g = json('gallery/photos.json'), pl = json('places.json');
   const chk = new Set<string>(pl._check || []), pins: Record<string, [number, number]> = pl._pins || {};
   const avif = !!g.avif;
-  cache = (g.photos as any[]).filter(p => !(p.id in similar)).map(p => {
+  cache = (g.photos as any[]).map(p => {
     const where = typeof pl[p.id] === 'string' ? pl[p.id] as string : null;
     const label: string = where || p.place;
     let lat = p.lat ?? null, lon = p.lon ?? null, approx = false;
@@ -51,6 +52,9 @@ export function photos(): Photo[] {
   }).sort((a, b) => (a.time ?? 9e15) - (b.time ?? 9e15));
   return cache;
 }
+
+let shown: Photo[] | null = null;
+export const photos = (): Photo[] => shown ??= everyPhoto().filter(p => !(p.id in similar));
 
 export const byId = (id: string) => photos().find(p => p.id === id);
 

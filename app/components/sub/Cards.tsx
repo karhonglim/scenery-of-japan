@@ -60,7 +60,7 @@ export function SeasonCard({ s }: { s: (typeof SEASONS)[number] }) {
   );
 }
 
-// The way to the book of people (/book/people/), on the season pages: its cover, and what is in it.
+// The way to Someone in a big place (/book/people/), on the season pages: one of its photos, and what is in it.
 export function PeopleBook() {
   const p = byId(PEOPLE.cover)!;
   return (
@@ -69,7 +69,7 @@ export function PeopleBook() {
         <Pic p={p} size="hero" alt="" sizes="(max-width: 640px) 100vw, 60vw" />
         <span lang="ja" aria-hidden="true">{PEOPLE.char}</span>
       </span>
-      <span className="pg-bandwords"><strong>{PEOPLE.name}</strong> <span>{PEOPLE.line}</span> <b>Open the book</b></span>
+      <span className="pg-bandwords"><strong>{PEOPLE.name}</strong> <span>{PEOPLE.line}</span> <b>See them all</b></span>
     </a>
   );
 }

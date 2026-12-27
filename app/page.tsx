@@ -9,6 +9,7 @@ import { Footer } from './components/About';
 import { TripPill, TripList } from './components/Trip';
 import { Behaviour } from './components/Behaviour';
 import { Explore, Months } from './components/Explore';
+import { FujiBand } from './components/Pile';
 
 // Sections that used to be on this page: links to them, from before 23 December 2026, go where they live now.
 const MOVED = `(()=>{const h=location.hash.slice(1);if(h==='months')location.replace('where/');else if(/^(collage|chapters|mood|wallpapers|edits|about)$/.test(h))location.replace('album/'+location.search+(h==='collage'?'':'#'+h));else if(h==='go')location.replace('#where')})()`;
@@ -35,6 +36,7 @@ export default function Home() {
         <AtlasCover />
         <main>
           <Slideshow />
+          <FujiBand />
           <Explore />
           <PhotoMap />
           <Months />

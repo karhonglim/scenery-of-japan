@@ -1,5 +1,4 @@
-// A photo book: one photo to a page, swiped sideways. The season books (/book/winter/ ...) and the one of people (/book/people/)
-// share it. The photos are in app/data/books.ts, the look in app/season-book.css, what it does in app/behaviour/book.js.
+// A season's photo book (/book/winter/ ...): one photo to a page, swiped sideways. The photos are in app/data/books.ts, the look in app/season-book.css, what it does in app/behaviour/book.js.
 import { Fragment } from 'react';
 import { altOf, areaOf, momentsFor, MONTHS_LONG, SEASONS, type Photo } from '../../data/photos';
 import type { Season } from '../../data/moments';
@@ -65,10 +64,10 @@ function BookPage({ p, n }: { p: Photo; n: number }) {
   );
 }
 
-/** id: its address (/book/<id>/) and its paper (data-now in book.css). char and name: its title. close: where the cross leads; back: to the
- *  page the visitor came from, when that is on this site. next: the season's book that its last page turns to. all: the link beside Follow. */
-export function Book({ id, char, name, title, photos, close, back, next, all }: {
-  id: string; char: string; name: string; title: string; photos: Photo[]; close: string; back?: boolean; next: Season; all: { href: string; text: string };
+/** id: its address (/book/<id>/) and its paper (data-now in book.css). char and name: its title. close: where the cross leads.
+ *  next: the season's book that its last page turns to. all: the link beside Follow. */
+export function Book({ id, char, name, title, photos, close, next, all }: {
+  id: string; char: string; name: string; title: string; photos: Photo[]; close: string; next: Season; all: { href: string; text: string };
 }) {
   const s = SEASONS.find(x => x.key === next)!, sl = seasonSlide(next), n = photos.length;
   return (
@@ -77,7 +76,7 @@ export function Book({ id, char, name, title, photos, close, back, next, all }: 
       {/* the next season's paper, which comes through as its page is turned to */}
       <div className="bk-paper" data-now={next} aria-hidden="true" />
       <header className="bk-head">
-        <a className="bk-x" href={close} data-back={back ? '' : undefined} aria-label="Close the book">
+        <a className="bk-x" href={close} aria-label="Close the book">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" /></svg>
         </a>
         <h1><span lang="ja" aria-hidden="true">{char}</span> {name}</h1>

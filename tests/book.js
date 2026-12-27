@@ -1,4 +1,4 @@
-// The season books and the book of people: the way in from the cover, swiping, the last page, "When and where", Back, and small screens.
+// The season books: the way in from the cover, swiping, the last page, "When and where", Back, and small screens.
 // usage: node book.js <site url ending in /scenery-of-japan/>
 const { chromium } = require('playwright');
 const SITE = process.argv[2] || 'https://karhonglim.github.io/scenery-of-japan/';
@@ -23,7 +23,7 @@ const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
       return [...document.querySelectorAll('.slide .into')].map(a => { const s = a.closest('.slide').getBoundingClientRect(), r = a.getBoundingClientRect(); return { gap: Math.round(r.left - s.left + y.left - f.right), over: Math.round(r.right - s.right), h: r.height, t: a.textContent }; }); });
     ok(`${tag}: cover links fit`, door.length === 5 && door.every(d => d.gap >= 8 && d.over <= 0 && d.h >= 44), JSON.stringify(door));
 
-    for (const s of [...SEASONS, 'people']) {
+    for (const s of SEASONS) {
       await p.goto(SITE + `book/${s}/`); await p.waitForFunction(() => document.querySelector('.bk-strip.ready'));
       const n = await p.evaluate(() => +document.querySelector('.bk').dataset.count);
       const bad = [];
@@ -39,8 +39,7 @@ const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
       }
       ok(`${tag}: ${s}, all ${n} photos and the last page fit`, !bad.length, bad.join(' | '));
       const end = await p.evaluate(() => ({ paper: +document.querySelector('.bk-paper').style.opacity, next: document.querySelector('.bk-end a').getAttribute('href'), wide: document.documentElement.scrollWidth - innerWidth }));
-      const after = s === 'people' ? SEASONS : [SEASONS[(SEASONS.indexOf(s) + 1) % 4]];   // the book of people ends on the season it is now
-      ok(`${tag}: ${s} ends on the next season`, end.paper > .98 && after.some(x => end.next.endsWith(`/book/${x}/`)) && end.wide <= 0, JSON.stringify(end));
+      ok(`${tag}: ${s} ends on the next season`, end.paper > .98 && end.next.endsWith(`/book/${SEASONS[(SEASONS.indexOf(s) + 1) % 4]}/`) && end.wide <= 0, JSON.stringify(end));
       const head = await p.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(); document.querySelector('.bk-n').style.visibility = 'visible'; return { left: Math.round(r('.bk-head h1').left - r('.bk-x svg').right), right: Math.round(r('.bk-n').left - r('.bk-head h1').right) }; });
       ok(`${tag}: ${s}, its name is clear of the cross and the count`, head.left >= 4 && head.right >= 4, JSON.stringify(head));
       const imgs = await p.evaluate(async () => { const l = [...document.querySelectorAll('.bk-page img')]; await Promise.all(l.map(i => i.decode().catch(() => {}))); return l.filter(i => !i.naturalWidth).length; });
@@ -58,11 +57,6 @@ const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
     if (await p.evaluate(() => document.querySelector('.bk-sheet').open)) await p.keyboard.press('Escape');
     await p.keyboard.press('ArrowRight'); await p.waitForTimeout(900);
     ok(`${tag}: arrow key turns the page`, await p.evaluate(() => /^5 of/.test(document.querySelector('.bk-n').textContent)), await p.locator('.bk-n').textContent());
-    // the cross of the book of people leads back to the page it was opened from
-    await p.goto(SITE + 'seasons/autumn/'); await p.locator('.pg-band').click(); await p.waitForURL(/book\/people/); await p.waitForSelector('.bk-strip.ready'); await p.locator('.bk-x').click(); await p.waitForURL(/seasons\/autumn/);
-    ok(`${tag}: the cross of the book of people goes back`, await p.evaluate(() => scrollY > 500), await p.evaluate(() => scrollY));
-    await p.goto('about:blank'); await p.goto(SITE + 'book/people/'); await p.waitForSelector('.bk-strip.ready'); await p.locator('.bk-x').click(); await p.waitForURL(u => u.pathname === '/scenery-of-japan/');
-    ok(`${tag}: opened from a link, its cross leads to the cover`, true);
     ok(`${tag}: no errors`, !errs.length, errs.join(' | '));
     await c.close();
   }));
