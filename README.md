@@ -139,7 +139,8 @@ Their ids look like `p261121n0027`. An atlas export doesn't contain them, so aft
 Four photos were cleaned in the site's copies only (December 2026): a dust speck removed from `pmxuhi1nvn86h5`, `pmxuhi76uikw5g` and `pmxuhlqlseeqsk`, and the sea levelled in
 `pmxuhlqlseeqsk` and `pmxuhm2eqk9ljw`. An atlas export brings the old ones back, so bring these back from git too, unless the originals have been fixed in Lightroom.
 A photo exported as PNG has no camera data, so the atlas gives it the time the file was saved. Two were put right from the camera originals (December 2026): `pmxuhhzokncd86`
-(17 May 2026, 03:12) and `pmxuhhx73jrkyr` (20 December 2025, 19:04). An atlas export brings the wrong times back, so bring these two `time` values back from git.
+(17 May 2026, 03:12) and `pmxuhhx73jrkyr` (20 December 2025, 19:04). The Lake Suwa fireworks
+`pmxuhmcur3ysky` were on 15 August 2026 (Kar Hong's word); the hour isn't known, so that photo has `"dayOnly": true` and shows no hour. An atlas export brings the wrong times back, so bring these three back from git.
 A new export of a photo that is already there replaces it and keeps its links. Give each new photo a line in `app/data/alts.json`, one in `app/data/moods.ts` for "Where should I go?" and, if it belongs on a season page, a place in `app/data/season-pages.ts`.
 
 ## Captions for new photos
