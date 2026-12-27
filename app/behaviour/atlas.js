@@ -472,7 +472,7 @@ function drawLb(){const p=cur();if(!p)return lb.close();const i=lbL.indexOf(p.id
   const set=[flOf(p)&&flOf(p)+' mm',p.f&&'f/'+(+p.f).toFixed(1).replace(/\.0$/,''),p.exp&&fmtExp(p.exp),p.iso&&'ISO '+p.iso].filter(Boolean);
   const a=$('lbmap');a.hidden=p.lat==null;if(p.lat!=null)a.href=gmap(p);
   /* the one button: the answers about the place, how the photo was taken, and the buttons that were here */
-  ask($('lbask'),{place:p.where||p.place||'',name:$('lbt').textContent,taken:[p.time!=null&&!p.timeGuess&&fmtTime(p.time),[p.cam,...set].filter(Boolean).join(', ')].filter(Boolean).join('. '),
+  ask($('lbask'),{place:p.where||p.place||'',name:$('lbt').textContent,taken:[p.time!=null&&!p.timeGuess&&(p.dayOnly?fmtDay(dkey(p.time)):fmtTime(p.time)),[p.cam,...set].filter(Boolean).join(', ')].filter(Boolean).join('. '),
     actions:$('lba'),...(p.time!=null?{month:new Date(p.time+9*36e5).getUTCMonth()+1}:{season:p.season||'winter'})});
   capUI(p,'lbcap','lbcapin');
   $('lbcopy').hidden=!pub||!(navigator.share||navigator.clipboard);if(navigator.share)$('lbcopy').textContent='Share';
@@ -585,7 +585,7 @@ function spotHtml(c,p){if(!p||(!c.tip&&!Number.isFinite(p.time)))return'';
   const rows=[];
   if(Number.isFinite(p.time)&&!p.timeGuess){const d=JST(p.time),h=d.getUTCHours(),m=d.getUTCMinutes(),day=d.getUTCDate();
     const part=day<=10?'early':day<=20?'mid':'late',mon=['January','February','March','April','May','June','July','August','September','October','November','December'][d.getUTCMonth()];
-    rows.push(['When',`${(h%12)||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}, ${part} ${mon}`])}
+    rows.push(['When',(p.dayOnly?'':`${(h%12)||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}, `)+`${p.dayOnly?part[0].toUpperCase()+part.slice(1):part} ${mon}`])}
   const set=[p.fl35||p.fl?Math.round(p.fl35||p.fl)+' mm':'',p.f?'f/'+(+p.f).toFixed(1).replace(/\.0$/,''):'',p.exp?fmtExp(p.exp):'',p.iso?'ISO '+p.iso:''].filter(Boolean).join(', ');
   if(set)rows.push(['Settings',set]);
   return`<div class="spot">${rows.map(([k,v])=>`<p><span>${k}</span>${esc(v)}</p>`).join('')}`+
@@ -650,7 +650,7 @@ $('xi').addEventListener('input',()=>{try{st?.setItem('jpa-intro',$('xi').value)
 $('exp').onclick=()=>{$('xpanel').hidden=!$('xpanel').hidden;if(!$('xpanel').hidden)$('xpanel').scrollIntoView({block:'nearest'})};
 $('xclose').onclick=()=>{$('xpanel').hidden=true};
 const loadZip=()=>window.JSZip?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
-const KEEP=['cap','id','where','lat','lon','time','timeGuess','cam','lens','f','exp','iso','fl','fl35','ar','h','l','c','spark','pal','sw','mood'];
+const KEEP=['cap','id','where','lat','lon','time','timeGuess','dayOnly','cam','lens','f','exp','iso','fl','fl35','ar','h','l','c','spark','pal','sw','mood'];
 let exporting=false;
 $('xgo').onclick=async()=>{
   if(exporting)return;const msg=t=>{$('xmsg').textContent=t};
