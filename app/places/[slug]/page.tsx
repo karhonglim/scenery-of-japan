@@ -9,6 +9,7 @@ import { Chapter, phoneRows, Pic, when, tileData } from '../../components/sub/Ti
 import { MonthLetters, Year } from '../../components/sub/Year';
 import { MiniMap } from '../../components/sub/MiniMap';
 import { PlaceCard, placeHero, placeVt } from '../../components/sub/Cards';
+import { FujiBand } from '../../components/Prints';
 import { CURRENT, linesFor, YEAR } from '../../data/forecast';
 import { answerFor } from '../../data/visit';
 import { ogImage, SITE } from '../../components/sub/meta';
@@ -116,6 +117,8 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         {few.length > 0 && <Chapter title={few.length === below.length ? `Photos of ${a.name}` : `More of ${a.name}`} {...parts(few)} local>
           {few.every(p => p.month) && <p>Taken in {monthList(few)}.</p>}
         </Chapter>}
+
+        {a.slug === 'fuji' && <FujiBand lazy />}
 
         <div className="pg-facts" id="when">
           <div>

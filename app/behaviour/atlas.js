@@ -120,7 +120,9 @@ let pq='',pqRaw='';
 const words=t=>' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const hay=p=>p._hay??(p._hay=label(p)==='Unplaced photo'?'':words(label(p)+' '+prefectureWords(label(p))));
 const has=(p,q)=>hay(p).includes(q);
-const hit=p=>!pq||has(p,pq);
+/* what a search finds, once it is more than a place name (seek, further down) */
+let found=null;
+const hit=p=>!pq||(found?found(p):has(p,pq));
 /* Colour and mood on the published page is vertical photos only (the owner's choice); the map keeps every photo until a mood is picked */
 const vert=p=>!pub||p.ar<1;
 const inF=p=>(mood==='all'||vert(p)&&(mood==='fav'?!!p.fav:p.mood===mood))&&hit(p);
@@ -354,33 +356,59 @@ let PAGE=150;let gl=[],shown=0;
 /* tiles load as they come near the screen (gridIO), so the ones in view never queue behind the rest.
    Phone tiles are half the screen wide; sizes says 34vw so 3x phones take the 400 px thumbnail (still about 2x sharp) instead of the 800 px copy */
 const tileHtml=p=>`<button type="button" data-id="${esc(p.id)}" class="${p.id===sel?'sel':''}" style="${tile(p.ar)}" aria-label="${esc(label(p))}"><img data-src="${esc(p.turl||p.url)}"${p.murl?` data-srcset="${esc(p.turl)} 400w, ${esc(p.murl)} 800w" sizes="(max-width:600px) 34vw, 300px"`:''} alt="" decoding="async" style="background:${esc(p.sw)}"><i style="background:${esc(p.sw)}"></i>${order==='fl'&&flOf(p)?`<b class="fl">${flOf(p)} mm</b>`:''}${p.fav&&!pub?'<b class="star" aria-hidden="true">★</b>':''}</button>`;
-/* ---------- search by place ---------- */
+/* ---------- the search on the map ---------- */
 /* the place pages (app/data/areas.ts), passed in by the page as data-areas on #psearch */
 const AREAS=(()=>{try{return JSON.parse($('psearch').dataset.areas||'[]')}catch(e){return[]}})();
+/* besides place names it understands what is in season, Mount Fuji, people and what can be seen in a photo. Those words come when the box opens */
+let SUBJ=null;
+const subjects=()=>SUBJ??=import('../data/search-words').then(m=>{
+  let piles={};try{piles=JSON.parse($('psearch').dataset.piles||'{}')}catch(e){}
+  SUBJ={topics:m.topics(piles).map(t=>({...t,q:t.q.map(words),ids:new Set(t.ids)})),towns:m.TOWNS.map(words),about:p=>p._about??=words(m.about(p.id))};
+  if(pq)drawPlace();
+}).catch(()=>{SUBJ=null});
+/* a subject by its full name first, then a place, then the start of a subject's name, then the descriptions: "sakura" is the blossom, "sakura furusato" the park */
+function seek(){
+  found=null;if(!pq||!SUBJ?.topics)return{how:'from',name:pqRaw};
+  const any=f=>photos.some(f),named=p=>has(p,pq),of=t=>({how:'of',name:t.name,t});
+  let t=SUBJ.topics.find(t=>t.q.includes(pq));
+  if(t){const town=SUBJ.towns.includes(pq);found=p=>t.ids.has(p.id)||!town&&named(p);return of(t)}
+  if(any(named))return{how:'from',name:pqRaw};
+  t=pq.length>3&&SUBJ.topics.find(t=>t.q.some(w=>w.startsWith(pq)));
+  if(t){found=p=>t.ids.has(p.id);return of(t)}
+  if(any(p=>SUBJ.about(p).includes(pq)))found=p=>SUBJ.about(p).includes(pq);
+  return{how:'for',name:pqRaw};
+}
 function setPlace(v,how){
   const raw=v.trim(),q=raw?words(raw):'';
   if(q===pq&&raw.toLowerCase()===pqRaw.toLowerCase()){if(how&&pq)window.track?.('search');return}
   pqRaw=raw;pq=q;
   if($('pq').value.trim()!==pqRaw)$('pq').value=pqRaw;
   if(pq)openSearch();
+  drawPlace();
+  if(how&&pq)window.track?.('search');
+}
+function drawPlace(){
+  const s=seek();
   drawGrid();drawWheel();markSel();M.refresh();
   const list=byTime().filter(hit),res=$('pres');
   M.search(pq?list:null);
   res.hidden=!pq;
   if(pq){
-    res.innerHTML=(list.length?`${nf(list.length)} photo${list.length===1?'':'s'} from <b>${esc(pqRaw)}</b>`:`No photos from <b>${esc(pqRaw)}</b> yet.`)+' <button type="button" id="pclear">Clear</button>';
-    const ar=AREAS.find(a=>a.q.some(w=>words(w)===pq));if(ar&&list.length)res.insertAdjacentHTML('beforeend',` <a class="parea" href="${B}/places/${esc(ar.slug)}/">${esc(ar.name)}: when to go</a>`);
+    res.innerHTML=(list.length?`${nf(list.length)} photo${list.length===1?'':'s'} ${s.how} <b>${esc(s.name)}</b>`:`No photos ${s.how} <b>${esc(pqRaw)}</b> yet.`)+' <button type="button" id="pclear">Clear</button>';
+    const ar=AREAS.find(a=>a.q.some(w=>words(w)===pq)),link=(to,t)=>` <a class="parea" href="${B}/${esc(to)}">${esc(t)}</a>`;
+    const links=(s.t?link(...s.t.to):'')+(ar?link(`places/${ar.slug}/`,`${ar.name}: when to go`):'');
+    if(list.length&&links)res.insertAdjacentHTML('beforeend',`<span class="plinks">${links}</span>`);
   }
   dispatchEvent(new Event('atlas-filter'));
-  if(how&&pq)window.track?.('search');
 }
 {let t=0;$('pq').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>setPlace(e.target.value),180)})}
 $('pq').addEventListener('change',e=>setPlace(e.target.value,'typed'));
 $('pq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}if(e.key==='Escape')setPlace('')});
 $('pres').addEventListener('click',e=>{if(e.target.id==='pclear'){setPlace('');$('pq').focus()}});
 /* the search box opens from the button beside the title */
-function openSearch(focus){$('psearch').hidden=false;$('atlas').classList.add('searching');$('pfind').setAttribute('aria-expanded','true');$('pfind').setAttribute('aria-label','Close search');if(focus)$('pq').focus()}
-$('pfind').onclick=()=>{if($('psearch').hidden)return openSearch(true);setPlace('');$('psearch').hidden=true;$('atlas').classList.remove('searching');$('pfind').setAttribute('aria-expanded','false');$('pfind').setAttribute('aria-label','Search a place')};
+function openSearch(focus){subjects();$('psearch').hidden=false;$('atlas').classList.add('searching');$('pfind').setAttribute('aria-expanded','true');$('pfind').setAttribute('aria-label','Close search');if(focus)$('pq').focus()}
+$('pfind').onclick=()=>{if($('psearch').hidden)return openSearch(true);setPlace('');$('psearch').hidden=true;$('atlas').classList.remove('searching');$('pfind').setAttribute('aria-expanded','false');$('pfind').setAttribute('aria-label','Search the photos')};
+window.taps?.('#pfind');
 function drawGrid(){if(!here('grid'))return;
   gl=gridList();shown=Math.min(Math.max(shown,PAGE),gl.length);$('order').textContent='Order: '+(ORD[order]||ORD.hue);
   const top=order==='fl'?Object.entries(gl.reduce((m,p)=>{const v=flOf(p);if(v)m[v]=(m[v]||0)+1;return m},{})).sort((x,y)=>y[1]-x[1])[0]:null;

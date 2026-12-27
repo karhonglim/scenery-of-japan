@@ -542,3 +542,8 @@ body.at-end #hero :is(.seasons,.acts){opacity:0;pointer-events:none}
 @media (max-width:1379px){#hero .pn:not(.on) .mark{top:84px}}
 #hero.pnl .seasons{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* still there for keyboards and screen readers */
 @media (prefers-reduced-motion:reduce){#hero :is(.slide picture,.slide.end.live picture,.seasons,.acts,.spine .mark,.name,.follow){transition:none}}
+
+/* a button tapped before its script has started (TAPS in head.ts): it answers at once, and does its work in a moment */
+[data-wait]{animation:wait .7s ease-in-out infinite alternate}
+@keyframes wait{from{opacity:.75}to{opacity:.4}}
+@media (prefers-reduced-motion:reduce){[data-wait]{animation:none;opacity:.55}}

@@ -1,4 +1,5 @@
 import { areas } from '../data/photos';
+import { fuji, people } from '../data/piles';
 // The photo map: Japan in the colours of the season, with a print for each area set in the sea around it.
 // Holding one enlarges it until it is let go; a tap goes to that area, where swiping the photos moves the map. Behaviour: app/behaviour/map.js
 // (the map) and atlas.js (search). Styles: app/map.css. Areas and their photos: app/data/map-areas.json.
@@ -10,7 +11,7 @@ export function PhotoMap() {
     <section className="pmap" id="atlas" aria-label="Map of photos">
       <div className="pm-head">
         <h2>Every photo on the map</h2>
-        <button className="pm-find" id="pfind" type="button" aria-label="Search a place" aria-expanded="false" aria-controls="psearch">
+        <button className="pm-find" id="pfind" type="button" aria-label="Search the photos" aria-expanded="false" aria-controls="psearch">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <g className="lens">
               <circle cx="10.5" cy="10.5" r="6.5" />
@@ -19,8 +20,9 @@ export function PhotoMap() {
             <path className="close" d="M5 5l14 14M19 5 5 19" />
           </svg>
         </button>
-        <div className="pm-search" id="psearch" hidden data-areas={JSON.stringify(areas().map(a => ({ slug: a.slug, name: a.name, q: a.q })))}>
-          <input type="search" id="pq" placeholder="Search a place: Kyoto, Fuji, Nikko…" aria-label="Search the photos by place" autoComplete="off" enterKeyHint="search" spellCheck="false" />
+        <div className="pm-search" id="psearch" hidden data-areas={JSON.stringify(areas().map(a => ({ slug: a.slug, name: a.name, q: a.q })))}
+          data-piles={JSON.stringify({ fuji: fuji().map(v => v.p.id), people: people().map(v => v.p.id) })}>
+          <input type="search" id="pq" placeholder="Kyoto, sakura, Mount Fuji…" aria-label="Search the photos by place or subject" autoComplete="off" enterKeyHint="search" spellCheck="false" />
           <p id="pres" aria-live="polite" hidden />
         </div>
         <div className="pm-seasons" id="pmseasons" role="group" aria-label="Season">

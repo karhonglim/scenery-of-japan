@@ -11,7 +11,7 @@ export type Area = { slug: string; name: string; title?: string; kanji: string; 
 export const AREAS: Area[] = [
   { slug: 'tokyo', name: 'Tokyo', kanji: '東京', hero: 'pmxuhjbah515da', prefs: ['Tokyo'], q: ['Tokyo'],
     lead: 'Skytree in cherry blossom, Senso-ji, Tokyo Tower and the bay at blue hour: the city through the year.' },
-  { slug: 'fuji', name: 'Yamanashi', title: 'Mount Fuji and Yamanashi', kanji: '山梨', hero: 'pmxuhkzt9rxr66', prefs: ['Yamanashi'], q: ['Yamanashi', 'Fuji'],
+  { slug: 'fuji', name: 'Yamanashi', title: 'Mount Fuji and Yamanashi', kanji: '山梨', hero: 'pmxuhkzt9rxr66', prefs: ['Yamanashi'], q: ['Yamanashi', 'Fuji', 'Mount Fuji'],
     lead: 'Mount Fuji from Chureito Pagoda, across Lake Kawaguchi and over fields of flowers, by day and under the stars.' },
   { slug: 'kamakura', name: 'Kanagawa', title: 'Kamakura and Kanagawa', kanji: '神奈川', hero: 'pmxuhipca902lu', prefs: ['Kanagawa'], q: ['Kanagawa', 'Kamakura', 'Enoshima', 'Hayama'],
     lead: 'Hydrangeas at Meigetsu-in, the Enoden by the sea, and Fuji across the water from Enoshima and Hayama.' },

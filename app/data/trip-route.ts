@@ -1,9 +1,10 @@
 // Which places a trip has time for, in what order, and about how long at each (the planner, app/components/sub/Planner.tsx).
 // Plain sums on straight-line distances: enough for an honest first idea of a trip, not a timetable.
 
+/** count: how many sights there are */
 export type Stop = { at: [number, number]; count: number; seasons: { key: string; peak: boolean }[] };
 
-const SLACK = .5;    // half a day over is fine
+const slack = (days: number) => Math.max(.5, days * .08);    // half a day over is fine, and a day in two weeks
 const MOST = 10;     // Google Maps takes ten places in a link
 
 const km = (a: number[], b: number[]) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.hypot(x, y) * 6371; };
@@ -17,7 +18,7 @@ const stay = (s: Stop) => { const d = km(TOKYO, s.at); return d < 15 ? 2 : 1 + M
 /** What a place adds: things in season that the trip doesn't have yet count most, more so near their best; then how much there is to see.
  *  Without anything in season, a place further than Kyoto is seldom worth the way. */
 function worth(s: Stop, have: Set<string>) {
-  const much = Math.log2(1 + s.count) * .6;
+  const much = Math.max(.05, Math.log2(1 + s.count) * .6 - .3);   // next to nothing for a single sight that looks the same all year
   return s.seasons.length ? s.seasons.reduce((n, m) => n + (have.has(m.key) ? .8 : 2) * (m.peak ? 1.5 : 1), much) : km(TOKYO, s.at) > 400 ? much / 2 : much;
 }
 
@@ -43,7 +44,7 @@ export function plan<T extends Stop>(all: T[], days: number): { stops: T[]; days
   // where most trips start: Tokyo, or what is closest to it
   if (left.length) { const s = left[0]; route = [s]; take(s); }
   while (left.length && route.length < MOST) {
-    const was = length(route), room = days + SLACK - route.reduce((n, s) => n + stay(s), 0) - was;
+    const was = length(route), room = days + slack(days) - route.reduce((n, s) => n + stay(s), 0) - was;
     let pick: { s: T; r: T[]; v: number } | null = null;
     for (const s of left) {
       const r = route.map((_, i) => [...route.slice(0, i + 1), s, ...route.slice(i + 1)]).sort((a, b) => length(a) - length(b))[0];
@@ -55,8 +56,14 @@ export function plan<T extends Stop>(all: T[], days: number): { stops: T[]; days
     if (!pick) break;
     take(pick.s); route = tidy(pick.r) as T[];
   }
-  // those days each, then the rest to the places with the most to see
-  const each = route.map(s => Math.min(days, Math.floor(stay(s)))), size = route.map(s => Math.sqrt(worth(s, new Set())));
-  for (let d = days - each.reduce((n, x) => n + x, 0); d > 0; d--) { const i = size.map((v, k) => v / (each[k] + .5)).reduce((b, v, k, l) => v > l[b] ? k : b, 0); each[i]++; }
+  // those days each (one for a single sight on the way), then the rest to the places with the most to see: a day more for each, then to the largest
+  const next = (s: T) => route.some(o => o !== s && km(o.at, s.at) < 100);
+  const each = route.map(s => Math.min(days, s.count <= 1 && next(s) ? 1 : Math.floor(stay(s))));
+  const most = route.map((s, i) => Math.max(each[i], Math.min(Math.round(s.count), each[i] + 1))), top = Math.max(...route.map(s => s.count));
+  for (let d = days - each.reduce((n, x) => n + x, 0); d > 0; d--) {
+    const full = each.every((n, i) => n >= most[i]);
+    const want = route.map((s, i) => (full ? s.count > Math.min(1, top - .1) : each[i] < most[i]) ? Math.sqrt(s.count) / (each[i] + .5) : 0);
+    each[want.indexOf(Math.max(...want))]++;
+  }
   return { stops: route, days: each, more: left.sort((a, b) => worth(b, have) - worth(a, have)) };
 }

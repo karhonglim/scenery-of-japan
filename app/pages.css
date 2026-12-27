@@ -273,7 +273,8 @@ button.pg-pic:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
 .plan-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:700 15px var(--font);text-decoration:none;cursor:pointer}
 .plan-btn:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .plan-btn:hover{border-color:var(--ink)}
-#pres .parea{display:block;width:fit-content;margin-top:6px;padding-block:6px;font-weight:700;color:var(--ink);text-underline-offset:4px}
+#pres .plinks{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px}
+#pres .parea{padding-block:6px;font-weight:700;color:var(--ink);text-underline-offset:4px}
 ::view-transition-group(lbph){animation-duration:.4s}
 
 /* the place row moves with the page (app/behaviour/explore.js), so it can't also snap to cards */

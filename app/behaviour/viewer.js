@@ -126,4 +126,5 @@ q('.pg-vnext').onclick = () => step(1);
 dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
 dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
 dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('pg-vstage')) close(); });
+window.taps?.('[data-ph]');   // a tap that came too early (TAPS in app/head.ts)
 }

@@ -45,6 +45,8 @@ let bad = 0; const ok = (n, c, i = '') => { if (!c) bad++; console.log(c ? 'PASS
     await p.goto(U + `plan/?from=${Y}-03-28&to=${Y}-04-06`); await p.waitForSelector('[data-group=plan-dates] .fc-trip', { state: 'attached' });
     const g = await p.evaluate(() => ({ n: document.querySelectorAll('[data-group=plan-dates] li').length, wide: document.documentElement.scrollWidth - innerWidth, first: document.querySelector('[data-group=plan-dates] li').innerText }));
     ok(`${tag}: planner shows what is at its best`, g.n >= 10 && g.wide <= 0 && /Tokyo/.test(g.first), JSON.stringify(g));
+    const stops = await p.$$eval('.plan-route li', l => l.map(e => e.innerText.replace(/\s+/g, ' ')));
+    ok(`${tag}: a cherry blossom trip goes to Kyoto, and gives a single sight one day`, stops.some(s => /Kyoto/.test(s)) && !stops.some(s => /Kiyosu/.test(s) && !/ 1 day/.test(s)), stops.join(' / '));
     await p.goto(U + `plan/?from=${Y + 1}-03-28&to=${Y + 1}-04-06`); await p.waitForSelector('.plan-out');
     ok(`${tag}: and nothing for the year after`, !await p.locator('[data-group=plan-dates]').count());
     // More, on a photo with an answer and on one that only has dates
