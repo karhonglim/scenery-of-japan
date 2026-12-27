@@ -283,7 +283,7 @@ Kar Hong asked for a full audit (design, ease of use, speed, goals), then to cor
 
 ## Piles of prints (27 Dec 2026)
 Kar Hong asked for an idea that uses only the photos there are, chose "24 views of Mount Fuji" from a sketch, and then asked for the same idea on another page.
-- **24 views of Mount Fuji** (`/fuji/`): every photo of the mountain, 05:22 to 21:23, landing on each other as you scroll. The summit never moves. The way in is right under the cover.
+- **24 views of Mount Fuji** (`/fuji/`): every photo of the mountain, 05:22 to 03:12, landing on each other as you scroll. The summit never moves. The way in is right under the cover.
 - **Someone in a big place** (`/book/people/`): the person never moves and Japan changes around them, from April to April. It takes the place of that book's sideways swipe.
 - **Two pages, no more than three:** it works where one thing is the same in every photo and the photos differ. Season pages, the planner, the dates and "Where should I go?" stay as they are.
 - **Turned down:** a cover of the 72 small seasons ("Keep the old cover").
