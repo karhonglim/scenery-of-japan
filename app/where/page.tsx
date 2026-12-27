@@ -4,6 +4,7 @@
 import type { Metadata } from 'next';
 import { areaOf, byId, MOMENTS, MONTHS_LONG, photos, short, type Photo } from '../data/photos';
 import { SCENES } from '../data/moods';
+import { openIn } from '../data/closed';
 import { B, Page } from '../components/sub/Shell';
 import { Where } from '../components/sub/Where';
 import { fits, order, type Pick } from '../data/where';
@@ -25,12 +26,14 @@ function monthsOf(w: string) {
   while (out[out.length - 1] !== b) out.push(out[out.length - 1] % 12 + 1);
   return out;
 }
+const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);   // in Japan, on the day the site is built
 const span = (m: number[]) => m.length === 1 ? MONTHS_LONG[m[0] - 1] : `${MONTHS_LONG[m[0] - 1]} to ${MONTHS_LONG[m[m.length - 1] - 1]}`;
 
 function pick(p: Photo, moods: string[], months: number[]): Pick {
   const a = areaOf(p), [place, ...rest] = p.label.split(', '), moment = MOMENTS.find(m => m.ids.includes(p.id));
   return {
-    id: p.id, l: p.label, place, region: rest.join(', '), a: a?.slug, an: a?.name, moods, months,
+    id: p.id, l: p.label, place, region: rest.join(', '), a: a?.slug, an: a?.name, moods,
+    months: months.filter(m => openIn(p.label, m, today)),   // not while it is closed, or over for this year
     // what there is to see, when it is something with a season; else how long the scene holds
     why: moment && months.length < 12 ? `${moment.name}, ${span(months)}`
       : `Looks like this ${months.length === 12 ? 'all year' : months.length === 1 ? `in ${span(months)}` : `from ${span(months)}`}`,
@@ -61,7 +64,7 @@ export default function WherePage() {
   });
   // photos added since, not given a mood yet
   const rest = photos().filter(p => p.placed && p.month && !listed.has(p.id) && short(p.label) !== 'Tokyo').map(p => pick(p, [], [p.month]));
-  const picks = [...scenes, ...rest];
+  const picks = [...scenes, ...rest].filter(p => p.months.length);
   return (
     <Page here="seasons" end={{ title: 'See more before you go', line: 'New photos go up on Instagram first, season by season.', where: 'where' }}>
       <script dangerouslySetInnerHTML={{ __html: opening(picks) }} />
