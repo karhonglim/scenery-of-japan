@@ -3,14 +3,12 @@ import { SITE } from './components/sub/meta';
 import { SiteBar, SiteMenu } from './components/Nav';
 import { AtlasCover, Publish, Drop, Viewer, Toast } from './components/Atlas';
 import { PhotoMap } from './components/PhotoMap';
-import { HEAD, SmallSeasons } from './components/SmallSeasons';
-import { Yours } from './components/Yours';
+import { Slideshow } from './components/Slideshow';
 import { Instagram } from './components/Instagram';
 import { Footer } from './components/About';
 import { TripPill, TripList } from './components/Trip';
 import { Behaviour } from './components/Behaviour';
 import { Explore, Months } from './components/Explore';
-import './cover.css';   // the cover and what is under it, only on this page
 
 // Sections that used to be on this page: links to them, from before 23 December 2026, go where they live now.
 const MOVED = `(()=>{const h=location.hash.slice(1);if(h==='months')location.replace('where/');else if(/^(collage|chapters|mood|wallpapers|edits|about)$/.test(h))location.replace('album/'+location.search+(h==='collage'?'':'#'+h));else if(h==='go')location.replace('#where')})()`;
@@ -25,19 +23,18 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE },
 };
 
-// The home page: the cover with the visitor's own small season under it, Japan place by place, the map and Japan season by season, then the latest Instagram posts and the foot. Everything else is on
+// The home page, in four parts: the cover, Japan place by place, the map and Japan season by season, then the latest Instagram posts and the foot. Everything else is on
 // /album/ (app/album/page.tsx) and the other pages, one tap away in the menu. The scripts that bring each part to
 // life are loaded after it.
 export default function Home() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: [MOVED, SHUT, HEAD].join(';') }} />
+      <script dangerouslySetInnerHTML={{ __html: MOVED + ';' + SHUT }} />
       <div id="site" style={{ display: 'contents' }}>
         <SiteBar home />
         <AtlasCover />
         <main>
-          <SmallSeasons />
-          <Yours />
+          <Slideshow />
           <Explore />
           <PhotoMap />
           <Months />
