@@ -75,7 +75,7 @@ At the end the pile is dealt out as one sheet, where a tap goes back to a photo;
 
 ## Photo books (`/book/winter/` …)
 A short set of photos for each season, one to a page, swiped sideways like a photo book. The link beside Follow on the
-cover ("12 winter photos") opens the book of the season on show; its last page turns to the next season's paper and
+cover ("Winter photo book") opens the book of the season on show; its last page turns to the next season's paper and
 leads into the next book.
 Under each photo stand its place and its story, which is its caption (`tools/captions.json`, see "Captions for new photos").
 Very short windows leave the story out, so that the photo stays large.
@@ -174,7 +174,7 @@ Where a scene has a wide and an upright version, the upright one stays (owner's 
 The chapters of the trip on `/album/` are chosen by hand, in the order they were travelled: eleven, from Hokkaido to Kyushu. Each has a `name`, `where` (the places in it; the month is added
 from the first photo), `photos` (ids from `gallery/photos.json`: the first leads the chapter, two or three more stand under its words) and optionally a `tip`. The story is the lead photo's own caption.
 Under it are the time it was taken (Japan time), the camera settings, the tip, and a link to Google Maps: "Where I stood" when the photo has its GPS position, else "Find it on Google Maps", the place by name.
-Any photo can be in a chapter, with or without GPS. Every photo is shown whole. The file sits outside `gallery/`, so exporting the atlas again doesn't replace it; a photo that is no longer on the site drops out of its
+Any photo can be in a chapter, with or without GPS. Every photo is shown whole. On phones the chapters are a sideways row, as tall as the chapter on show (`app/behaviour/chapters.js`). The file sits outside `gallery/`, so exporting the atlas again doesn't replace it; a photo that is no longer on the site drops out of its
 chapter, and a chapter without photos is left out. The code is `spread` and `spreadHtml` in `app/behaviour/atlas.js`.
 
 ## Extras (on `/album/`)
@@ -320,7 +320,8 @@ shows up on its place's page and in the planner by itself. The season pages are 
   (`forecast.json`, else `moments.ts`); others count within 10 days of the day they were taken, or all year if `moods.ts` says
   so. A place in season counts too when its photo shows another time of year (Kyoto in blossom), after the photos that
   do show it. `app/data/trip-route.ts` chooses the stops and their order: at most ten, on straight-line distances, by how many sights they have (not how many
-  photos), and one day for a single sight on the way. The menu and the picker below lead to it.
+  photos), and one day for a single sight on the way. Under each stop stand only the sights its days leave time for (`fits`): those within 25 km of each other
+  share a day, one further off costs a day more, or two beyond 50 km. The menu and the picker below lead to it.
 - **Where should I go?** (`/where/`, `app/where/page.tsx`, `app/components/sub/Where.tsx`): a visitor taps a month and a mood
   and gets three photos with their places, then others. There is no AI in it: `app/data/moods.ts` lists each scene with its moods
   and the months it looks like that. After adding a photo, add its id there (to the line of the same scene, or a new line); until
