@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const FOLLOWERS = 4700;   // shown when the build has no number from Instagram
+const FOLLOWERS = 4800;   // shown when the build has no number from Instagram
 
 /** "4,700+": the number of followers, rounded down to the hundred */
 export function followers() {
