@@ -1,4 +1,4 @@
-// /fuji/: 24 views of Mount Fuji. Every photo of the mountain, laid on the last one as the visitor scrolls, with the summit always in the
+// /fuji/: 24 views of Mount Fuji. 24 photos of the mountain, laid on the last one as the visitor scrolls, with the summit always in the
 // same place, in the order of the time of day. The photos are in app/data/piles.ts, the page itself in app/components/Pile.tsx.
 import type { Metadata } from 'next';
 import { PEOPLE } from '../data/books';

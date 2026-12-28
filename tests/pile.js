@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const U = process.argv[2] || 'https://karhonglim.github.io/scenery-of-japan/';
 const results = [];
 const ok = (name, cond, info = '') => results.push([cond ? 'PASS' : 'FAIL', name, info]);
-const PAGES = { fuji: ['fuji/', 24], people: ['book/people/', 15] };
+const PAGES = { fuji: ['fuji/', 24], people: ['book/people/', 16] };
 const SIZES = { small: [320, 568], app: [375, 553], phone: [390, 776], sideways: [844, 390], tablet: [820, 1106], laptop: [1440, 820], wide: [1920, 1000] };
 
 (async () => {

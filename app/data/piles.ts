@@ -6,30 +6,30 @@ import { everyPhoto, MONTHS, MONTHS_LONG, type Photo } from './photos';
 
 type Line = [id: string, x: number, y: number, paper: string];
 
-// Every photo that shows Mount Fuji, in the order of the time of day: the day starts at 04:00, so a photo from the small hours ends it. x and y: the middle of the crater.
+// 24 photos of Mount Fuji, one of each view (lookalikes are left out), in the order of the time of day: the day starts at 04:00, so a photo from the small hours ends it. x and y: the middle of the crater.
 const FUJI: Line[] = [
   ['pmxuhm04w44q6q', 0.52, 0.132, '#dceaf1'],   // 05:22, Oishi Park
   ['pmxuhikev2qxf3', 0.46, 0.17, '#f2dddb'],   // 06:31, Enoshima
-  ['pmxuhikabyroqc', 0.597, 0.27, '#efe1db'],   // 06:36, Enoshima
+  ['p251116n6546', 0.43, 0.23, '#e8eaf7'],   // 07:26, Chureito Pagoda
   ['pmxuhkz8x0vp3x', 0.499, 0.479, '#f2e9e4'],   // 08:19, Arakurayama Sengen Shrine
   ['pmxuhkzt9rxr66', 0.52, 0.372, '#e3eeee'],   // 08:23, Arakurayama Sengen Park
   ['pmxuhlf7ie6vtq', 0.499, 0.345, '#daf0f5'],   // 08:55, Enoshima
   ['pmxuhi1nvn86h5', 0.778, 0.108, '#e1eef0'],   // 09:04, Otodome Falls
   ['p261123n1335', 0.57, 0.07, '#d8f0f5'],   // 10:30, Lake Ashi, Hakone
-  ['pmxuhid4if8p5u', 0.49, 0.267, '#deeef4'],   // 10:46, Lake Tanuki
+  ['p251124n0675', 0.545, 0.12, '#ddeff4'],   // 11:10, Lake Tanuki
   ['p261121n0027', 0.473, 0.477, '#fee5dd'],   // 11:14, Lake Kawaguchi
+  ['p251207n3696', 0.443, 0.31, '#e5edef'],   // 11:20, Lake Yamanaka
   ['p261123n1434', 0.601, 0.131, '#e7ecef'],   // 11:24, Lake Ashi, Hakone
   ['pmxuhj4z68dv0d', 0.379, 0.346, '#e2eef0'],   // 12:20, Chureito Pagoda
   ['pmxuhl5ehp4vs0', 0.455, 0.17, '#e2edf5'],   // 12:25, Nishihirabatake Park
-  ['pmxuhj95iyqqw9', 0.405, 0.335, '#e1edf7'],   // 12:34, Chureito Pagoda
   ['pmxuhjdy2p3j5x', 0.5, 0.263, '#e3edef'],   // 15:31, Fuji Five Lakes
   ['p261121n0473', 0.482, 0.622, '#ffe4e1'],   // 15:43, Lake Kawaguchi
-  ['pmxuhm2eqk9ljw', 0.493, 0.106, '#eae1d8'],   // 16:15, Morito Beach, Hayama
   ['pmxuhj0680mpdy', 0.496, 0.072, '#e8d5c6'],   // 16:21, Morito Shrine, Hayama
+  ['p251123n9756', 0.4725, 0.338, '#dedddf'],   // 16:37, Mt. Fuji World Heritage Centre
   ['pmxuhjg55uvy6v', 0.176, 0.52, '#e5d5c3'],   // 16:40, Enoden, Kamakura
   ['pmxuhjhrk7oujq', 0.503, 0.47, '#d5d2d0'],   // 17:01, Shichirigahama
+  ['p241229n3806', 0.483, 0.44, '#d6ced6'],   // 17:07, Lake Kawaguchi
   ['pmxuhju22px9zo', 0.482, 0.279, '#3f2f41'],   // 17:17, Lake Kawaguchi
-  ['pmxuhjw241auro', 0.49, 0.749, '#191f23'],   // 17:45, Lake Kawaguchi
   ['pmxuhjhfrsyrg7', 0.478, 0.591, '#11181c'],   // 18:02, Lake Kawaguchi
   ['pmxuhhzokncd86', 0.556, 0.696, '#081319'],   // 03:12, Oishi Park
 ];
@@ -40,6 +40,7 @@ const PEOPLE: Line[] = [
   ['p260721n4152', 0.487, 0.87, '#e7e8e4'],   // Tondabayashi, 21 July
   ['pmxuhlaz7y77l3', 0.697, 0.36, '#e5ebd6'],   // Mount Omuro, 12 October
   ['p261107n7098', 0.465, 0.83, '#ebe7e0'],   // Togakushi, 7 November
+  ['p251124n0675', 0.637, 0.755, '#eaebed'],   // Lake Tanuki, 24 November
   ['pmxuhikabyroqc', 0.54, 0.625, '#efe5e4'],   // Enoshima, 30 November
   ['pmxuhim930xx9w', 0.44, 0.61, '#fae3d4'],   // Enoshima, 30 November
   ['p260103n8119', 0.305, 0.69, '#e7e8e8'],   // Kanazawa, 3 January
