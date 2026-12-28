@@ -60,11 +60,11 @@ To change the timing, edit `PHOTO_MS` and `END_MS` near the bottom of `app/behav
 
 ## Piles of prints (`/fuji/`, `/book/people/`)
 Two pages where whole photos land on each other like prints as the visitor scrolls, while one thing in them never moves: the summit in **24 views of
-Mount Fuji** (every photo that shows it, by the time of day) and the person in **Someone in a big place** (one year, from April to April).
+Mount Fuji** (one photo of each view, by the time of day) and the person in **Someone in a big place** (one year, from April to April).
 At the end the pile is dealt out as one sheet, where a tap goes back to a photo; before that a tap opens the photo on top full screen.
 - **Photos:** `app/data/piles.ts`, one line per photo: its id, where that one thing is in it, and its paper. `python3 tools/pile.py ID X Y` prints a line.
   The 24 in the title follows the list. Times, places, months and distances come from the photos, the stories of the people from their captions.
-  One of the photos of Mount Fuji (17:45) is on this page only: `similar.json` hides it everywhere else.
+  To keep it at 24, a new photo of Mount Fuji takes the place of one that looks most like it or shows the same spot.
 - Choose photos where the point is not near an edge: a print is as large as it can be and still be whole, so a point at the edge makes it small on a phone.
 - **Files:** `app/components/Pile.tsx` and `app/pile-page.css` (both pages), `app/components/Prints.tsx` and `app/pile.css` (the prints, all their sizes and
   places, and `FujiBand`, the way in on other pages: these two stay small, since the home page loads them), `app/behaviour/pile.js`

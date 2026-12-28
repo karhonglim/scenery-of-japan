@@ -41,7 +41,8 @@ export const CHAPTERS: Record<Season, Record<string, Row[]>> = {
 // above have it there too; the rest stand in pairs.
 export const LARGE = ['pmxuhlsrl6t0hk', 'pmxuhikev2qxf3', 'pmxuhikabyroqc', 'pmxuhim930xx9w', 'pmxuhj0680mpdy', 'pmxuhlzx7xr5bl', 'pmxuhirqb2gjvh',
   'pmxuhixmnivnxa', 'pmxuhk8ueytg03', 'pmxuhkikzyxy6h', 'pmxuhkmnrc7prg', 'pmxuhltmznc4m6', 'coveryuragawa', 'p261102n5432', 'pmxuhk8zafu7or',
-  'pmxuhjez0e8zaf', 'pmxuhjkoubqixn', 'pmxuhkbq9rixwr', 'pmxuhl3vbvaqe9'];
+  'pmxuhjez0e8zaf', 'pmxuhjkoubqixn', 'pmxuhkbq9rixwr', 'pmxuhl3vbvaqe9',
+  'p251123n9756', 'p261227n4949'];
 
 const chosen = Object.values(CHAPTERS).flatMap(c => Object.values(c).flat());
 /** The photos with a row of their own on phones, wherever they are shown. */

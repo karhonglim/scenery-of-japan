@@ -8,8 +8,8 @@ export const BOOKS: Record<Season, string[]> = {
   summer: ['pmxuhipca902lu', 'pmxuhl8yig8a7w', 'pmxuhlew48w4w7', 'pmxuhlqlseeqsk',
     'pmxuhi76uikw5g', 'pmxuhmcur3ysky'],
   autumn: ['pmxuhk5zzow94z', 'pmxuhm37l157qx', 'pmxuhlwc6u6o5p', 'pmxuhlzx7xr5bl', 'coveryuragawa', 'pmxuhjtls3qnvk',
-    'pmxuhkzt9rxr66', 'pmxuhhyven6qvi', 'pmxuhid4if8p5u', 'coverkiyomizu', 'coveryusaitei', 'coverukimido', 'pmxuhikev2qxf3'],
-  winter: ['pmxuhjbah515da', 'pmxuhju22px9zo', 'pmxuhkow7z52qq', 'pmxuhjsbx4kohg', 'pmxuhkmblx57qp', 'pmxuhlb228sdfn',
+    'pmxuhkzt9rxr66', 'pmxuhhyven6qvi', 'p251124n0675', 'coverkiyomizu', 'coveryusaitei', 'coverukimido', 'pmxuhikev2qxf3'],
+  winter: ['pmxuhjbah515da', 'p251207n3696', 'pmxuhju22px9zo', 'pmxuhkow7z52qq', 'pmxuhjsbx4kohg', 'pmxuhkmblx57qp', 'pmxuhlb228sdfn',
     'pmxuhma50bnp0m', 'pmxuhjg55uvy6v', 'pmxuhjoafvk23c', 'pmxuhhwpa2vxiy', 'pmxuhkxz3t7vuv', 'pmxuhl5ehp4vs0'],
 };
 

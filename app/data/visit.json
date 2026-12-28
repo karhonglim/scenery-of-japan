@@ -1013,5 +1013,52 @@
   ],
   "checked": "2026-12",
   "ok": true
+ },
+ "Ochanomizu, Tokyo": {
+  "when": "A clear day, in the last half hour before sunset, when the buildings catch the light.",
+  "how": "Ochanomizu Station, Hijiri-bashi exit. The view is from Hijiri-bashi, the bridge beside the station.",
+  "know": "Three train lines cross here. The red one, on the low bridge, is the Marunouchi Line.",
+  "src": [
+   "https://visit-chiyoda.tokyo/app/en/spot/detail/468",
+   "https://muza-chan.net/japan/index.php/blog/simply-beautiful-japanese-scenes-trains-sunset-ochanomizu"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Shinjuku, Tokyo": {
+  "when": "After dark, all year, when the signs are lit behind the trains.",
+  "how": "Shinjuku Station west exit, then past Omoide Yokocho to the railway bridge over the main road.",
+  "know": "Follow the train with the camera at a slow shutter speed. This one was 1/30 of a second.",
+  "src": [
+   "https://www.gotokyo.org/en/story/walks-and-tours/shinjuku/index.html",
+   "https://media.jreast.co.jp/articles/350"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Mt. Fuji World Heritage Centre, Fujinomiya": {
+  "when": "A clear, still evening from November to February, around sunset.",
+  "how": "Fujinomiya Station, then about 10 minutes on foot. The pool is outside, in front of the centre.",
+  "know": "The centre itself closes on the third Tuesday of the month and from 27 to 31 December.",
+  "src": [
+   "https://japan-guide.com/e/e6370.html",
+   "https://mtfuji-whc.jp/en/?slug=plan",
+   "https://isfujivisible.com/blog/best-time-to-see-mount-fuji"
+  ],
+  "checked": "2026-12",
+  "ok": true
+ },
+ "Lake Yamanaka and Mount Fuji, Fuji Five Lakes": {
+  "when": "November to February for the clearest Fuji. The swans live on the lake all year.",
+  "how": "Fujisan Station, then the Fujikko bus, about 40 minutes to Nagaike Shinsui Park on the north shore.",
+  "know": "From late October to mid February the sun sets right on top of Fuji, seen from around the lake.",
+  "src": [
+   "https://www.mlit.go.jp/tagengo-db/common/001560603.pdf",
+   "https://www.yamanashi-kankou.jp/viewpoint/pub/pvp038.html",
+   "https://www.gltjp.com/ja/directory/item/15758/",
+   "https://isfujivisible.com/blog/best-time-to-see-mount-fuji"
+  ],
+  "checked": "2026-12",
+  "ok": true
  }
 }
