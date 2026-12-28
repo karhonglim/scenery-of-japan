@@ -15,10 +15,10 @@ export type Moment = {
 export const MOMENTS: Moment[] = [
   { key: 'early-sakura', name: 'Early cherry blossom', season: 'winter', from: '01-10', to: '03-10', when: 'mid January to early March',
     line: 'The cherries of Atami bloom in January and those of Matsuda in February, weeks before the main season, often with Fuji still white behind them.',
-    ids: ['pmxuhizyk5mk1g', 'pmxuhj0dacpkb3', 'pmxuhl5ehp4vs0', 'pmxuhio4pvy456', 'pmxuhiq2wq9t5f'] },
+    ids: ['pmxuhizyk5mk1g', 'pmxuhj0dacpkb3', 'pmxuhl5ehp4vs0', 'pmxuhio4pvy456', 'pmxuhiq2wq9t5f', 'pmxuhm1886sikl'] },
   { key: 'sakura', name: 'Cherry blossom', season: 'spring', from: '03-20', to: '04-15', when: 'late March to mid April',
     line: 'Tokyo usually blooms in the last week of March; Kawagoe and Saitama follow within days.',
-    ids: ['pmxuhk08ikhg6x', 'pmxuhj76oz35zd', 'pmxuhjbewvw5vh', 'pmxuhjn2pnb4l8', 'pmxuhkv7iesqmh', 'pmxuhlwf74xfg9', 'pmxuhljgvr4jyl', 'pmxuhl5ix3wjm4', 'pmxuhll7azp84z', 'pmxuhln6yb20t4', 'pmxuhkmyg7ob3w', 'coverjufukuji', 'p260412n1346', 'p260412n1365'],
+    ids: ['pmxuhk08ikhg6x', 'pmxuhj76oz35zd', 'pmxuhjbewvw5vh', 'pmxuhjn2pnb4l8', 'pmxuhkv7iesqmh', 'pmxuhlwf74xfg9', 'pmxuhljgvr4jyl', 'pmxuhl5ix3wjm4', 'pmxuhll7azp84z', 'pmxuhln6yb20t4', 'pmxuhkmyg7ob3w', 'coverjufukuji', 'p260412n1346', 'p260412n1365', 'pmxuhl8my4zw66', 'pmxuhjfgrkxvf6'],
     slides: ['spring/1-skytree-sakura', 'spring/2-yellow-train-sakura'] },
   { key: 'tulips', name: 'Tulips', season: 'spring', from: '04-02', to: '04-15', when: 'the first half of April',
     line: 'Rows of tulips beside cherry blossom, under the snowy Tateyama range in Toyama. The windmill field in Sakura, Chiba, is closed until about March 2029.',

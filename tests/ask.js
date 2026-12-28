@@ -28,7 +28,7 @@ const SIZES = { phone: { width: 390, height: 844 }, small: { width: 320, height:
     s = await sheet(); ok(`${tag}: place page sheet`, s.open && s.inside && s.now === 'summer', JSON.stringify(s));
     await p.goBack(); await p.waitForTimeout(700);
     ok(`${tag}: Back closes the photo and the sheet`, await p.evaluate(() => !document.querySelector('.ask:not(#menu)').open && !document.querySelector('.pg-view').open));
-    await p.goto(U + '#photo-pmxuhm1886sikl'); await p.waitForSelector('#lb[open]'); await p.locator('#lbask').click(); await still(p); await p.waitForTimeout(300);
+    await p.goto(U + '#photo-pmxuhl5pfjid0j'); await p.waitForSelector('#lb[open]'); await p.locator('#lbask').click(); await still(p); await p.waitForTimeout(300);
     ok(`${tag}: a photo without an answer still offers the rest`, await p.evaluate(() => document.querySelector('.ask:not(#menu) dl').hidden && !document.querySelector('#lbcopy').hidden && document.querySelector('.ask .lba .pg-follow').offsetHeight >= 44));
     ok(`${tag}: no errors`, !errs.length, errs.join());
   }));
