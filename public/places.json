@@ -2,6 +2,10 @@
  "_about": "Place names for the photos, keyed by photo id. For a photo with GPS the name is only a label: its pin stays where the GPS says (see gallery/photos.json). Shown as the photo's place and used by place search. Ids in _check are best guesses: please confirm or correct them, then remove them from _check. _pins gives each place name an approximate map position (latitude, longitude): a photo whose name is in _pins, and not in _check, is pinned there and marked as approximate. Change or add a position here to move a pin.",
  "_check": [],
  "_pins": {
+  "Matsuda cherry blossom, Kanagawa": [35.348, 139.139],
+  "Shukugawara, Kawasaki": [35.615, 139.58],
+  "Kitaasaba Sakura Zutsumi Park, Sakado, Saitama": [35.9718, 139.3542],
+  "Kami-Kitazawa, Setagaya, Tokyo": [35.669, 139.622],
   "Lake Ashi, Hakone": [35.2, 139.026],
   "Togetsukyo Bridge, Arashiyama, Kyoto": [35.0129, 135.6777],
   "Daigo-ji, Kyoto": [34.9513, 135.829],
@@ -300,5 +304,9 @@
  "p251207n3696": "Lake Yamanaka and Mount Fuji, Fuji Five Lakes",
  "p251207n4450": "Lake Yamanaka and Mount Fuji, Fuji Five Lakes",
  "p251207n4505": "Lake Yamanaka and Mount Fuji, Fuji Five Lakes",
- "p241229n3806": "Lake Kawaguchi and Mount Fuji, Fuji Five Lakes"
+ "p241229n3806": "Lake Kawaguchi and Mount Fuji, Fuji Five Lakes",
+ "pmxuhm1886sikl": "Matsuda cherry blossom, Kanagawa",
+ "pmxuhjfgrkxvf6": "Shukugawara, Kawasaki",
+ "pmxuhjde31ivs3": "Kitaasaba Sakura Zutsumi Park, Sakado, Saitama",
+ "pmxuhl8my4zw66": "Kami-Kitazawa, Setagaya, Tokyo"
 }

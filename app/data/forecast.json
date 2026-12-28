@@ -16,11 +16,11 @@
     { "m": "snow", "name": "Matsumoto Castle", "places": ["Matsumoto Castle, Nagano"], "say": "A few days a winter, late January to March" },
 
     { "m": "early-sakura", "name": "Atami", "places": ["Atami cherry blossom, Shizuoka"], "from": "2026-12-11", "best": "2027-01-20", "to": "2027-02-08" },
-    { "m": "early-sakura", "name": "Matsuda", "in": "Nishihirabatake Park", "places": ["Nishihirabatake Park and Mount Fuji, Matsuda"], "from": "2027-02-06", "best": "2027-02-20", "to": "2027-03-01", "within": 10 },
+    { "m": "early-sakura", "name": "Matsuda", "in": "Nishihirabatake Park", "places": ["Nishihirabatake Park and Mount Fuji, Matsuda", "Matsuda cherry blossom, Kanagawa"], "from": "2027-02-06", "best": "2027-02-20", "to": "2027-03-01", "within": 10 },
     { "m": "early-sakura", "name": "Jufuku-ji, Tokyo", "places": ["Jufuku-ji, Meguro, Tokyo"], "from": "2027-02-28", "best": "2027-03-07", "to": "2027-03-14" },
     { "m": "early-sakura", "name": "Sumida, Tokyo", "in": "with yellow mimosa", "places": ["Sumida, Tokyo"], "from": "2027-02-25", "best": "2027-03-08", "to": "2027-03-16" },
 
-    { "m": "sakura", "name": "Tokyo", "in": "Senso-ji, Skytree, Nakano", "places": ["Senso-ji, Asakusa, Tokyo", "Tokyo Skytree, Tokyo", "Level crossing, Nakano, Tokyo"], "from": "2027-03-19", "best": "2027-03-27", "to": "2027-04-03", "within": 6 },
+    { "m": "sakura", "name": "Tokyo", "in": "Senso-ji, Skytree, Nakano", "places": ["Senso-ji, Asakusa, Tokyo", "Tokyo Skytree, Tokyo", "Level crossing, Nakano, Tokyo", "Kami-Kitazawa, Setagaya, Tokyo"], "from": "2027-03-19", "best": "2027-03-27", "to": "2027-04-03", "within": 6 },
     { "m": "sakura", "name": "Kyoto, Higashiyama", "in": "Kiyomizu-dera, Yasaka Pagoda", "places": ["Kiyomizu-dera, Kyoto", "Yasaka Pagoda, Kyoto"], "from": "2027-03-21", "best": "2027-03-27", "to": "2027-04-06" },
     { "m": "sakura", "name": "Kintaikyo Bridge", "in": "Iwakuni", "places": ["Kintaikyo Bridge, Iwakuni"], "from": "2027-03-24", "best": "2027-03-29", "to": "2027-04-06", "within": 3 },
     { "m": "sakura", "name": "Kyoto", "in": "Daigo-ji, Togetsukyo Bridge", "places": ["Daigo-ji, Kyoto", "Togetsukyo Bridge, Arashiyama, Kyoto"], "from": "2027-03-23", "best": "2027-03-30", "to": "2027-04-06", "within": 7 },
