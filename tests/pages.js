@@ -144,6 +144,16 @@ const page = async (c, errs) => {
       if (r.days !== n || r.names.length > Math.min(10, Math.ceil(n * .7)) || new Set(all).size !== all.length || all.includes('Sakura Furusato Square') || r.wide > 0) off.push(f + ' ' + JSON.stringify(r));
     }
     ok(`${tag}: the planner's stops fit the days`, !off.length, off.join(' | '));
+    // and a stop names only sights its days leave time for: no snow monkeys and Matsumoto in a day, no coast in two days of Kyoto
+    const rush = [], FAR = { Nagano: [/Jigokudani/, /Matsumoto|Togakushi/], Kyoto: [/Kyoto|Fushimi|Arashiyama|Kiyomizu|To-ji|Daigo-ji|Gion/, /Ine|Yuragawa/], Ibaraki: [/Amabiki/, /Oarai/] };
+    for (const [f, t] of [['2027-02-05', '2027-02-14'], ['2027-03-20', '2027-03-26'], ['2027-06-10', '2027-06-16']]) {
+      await p.goto(SITE + `plan/?from=${f}&to=${t}`, { waitUntil: 'load' }); await p.waitForSelector('.plan-stops li');
+      for (const [name, d, see] of await p.evaluate(() => [...document.querySelectorAll('.plan-stops li')].map(l => [l.querySelector('h3').firstChild.textContent, parseInt(l.querySelector('.plan-d').textContent), l.querySelector('p')?.textContent || '']))) {
+        const [a, b] = FAR[name] || [];
+        if (a && d <= (name === 'Kyoto' ? 2 : 1) && a.test(see) && b.test(see)) rush.push(`${f} ${name} ${d}: ${see}`);
+      }
+    }
+    ok(`${tag}: a stop names only what its days leave time for`, !rush.length, rush.join(' | '));
     await p.goto(SITE + 'plan/', { waitUntil: 'load' }); await p.waitForTimeout(500);
     await p.locator('.pg-year button', { hasText: 'Wisteria' }).click(); await p.waitForTimeout(400);
     const py = await p.evaluate(() => ({ on: document.querySelector('.plan-head .pg-sub b')?.textContent, list: !!document.querySelector('.pg-year'), y: scrollY }));

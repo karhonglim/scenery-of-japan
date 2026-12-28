@@ -6,7 +6,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { inWindow, MOMENTS, type Moment } from '../../data/moments';
 import { day, peak, YEAR, type Row } from '../../data/forecast';
 import { openOn } from '../../data/closed';
-import { plan as fitTrip, type Stop } from '../../data/trip-route';
+import { fits, plan as fitTrip, type Stop } from '../../data/trip-route';
 import { Dates } from './Dates';
 import { MonthLetters, Year } from './Year';
 import { LAND, X, Y } from '../../data/land';
@@ -22,9 +22,13 @@ const parse = (s: string | null) => { const m = s && /^(\d{4})-(\d{2})-(\d{2})$/
 const mdOf = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const nice = (d: Date, y = true) => `${d.getDate()} ${MON[d.getMonth()]}${y ? ' ' + d.getFullYear() : ''}`;
 const track = (n: string) => (window as any).track?.(n);
-// "Chureito Pagoda", not "Chureito Pagoda and Mount Fuji", and the first three of them in a stop's photos
+// "Chureito Pagoda", not "Chureito Pagoda and Mount Fuji"
 const spot = (p: PPhoto) => p.l.split(',')[0].replace(/ and (Mount Fuji|Tateyama)$/, '');
-const seen = (ph: PPhoto[]) => [...new Set(ph.map(spot))].slice(0, 3);
+// what to see at a stop: a photo of each of its first three sights, of those its days leave time for (Matsumoto isn't next door to the snow monkeys)
+function sights(ph: Group['ph'], days: number) {
+  const each = ph.filter((p, i) => p.lat != null && ph.findIndex(q => q.lat != null && spot(q) === spot(p)) === i);
+  return fits(each.map(p => ({ p, at: [p.lat!, p.lon!] as [number, number] })), days).slice(0, 3).map(s => s.p);
+}
 
 // cherry blossom is cherry blossom, early or not
 const kin = (m: string) => m.replace('early-', '');
@@ -198,16 +202,17 @@ export function Planner({ photos, moments, forecast }: { photos: PPhoto[]; momen
             <div className="plan-route">
               <RouteMap route={stops.map(g => g.at)} />
               <ol className="plan-stops" data-group="plan-places">
-                {stops.map((g, i) => (
-                  <li key={g.key}>
+                {stops.map((g, i) => {
+                  const see = sights(g.ph, plan.route.days[i]);
+                  return <li key={g.key}>
                     <span className="plan-n">{i + 1}</span>
-                    <Thumb p={g.ph.find(p => p.first !== OTHER) || g.ph[0]} small />
+                    <Thumb p={see.find(p => p.first !== OTHER) || see[0]} small />
                     <div>
                       <h3>{g.slug ? <a href={`${B}/places/${g.slug}/`}>{g.name}</a> : g.name}<span className="plan-d">{plan.route.days[i]} day{plan.route.days[i] === 1 ? '' : 's'}</span></h3>
-                      {seen(g.ph).join() !== g.name && <p>{seen(g.ph).map((n, i, all) => <Fragment key={n}>{i > 0 && ' '}<span>{n}{i < all.length - 1 && ','}</span></Fragment>)}</p>}
+                      {see.map(spot).join() !== g.name && <p>{see.map((p, i) => <Fragment key={p.id}>{i > 0 && ' '}<span>{spot(p)}{i < see.length - 1 && ','}</span></Fragment>)}</p>}
                     </div>
-                  </li>
-                ))}
+                  </li>;
+                })}
               </ol>
             </div>
             {plan.route.more.length > 0 && <p className="plan-more"><b>With more time</b> {plan.route.more.slice(0, 8).map((g, i, all) => <Fragment key={g.key}>{i > 0 && ' '}<span><a href={g.slug ? `${B}/places/${g.slug}/` : `${B}/#photo-${g.ph[0].id}`}>{g.name}</a>{i < all.length - 1 && ','}</span></Fragment>)}</p>}

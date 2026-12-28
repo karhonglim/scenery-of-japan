@@ -67,3 +67,17 @@ export function plan<T extends Stop>(all: T[], days: number): { stops: T[]; days
   }
   return { stops: route, days: each, more: left.sort((a, b) => worth(b, have) - worth(a, have)) };
 }
+
+/** The sights of one stop that its days leave time for, the most fitting first (`all` comes in that order). Those within 25 km of each other share a
+ *  day. Each group further off takes a day more, or two beyond 50 km (there, and back), unless it is one sight on the way from the only other. */
+export function fits<T extends { at: [number, number] }>(all: T[], days: number): T[] {
+  const near: T[][] = [];
+  for (const s of all) { const g = near.find(g => km(g[0].at, s.at) < 25); if (g) g.push(s); else near.push([s]); }
+  const kept = new Set(near[0]);
+  let left = days - 1;
+  for (const g of near.slice(1)) {
+    const cost = km(near[0][0].at, g[0].at) > 50 && (g.length > 1 || near[0].length > 1) ? 2 : 1;
+    if (cost <= left) { left -= cost; g.forEach(s => kept.add(s)); }
+  }
+  return all.filter(s => kept.has(s));
+}

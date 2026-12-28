@@ -91,9 +91,9 @@ export function Chapters() {
         {' '}
         <p className="lead" id="chl" />
         {' '}
-        <div id="chlist" />
         {/* phones: where you are in the sideways row of chapters (app/behaviour/chapters.js) */}
         <div className="chpos" id="chpos" aria-hidden="true" />
+        <div id="chlist" />
         {' '}
         <button id="chmore" type="button" hidden>Show more chapters</button>
       </div>

@@ -10,7 +10,6 @@
 import type React from 'react';
 import slidesData from '../slides.json';
 import former from '../former-slides.json';
-import { BOOKS } from '../data/books';
 import { NEXT } from '../data/next';
 import alts from '../data/alts.json';
 import { SMALL_COVER, SMALL_PANEL, FIRST } from '../cover-media';
@@ -104,7 +103,7 @@ export function Slideshow() {
             {/* the caption opens the photo's place page, or its season's page when it has no place page */}
             <p className="cap"><a href={s.place ? `places/${s.place}/` : `seasons/${s.season}/`}>{unbroken(s.caption)}</a></p>
             {/* the way into the season's book (app/book), on the same line as Follow */}
-            <a className="into" href={`book/${s.season}/`}>{BOOKS[s.season as keyof typeof BOOKS].length} {s.season} photos</a>
+            <a className="into" href={`book/${s.season}/`}>{s.season[0].toUpperCase() + s.season.slice(1)} photo book</a>
           </section>
         ))}
         {/* the last page: the next moment's photo sinks into the paper of its season. year.js fills in which one, and in how many days */}
