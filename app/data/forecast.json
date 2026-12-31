@@ -5,7 +5,7 @@
   "rows": [
     { "m": "snow", "name": "Biei", "in": "Shirahige Falls", "places": ["Biei, Hokkaido", "Shirahige Falls, Biei, Hokkaido"], "from": "2026-12-18", "best": "2027-02-19", "to": "2027-03-28" },
     { "m": "snow", "name": "Ginzan Onsen", "places": ["Ginzan Onsen, Yamagata"], "from": "2026-12-15", "best": "2027-01-28", "to": "2027-03-21" },
-    { "m": "snow", "name": "Jigokudani snow monkeys", "places": ["Jigokudani snow monkeys, Nagano"], "from": "2026-12-18", "best": "2027-02-11", "to": "2027-03-30" },
+    { "m": "snow", "name": "Jigokudani snow monkeys", "places": ["Jigokudani snow monkeys, Nagano"], "from": "2026-12-26", "best": "2027-02-11", "to": "2027-03-30" },
     { "m": "snow", "name": "Sapporo and Otaru", "places": ["Sapporo, Hokkaido", "Hill of the Buddha, Sapporo", "Hokkaido Shrine, Sapporo, Hokkaido", "Otaru, Hokkaido"], "from": "2026-12-09", "best": "2027-02-19", "to": "2027-03-25" },
     { "m": "snow", "name": "Ainokura, Gokayama", "places": ["Ainokura, Gokayama, Toyama"], "from": "2026-12-27", "best": "2027-02-05", "to": "2027-03-17" },
     { "m": "snow", "name": "Shirakawa-go", "places": ["Shirakawa-go, Gifu"], "from": "2026-12-27", "best": "2027-02-05", "to": "2027-03-17" },
